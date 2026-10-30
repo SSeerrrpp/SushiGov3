@@ -1,0 +1,143 @@
+SET ANSI_NULLS ON;
+SET QUOTED_IDENTIFIER ON;
+GO
+
+IF DB_ID(N'sushi_go_db') IS NULL
+BEGIN
+    CREATE DATABASE sushi_go_db;
+END
+GO
+
+USE sushi_go_db;
+GO
+
+SET ANSI_NULLS ON;
+SET QUOTED_IDENTIFIER ON;
+SET ANSI_PADDING ON;
+SET ANSI_WARNINGS ON;
+SET ARITHABORT ON;
+SET CONCAT_NULL_YIELDS_NULL ON;
+SET NUMERIC_ROUNDABORT OFF;
+GO
+
+CREATE TABLE Account
+(
+    id              INT IDENTITY(1,1)   NOT NULL,
+    email           NVARCHAR(254)       NOT NULL,
+    password_hash   NVARCHAR(255)       NOT NULL,
+    is_banned       BIT                 NOT NULL CONSTRAINT DF_Account_IsBanned DEFAULT 0,
+    is_deactivated  BIT                 NOT NULL CONSTRAINT DF_Account_IsDeactivated DEFAULT 0,
+    created_at      DATETIME2           NOT NULL CONSTRAINT DF_Account_CreatedAt DEFAULT SYSUTCDATETIME(),
+    last_login_at   DATETIME2           NULL,
+    CONSTRAINT PK_Account PRIMARY KEY (id),
+    CONSTRAINT UQ_Account_Email UNIQUE (email)
+);
+GO
+
+CREATE TABLE Profile
+(
+    id              INT IDENTITY(1,1)   NOT NULL,
+    account_id      INT                 NOT NULL,
+    username        NVARCHAR(30)        NOT NULL,
+    fav_color       CHAR(7)             NOT NULL,
+    created_at      DATETIME2           NOT NULL CONSTRAINT DF_Profile_CreatedAt DEFAULT SYSUTCDATETIME(),
+    CONSTRAINT PK_Profile PRIMARY KEY (id),
+    CONSTRAINT UQ_Profile_AccountId UNIQUE (account_id),
+    CONSTRAINT UQ_Profile_Username UNIQUE (username),
+    CONSTRAINT FK_Profile_Account FOREIGN KEY (account_id) REFERENCES Account (id),
+    CONSTRAINT CK_Profile_FavColor CHECK (fav_color LIKE '#[0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f]')
+);
+GO
+
+CREATE TABLE ProfilePicture
+(
+    profile_id      INT                 NOT NULL,
+    image_data      VARBINARY(MAX)      NOT NULL,
+    content_type    VARCHAR(20)         NOT NULL,
+    updated_at      DATETIME2           NOT NULL CONSTRAINT DF_ProfilePicture_UpdatedAt DEFAULT SYSUTCDATETIME(),
+    CONSTRAINT PK_ProfilePicture PRIMARY KEY (profile_id),
+    CONSTRAINT FK_ProfilePicture_Profile FOREIGN KEY (profile_id) REFERENCES Profile (id)
+);
+GO
+
+CREATE TABLE ProfileStats
+(
+    profile_id      INT                 NOT NULL,
+    games_played    INT                 NOT NULL CONSTRAINT DF_ProfileStats_GamesPlayed DEFAULT 0,
+    games_won       INT                 NOT NULL CONSTRAINT DF_ProfileStats_GamesWon DEFAULT 0,
+    total_points    INT                 NOT NULL CONSTRAINT DF_ProfileStats_TotalPoints DEFAULT 0,
+    highest_score   INT                 NOT NULL CONSTRAINT DF_ProfileStats_HighestScore DEFAULT 0,
+    CONSTRAINT PK_ProfileStats PRIMARY KEY (profile_id),
+    CONSTRAINT FK_ProfileStats_Profile FOREIGN KEY (profile_id) REFERENCES Profile (id)
+);
+GO
+
+CREATE TABLE Friendship
+(
+    id              INT IDENTITY(1,1)   NOT NULL,
+    requester_id    INT                 NOT NULL,
+    receiver_id     INT                 NOT NULL,
+    status          TINYINT             NOT NULL CONSTRAINT DF_Friendship_Status DEFAULT 0,
+    requested_at    DATETIME2           NOT NULL CONSTRAINT DF_Friendship_RequestedAt DEFAULT SYSUTCDATETIME(),
+    responded_at    DATETIME2           NULL,
+    profile_low     AS (CASE WHEN requester_id < receiver_id THEN requester_id ELSE receiver_id END) PERSISTED,
+    profile_high    AS (CASE WHEN requester_id < receiver_id THEN receiver_id ELSE requester_id END) PERSISTED,
+    CONSTRAINT PK_Friendship PRIMARY KEY (id),
+    CONSTRAINT FK_Friendship_Requester FOREIGN KEY (requester_id) REFERENCES Profile (id),
+    CONSTRAINT FK_Friendship_Receiver FOREIGN KEY (receiver_id) REFERENCES Profile (id),
+    CONSTRAINT CK_Friendship_NotSelf CHECK (requester_id <> receiver_id)
+);
+GO
+
+CREATE UNIQUE INDEX UX_Friendship_Pair ON Friendship (profile_low, profile_high);
+CREATE INDEX IX_Friendship_ProfileHigh ON Friendship (profile_high);
+GO
+
+CREATE TABLE Card
+(
+    id                  INT IDENTITY(1,1)   NOT NULL,
+    text_key            NVARCHAR(100)       NOT NULL,
+    [type]              TINYINT             NOT NULL,
+    base_value          TINYINT             NOT NULL CONSTRAINT DF_Card_BaseValue DEFAULT 0,
+    default_quantity    TINYINT             NOT NULL,
+    image_key           NVARCHAR(100)       NOT NULL,
+    CONSTRAINT PK_Card PRIMARY KEY (id),
+    CONSTRAINT UQ_Card_TextKey UNIQUE (text_key)
+);
+GO
+
+CREATE TABLE Room
+(
+    id                  INT IDENTITY(1,1)   NOT NULL,
+    room_code           CHAR(6)             NOT NULL,
+    host_profile_id     INT                 NOT NULL,
+    status              TINYINT             NOT NULL CONSTRAINT DF_Room_Status DEFAULT 1,
+    max_players         TINYINT             NOT NULL,
+    total_rounds        TINYINT             NOT NULL,
+    turn_time_seconds   SMALLINT            NOT NULL,
+    started_at          DATETIME2           NOT NULL CONSTRAINT DF_Room_StartedAt DEFAULT SYSUTCDATETIME(),
+    finished_at         DATETIME2           NULL,
+    CONSTRAINT PK_Room PRIMARY KEY (id),
+    CONSTRAINT FK_Room_HostProfile FOREIGN KEY (host_profile_id) REFERENCES Profile (id),
+    CONSTRAINT CK_Room_MaxPlayers CHECK (max_players BETWEEN 2 AND 5),
+    CONSTRAINT CK_Room_TotalRounds CHECK (total_rounds >= 1),
+    CONSTRAINT CK_Room_TurnTimeSeconds CHECK (turn_time_seconds > 0)
+);
+GO
+
+CREATE TABLE Player
+(
+    id              INT IDENTITY(1,1)   NOT NULL,
+    room_id         INT                 NOT NULL,
+    profile_id      INT                 NOT NULL,
+    score           SMALLINT            NOT NULL CONSTRAINT DF_Player_Score DEFAULT 0,
+    final_placement TINYINT             NULL,
+    CONSTRAINT PK_Player PRIMARY KEY (id),
+    CONSTRAINT UQ_Player_RoomProfile UNIQUE (room_id, profile_id),
+    CONSTRAINT FK_Player_Room FOREIGN KEY (room_id) REFERENCES Room (id),
+    CONSTRAINT FK_Player_Profile FOREIGN KEY (profile_id) REFERENCES Profile (id)
+);
+GO
+
+CREATE INDEX IX_Player_Profile ON Player (profile_id);
+GO

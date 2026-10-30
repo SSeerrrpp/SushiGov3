@@ -1,0 +1,46 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" xmlns:ser="http://schemas.microsoft.com/2003/10/Serialization/" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+  <xs:complexType name="LogInResult">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="SessionToken" type="ser:guid" />
+      <xs:element minOccurs="0" name="Status" type="tns:LogInStatus" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="LogInResult" nillable="true" type="tns:LogInResult" />
+  <xs:simpleType name="LogInStatus">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Success" />
+      <xs:enumeration value="InvalidCredentials" />
+      <xs:enumeration value="AccountDeactivated" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="LogInStatus" nillable="true" type="tns:LogInStatus" />
+  <xs:simpleType name="RegistrationStatus">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Success" />
+      <xs:enumeration value="InvalidData" />
+      <xs:enumeration value="InvalidUsername" />
+      <xs:enumeration value="InvalidEmail" />
+      <xs:enumeration value="InvalidPassword" />
+      <xs:enumeration value="UsernameTaken" />
+      <xs:enumeration value="EmailTaken" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="RegistrationStatus" nillable="true" type="tns:RegistrationStatus" />
+  <xs:complexType name="ArrayOfDebugAccount">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="DebugAccount" nillable="true" type="tns:DebugAccount" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfDebugAccount" nillable="true" type="tns:ArrayOfDebugAccount" />
+  <xs:complexType name="DebugAccount">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AccountId" type="xs:int" />
+      <xs:element minOccurs="0" name="CreatedAt" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="Email" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Username" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="DebugAccount" nillable="true" type="tns:DebugAccount" />
+</xs:schema>

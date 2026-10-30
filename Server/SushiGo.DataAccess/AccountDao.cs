@@ -1,0 +1,53 @@
+﻿
+using SushiGo.DataAccess.Entities;
+using System.Linq;
+
+namespace SushiGo.DataAccess
+{
+    public class AccountDao
+    {
+        public AccountCredentials FindCredentials(string identifier)
+        {
+            using (SushiGoContext context = new SushiGoContext())
+            {
+                return context.Profiles
+                    .Where(profile => profile.Username == identifier || profile.Account.Email == identifier)
+                    .Select(profile => new AccountCredentials
+                    {
+                        AccountId = profile.AccountId,
+                        ProfileId = profile.ProfileId,
+                        PasswordHash = profile.Account.PasswordHash,
+                        IsDeactivated = profile.Account.IsDeactivated
+                    })
+                    .FirstOrDefault();
+            }
+        }
+        private const string DefaultFavoriteColor = "#2A9D8F";
+        public void CreateAccount(NewAccount newAccount)
+        {
+            using (SushiGoContext context = new SushiGoContext())
+            {
+                Account account = new Account
+                {
+                    Email = newAccount.Email,
+                    PasswordHash = newAccount.PasswordHash
+                };
+
+                Profile profile = new Profile
+                {
+                    Account = account,
+                    Username = newAccount.Username,
+                    FavoriteColor = DefaultFavoriteColor
+                };
+
+                ProfileStats profileStats = new ProfileStats
+                {
+                    Profile = profile
+                };
+
+                context.ProfileStats.Add(profileStats);
+                context.SaveChanges();
+            }
+        }
+    }
+}
