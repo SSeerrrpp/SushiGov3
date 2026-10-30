@@ -93,7 +93,6 @@ Account
   id               INT IDENTITY        PK
   email            NVARCHAR(254)       NOT NULL  UNIQUE
   password_hash    NVARCHAR(255)       NOT NULL
-  is_banned        BIT                 NOT NULL  DEFAULT 0
   is_deactivated   BIT                 NOT NULL  DEFAULT 0
   created_at       DATETIME2           NOT NULL  DEFAULT SYSUTCDATETIME()
   last_login_at    DATETIME2           NULL
@@ -150,7 +149,7 @@ Room
   turn_time_seconds  SMALLINT          NOT NULL
   started_at         DATETIME2         NOT NULL  DEFAULT SYSUTCDATETIME()
   finished_at        DATETIME2         NULL
-  CHECK (max_players BETWEEN 2 AND 5)
+  CHECK (max_players BETWEEN 2 AND 4)
   CHECK (total_rounds >= 1)
   CHECK (turn_time_seconds > 0)
 
@@ -201,9 +200,10 @@ Each column maps to a C# `enum` with these exact values.
 - The client has a test project, SushiGo.Client.Tests, as the professor suggested (standard Revision 6). A method that only passes its work to a library, such as PasswordHasher.PasswordMatches, needs no unit test.
 - New profiles start with a default favorite color (`#2A9D8F`), set by `AccountDao.CreateAccount`; registration does not ask for a color, and players change it later in profile customization.
 - Data contracts have no Dto suffix, at the professor's request (standard Revision 5): they are named after the data they carry, such as LogInResult or PlayedCard. When a data contract shares its name with an entity or a DAO model, the Services file that uses both gives the entity or model a using alias that adds its kind (ProfileStatsEntity, PlayerSummaryModel).
+- A room holds at most 4 players (`Room.max_players` between 2 and 4).
+- `Account.is_banned` was removed: bans are not in the functional requirements and there is no admin role to apply them.
 
 ## Pending Decisions
 
 - Where the shared status enums live now that the server is split into projects (see Solution Structure): Logic cannot reference DataAccess, so either add a small `SushiGo.Domain` project that every server project references (recommended), or put the enums in SushiGo.Logic and let DataAccess reference Logic.
-- Scope of `Account.is_banned`: it is not in the functional requirements and there is no admin role to apply bans. Either remove it or keep it and apply bans manually through SQL. For now the `Account` entity does not map it and `LogInStatus` has no `AccountBanned` value, so login ignores it.
 - Card catalog values (`text_key`, `type`, `base_value`, `default_quantity`, `image_key`) for the project's cards: Wasabi, Chopsticks, Maki Roll, Tempura Roll, Sashimi Roll, Good Dumpling, Evil Dumpling, Temaki Roll.

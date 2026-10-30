@@ -28,6 +28,9 @@ namespace SushiGov3.SushiGoServer {
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private SushiGov3.SushiGoServer.LogInStatus StatusField;
         
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string UsernameField;
+        
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
             get {
@@ -64,6 +67,19 @@ namespace SushiGov3.SushiGoServer {
             }
         }
         
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Username {
+            get {
+                return this.UsernameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.UsernameField, value) != true)) {
+                    this.UsernameField = value;
+                    this.RaisePropertyChanged("Username");
+                }
+            }
+        }
+        
         public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
         
         protected void RaisePropertyChanged(string propertyName) {
@@ -96,22 +112,19 @@ namespace SushiGov3.SushiGoServer {
         Success = 0,
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
-        InvalidData = 1,
+        InvalidUsername = 1,
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
-        InvalidUsername = 2,
+        InvalidEmail = 2,
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
-        InvalidEmail = 3,
+        InvalidPassword = 3,
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
-        InvalidPassword = 4,
+        UsernameTaken = 4,
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
-        UsernameTaken = 5,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        EmailTaken = 6,
+        EmailTaken = 5,
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -217,11 +230,11 @@ namespace SushiGov3.SushiGoServer {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAccountService/LogIn", ReplyAction="http://tempuri.org/IAccountService/LogInResponse")]
         System.Threading.Tasks.Task<SushiGov3.SushiGoServer.LogInResult> LogInAsync(string identifier, string password);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAccountService/AttemptRegistration", ReplyAction="http://tempuri.org/IAccountService/AttemptRegistrationResponse")]
-        SushiGov3.SushiGoServer.RegistrationStatus AttemptRegistration(string username, string email, string password);
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAccountService/Register", ReplyAction="http://tempuri.org/IAccountService/RegisterResponse")]
+        SushiGov3.SushiGoServer.RegistrationStatus Register(string username, string email, string password);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAccountService/AttemptRegistration", ReplyAction="http://tempuri.org/IAccountService/AttemptRegistrationResponse")]
-        System.Threading.Tasks.Task<SushiGov3.SushiGoServer.RegistrationStatus> AttemptRegistrationAsync(string username, string email, string password);
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAccountService/Register", ReplyAction="http://tempuri.org/IAccountService/RegisterResponse")]
+        System.Threading.Tasks.Task<SushiGov3.SushiGoServer.RegistrationStatus> RegisterAsync(string username, string email, string password);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -259,12 +272,12 @@ namespace SushiGov3.SushiGoServer {
             return base.Channel.LogInAsync(identifier, password);
         }
         
-        public SushiGov3.SushiGoServer.RegistrationStatus AttemptRegistration(string username, string email, string password) {
-            return base.Channel.AttemptRegistration(username, email, password);
+        public SushiGov3.SushiGoServer.RegistrationStatus Register(string username, string email, string password) {
+            return base.Channel.Register(username, email, password);
         }
         
-        public System.Threading.Tasks.Task<SushiGov3.SushiGoServer.RegistrationStatus> AttemptRegistrationAsync(string username, string email, string password) {
-            return base.Channel.AttemptRegistrationAsync(username, email, password);
+        public System.Threading.Tasks.Task<SushiGov3.SushiGoServer.RegistrationStatus> RegisterAsync(string username, string email, string password) {
+            return base.Channel.RegisterAsync(username, email, password);
         }
     }
     

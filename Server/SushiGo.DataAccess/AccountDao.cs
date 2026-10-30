@@ -1,5 +1,4 @@
-﻿
-using SushiGo.DataAccess.Entities;
+﻿using SushiGo.DataAccess.Entities;
 using System.Linq;
 
 namespace SushiGo.DataAccess
@@ -16,13 +15,16 @@ namespace SushiGo.DataAccess
                     {
                         AccountId = profile.AccountId,
                         ProfileId = profile.ProfileId,
+                        Username = profile.Username,
                         PasswordHash = profile.Account.PasswordHash,
                         IsDeactivated = profile.Account.IsDeactivated
                     })
                     .FirstOrDefault();
             }
         }
+
         private const string DefaultFavoriteColor = "#2A9D8F";
+
         public void CreateAccount(NewAccount newAccount)
         {
             using (SushiGoContext context = new SushiGoContext())

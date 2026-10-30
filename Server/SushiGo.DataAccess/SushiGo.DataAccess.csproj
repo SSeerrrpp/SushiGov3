@@ -58,6 +58,8 @@
     <Compile Include="Entities\Account.cs" />
     <Compile Include="Entities\Profile.cs" />
     <Compile Include="Entities\ProfileStats.cs" />
+    <Compile Include="Entities\Room.cs" />
+    <Compile Include="Entities\RoomStatus.cs" />
     <Compile Include="Entities\Stats.cs" />
     <Compile Include="NewAccount.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

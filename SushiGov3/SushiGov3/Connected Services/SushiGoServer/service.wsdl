@@ -79,11 +79,11 @@
   <wsdl:message name="IAccountService_LogIn_OutputMessage">
     <wsdl:part name="parameters" element="tns:LogInResponse" />
   </wsdl:message>
-  <wsdl:message name="IAccountService_AttemptRegistration_InputMessage">
-    <wsdl:part name="parameters" element="tns:AttemptRegistration" />
+  <wsdl:message name="IAccountService_Register_InputMessage">
+    <wsdl:part name="parameters" element="tns:Register" />
   </wsdl:message>
-  <wsdl:message name="IAccountService_AttemptRegistration_OutputMessage">
-    <wsdl:part name="parameters" element="tns:AttemptRegistrationResponse" />
+  <wsdl:message name="IAccountService_Register_OutputMessage">
+    <wsdl:part name="parameters" element="tns:RegisterResponse" />
   </wsdl:message>
   <wsdl:message name="IDebugService_GetAccounts_InputMessage">
     <wsdl:part name="parameters" element="tns:GetAccounts" />
@@ -102,9 +102,9 @@
       <wsdl:input wsaw:Action="http://tempuri.org/IAccountService/LogIn" message="tns:IAccountService_LogIn_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IAccountService/LogInResponse" message="tns:IAccountService_LogIn_OutputMessage" />
     </wsdl:operation>
-    <wsdl:operation name="AttemptRegistration">
-      <wsdl:input wsaw:Action="http://tempuri.org/IAccountService/AttemptRegistration" message="tns:IAccountService_AttemptRegistration_InputMessage" />
-      <wsdl:output wsaw:Action="http://tempuri.org/IAccountService/AttemptRegistrationResponse" message="tns:IAccountService_AttemptRegistration_OutputMessage" />
+    <wsdl:operation name="Register">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAccountService/Register" message="tns:IAccountService_Register_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAccountService/RegisterResponse" message="tns:IAccountService_Register_OutputMessage" />
     </wsdl:operation>
   </wsdl:portType>
   <wsdl:portType name="IDebugService">
@@ -130,8 +130,8 @@
         <soap12:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
-    <wsdl:operation name="AttemptRegistration">
-      <soap12:operation soapAction="http://tempuri.org/IAccountService/AttemptRegistration" style="document" />
+    <wsdl:operation name="Register">
+      <soap12:operation soapAction="http://tempuri.org/IAccountService/Register" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>

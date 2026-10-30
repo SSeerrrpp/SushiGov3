@@ -20,5 +20,7 @@ namespace SushiGo.DataAccess
         public DbSet<Profile> Profiles { get; set; }
 
         public DbSet<ProfileStats> ProfileStats { get; set; }
+
+        public DbSet<Room> Rooms { get; set; }
     }
 }

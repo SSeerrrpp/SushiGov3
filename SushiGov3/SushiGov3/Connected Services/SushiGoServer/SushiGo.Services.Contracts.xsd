@@ -5,6 +5,7 @@
     <xs:sequence>
       <xs:element minOccurs="0" name="SessionToken" type="ser:guid" />
       <xs:element minOccurs="0" name="Status" type="tns:LogInStatus" />
+      <xs:element minOccurs="0" name="Username" nillable="true" type="xs:string" />
     </xs:sequence>
   </xs:complexType>
   <xs:element name="LogInResult" nillable="true" type="tns:LogInResult" />
@@ -19,7 +20,6 @@
   <xs:simpleType name="RegistrationStatus">
     <xs:restriction base="xs:string">
       <xs:enumeration value="Success" />
-      <xs:enumeration value="InvalidData" />
       <xs:enumeration value="InvalidUsername" />
       <xs:enumeration value="InvalidEmail" />
       <xs:enumeration value="InvalidPassword" />

@@ -81,7 +81,8 @@ namespace SushiGov3.Views
             switch (result.Status)
             {
                 case LogInStatus.Success:
-                    StatusMessage.Content = Strings.LogInSuccessMessage;
+                    SessionStore.Start(result.SessionToken, result.Username);
+                    ShowView(new MainMenuView());
                     break;
                 case LogInStatus.AccountDeactivated:
                     StatusMessage.Content = Strings.AccountDeactivatedMessage;

@@ -11,5 +11,8 @@ namespace SushiGo.Services.Contracts
 
         [DataMember]
         public Guid SessionToken { get; set; }
+
+        [DataMember]
+        public string Username { get; set; }
     }
 }

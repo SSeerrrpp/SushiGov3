@@ -9,7 +9,6 @@ namespace SushiGo.Services.Contracts
         LogInResult LogIn(string identifier, string password);
 
         [OperationContract]
-        RegistrationStatus AttemptRegistration(string username, string email, string password);
-
+        RegistrationStatus Register(string username, string email, string password);
     }
 }

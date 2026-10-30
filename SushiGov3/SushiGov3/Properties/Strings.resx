@@ -162,9 +162,6 @@
   <data name="PasswordsDoNotMatchMessage" xml:space="preserve">
     <value>The passwords do not match.</value>
   </data>
-  <data name="LogInSuccessMessage" xml:space="preserve">
-    <value>Logged in successfully.</value>
-  </data>
   <data name="AccountCreatedMessage" xml:space="preserve">
     <value>Your account was created. You can now log in.</value>
   </data>
@@ -182,5 +179,29 @@
   </data>
   <data name="UsernameTakenMessage" xml:space="preserve">
     <value>That username is already taken.</value>
+  </data>
+  <data name="CreateRoomButtonText" xml:space="preserve">
+    <value>Create Room</value>
+  </data>
+  <data name="EditProfileButtonText" xml:space="preserve">
+    <value>Edit Profile</value>
+  </data>
+  <data name="RoomCodeLabel" xml:space="preserve">
+    <value>Enter Room Code</value>
+  </data>
+  <data name="SeeStatsButtonText" xml:space="preserve">
+    <value>See Stats</value>
+  </data>
+  <data name="CancelButtonText" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="NoRoomCodeText" xml:space="preserve">
+    <value>NoCode</value>
+  </data>
+  <data name="RoomRulesButtonText" xml:space="preserve">
+    <value>Room Rules</value>
+  </data>
+  <data name="StartGameButtonText" xml:space="preserve">
+    <value>Start Game</value>
   </data>
 </root>

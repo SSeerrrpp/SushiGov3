@@ -25,7 +25,6 @@ CREATE TABLE Account
     id              INT IDENTITY(1,1)   NOT NULL,
     email           NVARCHAR(254)       NOT NULL,
     password_hash   NVARCHAR(255)       NOT NULL,
-    is_banned       BIT                 NOT NULL CONSTRAINT DF_Account_IsBanned DEFAULT 0,
     is_deactivated  BIT                 NOT NULL CONSTRAINT DF_Account_IsDeactivated DEFAULT 0,
     created_at      DATETIME2           NOT NULL CONSTRAINT DF_Account_CreatedAt DEFAULT SYSUTCDATETIME(),
     last_login_at   DATETIME2           NULL,
@@ -119,7 +118,7 @@ CREATE TABLE Room
     finished_at         DATETIME2           NULL,
     CONSTRAINT PK_Room PRIMARY KEY (id),
     CONSTRAINT FK_Room_HostProfile FOREIGN KEY (host_profile_id) REFERENCES Profile (id),
-    CONSTRAINT CK_Room_MaxPlayers CHECK (max_players BETWEEN 2 AND 5),
+    CONSTRAINT CK_Room_MaxPlayers CHECK (max_players BETWEEN 2 AND 4),
     CONSTRAINT CK_Room_TotalRounds CHECK (total_rounds >= 1),
     CONSTRAINT CK_Room_TurnTimeSeconds CHECK (turn_time_seconds > 0)
 );

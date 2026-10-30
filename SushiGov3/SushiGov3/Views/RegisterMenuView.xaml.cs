@@ -50,16 +50,16 @@ namespace SushiGov3.Views
 
             StatusMessage.Content = string.Empty;
             CreateAccountButton.IsEnabled = false;
-            await AttemptRegistrationAsync(username, email, password);
+            await RegisterAsync(username, email, password);
         }
 
-        private async Task AttemptRegistrationAsync(string username, string email, string password)
+        private async Task RegisterAsync(string username, string email, string password)
         {
             AccountServiceClient client = new AccountServiceClient();
 
             try
             {
-                RegistrationStatus status = await client.AttemptRegistrationAsync(username, email, password);
+                RegistrationStatus status = await client.RegisterAsync(username, email, password);
                 ShowRegistrationResult(status);
             }
             catch (CommunicationException)

@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Runtime.Serialization;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Runtime.Serialization;
 
 namespace SushiGo.Services.Contracts
 {
@@ -14,18 +9,18 @@ namespace SushiGo.Services.Contracts
         Success = 0,
 
         [EnumMember]
-        InvalidData = 1,
-        [EnumMember]
-        InvalidUsername = 2,
-        [EnumMember]
-        InvalidEmail = 3,
-        [EnumMember]
-        InvalidPassword = 4,
+        InvalidUsername = 1,
 
         [EnumMember]
-        UsernameTaken = 5,
+        InvalidEmail = 2,
 
         [EnumMember]
-        EmailTaken = 6
+        InvalidPassword = 3,
+
+        [EnumMember]
+        UsernameTaken = 4,
+
+        [EnumMember]
+        EmailTaken = 5
     }
 }

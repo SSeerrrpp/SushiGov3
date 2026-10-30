@@ -31,18 +31,13 @@ namespace SushiGo.Services
             return new LogInResult
             {
                 Status = LogInStatus.Success,
-                SessionToken = Guid.NewGuid()
+                SessionToken = Guid.NewGuid(),
+                Username = credentials.Username
             };
         }
 
-        public RegistrationStatus AttemptRegistration(string username, string email, string password)
+        public RegistrationStatus Register(string username, string email, string password)
         {
-            if (string.IsNullOrWhiteSpace(username) || string.IsNullOrWhiteSpace(email) ||
-                string.IsNullOrWhiteSpace(password))
-            {
-                return RegistrationStatus.InvalidData;
-            }
-
             if (accountDao.FindCredentials(username) != null)
             {
                 return RegistrationStatus.UsernameTaken;

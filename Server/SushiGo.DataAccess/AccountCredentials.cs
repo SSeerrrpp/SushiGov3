@@ -3,8 +3,13 @@
     public class AccountCredentials
     {
         public int AccountId { get; set; }
+
         public int ProfileId { get; set; }
+
+        public string Username { get; set; }
+
         public bool IsDeactivated { get; set; }
+
         public string PasswordHash { get; set; }
     }
 }

@@ -1,6 +1,4 @@
-﻿using System.Data;
-
-namespace SushiGo.Logic
+﻿namespace SushiGo.Logic
 {
     public static class PasswordHasher
     {
