@@ -43,7 +43,9 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Contracts\IRoomService.cs" />
     <Compile Include="Contracts\RegistrationStatus.cs" />
+    <Compile Include="Contracts\RoomCreationResult.cs" />
     <Compile Include="SushiGoService.Account.cs" />
     <Compile Include="Contracts\IAccountService.cs" />
     <Compile Include="Contracts\LogInResult.cs" />

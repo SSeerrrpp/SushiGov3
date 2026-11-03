@@ -1,10 +1,14 @@
-﻿using SushiGo.DataAccess.Entities;
-using System.Linq;
+﻿using System.Linq;
+using SushiGo.DataAccess.Entities;
+
 
 namespace SushiGo.DataAccess
 {
+
     public class AccountDao
     {
+
+        private const string DefaultFavoriteColor = "#2A9D8F";
         public AccountCredentials FindCredentials(string identifier)
         {
             using (SushiGoContext context = new SushiGoContext())
@@ -23,7 +27,7 @@ namespace SushiGo.DataAccess
             }
         }
 
-        private const string DefaultFavoriteColor = "#2A9D8F";
+       
 
         public void CreateAccount(NewAccount newAccount)
         {

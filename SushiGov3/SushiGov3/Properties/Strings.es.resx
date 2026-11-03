@@ -204,4 +204,19 @@
   <data name="StartGameButtonText" xml:space="preserve">
     <value>Iniciar partida</value>
   </data>
+  <data name="GamesPlayedTitleText" xml:space="preserve">
+    <value>Partidas jugadas</value>
+  </data>
+  <data name="GamesWonTitleText" xml:space="preserve">
+    <value>Partidas ganadas</value>
+  </data>
+  <data name="HighestScoreTitleText" xml:space="preserve">
+    <value>Puntuación más alta</value>
+  </data>
+  <data name="StatNotFoundText" xml:space="preserve">
+    <value>No encontrado</value>
+  </data>
+  <data name="TotalPointsTitleText" xml:space="preserve">
+    <value>Puntos totales</value>
+  </data>
 </root>

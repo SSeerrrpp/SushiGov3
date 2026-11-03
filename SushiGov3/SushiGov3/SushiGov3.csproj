@@ -79,6 +79,13 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Compile Include="Views\ProfileStatsView.xaml.cs">
+      <DependentUpon>ProfileStatsView.xaml</DependentUpon>
+    </Compile>
+    <Page Include="Views\ProfileStatsView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="Views\MainMenuView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>

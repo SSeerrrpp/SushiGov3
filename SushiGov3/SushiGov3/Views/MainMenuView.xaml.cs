@@ -22,15 +22,20 @@ namespace SushiGov3.Views
         private void CreateRoomButton_Click(object sender, RoutedEventArgs e)
         {
             ShowView(new RoomView());
-            // CreateRoom(Session.SessionToken);
+           // CreateRoom(Session.SessionToken);
         }
 
-        /* private void CreateRoom(Guid sessionToken)
+        private void SeeStatsButton_Click(object sender, RoutedEventArgs e)
+        {
+            ShowView(new ProfileStatsView());
+        }
+
+        /*private void CreateRoom(Guid sessionToken)
         {
             RoomServiceClient client = new RoomServiceClient();
             client.CreateRoomAsync(sessionToken);
             //TODO
-        } */
+        }*/
 
 
         private void ShowView(UserControl nextView)

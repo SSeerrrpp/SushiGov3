@@ -1,4 +1,5 @@
-﻿using System.Windows;
+﻿using System.Linq;
+using System.Windows;
 using System.Windows.Controls;
 using SushiGov3.Debugging;
 using SushiGov3.Properties;
@@ -21,8 +22,16 @@ namespace SushiGov3.Views
 
         private void DebugButton_Click(object sender, RoutedEventArgs e)
         {
+            DebugWindow openDebugWindow = OwnedWindows.OfType<DebugWindow>().FirstOrDefault();
+
+            if (openDebugWindow != null)
+            {
+                openDebugWindow.Activate();
+                return;
+            }
+
             DebugWindow debugWindow = new DebugWindow { Owner = this };
-            debugWindow.ShowDialog();
+            debugWindow.Show();
         }
     }
 }

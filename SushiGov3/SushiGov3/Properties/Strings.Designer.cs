@@ -169,6 +169,33 @@ namespace SushiGov3.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Games Played.
+        /// </summary>
+        public static string GamesPlayedTitleText {
+            get {
+                return ResourceManager.GetString("GamesPlayedTitleText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Games Won.
+        /// </summary>
+        public static string GamesWonTitleText {
+            get {
+                return ResourceManager.GetString("GamesWonTitleText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Highest Score.
+        /// </summary>
+        public static string HighestScoreTitleText {
+            get {
+                return ResourceManager.GetString("HighestScoreTitleText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Invalid username, email or password..
         /// </summary>
         public static string InvalidCredentialsMessage {
@@ -291,6 +318,24 @@ namespace SushiGov3.Properties {
         public static string StartGameButtonText {
             get {
                 return ResourceManager.GetString("StartGameButtonText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Not Found.
+        /// </summary>
+        public static string StatNotFoundText {
+            get {
+                return ResourceManager.GetString("StatNotFoundText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Total Points.
+        /// </summary>
+        public static string TotalPointsTitleText {
+            get {
+                return ResourceManager.GetString("TotalPointsTitleText", resourceCulture);
             }
         }
         
