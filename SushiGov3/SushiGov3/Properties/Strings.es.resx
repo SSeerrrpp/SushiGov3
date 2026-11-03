@@ -204,4 +204,19 @@
   <data name="StartGameButtonText" xml:space="preserve">
     <value>Iniciar partida</value>
   </data>
+  <data name="LogInTitleText" xml:space="preserve">
+    <value>Iniciar sesión</value>
+  </data>
+  <data name="SushiGoTitle" xml:space="preserve">
+    <value>SUSHI GO!</value>
+  </data>
+  <data name="PlayButtonText" xml:space="preserve">
+    <value>Jugar</value>
+  </data>
+  <data name="PlayButton" xml:space="preserve">
+    <value>Jugar</value>
+  </data>
+  <data name="ExitButtonText" xml:space="preserve">
+    <value>Salir</value>
+  </data>
 </root>

@@ -5,19 +5,147 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:p="clr-namespace:SushiGov3.Properties"
              mc:Ignorable="d"
-             d:DesignHeight="450" d:DesignWidth="800"
-             Background="White">
+             d:DesignHeight="600" d:DesignWidth="900"
+             Background="#FFF6E9">
     <Grid>
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="47*"/>
-            <ColumnDefinition Width="753*"/>
-        </Grid.ColumnDefinitions>
-        <Button x:Name="ChangeLanguageButton" Grid.Column="1" Content="{x:Static p:Strings.ChangeLanguageButtonText}" HorizontalAlignment="Left" Margin="0,20,0,0" VerticalAlignment="Top" Width="136" Height="32" Click="ChangeLanguageButton_Click"/>
-        <TextBlock x:Name="UsernameText" Grid.Column="1" HorizontalAlignment="Right" Margin="0,27,30,0" VerticalAlignment="Top" FontWeight="Bold"/>
-        <Button x:Name="CreateRoomButton" Grid.Column="1" Content="{x:Static p:Strings.CreateRoomButtonText}" HorizontalAlignment="Left" Margin="251,90,0,0" VerticalAlignment="Top" Width="232" Height="32" Click="CreateRoomButton_Click"/>
-        <TextBlock Grid.Column="1" HorizontalAlignment="Left" Margin="251,140,0,0" TextWrapping="Wrap" Text="{x:Static p:Strings.RoomCodeLabel}" VerticalAlignment="Top"/>
-        <TextBox x:Name="RoomCodeInput" Grid.Column="1" HorizontalAlignment="Left" Margin="251,161,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="232"/>
-        <Button x:Name="EditProfileButton" Grid.Column="1" Content="{x:Static p:Strings.EditProfileButtonText}" HorizontalAlignment="Left" Margin="251,205,0,0" VerticalAlignment="Top" Width="232" Height="32"/>
-        <Button x:Name="SeeStatsButton" Grid.Column="1" Content="{x:Static p:Strings.SeeStatsButtonText}" HorizontalAlignment="Left" Margin="251,247,0,0" VerticalAlignment="Top" Width="232" Height="32"/>
+
+        <Button x:Name="ChangeLanguageButton" 
+                Visibility="Hidden"
+                Content="{x:Static p:Strings.ChangeLanguageButtonText}" 
+                HorizontalAlignment="Left" 
+                Margin="10,20,0,0" 
+                VerticalAlignment="Top" 
+                Width="136" 
+                Height="32" 
+                Background="#9B2424"
+                Click="ChangeLanguageButton_Click"/>
+
+        <TextBlock x:Name="UsernameText" 
+                   HorizontalAlignment="Right" 
+                   Margin="0,27,30,0" 
+                   VerticalAlignment="Top" 
+                   FontWeight="Bold"/>
+
+        <Border BorderBrush="#9B2424" 
+                Background="#9B2424"
+                Height="145" Width="600"
+                HorizontalAlignment="Left" 
+                Margin="0,27,30,0" 
+                VerticalAlignment="Top" >
+
+            <TextBlock 
+                Height="150"
+                VerticalAlignment="Top"
+                Background="#9B2424"
+                Foreground="#FFF6E9"
+                Text="{x:Static p:Strings.SushiGoTitle}"
+                FontFamily="/Fonts/#Protest Strike"
+                FontSize="120" 
+                FontWeight="Bold"
+                TextAlignment="Left"/>
+        </Border>
+
+        <Border BorderBrush="#5A72C4" 
+                Background="#5A72C4"
+                Height="95" Width="370"
+                HorizontalAlignment="Left" 
+                Margin="0,20,30,0" 
+                VerticalAlignment="Center" >
+
+            <TextBlock 
+                    Height="100"
+                    VerticalAlignment="Top"
+                    Background="#5A72C4"
+                    Foreground="#FFF6E9"
+                    Text="{x:Static p:Strings.PlayButton}"
+                    FontFamily="/Fonts/#Protest Strike"
+                    FontSize="80" 
+                    FontWeight="Bold"
+                    TextAlignment="Left"
+                    Margin="10,0,0,0" />
+        </Border>
+
+        <Border BorderBrush="#EBA85C" 
+            Background="#EBA85C"
+            Height="60" Width="320"
+            HorizontalAlignment="Left" 
+            Margin="0,200,30,0" 
+            VerticalAlignment="Center">
+
+            <TextBlock 
+                Height="50"
+                VerticalAlignment="Top"
+                Background="#EBA85C"
+                Foreground="#FFF6E9"
+                Text="{x:Static p:Strings.ChangeLanguageButtonText}"
+                FontFamily="/Fonts/#Protest Strike"
+                FontSize="37" 
+                FontWeight="Bold"
+                TextAlignment="Left"
+                Margin="5,10,0,0"/>
+        </Border>
+
+        <Border  
+            Background="#BD4136"
+            Height="50" Width="200"
+            HorizontalAlignment="Left" 
+            VerticalAlignment="Bottom" Margin="0,0,0,100">
+
+            <TextBlock 
+                Height="50"
+                VerticalAlignment="Top"
+                Background="#BD4136"
+                Foreground="#FFF6E9"
+                Text="{x:Static p:Strings.ExitButtonText}"
+                FontFamily="/Fonts/#Protest Strike"
+                FontSize="40" 
+                FontWeight="Bold"
+                TextAlignment="Left"
+                Margin="5,0,50,0"/>
+        </Border>
+
+        <Button x:Name="CreateRoomButton" 
+                Visibility="Hidden" 
+                Content="{x:Static p:Strings.CreateRoomButtonText}" 
+                HorizontalAlignment="Left" 
+                Margin="251,90,0,0" 
+                VerticalAlignment="Top" 
+                Width="232" 
+                Height="32" 
+                Click="CreateRoomButton_Click"/>
+
+        <TextBlock 
+            Visibility="Hidden"
+            HorizontalAlignment="Left" 
+            Margin="251,140,0,0" 
+            TextWrapping="Wrap" 
+            Text="{x:Static p:Strings.RoomCodeLabel}" 
+            VerticalAlignment="Top"/>
+
+        <TextBox x:Name="RoomCodeInput" 
+                 Visibility="Hidden"
+                 HorizontalAlignment="Left" 
+                 Margin="251,161,0,0" 
+                 TextWrapping="Wrap" 
+                 VerticalAlignment="Top" 
+                 Width="232"/>
+
+        <Button x:Name="EditProfileButton" 
+                Visibility="Hidden"
+                Content="{x:Static p:Strings.EditProfileButtonText}" 
+                HorizontalAlignment="Left" 
+                Margin="251,205,0,0" 
+                VerticalAlignment="Top" 
+                Width="232" 
+                Height="32"/>
+
+        <Button x:Name="SeeStatsButton" 
+                Visibility="Hidden"
+                Content="{x:Static p:Strings.SeeStatsButtonText}" 
+                HorizontalAlignment="Left" 
+                Margin="251,247,0,0" 
+                VerticalAlignment="Top" 
+                Width="232" 
+                Height="32"/>
     </Grid>
 </UserControl>

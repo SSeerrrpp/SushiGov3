@@ -169,6 +169,15 @@ namespace SushiGov3.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Exit.
+        /// </summary>
+        public static string ExitButtonText {
+            get {
+                return ResourceManager.GetString("ExitButtonText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Invalid username, email or password..
         /// </summary>
         public static string InvalidCredentialsMessage {
@@ -214,6 +223,15 @@ namespace SushiGov3.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Log In.
+        /// </summary>
+        public static string LogInTitleText {
+            get {
+                return ResourceManager.GetString("LogInTitleText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to NoCode.
         /// </summary>
         public static string NoRoomCodeText {
@@ -237,6 +255,24 @@ namespace SushiGov3.Properties {
         public static string PasswordsDoNotMatchMessage {
             get {
                 return ResourceManager.GetString("PasswordsDoNotMatchMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Play.
+        /// </summary>
+        public static string PlayButton {
+            get {
+                return ResourceManager.GetString("PlayButton", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Play.
+        /// </summary>
+        public static string PlayButtonText {
+            get {
+                return ResourceManager.GetString("PlayButtonText", resourceCulture);
             }
         }
         
@@ -291,6 +327,15 @@ namespace SushiGov3.Properties {
         public static string StartGameButtonText {
             get {
                 return ResourceManager.GetString("StartGameButtonText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to SUSHI GO!.
+        /// </summary>
+        public static string SushiGoTitle {
+            get {
+                return ResourceManager.GetString("SushiGoTitle", resourceCulture);
             }
         }
         
