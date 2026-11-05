@@ -5,7 +5,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:p="clr-namespace:SushiGov3.Properties"
              mc:Ignorable="d"
-             d:DesignHeight="450" d:DesignWidth="900">
+             d:DesignHeight="720" d:DesignWidth="1280">
 
     <ScrollViewer VerticalScrollBarVisibility="Auto">
         <Grid Background="#FFF6E9">
@@ -16,7 +16,8 @@
              FontFamily="/Fonts/#Protest Strike"
              FontSize="64"
              Foreground="#9B2424"
-             Text="{x:Static p:Strings.LogInTitleText}" Height="76" Width="166" Margin="0,24,0,0"/>
+             Text="{x:Static p:Strings.RegisterTitleText}" 
+             Margin="0,24,0,0"/>
 
             <Button x:Name="ChangeLanguageButton"
                     Content="{x:Static p:Strings.ChangeLanguageButtonText}"
@@ -47,12 +48,13 @@
                     BorderThickness="1"
                     CornerRadius="16" MinHeight="274" Margin="0,150,0,0">
 
-                <StackPanel Margin="40,10,40,0">
+                <StackPanel Margin="40,10,40,20" HorizontalAlignment="Center">
                 
                     <TextBlock  Text="{x:Static p:Strings.UsernameLabel}" 
                                 HorizontalAlignment="Left" 
                                 Margin="9,5,0,0" 
                                 TextWrapping="Wrap"
+                                FontFamily="Segoe UI"
                                 VerticalAlignment="Top"/>
 
                     <TextBox x:Name="UsernameInput" 
@@ -66,6 +68,7 @@
                                 HorizontalAlignment="Left" 
                                 Margin="9,5,0,0" 
                                 TextWrapping="Wrap"  
+                                FontFamily="Segoe UI"
                                 VerticalAlignment="Top"/>
 
                     <TextBox x:Name="EmailInput" 
@@ -79,6 +82,7 @@
                                 HorizontalAlignment="Left" 
                                 Margin="9,5,0,0" 
                                 TextWrapping="Wrap"  
+                                FontFamily="Segoe UI"
                                 VerticalAlignment="Top"/>
 
                     <PasswordBox x:Name="PasswordInput" 
@@ -91,6 +95,7 @@
                                 HorizontalAlignment="Left" 
                                 Margin="9,5,0,0" 
                                 TextWrapping="Wrap"  
+                                FontFamily="Segoe UI"
                                 VerticalAlignment="Top"/>
 
                     <PasswordBox x:Name="ConfirmPasswordInput" 
@@ -103,8 +108,9 @@
                             Content="{x:Static p:Strings.CreateAccountButtonText}" 
                             Width="232" 
                             Height="30" 
-                            Margin="0,30,0,0" 
+                            Margin="0,10,0,0" 
                             VerticalAlignment="Bottom"
+                            FontFamily="Segoe UI"
                             Click="CreateAccountButton_Click"/>
 
                     <Label x:Name="StatusMessage"

@@ -25,13 +25,37 @@ namespace SushiGov3.Views
             // CreateRoom(Session.SessionToken);
         }
 
+        private void StatisticsButton_Click(object sender, RoutedEventArgs e)
+        {
+            ShowView(new StatisticsView());
+        }
+
+        private void EditProfileButton_Click(object sender, RoutedEventArgs e)
+        {
+            // TODO: Navigate to the edit profile view.
+        }
+
+        private void JoinRoomButton_Click(object sender, RoutedEventArgs e)
+        {
+            // TODO: Show the room code input and join the room.
+        }
+
+        private void ExitButton_Click(object sender, RoutedEventArgs e)
+        {
+            Application.Current.Shutdown();
+        }
+
+        private void BackButton_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+
         /* private void CreateRoom(Guid sessionToken)
         {
             RoomServiceClient client = new RoomServiceClient();
             client.CreateRoomAsync(sessionToken);
             //TODO
         } */
-
 
         private void ShowView(UserControl nextView)
         {
@@ -40,5 +64,6 @@ namespace SushiGov3.Views
                 mainWindow.NavigateTo(nextView);
             }
         }
+
     }
 }

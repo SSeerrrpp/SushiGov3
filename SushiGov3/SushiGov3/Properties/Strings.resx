@@ -219,4 +219,34 @@
   <data name="ExitButtonText" xml:space="preserve">
     <value>Exit</value>
   </data>
+  <data name="RegisterTitleText" xml:space="preserve">
+    <value>Register</value>
+  </data>
+  <data name="JoinRoomButtonText" xml:space="preserve">
+    <value>Join Room</value>
+  </data>
+  <data name="SearchPlayersPlaceholder" xml:space="preserve">
+    <value>Search for players...</value>
+  </data>
+  <data name="EditProfileToolTip" xml:space="preserve">
+    <value>EditProfile</value>
+  </data>
+  <data name="StatisticsToolTip" xml:space="preserve">
+    <value>Statistics</value>
+  </data>
+  <data name="ServerErrorMessage" xml:space="preserve">
+    <value>The server could not complete the request.</value>
+  </data>
+  <data name="StatisticsWinsText" xml:space="preserve">
+    <value>Wins</value>
+  </data>
+  <data name="StatisticsHighScoreText" xml:space="preserve">
+    <value>Highscore</value>
+  </data>
+  <data name="StatisticsTotalScoreText" xml:space="preserve">
+    <value>Total score</value>
+  </data>
+  <data name="StatisticsGamesPlayedText" xml:space="preserve">
+    <value>GamesPlayed</value>
+  </data>
 </root>

@@ -142,6 +142,15 @@ namespace SushiGov3.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to EditProfile.
+        /// </summary>
+        public static string EditProfileToolTip {
+            get {
+                return ResourceManager.GetString("EditProfileToolTip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Email.
         /// </summary>
         public static string EmailLabel {
@@ -210,6 +219,15 @@ namespace SushiGov3.Properties {
         public static string InvalidUsernameMessage {
             get {
                 return ResourceManager.GetString("InvalidUsernameMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Join Room.
+        /// </summary>
+        public static string JoinRoomButtonText {
+            get {
+                return ResourceManager.GetString("JoinRoomButtonText", resourceCulture);
             }
         }
         
@@ -286,6 +304,15 @@ namespace SushiGov3.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Register.
+        /// </summary>
+        public static string RegisterTitleText {
+            get {
+                return ResourceManager.GetString("RegisterTitleText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Enter Room Code.
         /// </summary>
         public static string RoomCodeLabel {
@@ -300,6 +327,15 @@ namespace SushiGov3.Properties {
         public static string RoomRulesButtonText {
             get {
                 return ResourceManager.GetString("RoomRulesButtonText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Search for players....
+        /// </summary>
+        public static string SearchPlayersPlaceholder {
+            get {
+                return ResourceManager.GetString("SearchPlayersPlaceholder", resourceCulture);
             }
         }
         
@@ -322,11 +358,65 @@ namespace SushiGov3.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The server could not complete the request..
+        /// </summary>
+        public static string ServerErrorMessage {
+            get {
+                return ResourceManager.GetString("ServerErrorMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Start Game.
         /// </summary>
         public static string StartGameButtonText {
             get {
                 return ResourceManager.GetString("StartGameButtonText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to GamesPlayed.
+        /// </summary>
+        public static string StatisticsGamesPlayedText {
+            get {
+                return ResourceManager.GetString("StatisticsGamesPlayedText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Highscore.
+        /// </summary>
+        public static string StatisticsHighScoreText {
+            get {
+                return ResourceManager.GetString("StatisticsHighScoreText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Statistics.
+        /// </summary>
+        public static string StatisticsToolTip {
+            get {
+                return ResourceManager.GetString("StatisticsToolTip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Total score.
+        /// </summary>
+        public static string StatisticsTotalScoreText {
+            get {
+                return ResourceManager.GetString("StatisticsTotalScoreText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Wins.
+        /// </summary>
+        public static string StatisticsWinsText {
+            get {
+                return ResourceManager.GetString("StatisticsWinsText", resourceCulture);
             }
         }
         
