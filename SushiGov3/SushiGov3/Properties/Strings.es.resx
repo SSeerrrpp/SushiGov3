@@ -234,7 +234,6 @@
   <data name="ExitButtonText" xml:space="preserve">
     <value>Salir</value>
   </data>
-<<<<<<< HEAD
   <data name="JoinRoomPlaceholder" xml:space="preserve">
     <value>Unirse a sala</value>
   </data>
@@ -255,7 +254,7 @@
   </data>
   <data name="RoomNotFoundMessage" xml:space="preserve">
     <value>No se encontró una sala con ese código.</value>
-=======
+  </data>
   <data name="RegisterTitleText" xml:space="preserve">
     <value>Registrarse</value>
   </data>
@@ -285,6 +284,5 @@
   </data>
   <data name="StatisticsGamesPlayedText" xml:space="preserve">
     <value>Partidas jugadas</value>
->>>>>>> 59e225621b41ae04be08f94f57890210b0bdeaf8
   </data>
 </root>

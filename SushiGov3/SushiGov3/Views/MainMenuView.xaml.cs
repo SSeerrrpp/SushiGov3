@@ -4,7 +4,6 @@ using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
-using System.Windows.Media.Animation;
 using SushiGov3.Localization;
 using SushiGov3.Properties;
 using SushiGov3.ServiceAccess;
@@ -14,8 +13,6 @@ namespace SushiGov3.Views
 {
     public partial class MainMenuView : UserControl
     {
-        private const int FadeDurationMilliseconds = 150;
-
         public MainMenuView()
         {
             InitializeComponent();
@@ -35,43 +32,13 @@ namespace SushiGov3.Views
             CreateRoomButton.IsEnabled = true;
         }
 
-<<<<<<< HEAD
         private async void JoinRoomInput_KeyDown(object sender, KeyEventArgs e)
-=======
-        private void StatisticsButton_Click(object sender, RoutedEventArgs e)
-        {
-            ShowView(new StatisticsView());
-        }
-
-        private void EditProfileButton_Click(object sender, RoutedEventArgs e)
-        {
-            // TODO: Navigate to the edit profile view.
-        }
-
-        private void JoinRoomButton_Click(object sender, RoutedEventArgs e)
-        {
-            // TODO: Show the room code input and join the room.
-        }
-
-        private void ExitButton_Click(object sender, RoutedEventArgs e)
-        {
-            Application.Current.Shutdown();
-        }
-
-        private void BackButton_Click(object sender, RoutedEventArgs e)
-        {
-
-        }
-
-        /* private void CreateRoom(Guid sessionToken)
->>>>>>> 59e225621b41ae04be08f94f57890210b0bdeaf8
         {
             if (e.Key != Key.Enter)
             {
                 return;
             }
 
-<<<<<<< HEAD
             string roomCode = JoinRoomInput.Text.Trim();
 
             if (string.IsNullOrEmpty(roomCode))
@@ -84,28 +51,21 @@ namespace SushiGov3.Views
             JoinRoomInput.IsEnabled = true;
         }
 
-        private void SeeStatsButton_Click(object sender, RoutedEventArgs e)
+        private void StatisticsButton_Click(object sender, RoutedEventArgs e)
         {
-            ShowView(new ProfileStatsView());
+            ShowView(new StatisticsView());
         }
 
-        private void PlayArea_MouseEnter(object sender, MouseEventArgs e)
+        private void EditProfileButton_Click(object sender, RoutedEventArgs e)
         {
-            UpdateRoomOptionsVisibility();
+            // TODO: Navigate to the edit profile view.
         }
 
-        private void PlayArea_MouseLeave(object sender, MouseEventArgs e)
+        private void ExitButton_Click(object sender, RoutedEventArgs e)
         {
-            UpdateRoomOptionsVisibility();
+            Application.Current.Shutdown();
         }
 
-        private void PlayArea_IsKeyboardFocusWithinChanged(object sender, DependencyPropertyChangedEventArgs e)
-        {
-            UpdateRoomOptionsVisibility();
-        }
-
-=======
->>>>>>> 59e225621b41ae04be08f94f57890210b0bdeaf8
         private void ShowView(UserControl nextView)
         {
             if (Window.GetWindow(this) is MainWindow mainWindow)
@@ -114,7 +74,6 @@ namespace SushiGov3.Views
             }
         }
 
-<<<<<<< HEAD
         private async Task CreateRoomAsync()
         {
             RoomServiceClient client = RoomConnectionStore.Open();
@@ -211,24 +170,5 @@ namespace SushiGov3.Views
 
             RoomConnectionStore.Close();
         }
-
-        private void UpdateRoomOptionsVisibility()
-        {
-            bool areRoomOptionsShown = PlayArea.IsMouseOver || PlayArea.IsKeyboardFocusWithin;
-
-            FadeTo(PlayFrame, areRoomOptionsShown ? 0 : 1);
-            FadeTo(RoomOptionsPanel, areRoomOptionsShown ? 1 : 0);
-        }
-
-        private static void FadeTo(UIElement element, double targetOpacity)
-        {
-            DoubleAnimation fadeAnimation = new DoubleAnimation(
-                targetOpacity,
-                TimeSpan.FromMilliseconds(FadeDurationMilliseconds));
-
-            element.BeginAnimation(UIElement.OpacityProperty, fadeAnimation);
-        }
-=======
->>>>>>> 59e225621b41ae04be08f94f57890210b0bdeaf8
     }
 }

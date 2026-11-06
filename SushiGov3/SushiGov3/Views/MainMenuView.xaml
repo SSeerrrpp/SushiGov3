@@ -7,70 +7,6 @@
              mc:Ignorable="d"
              d:DesignHeight="720" d:DesignWidth="1280"
              Background="#FFF6E9">
-<<<<<<< HEAD
-
-    <UserControl.Resources>
-        <SolidColorBrush x:Key="PlayBrush" Color="#5A72C4"/>
-        <SolidColorBrush x:Key="MenuTextBrush" Color="#FFF6E9"/>
-        <FontFamily x:Key="MenuFontFamily">/Fonts/#Protest Strike</FontFamily>
-
-        <Style x:Key="RoomOptionButtonStyle" TargetType="Button">
-            <Setter Property="Background" Value="{StaticResource PlayBrush}"/>
-            <Setter Property="Foreground" Value="{StaticResource MenuTextBrush}"/>
-            <Setter Property="FontFamily" Value="{StaticResource MenuFontFamily}"/>
-            <Setter Property="FontSize" Value="34"/>
-            <Setter Property="FontWeight" Value="Bold"/>
-            <Setter Property="HorizontalContentAlignment" Value="Left"/>
-            <Setter Property="Padding" Value="10,0,0,0"/>
-            <Setter Property="Cursor" Value="Hand"/>
-            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="Button">
-                        <Grid>
-                            <Border Background="{TemplateBinding Background}"/>
-                            <Border x:Name="HoverOverlay"
-                                    Background="White"
-                                    Opacity="0"/>
-                            <Border x:Name="FocusFrame"
-                                    BorderBrush="{StaticResource MenuTextBrush}"
-                                    BorderThickness="0"/>
-                            <ContentPresenter Margin="{TemplateBinding Padding}"
-                                              HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                                              VerticalAlignment="Center"
-                                              RecognizesAccessKey="True"/>
-                        </Grid>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="HoverOverlay" Property="Opacity" Value="0.2"/>
-                            </Trigger>
-                            <Trigger Property="IsPressed" Value="True">
-                                <Setter TargetName="HoverOverlay" Property="Opacity" Value="0.35"/>
-                            </Trigger>
-                            <Trigger Property="IsKeyboardFocused" Value="True">
-                                <Setter TargetName="FocusFrame" Property="BorderThickness" Value="3"/>
-                            </Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-
-        <Style x:Key="JoinRoomInputStyle" TargetType="TextBox">
-            <Setter Property="Background" Value="{StaticResource MenuTextBrush}"/>
-            <Setter Property="Foreground" Value="{StaticResource PlayBrush}"/>
-            <Setter Property="BorderBrush" Value="{StaticResource PlayBrush}"/>
-            <Setter Property="BorderThickness" Value="3"/>
-            <Setter Property="FontFamily" Value="{StaticResource MenuFontFamily}"/>
-            <Setter Property="FontSize" Value="30"/>
-            <Setter Property="Padding" Value="7,0,0,0"/>
-            <Setter Property="VerticalContentAlignment" Value="Center"/>
-        </Style>
-    </UserControl.Resources>
-
-    <Grid>
-=======
->>>>>>> 59e225621b41ae04be08f94f57890210b0bdeaf8
 
     <UserControl.Resources>
 
@@ -108,6 +44,29 @@
                 <DataTrigger Binding="{Binding IsMouseOver, ElementName=PlayPanel}" Value="True">
                     <Setter Property="Visibility" Value="Visible" />
                 </DataTrigger>
+                <DataTrigger Binding="{Binding IsKeyboardFocusWithin, ElementName=PlayPanel}" Value="True">
+                    <Setter Property="Visibility" Value="Visible" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="JoinRoomInputStyle" TargetType="TextBox">
+            <Setter Property="Background" Value="#859BE2" />
+            <Setter Property="Foreground" Value="#FFF6E9" />
+            <Setter Property="CaretBrush" Value="#FFF6E9" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="FontFamily" Value="/Fonts/#Protest Strike" />
+            <Setter Property="FontSize" Value="70" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+        </Style>
+
+        <Style x:Key="JoinRoomPlaceholderStyle" TargetType="TextBlock">
+            <Setter Property="Visibility" Value="Collapsed" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding Text, ElementName=JoinRoomInput}" Value="">
+                    <Setter Property="Visibility" Value="Visible" />
+                </DataTrigger>
             </Style.Triggers>
         </Style>
 
@@ -123,73 +82,6 @@
             </Style.Triggers>
         </Style>
 
-<<<<<<< HEAD
-        <Grid x:Name="PlayArea"
-              Width="370"
-              Height="95"
-              HorizontalAlignment="Left"
-              VerticalAlignment="Center"
-              Margin="0,20,30,0"
-              Background="Transparent"
-              MouseEnter="PlayArea_MouseEnter"
-              MouseLeave="PlayArea_MouseLeave"
-              IsKeyboardFocusWithinChanged="PlayArea_IsKeyboardFocusWithinChanged">
-
-            <Border x:Name="PlayFrame"
-                    Background="{StaticResource PlayBrush}">
-                <TextBlock Height="100"
-                           VerticalAlignment="Top"
-                           Margin="10,0,0,0"
-                           Foreground="{StaticResource MenuTextBrush}"
-                           Text="{x:Static p:Strings.PlayButtonText}"
-                           FontFamily="{StaticResource MenuFontFamily}"
-                           FontSize="80"
-                           FontWeight="Bold"/>
-            </Border>
-
-            <Grid x:Name="RoomOptionsPanel"
-                  Opacity="0">
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="*"/>
-                    <RowDefinition Height="*"/>
-                </Grid.RowDefinitions>
-
-                <Button x:Name="CreateRoomButton"
-                        Grid.Row="0"
-                        Content="{x:Static p:Strings.CreateRoomButtonText}"
-                        Style="{StaticResource RoomOptionButtonStyle}"
-                        Click="CreateRoomButton_Click"/>
-
-                <Grid Grid.Row="1">
-                    <TextBox x:Name="JoinRoomInput"
-                             Style="{StaticResource JoinRoomInputStyle}"
-                             MaxLength="6"
-                             CharacterCasing="Upper"
-                             KeyDown="JoinRoomInput_KeyDown"/>
-
-                    <TextBlock Margin="12,0,0,0"
-                               VerticalAlignment="Center"
-                               IsHitTestVisible="False"
-                               Text="{x:Static p:Strings.JoinRoomPlaceholder}"
-                               FontFamily="{StaticResource MenuFontFamily}"
-                               FontSize="30"
-                               Foreground="{StaticResource PlayBrush}"
-                               Opacity="0.6">
-                        <TextBlock.Style>
-                            <Style TargetType="TextBlock">
-                                <Setter Property="Visibility" Value="Collapsed"/>
-                                <Style.Triggers>
-                                    <DataTrigger Binding="{Binding Text, ElementName=JoinRoomInput}" Value="">
-                                        <Setter Property="Visibility" Value="Visible"/>
-                                    </DataTrigger>
-                                </Style.Triggers>
-                            </Style>
-                        </TextBlock.Style>
-                    </TextBlock>
-                </Grid>
-            </Grid>
-        </Grid>
-=======
         <Style x:Key="SearchPlaceholderStyle" TargetType="TextBlock">
             <Setter Property="Visibility" Value="Collapsed" />
             <Style.Triggers>
@@ -200,7 +92,6 @@
         </Style>
 
     </UserControl.Resources>
->>>>>>> 59e225621b41ae04be08f94f57890210b0bdeaf8
 
     
 
@@ -225,27 +116,6 @@
                         FontSize="140"
                         Content="{x:Static resources:Strings.PlayButtonText}" />
 
-<<<<<<< HEAD
-        <Button x:Name="EditProfileButton" 
-                Visibility="Hidden"
-                Content="{x:Static p:Strings.EditProfileButtonText}" 
-                HorizontalAlignment="Left" 
-                Margin="251,205,0,0" 
-                VerticalAlignment="Top" 
-                Width="232" 
-                Height="32"/>
-
-        <Button x:Name="SeeStatsButton" 
-                Visibility="Hidden"
-                Content="{x:Static p:Strings.SeeStatsButtonText}" 
-                HorizontalAlignment="Left" 
-                Margin="251,247,0,0" 
-                VerticalAlignment="Top" 
-                Width="232" 
-                Height="32" 
-                Click="SeeStatsButton_Click"/>
-    </Grid>
-=======
                 <Grid Style="{StaticResource RoomButtonsPanelStyle}">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="*" />
@@ -261,14 +131,23 @@
                             Content="{x:Static resources:Strings.CreateRoomButtonText}"
                             Click="CreateRoomButton_Click" />
 
-                    <Button x:Name="JoinRoomButton"
-                            Grid.Row="1"
-                            Style="{StaticResource FlatButtonStyle}"
-                            Background="#859BE2"
-                            HorizontalContentAlignment="Center"
-                            FontSize="70"
-                            Content="{x:Static resources:Strings.JoinRoomButtonText}"
-                            Click="JoinRoomButton_Click" />
+                    <Grid Grid.Row="1">
+                        <TextBox x:Name="JoinRoomInput"
+                                 Style="{StaticResource JoinRoomInputStyle}"
+                                 MaxLength="6"
+                                 CharacterCasing="Upper"
+                                 KeyDown="JoinRoomInput_KeyDown" />
+
+                        <TextBlock HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"
+                                   IsHitTestVisible="False"
+                                   FontFamily="/Fonts/#Protest Strike"
+                                   FontSize="70"
+                                   Foreground="#FFF6E9"
+                                   Opacity="0.7"
+                                   Style="{StaticResource JoinRoomPlaceholderStyle}"
+                                   Text="{x:Static resources:Strings.JoinRoomPlaceholder}" />
+                    </Grid>
                 </Grid>
             </Grid>
 
@@ -424,14 +303,6 @@
             </Border>
 
             </Grid>
-
-        <TextBlock Visibility="Hidden"
-                    Canvas.Left="960" Canvas.Top="620" FontSize="24"
-                    Text="{x:Static resources:Strings.RoomCodeLabel}" />
-
-        <TextBox x:Name="RoomCodeInput" Visibility="Hidden"
-                    Canvas.Left="960" Canvas.Top="660" Width="340" Height="56" FontSize="28" />
         </Canvas>
     </Viewbox>
->>>>>>> 59e225621b41ae04be08f94f57890210b0bdeaf8
 </UserControl>
