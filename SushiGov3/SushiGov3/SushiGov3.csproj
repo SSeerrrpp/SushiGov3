@@ -69,6 +69,8 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>Strings.resx</DependentUpon>
     </Compile>
+    <Compile Include="ServiceAccess\RoomConnectionStore.cs" />
+    <Compile Include="ServiceAccess\RoomServiceCallback.cs" />
     <Compile Include="ServiceAccess\ServiceClientCloser.cs" />
     <Compile Include="ServiceAccess\SessionStore.cs" />
     <Compile Include="Views\MainMenuView.xaml.cs">
@@ -160,7 +162,13 @@
     <None Include="Connected Services\SushiGoServer\SushiGo.Services.Contracts.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Connected Services\SushiGoServer\SushiGov3.SushiGoServer.CreateRoomResult.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Connected Services\SushiGoServer\SushiGov3.SushiGoServer.DebugAccount.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\SushiGoServer\SushiGov3.SushiGoServer.JoinRoomStatus.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Connected Services\SushiGoServer\SushiGov3.SushiGoServer.LogInResult.datasource">

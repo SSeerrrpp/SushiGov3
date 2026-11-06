@@ -1,5 +1,4 @@
-﻿using System;
-using SushiGo.DataAccess;
+﻿using SushiGo.DataAccess;
 using SushiGo.Logic;
 using SushiGo.Services.Contracts;
 
@@ -28,10 +27,12 @@ namespace SushiGo.Services
                 return new LogInResult { Status = LogInStatus.AccountDeactivated };
             }
 
+            LoggedInPlayer player = new LoggedInPlayer(credentials.ProfileId, credentials.Username);
+
             return new LogInResult
             {
                 Status = LogInStatus.Success,
-                SessionToken = Guid.NewGuid(),
+                SessionToken = SessionRegistry.Register(player),
                 Username = credentials.Username
             };
         }

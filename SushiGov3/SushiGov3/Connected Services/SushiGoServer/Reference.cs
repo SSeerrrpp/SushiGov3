@@ -129,6 +129,154 @@ namespace SushiGov3.SushiGoServer {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="CreateRoomResult", Namespace="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts")]
+    [System.SerializableAttribute()]
+    public partial class CreateRoomResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string RoomCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private SushiGov3.SushiGoServer.CreateRoomStatus StatusField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string RoomCode {
+            get {
+                return this.RoomCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.RoomCodeField, value) != true)) {
+                    this.RoomCodeField = value;
+                    this.RaisePropertyChanged("RoomCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public SushiGov3.SushiGoServer.CreateRoomStatus Status {
+            get {
+                return this.StatusField;
+            }
+            set {
+                if ((this.StatusField.Equals(value) != true)) {
+                    this.StatusField = value;
+                    this.RaisePropertyChanged("Status");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="CreateRoomStatus", Namespace="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts")]
+    public enum CreateRoomStatus : int {
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Success = 0,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        AlreadyInRoom = 1,
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="ServiceFault", Namespace="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts")]
+    [System.SerializableAttribute()]
+    public partial class ServiceFault : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private SushiGov3.SushiGoServer.ServiceErrorCode ErrorCodeField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public SushiGov3.SushiGoServer.ServiceErrorCode ErrorCode {
+            get {
+                return this.ErrorCodeField;
+            }
+            set {
+                if ((this.ErrorCodeField.Equals(value) != true)) {
+                    this.ErrorCodeField = value;
+                    this.RaisePropertyChanged("ErrorCode");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="ServiceErrorCode", Namespace="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts")]
+    public enum ServiceErrorCode : int {
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        DatabaseUnavailable = 0,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        SessionExpired = 1,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Unexpected = 2,
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="JoinRoomStatus", Namespace="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts")]
+    public enum JoinRoomStatus : int {
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Success = 0,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        RoomNotFound = 1,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        RoomFull = 2,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        AlreadyInRoom = 3,
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="DebugAccount", Namespace="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts")]
     [System.SerializableAttribute()]
     public partial class DebugAccount : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
@@ -278,6 +426,91 @@ namespace SushiGov3.SushiGoServer {
         
         public System.Threading.Tasks.Task<SushiGov3.SushiGoServer.RegistrationStatus> RegisterAsync(string username, string email, string password) {
             return base.Channel.RegisterAsync(username, email, password);
+        }
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ServiceModel.ServiceContractAttribute(ConfigurationName="SushiGoServer.IRoomService", CallbackContract=typeof(SushiGov3.SushiGoServer.IRoomServiceCallback), SessionMode=System.ServiceModel.SessionMode.Required)]
+    public interface IRoomService {
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IRoomService/CreateRoom", ReplyAction="http://tempuri.org/IRoomService/CreateRoomResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(SushiGov3.SushiGoServer.ServiceFault), Action="http://tempuri.org/IRoomService/CreateRoomServiceFaultFault", Name="ServiceFault", Namespace="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts")]
+        SushiGov3.SushiGoServer.CreateRoomResult CreateRoom(System.Guid sessionToken);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IRoomService/CreateRoom", ReplyAction="http://tempuri.org/IRoomService/CreateRoomResponse")]
+        System.Threading.Tasks.Task<SushiGov3.SushiGoServer.CreateRoomResult> CreateRoomAsync(System.Guid sessionToken);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IRoomService/JoinRoom", ReplyAction="http://tempuri.org/IRoomService/JoinRoomResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(SushiGov3.SushiGoServer.ServiceFault), Action="http://tempuri.org/IRoomService/JoinRoomServiceFaultFault", Name="ServiceFault", Namespace="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts")]
+        SushiGov3.SushiGoServer.JoinRoomStatus JoinRoom(System.Guid sessionToken, string roomCode);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IRoomService/JoinRoom", ReplyAction="http://tempuri.org/IRoomService/JoinRoomResponse")]
+        System.Threading.Tasks.Task<SushiGov3.SushiGoServer.JoinRoomStatus> JoinRoomAsync(System.Guid sessionToken, string roomCode);
+        
+        [System.ServiceModel.OperationContractAttribute(IsOneWay=true, IsTerminating=true, IsInitiating=false, Action="http://tempuri.org/IRoomService/LeaveRoom")]
+        void LeaveRoom();
+        
+        [System.ServiceModel.OperationContractAttribute(IsOneWay=true, IsTerminating=true, IsInitiating=false, Action="http://tempuri.org/IRoomService/LeaveRoom")]
+        System.Threading.Tasks.Task LeaveRoomAsync();
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    public interface IRoomServiceCallback {
+        
+        [System.ServiceModel.OperationContractAttribute(IsOneWay=true, Action="http://tempuri.org/IRoomService/NotifyPlayerJoined")]
+        void NotifyPlayerJoined(string username);
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    public interface IRoomServiceChannel : SushiGov3.SushiGoServer.IRoomService, System.ServiceModel.IClientChannel {
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    public partial class RoomServiceClient : System.ServiceModel.DuplexClientBase<SushiGov3.SushiGoServer.IRoomService>, SushiGov3.SushiGoServer.IRoomService {
+        
+        public RoomServiceClient(System.ServiceModel.InstanceContext callbackInstance) : 
+                base(callbackInstance) {
+        }
+        
+        public RoomServiceClient(System.ServiceModel.InstanceContext callbackInstance, string endpointConfigurationName) : 
+                base(callbackInstance, endpointConfigurationName) {
+        }
+        
+        public RoomServiceClient(System.ServiceModel.InstanceContext callbackInstance, string endpointConfigurationName, string remoteAddress) : 
+                base(callbackInstance, endpointConfigurationName, remoteAddress) {
+        }
+        
+        public RoomServiceClient(System.ServiceModel.InstanceContext callbackInstance, string endpointConfigurationName, System.ServiceModel.EndpointAddress remoteAddress) : 
+                base(callbackInstance, endpointConfigurationName, remoteAddress) {
+        }
+        
+        public RoomServiceClient(System.ServiceModel.InstanceContext callbackInstance, System.ServiceModel.Channels.Binding binding, System.ServiceModel.EndpointAddress remoteAddress) : 
+                base(callbackInstance, binding, remoteAddress) {
+        }
+        
+        public SushiGov3.SushiGoServer.CreateRoomResult CreateRoom(System.Guid sessionToken) {
+            return base.Channel.CreateRoom(sessionToken);
+        }
+        
+        public System.Threading.Tasks.Task<SushiGov3.SushiGoServer.CreateRoomResult> CreateRoomAsync(System.Guid sessionToken) {
+            return base.Channel.CreateRoomAsync(sessionToken);
+        }
+        
+        public SushiGov3.SushiGoServer.JoinRoomStatus JoinRoom(System.Guid sessionToken, string roomCode) {
+            return base.Channel.JoinRoom(sessionToken, roomCode);
+        }
+        
+        public System.Threading.Tasks.Task<SushiGov3.SushiGoServer.JoinRoomStatus> JoinRoomAsync(System.Guid sessionToken, string roomCode) {
+            return base.Channel.JoinRoomAsync(sessionToken, roomCode);
+        }
+        
+        public void LeaveRoom() {
+            base.Channel.LeaveRoom();
+        }
+        
+        public System.Threading.Tasks.Task LeaveRoomAsync() {
+            return base.Channel.LeaveRoomAsync();
         }
     }
     

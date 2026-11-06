@@ -28,6 +28,43 @@
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="RegistrationStatus" nillable="true" type="tns:RegistrationStatus" />
+  <xs:complexType name="CreateRoomResult">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="RoomCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Status" type="tns:CreateRoomStatus" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CreateRoomResult" nillable="true" type="tns:CreateRoomResult" />
+  <xs:simpleType name="CreateRoomStatus">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Success" />
+      <xs:enumeration value="AlreadyInRoom" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="CreateRoomStatus" nillable="true" type="tns:CreateRoomStatus" />
+  <xs:complexType name="ServiceFault">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ErrorCode" type="tns:ServiceErrorCode" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ServiceFault" nillable="true" type="tns:ServiceFault" />
+  <xs:simpleType name="ServiceErrorCode">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="DatabaseUnavailable" />
+      <xs:enumeration value="SessionExpired" />
+      <xs:enumeration value="Unexpected" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="ServiceErrorCode" nillable="true" type="tns:ServiceErrorCode" />
+  <xs:simpleType name="JoinRoomStatus">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Success" />
+      <xs:enumeration value="RoomNotFound" />
+      <xs:enumeration value="RoomFull" />
+      <xs:enumeration value="AlreadyInRoom" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="JoinRoomStatus" nillable="true" type="tns:JoinRoomStatus" />
   <xs:complexType name="ArrayOfDebugAccount">
     <xs:sequence>
       <xs:element minOccurs="0" maxOccurs="unbounded" name="DebugAccount" nillable="true" type="tns:DebugAccount" />

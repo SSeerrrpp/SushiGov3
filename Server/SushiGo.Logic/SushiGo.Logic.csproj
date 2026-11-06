@@ -57,10 +57,17 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="GameRules.cs" />
+    <Compile Include="JoinLobbyStatus.cs" />
+    <Compile Include="Lobby.cs" />
+    <Compile Include="LobbyRegistry.cs" />
+    <Compile Include="LoggedInPlayer.cs" />
     <Compile Include="PasswordHasher.cs" />
     <Compile Include="RegistrationRules.cs" />
     <Compile Include="RegistrationValidator.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="RoomCodeGenerator.cs" />
+    <Compile Include="SessionRegistry.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />

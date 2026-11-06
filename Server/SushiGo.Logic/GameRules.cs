@@ -1,0 +1,25 @@
+﻿namespace SushiGo.Logic
+{
+    public static class GameRules
+    {
+        public const int RoomCodeLength = 6;
+
+        public const int MinPlayersPerRoom = 2;
+
+        public const int MaxPlayersPerRoom = 4;
+
+        public const int DefaultPlayersPerRoom = 4;
+
+        public const int MinRoundsPerMatch = 1;
+
+        public const int MaxRoundsPerMatch = 5;
+
+        public const int DefaultRoundsPerMatch = 3;
+
+        public const int MinTurnTimeSeconds = 5;
+
+        public const int MaxTurnTimeSeconds = 60;
+
+        public const int DefaultTurnTimeSeconds = 15;
+    }
+}

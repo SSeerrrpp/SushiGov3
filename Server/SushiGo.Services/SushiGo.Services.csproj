@@ -43,9 +43,15 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Contracts\CreateRoomResult.cs" />
+    <Compile Include="Contracts\CreateRoomStatus.cs" />
+    <Compile Include="Contracts\FaultFactory.cs" />
     <Compile Include="Contracts\IRoomService.cs" />
+    <Compile Include="Contracts\IRoomServiceCallback.cs" />
+    <Compile Include="Contracts\JoinRoomStatus.cs" />
     <Compile Include="Contracts\RegistrationStatus.cs" />
-    <Compile Include="Contracts\RoomCreationResult.cs" />
+    <Compile Include="Contracts\ServiceErrorCode.cs" />
+    <Compile Include="Contracts\ServiceFault.cs" />
     <Compile Include="SushiGoService.Account.cs" />
     <Compile Include="Contracts\IAccountService.cs" />
     <Compile Include="Contracts\LogInResult.cs" />
@@ -54,6 +60,7 @@
     <Compile Include="Contracts\DebugAccount.cs" />
     <Compile Include="SushiGoService.Debug.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="SushiGoService.Room.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\SushiGo.DataAccess\SushiGo.DataAccess.csproj">
