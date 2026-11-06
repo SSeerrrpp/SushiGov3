@@ -219,4 +219,40 @@
   <data name="TotalPointsTitleText" xml:space="preserve">
     <value>Puntos totales</value>
   </data>
+  <data name="LogInTitleText" xml:space="preserve">
+    <value>Iniciar sesión</value>
+  </data>
+  <data name="SushiGoTitle" xml:space="preserve">
+    <value>SUSHI GO!</value>
+  </data>
+  <data name="PlayButtonText" xml:space="preserve">
+    <value>Jugar</value>
+  </data>
+  <data name="PlayButton" xml:space="preserve">
+    <value>Jugar</value>
+  </data>
+  <data name="ExitButtonText" xml:space="preserve">
+    <value>Salir</value>
+  </data>
+  <data name="JoinRoomPlaceholder" xml:space="preserve">
+    <value>Unirse a sala</value>
+  </data>
+  <data name="AlreadyInRoomMessage" xml:space="preserve">
+    <value>Ya estás en una sala.</value>
+  </data>
+  <data name="RoomCodeText" xml:space="preserve">
+    <value>Código de sala: {0}</value>
+  </data>
+  <data name="SessionExpiredMessage" xml:space="preserve">
+    <value>Tu sesión expiró. Vuelve a iniciar sesión.</value>
+  </data>
+  <data name="UnexpectedErrorMessage" xml:space="preserve">
+    <value>Ocurrió un error en el servidor. Inténtalo más tarde.</value>
+  </data>
+  <data name="RoomFullMessage" xml:space="preserve">
+    <value>Esa sala está llena.</value>
+  </data>
+  <data name="RoomNotFoundMessage" xml:space="preserve">
+    <value>No se encontró una sala con ese código.</value>
+  </data>
 </root>

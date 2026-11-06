@@ -5,20 +5,91 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:p="clr-namespace:SushiGov3.Properties"
              mc:Ignorable="d"
-             d:DesignHeight="450" d:DesignWidth="800"
-             Background="White">
-    <Grid>
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="47*"/>
-            <ColumnDefinition Width="753*"/>
-        </Grid.ColumnDefinitions>
-        <Button x:Name="ChangeLanguageButton" Grid.Column="1" Content="{x:Static p:Strings.ChangeLanguageButtonText}" HorizontalAlignment="Left" Margin="299,80,0,0" VerticalAlignment="Top" Width="136" Height="32" Click="ChangeLanguageButton_Click"/>
-        <TextBlock Grid.Column="1" HorizontalAlignment="Left" Margin="251,131,0,0" TextWrapping="Wrap" Text="{x:Static p:Strings.UsernameLabel}" VerticalAlignment="Top"/>
-        <TextBox x:Name="UsernameInput" Grid.Column="1" HorizontalAlignment="Left" Margin="251,152,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="232"/>
-        <TextBlock Grid.Column="1" HorizontalAlignment="Left" Margin="251,193,0,0" TextWrapping="Wrap" Text="{x:Static p:Strings.PasswordLabel}" VerticalAlignment="Top"/>
-        <PasswordBox x:Name="PasswordInput" Grid.Column="1" HorizontalAlignment="Left" Margin="251,217,0,0" VerticalAlignment="Top" Width="232"/>
-        <Button x:Name="LogInButton" Grid.Column="1" Content="{x:Static p:Strings.LogInButtonText}" HorizontalAlignment="Left" Margin="251,250,0,0" VerticalAlignment="Top" Width="232" Height="32" Click="LogInButton_Click"/>
-        <Button x:Name="RegisterButton" Grid.Column="1" Content="{x:Static p:Strings.RegisterButtonText}" HorizontalAlignment="Left" Margin="251,287,0,0" VerticalAlignment="Top" Width="232" Height="32" Click="RegisterButton_Click"/>
-        <Label x:Name="StatusMessage" Grid.Column="1" Content="" HorizontalAlignment="Left" Margin="251,330,0,0" VerticalAlignment="Top" Width="232"/>
+             d:DesignHeight="600" d:DesignWidth="900">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <Grid Background="#FFF6E9">
+
+            <TextBlock
+            HorizontalAlignment="Center"
+            VerticalAlignment="Top"
+            FontFamily="/Fonts/#Protest Strike"
+            FontSize="64"
+            Foreground="#9B2424"
+            Text="{x:Static p:Strings.LogInTitleText}" Margin="0,24,0,0"/>
+
+        <Button x:Name="ChangeLanguageButton"
+                Content="{x:Static p:Strings.ChangeLanguageButtonText}"
+                HorizontalAlignment="Center"
+                Width="180"
+                Height="25"
+                Background="#9B2424"
+                VerticalAlignment="Top"
+                Click="ChangeLanguageButton_Click" Margin="0,106,0,0"/>
+
+        <Border 
+                Width="329"
+                Padding="40"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Top"
+                Background="White"
+                BorderBrush="#E0D4C0"
+                BorderThickness="1"
+                CornerRadius="16" MinHeight="250" Margin="0,150,0,0">
+
+            <StackPanel>
+
+                <TextBlock 
+                    Text="{x:Static p:Strings.UsernameLabel}"
+                    FontFamily="Inter"
+                    Foreground="#1E1E1E"
+                    Margin="0,0,0,4"/>
+
+                <TextBox x:Name="UsernameInput"
+                         Height="25"
+                         FontSize="10"
+                         Margin="0,0,0,10"
+                         BorderBrush="#D6D6D6"
+                         BorderThickness="1"
+                         Background="White"/>
+
+                <TextBlock Text="{x:Static p:Strings.PasswordLabel}"
+                           FontFamily="Inter"
+                           Foreground="#1E1E1E"
+                           Margin="0,0,0,4"/>
+
+                <PasswordBox x:Name="PasswordInput"
+                             Height="25"
+                             FontSize="10"
+                             Margin="0,0,0,10"
+                             BorderBrush="#D6D6D6"
+                             BorderThickness="1"
+                             Background="White"/>
+                
+                <Button x:Name="LogInButton"
+                        Content="{x:Static p:Strings.LogInButtonText}"
+                        FontFamily="Inter"
+                        FontSize="14"
+                        Height="25"
+                        Margin="0,0,0,10"
+                        Click="LogInButton_Click"/>
+                
+                <Button x:Name="RegisterButton"
+                        Content="{x:Static p:Strings.RegisterButtonText}"
+                        FontFamily="Inter"
+                        FontSize="14"
+                        Height="25"
+                        Click="RegisterButton_Click"/>
+
+                <Label x:Name="StatusMessage"
+                       Content=""
+                       HorizontalAlignment="Center"
+                       Margin="0,10,0,0"
+                       VerticalAlignment="Top"
+                       Width="232"/>
+
+            </StackPanel>
+        </Border>
     </Grid>
+</ScrollViewer>
 </UserControl>

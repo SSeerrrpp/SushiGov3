@@ -79,6 +79,15 @@ namespace SushiGov3.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to You are already in a room..
+        /// </summary>
+        public static string AlreadyInRoomMessage {
+            get {
+                return ResourceManager.GetString("AlreadyInRoomMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Back.
         /// </summary>
         public static string BackButtonText {
@@ -169,6 +178,15 @@ namespace SushiGov3.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Exit.
+        /// </summary>
+        public static string ExitButtonText {
+            get {
+                return ResourceManager.GetString("ExitButtonText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Games Played.
         /// </summary>
         public static string GamesPlayedTitleText {
@@ -232,11 +250,29 @@ namespace SushiGov3.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Join Room.
+        /// </summary>
+        public static string JoinRoomPlaceholder {
+            get {
+                return ResourceManager.GetString("JoinRoomPlaceholder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Log In.
         /// </summary>
         public static string LogInButtonText {
             get {
                 return ResourceManager.GetString("LogInButtonText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Log In.
+        /// </summary>
+        public static string LogInTitleText {
+            get {
+                return ResourceManager.GetString("LogInTitleText", resourceCulture);
             }
         }
         
@@ -268,6 +304,24 @@ namespace SushiGov3.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Play.
+        /// </summary>
+        public static string PlayButton {
+            get {
+                return ResourceManager.GetString("PlayButton", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Play.
+        /// </summary>
+        public static string PlayButtonText {
+            get {
+                return ResourceManager.GetString("PlayButtonText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Register.
         /// </summary>
         public static string RegisterButtonText {
@@ -282,6 +336,33 @@ namespace SushiGov3.Properties {
         public static string RoomCodeLabel {
             get {
                 return ResourceManager.GetString("RoomCodeLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Room code: {0}.
+        /// </summary>
+        public static string RoomCodeText {
+            get {
+                return ResourceManager.GetString("RoomCodeText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to That room is full..
+        /// </summary>
+        public static string RoomFullMessage {
+            get {
+                return ResourceManager.GetString("RoomFullMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No room was found with that code..
+        /// </summary>
+        public static string RoomNotFoundMessage {
+            get {
+                return ResourceManager.GetString("RoomNotFoundMessage", resourceCulture);
             }
         }
         
@@ -313,6 +394,15 @@ namespace SushiGov3.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Your session has expired. Log in again..
+        /// </summary>
+        public static string SessionExpiredMessage {
+            get {
+                return ResourceManager.GetString("SessionExpiredMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Start Game.
         /// </summary>
         public static string StartGameButtonText {
@@ -336,6 +426,24 @@ namespace SushiGov3.Properties {
         public static string TotalPointsTitleText {
             get {
                 return ResourceManager.GetString("TotalPointsTitleText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to SUSHI GO!.
+        /// </summary>
+        public static string SushiGoTitle {
+            get {
+                return ResourceManager.GetString("SushiGoTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Something went wrong on the server. Try again later..
+        /// </summary>
+        public static string UnexpectedErrorMessage {
+            get {
+                return ResourceManager.GetString("UnexpectedErrorMessage", resourceCulture);
             }
         }
         

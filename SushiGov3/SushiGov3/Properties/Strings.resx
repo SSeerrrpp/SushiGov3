@@ -219,4 +219,40 @@
   <data name="TotalPointsTitleText" xml:space="preserve">
     <value>Total Points</value>
   </data>
+  <data name="LogInTitleText" xml:space="preserve">
+    <value>Log In</value>
+  </data>
+  <data name="SushiGoTitle" xml:space="preserve">
+    <value>SUSHI GO!</value>
+  </data>
+  <data name="PlayButtonText" xml:space="preserve">
+    <value>Play</value>
+  </data>
+  <data name="PlayButton" xml:space="preserve">
+    <value>Play</value>
+  </data>
+  <data name="ExitButtonText" xml:space="preserve">
+    <value>Exit</value>
+  </data>
+  <data name="JoinRoomPlaceholder" xml:space="preserve">
+    <value>Join Room</value>
+  </data>
+  <data name="AlreadyInRoomMessage" xml:space="preserve">
+    <value>You are already in a room.</value>
+  </data>
+  <data name="RoomCodeText" xml:space="preserve">
+    <value>Room code: {0}</value>
+  </data>
+  <data name="SessionExpiredMessage" xml:space="preserve">
+    <value>Your session has expired. Log in again.</value>
+  </data>
+  <data name="UnexpectedErrorMessage" xml:space="preserve">
+    <value>Something went wrong on the server. Try again later.</value>
+  </data>
+  <data name="RoomFullMessage" xml:space="preserve">
+    <value>That room is full.</value>
+  </data>
+  <data name="RoomNotFoundMessage" xml:space="preserve">
+    <value>No room was found with that code.</value>
+  </data>
 </root>

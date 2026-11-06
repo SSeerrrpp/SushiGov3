@@ -5,30 +5,122 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:p="clr-namespace:SushiGov3.Properties"
              mc:Ignorable="d"
-             d:DesignHeight="450" d:DesignWidth="800"
-             Background="White">
-    <Grid>
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="47*"/>
-            <ColumnDefinition Width="753*"/>
-        </Grid.ColumnDefinitions>
-        <Button x:Name="BackButton" Grid.Column="1" Content="{x:Static p:Strings.BackButtonText}" HorizontalAlignment="Left" Margin="0,20,0,0" VerticalAlignment="Top" Width="100" Height="32" Click="BackButton_Click"/>
-        <Button x:Name="ChangeLanguageButton" Grid.Column="1" Content="{x:Static p:Strings.ChangeLanguageButtonText}" HorizontalAlignment="Left" Margin="299,20,0,0" VerticalAlignment="Top" Width="136" Height="32" Click="ChangeLanguageButton_Click"/>
-        <TextBlock Grid.Column="1" HorizontalAlignment="Left" Margin="251,65,0,0" TextWrapping="Wrap" Text="{x:Static p:Strings.UsernameLabel}" VerticalAlignment="Top"/>
-        <TextBox x:Name="UsernameInput" Grid.Column="1" HorizontalAlignment="Left" Margin="251,86,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="232"/>
-        <TextBlock Grid.Column="1" HorizontalAlignment="Left" Margin="251,115,0,0" TextWrapping="Wrap" Text="{x:Static p:Strings.EmailLabel}" VerticalAlignment="Top"/>
-        <TextBox x:Name="EmailInput" Grid.Column="1" HorizontalAlignment="Left" Margin="251,136,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="232"/>
-        <TextBlock Grid.Column="1" HorizontalAlignment="Left" Margin="251,165,0,0" TextWrapping="Wrap" Text="{x:Static p:Strings.PasswordLabel}" VerticalAlignment="Top"/>
-        <PasswordBox x:Name="PasswordInput" Grid.Column="1" HorizontalAlignment="Left" Margin="251,186,0,0" VerticalAlignment="Top" Width="232"/>
-        <TextBlock Grid.Column="1" HorizontalAlignment="Left" Margin="251,215,0,0" TextWrapping="Wrap" Text="{x:Static p:Strings.ConfirmPasswordLabel}" VerticalAlignment="Top"/>
-        <PasswordBox x:Name="ConfirmPasswordInput" Grid.Column="1" HorizontalAlignment="Left" Margin="251,236,0,0" VerticalAlignment="Top" Width="232"/>
-        <Button x:Name="CreateAccountButton" Grid.Column="1" Content="{x:Static p:Strings.CreateAccountButtonText}" HorizontalAlignment="Left" Margin="251,275,0,0" VerticalAlignment="Top" Width="232" Height="32" Click="CreateAccountButton_Click"/>
-        <Label x:Name="StatusMessage" Grid.Column="1" Content="" HorizontalAlignment="Left" Margin="251,315,0,0" VerticalAlignment="Top" Width="232">
-            <Label.ContentTemplate>
-                <DataTemplate>
-                    <TextBlock Text="{Binding}" TextWrapping="Wrap"/>
-                </DataTemplate>
-            </Label.ContentTemplate>
-        </Label>
-    </Grid>
+             d:DesignHeight="450" d:DesignWidth="900">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <Grid Background="#FFF6E9">
+
+            <TextBlock
+             HorizontalAlignment="Center"
+             VerticalAlignment="Top"
+             FontFamily="/Fonts/#Protest Strike"
+             FontSize="64"
+             Foreground="#9B2424"
+             Text="{x:Static p:Strings.LogInTitleText}" Height="76" Width="166" Margin="0,24,0,0"/>
+
+            <Button x:Name="ChangeLanguageButton"
+                    Content="{x:Static p:Strings.ChangeLanguageButtonText}"
+                    HorizontalAlignment="Center"
+                    Width="180"
+                    Height="25"
+                    Background="#9B2424"
+                    VerticalAlignment="Top"
+                    Click="ChangeLanguageButton_Click" 
+                    Margin="0,106,0,0"/>
+        
+            <Button x:Name="BackButton" 
+                    Content="{x:Static p:Strings.BackButtonText}" 
+                    HorizontalAlignment="Left" 
+                    Margin="10,20,0,0" 
+                    VerticalAlignment="Top" 
+                    Width="100" 
+                    Height="30" 
+                    Background="#9B2424"
+                    Click="BackButton_Click"/>
+
+            <Border 
+                    Width="330"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Top"
+                    Background="White"
+                    BorderBrush="#E0D4C0"
+                    BorderThickness="1"
+                    CornerRadius="16" MinHeight="274" Margin="0,150,0,0">
+
+                <StackPanel Margin="40,10,40,0">
+                
+                    <TextBlock  Text="{x:Static p:Strings.UsernameLabel}" 
+                                HorizontalAlignment="Left" 
+                                Margin="9,5,0,0" 
+                                TextWrapping="Wrap"
+                                VerticalAlignment="Top"/>
+
+                    <TextBox x:Name="UsernameInput" 
+                                HorizontalAlignment="Center" 
+                                Margin="0,5,0,0" 
+                                TextWrapping="Wrap" 
+                                VerticalAlignment="Top" 
+                                Width="232"/>
+
+                    <TextBlock  Text="{x:Static p:Strings.EmailLabel}"
+                                HorizontalAlignment="Left" 
+                                Margin="9,5,0,0" 
+                                TextWrapping="Wrap"  
+                                VerticalAlignment="Top"/>
+
+                    <TextBox x:Name="EmailInput" 
+                                HorizontalAlignment="Center" 
+                                Margin="0,5,0,0" 
+                                TextWrapping="Wrap" 
+                                VerticalAlignment="Top" 
+                                Width="232"/>
+                
+                    <TextBlock Text="{x:Static p:Strings.PasswordLabel}"
+                                HorizontalAlignment="Left" 
+                                Margin="9,5,0,0" 
+                                TextWrapping="Wrap"  
+                                VerticalAlignment="Top"/>
+
+                    <PasswordBox x:Name="PasswordInput" 
+                                HorizontalAlignment="Center" 
+                                    Margin="0,5,0,0" 
+                                    VerticalAlignment="Top" 
+                                    Width="232"/>
+
+                    <TextBlock  Text="{x:Static p:Strings.ConfirmPasswordLabel}"
+                                HorizontalAlignment="Left" 
+                                Margin="9,5,0,0" 
+                                TextWrapping="Wrap"  
+                                VerticalAlignment="Top"/>
+
+                    <PasswordBox x:Name="ConfirmPasswordInput" 
+                                    HorizontalAlignment="Center" 
+                                    Margin="0,5,0,0" 
+                                    VerticalAlignment="Top" 
+                                    Width="232"/>
+                
+                    <Button x:Name="CreateAccountButton" 
+                            Content="{x:Static p:Strings.CreateAccountButtonText}" 
+                            Width="232" 
+                            Height="30" 
+                            Margin="0,30,0,0" 
+                            VerticalAlignment="Bottom"
+                            Click="CreateAccountButton_Click"/>
+
+                    <Label x:Name="StatusMessage"
+                            Content=""
+                            HorizontalAlignment="Center"
+                            Margin="0,10,0,0"
+                            VerticalAlignment="Top"
+                            Width="232">
+                        <Label.ContentTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding}" TextWrapping="Wrap"/>
+                            </DataTemplate>
+                        </Label.ContentTemplate>
+                    </Label>
+                </StackPanel>
+            </Border>
+         </Grid>
+    </ScrollViewer>
 </UserControl>
