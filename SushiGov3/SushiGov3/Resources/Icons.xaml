@@ -1,0 +1,9 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    
+    <BitmapImage x:Key="PencilIcon" UriSource="/Resources/Images/Icons/PencilIcon.png" />
+    <BitmapImage x:Key="StatisticsIcon" UriSource="/Resources/Images/Icons/StatisticsIcon.png" />
+    <BitmapImage x:Key="SearchIcon" UriSource="/Resources/Images/Icons/SearchIcon.png" />
+    <BitmapImage x:Key="BackArrowIcon" UriSource="/Resources/Images/Icons/BackArrowIcon.png" />
+
+</ResourceDictionary>

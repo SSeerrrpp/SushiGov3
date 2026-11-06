@@ -35,13 +35,43 @@ namespace SushiGov3.Views
             CreateRoomButton.IsEnabled = true;
         }
 
+<<<<<<< HEAD
         private async void JoinRoomInput_KeyDown(object sender, KeyEventArgs e)
+=======
+        private void StatisticsButton_Click(object sender, RoutedEventArgs e)
+        {
+            ShowView(new StatisticsView());
+        }
+
+        private void EditProfileButton_Click(object sender, RoutedEventArgs e)
+        {
+            // TODO: Navigate to the edit profile view.
+        }
+
+        private void JoinRoomButton_Click(object sender, RoutedEventArgs e)
+        {
+            // TODO: Show the room code input and join the room.
+        }
+
+        private void ExitButton_Click(object sender, RoutedEventArgs e)
+        {
+            Application.Current.Shutdown();
+        }
+
+        private void BackButton_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        /* private void CreateRoom(Guid sessionToken)
+>>>>>>> 59e225621b41ae04be08f94f57890210b0bdeaf8
         {
             if (e.Key != Key.Enter)
             {
                 return;
             }
 
+<<<<<<< HEAD
             string roomCode = JoinRoomInput.Text.Trim();
 
             if (string.IsNullOrEmpty(roomCode))
@@ -74,6 +104,8 @@ namespace SushiGov3.Views
             UpdateRoomOptionsVisibility();
         }
 
+=======
+>>>>>>> 59e225621b41ae04be08f94f57890210b0bdeaf8
         private void ShowView(UserControl nextView)
         {
             if (Window.GetWindow(this) is MainWindow mainWindow)
@@ -82,6 +114,7 @@ namespace SushiGov3.Views
             }
         }
 
+<<<<<<< HEAD
         private async Task CreateRoomAsync()
         {
             RoomServiceClient client = RoomConnectionStore.Open();
@@ -195,5 +228,7 @@ namespace SushiGov3.Views
 
             element.BeginAnimation(UIElement.OpacityProperty, fadeAnimation);
         }
+=======
+>>>>>>> 59e225621b41ae04be08f94f57890210b0bdeaf8
     }
 }
