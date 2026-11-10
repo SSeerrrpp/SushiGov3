@@ -4,12 +4,14 @@ using System.ServiceModel;
 namespace SushiGo.Services.Contracts
 {
     [ServiceContract]
-    public interface IDebugService
+    public interface IAccountMaintenanceService
     {
         [OperationContract]
-        List<DebugAccount> GetAccounts();
+        [FaultContract(typeof(ServiceFault))]
+        List<RegisteredAccount> GetRegisteredAccounts();
 
         [OperationContract]
+        [FaultContract(typeof(ServiceFault))]
         void DeleteAccount(int accountId);
     }
 }

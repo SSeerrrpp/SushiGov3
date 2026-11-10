@@ -39,18 +39,23 @@ namespace SushiGov3.Views
             if (HasEmptyField(username, email, password, confirmPassword))
             {
                 StatusMessage.Content = Strings.EmptyFieldsMessage;
-                return;
             }
-
-            if (password != confirmPassword)
+            else if (password != confirmPassword)
             {
                 StatusMessage.Content = Strings.PasswordsDoNotMatchMessage;
-                return;
             }
+            else
+            {
+                StatusMessage.Content = string.Empty;
+                CreateAccountButton.IsEnabled = false;
+                await RegisterAsync(username, email, password);
+                CreateAccountButton.IsEnabled = true;
+            }
+        }
 
-            StatusMessage.Content = string.Empty;
-            CreateAccountButton.IsEnabled = false;
-            await RegisterAsync(username, email, password);
+        private static bool HasEmptyField(params string[] fields)
+        {
+            return fields.Any(string.IsNullOrEmpty);
         }
 
         private async Task RegisterAsync(string username, string email, string password)
@@ -61,6 +66,10 @@ namespace SushiGov3.Views
             {
                 RegistrationStatus status = await client.RegisterAsync(username, email, password);
                 ShowRegistrationResult(status);
+            }
+            catch (FaultException<ServiceFault>)
+            {
+                StatusMessage.Content = Strings.ServerConnectionErrorMessage;
             }
             catch (CommunicationException)
             {
@@ -83,29 +92,40 @@ namespace SushiGov3.Views
             {
                 MessageBox.Show(Strings.AccountCreatedMessage);
                 ShowView(new LogInMenuView());
-                return;
             }
+            else
+            {
+                StatusMessage.Content = GetRegistrationErrorMessage(status);
 
-            StatusMessage.Content = GetRegistrationErrorMessage(status);
+            }
         }
 
         private static string GetRegistrationErrorMessage(RegistrationStatus status)
         {
+            string message;
             switch (status)
             {
                 case RegistrationStatus.InvalidUsername:
-                    return Strings.InvalidUsernameMessage;
+                    message = Strings.InvalidUsernameMessage;
+                    break;
                 case RegistrationStatus.InvalidEmail:
-                    return Strings.InvalidEmailMessage;
+                    message = Strings.InvalidEmailMessage;
+                    break;
                 case RegistrationStatus.InvalidPassword:
-                    return Strings.InvalidPasswordMessage;
+                    message = Strings.InvalidPasswordMessage;
+                    break;
                 case RegistrationStatus.UsernameTaken:
-                    return Strings.UsernameTakenMessage;
+                    message = Strings.UsernameTakenMessage;
+                    break;
                 case RegistrationStatus.EmailTaken:
-                    return Strings.EmailTakenMessage;
+                    message = Strings.EmailTakenMessage;
+                    break;
                 default:
-                    return Strings.EmptyFieldsMessage;
+                    message = Strings.UnexpectedErrorMessage;
+                    break;
             }
+
+            return message;
         }
 
         private void ShowView(UserControl nextView)
@@ -114,11 +134,6 @@ namespace SushiGov3.Views
             {
                 mainWindow.NavigateTo(nextView);
             }
-        }
-
-        private static bool HasEmptyField(params string[] fields)
-        {
-            return fields.Any(string.IsNullOrEmpty);
         }
     }
 }

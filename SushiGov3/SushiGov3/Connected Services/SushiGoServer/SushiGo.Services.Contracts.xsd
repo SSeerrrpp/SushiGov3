@@ -65,6 +65,15 @@
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="JoinRoomStatus" nillable="true" type="tns:JoinRoomStatus" />
+  <xs:complexType name="ProfileStats">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="GamesPlayed" type="xs:int" />
+      <xs:element minOccurs="0" name="GamesWon" type="xs:int" />
+      <xs:element minOccurs="0" name="HighestScore" type="xs:int" />
+      <xs:element minOccurs="0" name="TotalPoints" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ProfileStats" nillable="true" type="tns:ProfileStats" />
   <xs:complexType name="ArrayOfDebugAccount">
     <xs:sequence>
       <xs:element minOccurs="0" maxOccurs="unbounded" name="DebugAccount" nillable="true" type="tns:DebugAccount" />

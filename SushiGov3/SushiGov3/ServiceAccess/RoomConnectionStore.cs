@@ -7,7 +7,7 @@ namespace SushiGov3.ServiceAccess
     {
         public static RoomServiceClient Client { get; private set; }
 
-        public static RoomServiceClient Open()
+        public static RoomServiceClient CreateClient()
         {
             Close();
             Client = new RoomServiceClient(new InstanceContext(new RoomServiceCallback()));
@@ -16,13 +16,11 @@ namespace SushiGov3.ServiceAccess
 
         public static void Close()
         {
-            if (Client == null)
+            if (Client != null)
             {
-                return;
-            }
-
-            ServiceClientCloser.Close(Client);
-            Client = null;
+                ServiceClientCloser.Close(Client);
+                Client = null;
+            }            
         }
     }
 }

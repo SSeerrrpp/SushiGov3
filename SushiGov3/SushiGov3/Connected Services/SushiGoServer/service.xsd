@@ -74,6 +74,20 @@
       </xs:sequence>
     </xs:complexType>
   </xs:element>
+  <xs:element name="GetStatistics">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q7="http://schemas.microsoft.com/2003/10/Serialization/" minOccurs="0" name="sessionToken" type="q7:guid" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetStatisticsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q8="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" minOccurs="0" name="GetStatisticsResult" nillable="true" type="q8:ProfileStats" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
   <xs:element name="GetAccounts">
     <xs:complexType>
       <xs:sequence />
@@ -82,7 +96,7 @@
   <xs:element name="GetAccountsResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q7="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" minOccurs="0" name="GetAccountsResult" nillable="true" type="q7:ArrayOfDebugAccount" />
+        <xs:element xmlns:q9="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" minOccurs="0" name="GetAccountsResult" nillable="true" type="q9:ArrayOfDebugAccount" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>

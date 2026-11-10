@@ -10,20 +10,21 @@ namespace SushiGov3.ServiceAccess
             if (client.State == CommunicationState.Faulted)
             {
                 client.Abort();
-                return;
             }
-
-            try
+            else
             {
-                client.Close();
-            }
-            catch (CommunicationException)
-            {
-                client.Abort();
-            }
-            catch (TimeoutException)
-            {
-                client.Abort();
+                try
+                {
+                    client.Close();
+                }
+                catch (CommunicationException)
+                {
+                    client.Abort();
+                }
+                catch (TimeoutException)
+                {
+                    client.Abort();
+                }
             }
         }
     }

@@ -31,13 +31,14 @@ namespace SushiGov3.Views
             if (string.IsNullOrEmpty(identifier) || string.IsNullOrEmpty(password))
             {
                 StatusMessage.Content = Strings.EmptyFieldsMessage;
-                return;
             }
-
-            StatusMessage.Content = string.Empty;
-            LogInButton.IsEnabled = false;
-            await LogInAsync(identifier, password);
-            LogInButton.IsEnabled = true;
+            else
+            {
+                StatusMessage.Content = string.Empty;
+                LogInButton.IsEnabled = false;
+                await LogInAsync(identifier, password);
+                LogInButton.IsEnabled = true;
+            }
         }
 
         private void RegisterButton_Click(object sender, RoutedEventArgs e)
@@ -61,6 +62,10 @@ namespace SushiGov3.Views
             {
                 LogInResult result = await client.LogInAsync(identifier, password);
                 ShowLogInResult(result);
+            }
+            catch (FaultException<ServiceFault>)
+            {
+                StatusMessage.Content = Strings.ServerConnectionErrorMessage;
             }
             catch (CommunicationException)
             {

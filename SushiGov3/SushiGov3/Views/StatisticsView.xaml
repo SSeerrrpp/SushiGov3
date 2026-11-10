@@ -6,7 +6,8 @@
              xmlns:resources="clr-namespace:SushiGov3.Properties"
              mc:Ignorable="d" 
              d:DesignHeight="720" d:DesignWidth="1280"
-             Background="#F8EFD9">
+             Background="#F8EFD9"
+             Loaded="StatisticsView_Loaded">
 
     <UserControl.Resources>
         <Style x:Key="FlatButtonStyle" TargetType="Button">

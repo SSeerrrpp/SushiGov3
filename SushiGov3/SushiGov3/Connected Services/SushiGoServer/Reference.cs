@@ -277,6 +277,99 @@ namespace SushiGov3.SushiGoServer {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="ProfileStats", Namespace="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts")]
+    [System.SerializableAttribute()]
+    public partial class ProfileStats : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int GamesPlayedField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int GamesWonField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int HighestScoreField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int TotalPointsField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int GamesPlayed {
+            get {
+                return this.GamesPlayedField;
+            }
+            set {
+                if ((this.GamesPlayedField.Equals(value) != true)) {
+                    this.GamesPlayedField = value;
+                    this.RaisePropertyChanged("GamesPlayed");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int GamesWon {
+            get {
+                return this.GamesWonField;
+            }
+            set {
+                if ((this.GamesWonField.Equals(value) != true)) {
+                    this.GamesWonField = value;
+                    this.RaisePropertyChanged("GamesWon");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int HighestScore {
+            get {
+                return this.HighestScoreField;
+            }
+            set {
+                if ((this.HighestScoreField.Equals(value) != true)) {
+                    this.HighestScoreField = value;
+                    this.RaisePropertyChanged("HighestScore");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int TotalPoints {
+            get {
+                return this.TotalPointsField;
+            }
+            set {
+                if ((this.TotalPointsField.Equals(value) != true)) {
+                    this.TotalPointsField = value;
+                    this.RaisePropertyChanged("TotalPoints");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="DebugAccount", Namespace="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts")]
     [System.SerializableAttribute()]
     public partial class DebugAccount : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
@@ -511,6 +604,54 @@ namespace SushiGov3.SushiGoServer {
         
         public System.Threading.Tasks.Task LeaveRoomAsync() {
             return base.Channel.LeaveRoomAsync();
+        }
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ServiceModel.ServiceContractAttribute(ConfigurationName="SushiGoServer.IProfileService")]
+    public interface IProfileService {
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IProfileService/GetStatistics", ReplyAction="http://tempuri.org/IProfileService/GetStatisticsResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(SushiGov3.SushiGoServer.ServiceFault), Action="http://tempuri.org/IProfileService/GetStatisticsServiceFaultFault", Name="ServiceFault", Namespace="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts")]
+        SushiGov3.SushiGoServer.ProfileStats GetStatistics(System.Guid sessionToken);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IProfileService/GetStatistics", ReplyAction="http://tempuri.org/IProfileService/GetStatisticsResponse")]
+        System.Threading.Tasks.Task<SushiGov3.SushiGoServer.ProfileStats> GetStatisticsAsync(System.Guid sessionToken);
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    public interface IProfileServiceChannel : SushiGov3.SushiGoServer.IProfileService, System.ServiceModel.IClientChannel {
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    public partial class ProfileServiceClient : System.ServiceModel.ClientBase<SushiGov3.SushiGoServer.IProfileService>, SushiGov3.SushiGoServer.IProfileService {
+        
+        public ProfileServiceClient() {
+        }
+        
+        public ProfileServiceClient(string endpointConfigurationName) : 
+                base(endpointConfigurationName) {
+        }
+        
+        public ProfileServiceClient(string endpointConfigurationName, string remoteAddress) : 
+                base(endpointConfigurationName, remoteAddress) {
+        }
+        
+        public ProfileServiceClient(string endpointConfigurationName, System.ServiceModel.EndpointAddress remoteAddress) : 
+                base(endpointConfigurationName, remoteAddress) {
+        }
+        
+        public ProfileServiceClient(System.ServiceModel.Channels.Binding binding, System.ServiceModel.EndpointAddress remoteAddress) : 
+                base(binding, remoteAddress) {
+        }
+        
+        public SushiGov3.SushiGoServer.ProfileStats GetStatistics(System.Guid sessionToken) {
+            return base.Channel.GetStatistics(sessionToken);
+        }
+        
+        public System.Threading.Tasks.Task<SushiGov3.SushiGoServer.ProfileStats> GetStatisticsAsync(System.Guid sessionToken) {
+            return base.Channel.GetStatisticsAsync(sessionToken);
         }
     }
     

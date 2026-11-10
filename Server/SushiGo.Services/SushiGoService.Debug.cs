@@ -5,14 +5,14 @@ using SushiGo.Services.Contracts;
 
 namespace SushiGo.Services
 {
-    public partial class SushiGoService : IDebugService
+    public partial class SushiGoService : IAccountMaintenanceService
     {
         private readonly DebugAccountDao debugAccountDao = new DebugAccountDao();
 
-        public List<DebugAccount> GetAccounts()
+        public List<RegisteredAccount> GetRegisteredAccounts()
         {
             return debugAccountDao.GetAccounts()
-                .Select(account => new DebugAccount
+                .Select(account => new RegisteredAccount
                 {
                     AccountId = account.AccountId,
                     Username = account.Username,

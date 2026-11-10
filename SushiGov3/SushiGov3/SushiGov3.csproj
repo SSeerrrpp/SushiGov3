@@ -185,6 +185,9 @@
     <None Include="Connected Services\SushiGoServer\SushiGov3.SushiGoServer.LogInResult.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Connected Services\SushiGoServer\SushiGov3.SushiGoServer.ProfileStats.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Connected Services\SushiGoServer\SushiGov3.SushiGoServer.RegistrationStatus.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>

@@ -4,7 +4,7 @@ using System.Runtime.Serialization;
 namespace SushiGo.Services.Contracts
 {
     [DataContract]
-    public class DebugAccount
+    public class RegisteredAccount
     {
         [DataMember]
         public int AccountId { get; set; }

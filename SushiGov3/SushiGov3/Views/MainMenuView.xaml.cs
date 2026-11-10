@@ -34,21 +34,14 @@ namespace SushiGov3.Views
 
         private async void JoinRoomInput_KeyDown(object sender, KeyEventArgs e)
         {
-            if (e.Key != Key.Enter)
-            {
-                return;
-            }
-
             string roomCode = JoinRoomInput.Text.Trim();
 
-            if (string.IsNullOrEmpty(roomCode))
+            if (e.Key != Key.Enter && !string.IsNullOrEmpty(roomCode))
             {
-                return;
+                JoinRoomInput.IsEnabled = false;
+                await JoinRoomAsync(roomCode);
+                JoinRoomInput.IsEnabled = true;
             }
-
-            JoinRoomInput.IsEnabled = false;
-            await JoinRoomAsync(roomCode);
-            JoinRoomInput.IsEnabled = true;
         }
 
         private void StatisticsButton_Click(object sender, RoutedEventArgs e)
@@ -76,7 +69,7 @@ namespace SushiGov3.Views
 
         private async Task CreateRoomAsync()
         {
-            RoomServiceClient client = RoomConnectionStore.Open();
+            RoomServiceClient client = RoomConnectionStore.CreateClient();
 
             try
             {
@@ -105,11 +98,12 @@ namespace SushiGov3.Views
             if (result.Status == CreateRoomStatus.Success)
             {
                 ShowView(new RoomView(result.RoomCode));
-                return;
             }
-
-            RoomConnectionStore.Close();
-            MessageBox.Show(Strings.AlreadyInRoomMessage);
+            else
+            {
+                RoomConnectionStore.Close();
+                MessageBox.Show(Strings.AlreadyInRoomMessage);
+            }
         }
 
         private void ShowServiceError(ServiceErrorCode errorCode)
@@ -118,15 +112,16 @@ namespace SushiGov3.Views
             {
                 MessageBox.Show(Strings.SessionExpiredMessage);
                 ShowView(new LogInMenuView());
-                return;
             }
-
-            MessageBox.Show(Strings.UnexpectedErrorMessage);
+            else
+            {
+                MessageBox.Show(Strings.UnexpectedErrorMessage);
+            }
         }
 
         private async Task JoinRoomAsync(string roomCode)
         {
-            RoomServiceClient client = RoomConnectionStore.Open();
+            RoomServiceClient client = RoomConnectionStore.CreateClient();
 
             try
             {
