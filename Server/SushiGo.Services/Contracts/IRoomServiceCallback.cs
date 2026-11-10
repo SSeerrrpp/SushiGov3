@@ -6,5 +6,11 @@ namespace SushiGo.Services.Contracts
     {
         [OperationContract(IsOneWay = true)]
         void NotifyPlayerJoined(string username);
+
+        [OperationContract(IsOneWay = true)]
+        void NotifyPlayerLeft(string username);
+
+        [OperationContract(IsOneWay = true)]
+        void NotifyRoomClosed();
     }
 }

@@ -58,7 +58,7 @@
   <xs:element name="JoinRoomResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q6="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" minOccurs="0" name="JoinRoomResult" type="q6:JoinRoomStatus" />
+        <xs:element xmlns:q6="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" minOccurs="0" name="JoinRoomResult" nillable="true" type="q6:JoinRoomResult" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -72,6 +72,18 @@
       <xs:sequence>
         <xs:element minOccurs="0" name="username" nillable="true" type="xs:string" />
       </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="NotifyPlayerLeft">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="username" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="NotifyRoomClosed">
+    <xs:complexType>
+      <xs:sequence />
     </xs:complexType>
   </xs:element>
   <xs:element name="GetStatistics">
@@ -88,15 +100,15 @@
       </xs:sequence>
     </xs:complexType>
   </xs:element>
-  <xs:element name="GetAccounts">
+  <xs:element name="GetRegisteredAccounts">
     <xs:complexType>
       <xs:sequence />
     </xs:complexType>
   </xs:element>
-  <xs:element name="GetAccountsResponse">
+  <xs:element name="GetRegisteredAccountsResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q9="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" minOccurs="0" name="GetAccountsResult" nillable="true" type="q9:ArrayOfDebugAccount" />
+        <xs:element xmlns:q9="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" minOccurs="0" name="GetRegisteredAccountsResult" nillable="true" type="q9:ArrayOfRegisteredAccount" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>

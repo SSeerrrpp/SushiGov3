@@ -26,10 +26,12 @@ namespace SushiGo.Logic
             }
         }
 
-        public static JoinLobbyStatus JoinLobby(LoggedInPlayer player, string code)
+        public static JoinLobbyStatus JoinLobby(LoggedInPlayer player, string code, out List<LoggedInPlayer> lobbyPlayers)
         {
             lock (lobbiesLock)
             {
+                lobbyPlayers = new List<LoggedInPlayer>();
+
                 if (FindLobbyOf(player.ProfileId) != null)
                 {
                     return JoinLobbyStatus.AlreadyInLobby;
@@ -46,28 +48,34 @@ namespace SushiGo.Logic
                 }
 
                 lobby.AddPlayer(player);
+                lobbyPlayers = new List<LoggedInPlayer>(lobby.Players);
                 return JoinLobbyStatus.Success;
             }
         }
 
-        public static void LeaveLobby(int profileId)
+        public static List<LoggedInPlayer> LeaveLobby(int profileId, out bool isLobbyClosed)
         {
             lock (lobbiesLock)
             {
+                isLobbyClosed = false;
                 Lobby playerLobby = FindLobbyOf(profileId);
 
                 if (playerLobby == null)
                 {
-                    return;
+                    return new List<LoggedInPlayer>();
                 }
 
                 if (playerLobby.HostProfileId == profileId)
                 {
                     lobbies.Remove(playerLobby.Code);
-                    return;
+                    isLobbyClosed = true;
+                }
+                else
+                {
+                    playerLobby.RemovePlayer(profileId);
                 }
 
-                playerLobby.RemovePlayer(profileId);
+                return playerLobby.Players.Where(lobbyPlayer => lobbyPlayer.ProfileId != profileId).ToList();
             }
         }
 

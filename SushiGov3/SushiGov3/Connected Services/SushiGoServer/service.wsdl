@@ -30,7 +30,7 @@
       </wsp:All>
     </wsp:ExactlyOne>
   </wsp:Policy>
-  <wsp:Policy wsu:Id="NetTcpBinding_IDebugService_policy">
+  <wsp:Policy wsu:Id="NetTcpBinding_IAccountMaintenanceService_policy">
     <wsp:ExactlyOne>
       <wsp:All>
         <msb:BinaryEncoding xmlns:msb="http://schemas.microsoft.com/ws/06/2004/mspolicy/netbinary1">
@@ -43,8 +43,9 @@
   <wsdl:types>
     <xsd:schema targetNamespace="http://tempuri.org/Imports">
       <xsd:import namespace="http://tempuri.org/" />
-      <xsd:import namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
       <xsd:import namespace="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" />
+      <xsd:import namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xsd:import namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
     </xsd:schema>
   </wsdl:types>
   <wsdl:message name="IAccountService_LogIn_InputMessage">
@@ -53,11 +54,17 @@
   <wsdl:message name="IAccountService_LogIn_OutputMessage">
     <wsdl:part name="parameters" element="tns:LogInResponse" />
   </wsdl:message>
+  <wsdl:message name="IAccountService_LogIn_ServiceFaultFault_FaultMessage">
+    <wsdl:part xmlns:q1="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q1:ServiceFault" />
+  </wsdl:message>
   <wsdl:message name="IAccountService_Register_InputMessage">
     <wsdl:part name="parameters" element="tns:Register" />
   </wsdl:message>
   <wsdl:message name="IAccountService_Register_OutputMessage">
     <wsdl:part name="parameters" element="tns:RegisterResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAccountService_Register_ServiceFaultFault_FaultMessage">
+    <wsdl:part xmlns:q2="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q2:ServiceFault" />
   </wsdl:message>
   <wsdl:message name="IRoomService_CreateRoom_InputMessage">
     <wsdl:part name="parameters" element="tns:CreateRoom" />
@@ -66,7 +73,7 @@
     <wsdl:part name="parameters" element="tns:CreateRoomResponse" />
   </wsdl:message>
   <wsdl:message name="IRoomService_CreateRoom_ServiceFaultFault_FaultMessage">
-    <wsdl:part xmlns:q1="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q1:ServiceFault" />
+    <wsdl:part xmlns:q3="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q3:ServiceFault" />
   </wsdl:message>
   <wsdl:message name="IRoomService_JoinRoom_InputMessage">
     <wsdl:part name="parameters" element="tns:JoinRoom" />
@@ -75,13 +82,19 @@
     <wsdl:part name="parameters" element="tns:JoinRoomResponse" />
   </wsdl:message>
   <wsdl:message name="IRoomService_JoinRoom_ServiceFaultFault_FaultMessage">
-    <wsdl:part xmlns:q2="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q2:ServiceFault" />
+    <wsdl:part xmlns:q4="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q4:ServiceFault" />
   </wsdl:message>
   <wsdl:message name="IRoomService_LeaveRoom_InputMessage">
     <wsdl:part name="parameters" element="tns:LeaveRoom" />
   </wsdl:message>
   <wsdl:message name="IRoomService_NotifyPlayerJoined_OutputCallbackMessage">
     <wsdl:part name="parameters" element="tns:NotifyPlayerJoined" />
+  </wsdl:message>
+  <wsdl:message name="IRoomService_NotifyPlayerLeft_OutputCallbackMessage">
+    <wsdl:part name="parameters" element="tns:NotifyPlayerLeft" />
+  </wsdl:message>
+  <wsdl:message name="IRoomService_NotifyRoomClosed_OutputCallbackMessage">
+    <wsdl:part name="parameters" element="tns:NotifyRoomClosed" />
   </wsdl:message>
   <wsdl:message name="IProfileService_GetStatistics_InputMessage">
     <wsdl:part name="parameters" element="tns:GetStatistics" />
@@ -90,28 +103,36 @@
     <wsdl:part name="parameters" element="tns:GetStatisticsResponse" />
   </wsdl:message>
   <wsdl:message name="IProfileService_GetStatistics_ServiceFaultFault_FaultMessage">
-    <wsdl:part xmlns:q3="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q3:ServiceFault" />
+    <wsdl:part xmlns:q5="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q5:ServiceFault" />
   </wsdl:message>
-  <wsdl:message name="IDebugService_GetAccounts_InputMessage">
-    <wsdl:part name="parameters" element="tns:GetAccounts" />
+  <wsdl:message name="IAccountMaintenanceService_GetRegisteredAccounts_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetRegisteredAccounts" />
   </wsdl:message>
-  <wsdl:message name="IDebugService_GetAccounts_OutputMessage">
-    <wsdl:part name="parameters" element="tns:GetAccountsResponse" />
+  <wsdl:message name="IAccountMaintenanceService_GetRegisteredAccounts_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetRegisteredAccountsResponse" />
   </wsdl:message>
-  <wsdl:message name="IDebugService_DeleteAccount_InputMessage">
+  <wsdl:message name="IAccountMaintenanceService_GetRegisteredAccounts_ServiceFaultFault_FaultMessage">
+    <wsdl:part xmlns:q6="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q6:ServiceFault" />
+  </wsdl:message>
+  <wsdl:message name="IAccountMaintenanceService_DeleteAccount_InputMessage">
     <wsdl:part name="parameters" element="tns:DeleteAccount" />
   </wsdl:message>
-  <wsdl:message name="IDebugService_DeleteAccount_OutputMessage">
+  <wsdl:message name="IAccountMaintenanceService_DeleteAccount_OutputMessage">
     <wsdl:part name="parameters" element="tns:DeleteAccountResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAccountMaintenanceService_DeleteAccount_ServiceFaultFault_FaultMessage">
+    <wsdl:part xmlns:q7="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q7:ServiceFault" />
   </wsdl:message>
   <wsdl:portType name="IAccountService">
     <wsdl:operation name="LogIn">
       <wsdl:input wsaw:Action="http://tempuri.org/IAccountService/LogIn" message="tns:IAccountService_LogIn_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IAccountService/LogInResponse" message="tns:IAccountService_LogIn_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IAccountService/LogInServiceFaultFault" name="ServiceFaultFault" message="tns:IAccountService_LogIn_ServiceFaultFault_FaultMessage" />
     </wsdl:operation>
     <wsdl:operation name="Register">
       <wsdl:input wsaw:Action="http://tempuri.org/IAccountService/Register" message="tns:IAccountService_Register_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IAccountService/RegisterResponse" message="tns:IAccountService_Register_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IAccountService/RegisterServiceFaultFault" name="ServiceFaultFault" message="tns:IAccountService_Register_ServiceFaultFault_FaultMessage" />
     </wsdl:operation>
   </wsdl:portType>
   <wsdl:portType msc:usingSession="true" name="IRoomService">
@@ -131,6 +152,12 @@
     <wsdl:operation msc:isInitiating="true" msc:isTerminating="false" name="NotifyPlayerJoined">
       <wsdl:output wsaw:Action="http://tempuri.org/IRoomService/NotifyPlayerJoined" message="tns:IRoomService_NotifyPlayerJoined_OutputCallbackMessage" />
     </wsdl:operation>
+    <wsdl:operation msc:isInitiating="true" msc:isTerminating="false" name="NotifyPlayerLeft">
+      <wsdl:output wsaw:Action="http://tempuri.org/IRoomService/NotifyPlayerLeft" message="tns:IRoomService_NotifyPlayerLeft_OutputCallbackMessage" />
+    </wsdl:operation>
+    <wsdl:operation msc:isInitiating="true" msc:isTerminating="false" name="NotifyRoomClosed">
+      <wsdl:output wsaw:Action="http://tempuri.org/IRoomService/NotifyRoomClosed" message="tns:IRoomService_NotifyRoomClosed_OutputCallbackMessage" />
+    </wsdl:operation>
   </wsdl:portType>
   <wsdl:portType name="IProfileService">
     <wsdl:operation name="GetStatistics">
@@ -139,14 +166,16 @@
       <wsdl:fault wsaw:Action="http://tempuri.org/IProfileService/GetStatisticsServiceFaultFault" name="ServiceFaultFault" message="tns:IProfileService_GetStatistics_ServiceFaultFault_FaultMessage" />
     </wsdl:operation>
   </wsdl:portType>
-  <wsdl:portType name="IDebugService">
-    <wsdl:operation name="GetAccounts">
-      <wsdl:input wsaw:Action="http://tempuri.org/IDebugService/GetAccounts" message="tns:IDebugService_GetAccounts_InputMessage" />
-      <wsdl:output wsaw:Action="http://tempuri.org/IDebugService/GetAccountsResponse" message="tns:IDebugService_GetAccounts_OutputMessage" />
+  <wsdl:portType name="IAccountMaintenanceService">
+    <wsdl:operation name="GetRegisteredAccounts">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAccountMaintenanceService/GetRegisteredAccounts" message="tns:IAccountMaintenanceService_GetRegisteredAccounts_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAccountMaintenanceService/GetRegisteredAccountsResponse" message="tns:IAccountMaintenanceService_GetRegisteredAccounts_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IAccountMaintenanceService/GetRegisteredAccountsServiceFaultFault" name="ServiceFaultFault" message="tns:IAccountMaintenanceService_GetRegisteredAccounts_ServiceFaultFault_FaultMessage" />
     </wsdl:operation>
     <wsdl:operation name="DeleteAccount">
-      <wsdl:input wsaw:Action="http://tempuri.org/IDebugService/DeleteAccount" message="tns:IDebugService_DeleteAccount_InputMessage" />
-      <wsdl:output wsaw:Action="http://tempuri.org/IDebugService/DeleteAccountResponse" message="tns:IDebugService_DeleteAccount_OutputMessage" />
+      <wsdl:input wsaw:Action="http://tempuri.org/IAccountMaintenanceService/DeleteAccount" message="tns:IAccountMaintenanceService_DeleteAccount_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAccountMaintenanceService/DeleteAccountResponse" message="tns:IAccountMaintenanceService_DeleteAccount_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IAccountMaintenanceService/DeleteAccountServiceFaultFault" name="ServiceFaultFault" message="tns:IAccountMaintenanceService_DeleteAccount_ServiceFaultFault_FaultMessage" />
     </wsdl:operation>
   </wsdl:portType>
   <wsdl:binding name="NetTcpBinding_IAccountService" type="tns:IAccountService">
@@ -161,6 +190,9 @@
       <wsdl:output>
         <soap12:body use="literal" />
       </wsdl:output>
+      <wsdl:fault name="ServiceFaultFault">
+        <soap12:fault use="literal" name="ServiceFaultFault" namespace="" />
+      </wsdl:fault>
     </wsdl:operation>
     <wsdl:operation name="Register">
       <soap12:operation soapAction="http://tempuri.org/IAccountService/Register" style="document" />
@@ -170,6 +202,9 @@
       <wsdl:output>
         <soap12:body use="literal" />
       </wsdl:output>
+      <wsdl:fault name="ServiceFaultFault">
+        <soap12:fault use="literal" name="ServiceFaultFault" namespace="" />
+      </wsdl:fault>
     </wsdl:operation>
   </wsdl:binding>
   <wsdl:binding name="NetTcpBinding_IRoomService" type="tns:IRoomService">
@@ -212,6 +247,18 @@
         <soap12:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
+    <wsdl:operation name="NotifyPlayerLeft">
+      <soap12:operation soapAction="http://tempuri.org/IRoomService/NotifyPlayerLeft" style="document" />
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="NotifyRoomClosed">
+      <soap12:operation soapAction="http://tempuri.org/IRoomService/NotifyRoomClosed" style="document" />
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
   </wsdl:binding>
   <wsdl:binding name="NetTcpBinding_IProfileService" type="tns:IProfileService">
     <wsp:PolicyReference URI="#NetTcpBinding_IProfileService_policy">
@@ -230,27 +277,33 @@
       </wsdl:fault>
     </wsdl:operation>
   </wsdl:binding>
-  <wsdl:binding name="NetTcpBinding_IDebugService" type="tns:IDebugService">
-    <wsp:PolicyReference URI="#NetTcpBinding_IDebugService_policy">
+  <wsdl:binding name="NetTcpBinding_IAccountMaintenanceService" type="tns:IAccountMaintenanceService">
+    <wsp:PolicyReference URI="#NetTcpBinding_IAccountMaintenanceService_policy">
     </wsp:PolicyReference>
     <soap12:binding transport="http://schemas.microsoft.com/soap/tcp" />
-    <wsdl:operation name="GetAccounts">
-      <soap12:operation soapAction="http://tempuri.org/IDebugService/GetAccounts" style="document" />
+    <wsdl:operation name="GetRegisteredAccounts">
+      <soap12:operation soapAction="http://tempuri.org/IAccountMaintenanceService/GetRegisteredAccounts" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>
       <wsdl:output>
         <soap12:body use="literal" />
       </wsdl:output>
+      <wsdl:fault name="ServiceFaultFault">
+        <soap12:fault use="literal" name="ServiceFaultFault" namespace="" />
+      </wsdl:fault>
     </wsdl:operation>
     <wsdl:operation name="DeleteAccount">
-      <soap12:operation soapAction="http://tempuri.org/IDebugService/DeleteAccount" style="document" />
+      <soap12:operation soapAction="http://tempuri.org/IAccountMaintenanceService/DeleteAccount" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>
       <wsdl:output>
         <soap12:body use="literal" />
       </wsdl:output>
+      <wsdl:fault name="ServiceFaultFault">
+        <soap12:fault use="literal" name="ServiceFaultFault" namespace="" />
+      </wsdl:fault>
     </wsdl:operation>
   </wsdl:binding>
   <wsdl:service name="SushiGoService">
@@ -272,10 +325,10 @@
         <wsa10:Address>net.tcp://localhost:8090/SushiGoService/ProfileService</wsa10:Address>
       </wsa10:EndpointReference>
     </wsdl:port>
-    <wsdl:port name="NetTcpBinding_IDebugService" binding="tns:NetTcpBinding_IDebugService">
-      <soap12:address location="net.tcp://localhost:8090/SushiGoService/DebugService" />
+    <wsdl:port name="NetTcpBinding_IAccountMaintenanceService" binding="tns:NetTcpBinding_IAccountMaintenanceService">
+      <soap12:address location="net.tcp://localhost:8090/SushiGoService/AccountMaintenanceService" />
       <wsa10:EndpointReference>
-        <wsa10:Address>net.tcp://localhost:8090/SushiGoService/DebugService</wsa10:Address>
+        <wsa10:Address>net.tcp://localhost:8090/SushiGoService/AccountMaintenanceService</wsa10:Address>
       </wsa10:EndpointReference>
     </wsdl:port>
   </wsdl:service>

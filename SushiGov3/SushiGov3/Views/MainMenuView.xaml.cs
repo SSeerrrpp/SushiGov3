@@ -36,7 +36,7 @@ namespace SushiGov3.Views
         {
             string roomCode = JoinRoomInput.Text.Trim();
 
-            if (e.Key != Key.Enter && !string.IsNullOrEmpty(roomCode))
+            if (e.Key == Key.Enter && !string.IsNullOrEmpty(roomCode))
             {
                 JoinRoomInput.IsEnabled = false;
                 await JoinRoomAsync(roomCode);
@@ -97,7 +97,7 @@ namespace SushiGov3.Views
         {
             if (result.Status == CreateRoomStatus.Success)
             {
-                ShowView(new RoomView(result.RoomCode));
+                ShowView(new RoomView(result.RoomCode, new[] { SessionStore.Username }));
             }
             else
             {
@@ -125,8 +125,8 @@ namespace SushiGov3.Views
 
             try
             {
-                JoinRoomStatus status = await client.JoinRoomAsync(SessionStore.SessionToken, roomCode);
-                ShowJoinRoomStatus(status, roomCode);
+                JoinRoomResult result = await client.JoinRoomAsync(SessionStore.SessionToken, roomCode);
+                ShowJoinRoomResult(result, roomCode);
             }
             catch (FaultException<ServiceFault> fault)
             {
@@ -145,12 +145,12 @@ namespace SushiGov3.Views
             }
         }
 
-        private void ShowJoinRoomStatus(JoinRoomStatus status, string roomCode)
+        private void ShowJoinRoomResult(JoinRoomResult result, string roomCode)
         {
-            switch (status)
+            switch (result.Status)
             {
                 case JoinRoomStatus.Success:
-                    ShowView(new RoomView(roomCode));
+                    ShowView(new RoomView(roomCode.ToUpperInvariant(), result.PlayerUsernames));
                     return;
                 case JoinRoomStatus.RoomFull:
                     MessageBox.Show(Strings.RoomFullMessage);

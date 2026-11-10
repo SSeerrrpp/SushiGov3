@@ -1,12 +1,29 @@
-﻿using SushiGov3.SushiGoServer;
+﻿using System;
+using SushiGov3.SushiGoServer;
 
 namespace SushiGov3.ServiceAccess
 {
     public class RoomServiceCallback : IRoomServiceCallback
     {
-        // TODO: Show the player who joined in the room view once Join Room exists.
+        public event Action<string> PlayerJoined;
+
+        public event Action<string> PlayerLeft;
+
+        public event Action RoomClosed;
+
         public void NotifyPlayerJoined(string username)
         {
+            PlayerJoined?.Invoke(username);
+        }
+
+        public void NotifyPlayerLeft(string username)
+        {
+            PlayerLeft?.Invoke(username);
+        }
+
+        public void NotifyRoomClosed()
+        {
+            RoomClosed?.Invoke();
         }
     }
 }

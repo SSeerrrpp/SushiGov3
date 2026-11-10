@@ -367,6 +367,15 @@ namespace SushiGov3.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The host closed the room..
+        /// </summary>
+        public static string RoomClosedMessage {
+            get {
+                return ResourceManager.GetString("RoomClosedMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Room code: {0}.
         /// </summary>
         public static string RoomCodeText {

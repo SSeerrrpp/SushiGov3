@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.ServiceModel;
 using System.Windows;
 using System.Windows.Controls;
@@ -9,11 +10,18 @@ namespace SushiGov3.Views
 {
     public partial class RoomView : UserControl
     {
-        public RoomView(string roomCode)
+        private readonly List<string> players;
+
+        private readonly TextBlock[] playerSlots;
+
+        public RoomView(string roomCode, IEnumerable<string> playerUsernames)
         {
             InitializeComponent();
             RoomCodeText.Text = string.Format(Strings.RoomCodeText, roomCode);
-            PlayerOneText.Text = SessionStore.Username;
+            players = new List<string>(playerUsernames);
+            playerSlots = new[] { PlayerOneText, PlayerTwoText, PlayerThreeText, PlayerFourText };
+            ShowPlayers();
+            SubscribeToRoomEvents();
         }
 
         private void CancelButton_Click(object sender, RoutedEventArgs e)
@@ -22,8 +30,62 @@ namespace SushiGov3.Views
             ShowView(new MainMenuView());
         }
 
-        private static void LeaveRoom()
+        private void SubscribeToRoomEvents()
         {
+            RoomServiceCallback callback = RoomConnectionStore.Callback;
+
+            if (callback != null)
+            {
+                callback.PlayerJoined += OnPlayerJoined;
+                callback.PlayerLeft += OnPlayerLeft;
+                callback.RoomClosed += OnRoomClosed;
+            }
+        }
+
+        private void UnsubscribeFromRoomEvents()
+        {
+            RoomServiceCallback callback = RoomConnectionStore.Callback;
+
+            if (callback != null)
+            {
+                callback.PlayerJoined -= OnPlayerJoined;
+                callback.PlayerLeft -= OnPlayerLeft;
+                callback.RoomClosed -= OnRoomClosed;
+            }
+        }
+
+        private void OnPlayerJoined(string username)
+        {
+            players.Add(username);
+            ShowPlayers();
+        }
+
+        private void OnPlayerLeft(string username)
+        {
+            players.Remove(username);
+            ShowPlayers();
+        }
+
+        private void OnRoomClosed()
+        {
+            UnsubscribeFromRoomEvents();
+            RoomConnectionStore.Close();
+            MessageBox.Show(Strings.RoomClosedMessage);
+            ShowView(new MainMenuView());
+        }
+
+        private void ShowPlayers()
+        {
+            for (int slotIndex = 0; slotIndex < playerSlots.Length; slotIndex++)
+            {
+                playerSlots[slotIndex].Text = slotIndex < players.Count ? players[slotIndex] : string.Empty;
+            }
+        }
+
+        private void LeaveRoom()
+        {
+            UnsubscribeFromRoomEvents();
+
             try
             {
                 RoomConnectionStore.Client.LeaveRoom();

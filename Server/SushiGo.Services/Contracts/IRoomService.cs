@@ -12,7 +12,7 @@ namespace SushiGo.Services.Contracts
 
         [OperationContract(IsInitiating = true)]
         [FaultContract(typeof(ServiceFault))]
-        JoinRoomStatus JoinRoom(Guid sessionToken, string roomCode);
+        JoinRoomResult JoinRoom(Guid sessionToken, string roomCode);
 
         [OperationContract(IsOneWay = true, IsInitiating = false, IsTerminating = true)]
         void LeaveRoom();

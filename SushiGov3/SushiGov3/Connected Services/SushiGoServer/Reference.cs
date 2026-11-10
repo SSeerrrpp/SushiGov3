@@ -104,6 +104,65 @@ namespace SushiGov3.SushiGoServer {
         AccountDeactivated = 2,
     }
     
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="ServiceFault", Namespace="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts")]
+    [System.SerializableAttribute()]
+    public partial class ServiceFault : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private SushiGov3.SushiGoServer.ServiceErrorCode ErrorCodeField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public SushiGov3.SushiGoServer.ServiceErrorCode ErrorCode {
+            get {
+                return this.ErrorCodeField;
+            }
+            set {
+                if ((this.ErrorCodeField.Equals(value) != true)) {
+                    this.ErrorCodeField = value;
+                    this.RaisePropertyChanged("ErrorCode");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="ServiceErrorCode", Namespace="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts")]
+    public enum ServiceErrorCode : int {
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        DatabaseUnavailable = 0,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        SessionExpired = 1,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Unexpected = 2,
+    }
+    
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="RegistrationStatus", Namespace="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts")]
     public enum RegistrationStatus : int {
@@ -201,15 +260,18 @@ namespace SushiGov3.SushiGoServer {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="ServiceFault", Namespace="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="JoinRoomResult", Namespace="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts")]
     [System.SerializableAttribute()]
-    public partial class ServiceFault : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+    public partial class JoinRoomResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private SushiGov3.SushiGoServer.ServiceErrorCode ErrorCodeField;
+        private string[] PlayerUsernamesField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private SushiGov3.SushiGoServer.JoinRoomStatus StatusField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -222,14 +284,27 @@ namespace SushiGov3.SushiGoServer {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public SushiGov3.SushiGoServer.ServiceErrorCode ErrorCode {
+        public string[] PlayerUsernames {
             get {
-                return this.ErrorCodeField;
+                return this.PlayerUsernamesField;
             }
             set {
-                if ((this.ErrorCodeField.Equals(value) != true)) {
-                    this.ErrorCodeField = value;
-                    this.RaisePropertyChanged("ErrorCode");
+                if ((object.ReferenceEquals(this.PlayerUsernamesField, value) != true)) {
+                    this.PlayerUsernamesField = value;
+                    this.RaisePropertyChanged("PlayerUsernames");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public SushiGov3.SushiGoServer.JoinRoomStatus Status {
+            get {
+                return this.StatusField;
+            }
+            set {
+                if ((this.StatusField.Equals(value) != true)) {
+                    this.StatusField = value;
+                    this.RaisePropertyChanged("Status");
                 }
             }
         }
@@ -242,20 +317,6 @@ namespace SushiGov3.SushiGoServer {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
             }
         }
-    }
-    
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="ServiceErrorCode", Namespace="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts")]
-    public enum ServiceErrorCode : int {
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        DatabaseUnavailable = 0,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        SessionExpired = 1,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        Unexpected = 2,
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
@@ -370,9 +431,9 @@ namespace SushiGov3.SushiGoServer {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="DebugAccount", Namespace="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="RegisteredAccount", Namespace="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts")]
     [System.SerializableAttribute()]
-    public partial class DebugAccount : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+    public partial class RegisteredAccount : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -466,12 +527,14 @@ namespace SushiGov3.SushiGoServer {
     public interface IAccountService {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAccountService/LogIn", ReplyAction="http://tempuri.org/IAccountService/LogInResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(SushiGov3.SushiGoServer.ServiceFault), Action="http://tempuri.org/IAccountService/LogInServiceFaultFault", Name="ServiceFault", Namespace="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts")]
         SushiGov3.SushiGoServer.LogInResult LogIn(string identifier, string password);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAccountService/LogIn", ReplyAction="http://tempuri.org/IAccountService/LogInResponse")]
         System.Threading.Tasks.Task<SushiGov3.SushiGoServer.LogInResult> LogInAsync(string identifier, string password);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAccountService/Register", ReplyAction="http://tempuri.org/IAccountService/RegisterResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(SushiGov3.SushiGoServer.ServiceFault), Action="http://tempuri.org/IAccountService/RegisterServiceFaultFault", Name="ServiceFault", Namespace="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts")]
         SushiGov3.SushiGoServer.RegistrationStatus Register(string username, string email, string password);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAccountService/Register", ReplyAction="http://tempuri.org/IAccountService/RegisterResponse")]
@@ -535,10 +598,10 @@ namespace SushiGov3.SushiGoServer {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IRoomService/JoinRoom", ReplyAction="http://tempuri.org/IRoomService/JoinRoomResponse")]
         [System.ServiceModel.FaultContractAttribute(typeof(SushiGov3.SushiGoServer.ServiceFault), Action="http://tempuri.org/IRoomService/JoinRoomServiceFaultFault", Name="ServiceFault", Namespace="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts")]
-        SushiGov3.SushiGoServer.JoinRoomStatus JoinRoom(System.Guid sessionToken, string roomCode);
+        SushiGov3.SushiGoServer.JoinRoomResult JoinRoom(System.Guid sessionToken, string roomCode);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IRoomService/JoinRoom", ReplyAction="http://tempuri.org/IRoomService/JoinRoomResponse")]
-        System.Threading.Tasks.Task<SushiGov3.SushiGoServer.JoinRoomStatus> JoinRoomAsync(System.Guid sessionToken, string roomCode);
+        System.Threading.Tasks.Task<SushiGov3.SushiGoServer.JoinRoomResult> JoinRoomAsync(System.Guid sessionToken, string roomCode);
         
         [System.ServiceModel.OperationContractAttribute(IsOneWay=true, IsTerminating=true, IsInitiating=false, Action="http://tempuri.org/IRoomService/LeaveRoom")]
         void LeaveRoom();
@@ -552,6 +615,12 @@ namespace SushiGov3.SushiGoServer {
         
         [System.ServiceModel.OperationContractAttribute(IsOneWay=true, Action="http://tempuri.org/IRoomService/NotifyPlayerJoined")]
         void NotifyPlayerJoined(string username);
+        
+        [System.ServiceModel.OperationContractAttribute(IsOneWay=true, Action="http://tempuri.org/IRoomService/NotifyPlayerLeft")]
+        void NotifyPlayerLeft(string username);
+        
+        [System.ServiceModel.OperationContractAttribute(IsOneWay=true, Action="http://tempuri.org/IRoomService/NotifyRoomClosed")]
+        void NotifyRoomClosed();
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -590,11 +659,11 @@ namespace SushiGov3.SushiGoServer {
             return base.Channel.CreateRoomAsync(sessionToken);
         }
         
-        public SushiGov3.SushiGoServer.JoinRoomStatus JoinRoom(System.Guid sessionToken, string roomCode) {
+        public SushiGov3.SushiGoServer.JoinRoomResult JoinRoom(System.Guid sessionToken, string roomCode) {
             return base.Channel.JoinRoom(sessionToken, roomCode);
         }
         
-        public System.Threading.Tasks.Task<SushiGov3.SushiGoServer.JoinRoomStatus> JoinRoomAsync(System.Guid sessionToken, string roomCode) {
+        public System.Threading.Tasks.Task<SushiGov3.SushiGoServer.JoinRoomResult> JoinRoomAsync(System.Guid sessionToken, string roomCode) {
             return base.Channel.JoinRoomAsync(sessionToken, roomCode);
         }
         
@@ -656,55 +725,58 @@ namespace SushiGov3.SushiGoServer {
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    [System.ServiceModel.ServiceContractAttribute(ConfigurationName="SushiGoServer.IDebugService")]
-    public interface IDebugService {
+    [System.ServiceModel.ServiceContractAttribute(ConfigurationName="SushiGoServer.IAccountMaintenanceService")]
+    public interface IAccountMaintenanceService {
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IDebugService/GetAccounts", ReplyAction="http://tempuri.org/IDebugService/GetAccountsResponse")]
-        SushiGov3.SushiGoServer.DebugAccount[] GetAccounts();
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAccountMaintenanceService/GetRegisteredAccounts", ReplyAction="http://tempuri.org/IAccountMaintenanceService/GetRegisteredAccountsResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(SushiGov3.SushiGoServer.ServiceFault), Action="http://tempuri.org/IAccountMaintenanceService/GetRegisteredAccountsServiceFaultFa" +
+            "ult", Name="ServiceFault", Namespace="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts")]
+        SushiGov3.SushiGoServer.RegisteredAccount[] GetRegisteredAccounts();
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IDebugService/GetAccounts", ReplyAction="http://tempuri.org/IDebugService/GetAccountsResponse")]
-        System.Threading.Tasks.Task<SushiGov3.SushiGoServer.DebugAccount[]> GetAccountsAsync();
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAccountMaintenanceService/GetRegisteredAccounts", ReplyAction="http://tempuri.org/IAccountMaintenanceService/GetRegisteredAccountsResponse")]
+        System.Threading.Tasks.Task<SushiGov3.SushiGoServer.RegisteredAccount[]> GetRegisteredAccountsAsync();
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IDebugService/DeleteAccount", ReplyAction="http://tempuri.org/IDebugService/DeleteAccountResponse")]
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAccountMaintenanceService/DeleteAccount", ReplyAction="http://tempuri.org/IAccountMaintenanceService/DeleteAccountResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(SushiGov3.SushiGoServer.ServiceFault), Action="http://tempuri.org/IAccountMaintenanceService/DeleteAccountServiceFaultFault", Name="ServiceFault", Namespace="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts")]
         void DeleteAccount(int accountId);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IDebugService/DeleteAccount", ReplyAction="http://tempuri.org/IDebugService/DeleteAccountResponse")]
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAccountMaintenanceService/DeleteAccount", ReplyAction="http://tempuri.org/IAccountMaintenanceService/DeleteAccountResponse")]
         System.Threading.Tasks.Task DeleteAccountAsync(int accountId);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    public interface IDebugServiceChannel : SushiGov3.SushiGoServer.IDebugService, System.ServiceModel.IClientChannel {
+    public interface IAccountMaintenanceServiceChannel : SushiGov3.SushiGoServer.IAccountMaintenanceService, System.ServiceModel.IClientChannel {
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    public partial class DebugServiceClient : System.ServiceModel.ClientBase<SushiGov3.SushiGoServer.IDebugService>, SushiGov3.SushiGoServer.IDebugService {
+    public partial class AccountMaintenanceServiceClient : System.ServiceModel.ClientBase<SushiGov3.SushiGoServer.IAccountMaintenanceService>, SushiGov3.SushiGoServer.IAccountMaintenanceService {
         
-        public DebugServiceClient() {
+        public AccountMaintenanceServiceClient() {
         }
         
-        public DebugServiceClient(string endpointConfigurationName) : 
+        public AccountMaintenanceServiceClient(string endpointConfigurationName) : 
                 base(endpointConfigurationName) {
         }
         
-        public DebugServiceClient(string endpointConfigurationName, string remoteAddress) : 
+        public AccountMaintenanceServiceClient(string endpointConfigurationName, string remoteAddress) : 
                 base(endpointConfigurationName, remoteAddress) {
         }
         
-        public DebugServiceClient(string endpointConfigurationName, System.ServiceModel.EndpointAddress remoteAddress) : 
+        public AccountMaintenanceServiceClient(string endpointConfigurationName, System.ServiceModel.EndpointAddress remoteAddress) : 
                 base(endpointConfigurationName, remoteAddress) {
         }
         
-        public DebugServiceClient(System.ServiceModel.Channels.Binding binding, System.ServiceModel.EndpointAddress remoteAddress) : 
+        public AccountMaintenanceServiceClient(System.ServiceModel.Channels.Binding binding, System.ServiceModel.EndpointAddress remoteAddress) : 
                 base(binding, remoteAddress) {
         }
         
-        public SushiGov3.SushiGoServer.DebugAccount[] GetAccounts() {
-            return base.Channel.GetAccounts();
+        public SushiGov3.SushiGoServer.RegisteredAccount[] GetRegisteredAccounts() {
+            return base.Channel.GetRegisteredAccounts();
         }
         
-        public System.Threading.Tasks.Task<SushiGov3.SushiGoServer.DebugAccount[]> GetAccountsAsync() {
-            return base.Channel.GetAccountsAsync();
+        public System.Threading.Tasks.Task<SushiGov3.SushiGoServer.RegisteredAccount[]> GetRegisteredAccountsAsync() {
+            return base.Channel.GetRegisteredAccountsAsync();
         }
         
         public void DeleteAccount(int accountId) {

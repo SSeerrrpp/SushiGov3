@@ -240,6 +240,9 @@
   <data name="AlreadyInRoomMessage" xml:space="preserve">
     <value>Ya estás en una sala.</value>
   </data>
+  <data name="RoomClosedMessage" xml:space="preserve">
+    <value>El anfitrión cerró la sala.</value>
+  </data>
   <data name="RoomCodeText" xml:space="preserve">
     <value>Código de sala: {0}</value>
   </data>

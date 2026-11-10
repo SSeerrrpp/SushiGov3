@@ -45,15 +45,17 @@
   <ItemGroup>
     <Compile Include="Contracts\CreateRoomResult.cs" />
     <Compile Include="Contracts\CreateRoomStatus.cs" />
-    <Compile Include="Contracts\FaultFactory.cs" />
+    <Compile Include="FaultFactory.cs" />
     <Compile Include="Contracts\IProfileService.cs" />
     <Compile Include="Contracts\IRoomService.cs" />
     <Compile Include="Contracts\IRoomServiceCallback.cs" />
+    <Compile Include="Contracts\JoinRoomResult.cs" />
     <Compile Include="Contracts\JoinRoomStatus.cs" />
     <Compile Include="Contracts\ProfileStats.cs" />
     <Compile Include="Contracts\RegistrationStatus.cs" />
     <Compile Include="Contracts\ServiceErrorCode.cs" />
-    <Compile Include="ServiceFault.cs" />
+    <Compile Include="RoomCallbackRegistry.cs" />
+    <Compile Include="Contracts\ServiceFault.cs" />
     <Compile Include="SushiGoService.Account.cs" />
     <Compile Include="Contracts\IAccountService.cs" />
     <Compile Include="Contracts\LogInResult.cs" />

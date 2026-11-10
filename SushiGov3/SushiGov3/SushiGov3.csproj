@@ -163,6 +163,9 @@
       <Generator>PublicResXFileCodeGenerator</Generator>
       <LastGenOutput>Strings.Designer.cs</LastGenOutput>
     </EmbeddedResource>
+    <None Include="Connected Services\SushiGoServer\Arrays.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Connected Services\SushiGoServer\service.wsdl" />
     <None Include="Connected Services\SushiGoServer\service.xsd">
       <SubType>Designer</SubType>
@@ -176,16 +179,16 @@
     <None Include="Connected Services\SushiGoServer\SushiGov3.SushiGoServer.CreateRoomResult.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Connected Services\SushiGoServer\SushiGov3.SushiGoServer.DebugAccount.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Connected Services\SushiGoServer\SushiGov3.SushiGoServer.JoinRoomStatus.datasource">
+    <None Include="Connected Services\SushiGoServer\SushiGov3.SushiGoServer.JoinRoomResult.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Connected Services\SushiGoServer\SushiGov3.SushiGoServer.LogInResult.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Connected Services\SushiGoServer\SushiGov3.SushiGoServer.ProfileStats.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\SushiGoServer\SushiGov3.SushiGoServer.RegisteredAccount.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Connected Services\SushiGoServer\SushiGov3.SushiGoServer.RegistrationStatus.datasource">

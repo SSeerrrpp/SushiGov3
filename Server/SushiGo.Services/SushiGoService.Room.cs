@@ -1,4 +1,7 @@
 ﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.ServiceModel;
 using SushiGo.Logic;
 using SushiGo.Services.Contracts;
 
@@ -19,6 +22,7 @@ namespace SushiGo.Services
             }
 
             roomPlayer = player;
+            RoomCallbackRegistry.Register(player.ProfileId, GetCallerCallback());
 
             // TODO: Replace the console output with Serilog (standard 11).
             Console.WriteLine("{0} created room {1}", player.Username, lobby.Code);
@@ -31,29 +35,38 @@ namespace SushiGo.Services
         }
 
         // TODO: Add the try/catch fault boundary and TryJoinRoom with Serilog logging (standard 15.5).
-        public JoinRoomStatus JoinRoom(Guid sessionToken, string roomCode)
+        public JoinRoomResult JoinRoom(Guid sessionToken, string roomCode)
         {
             LoggedInPlayer player = GetSessionPlayer(sessionToken);
 
             if (!IsValidRoomCode(roomCode))
             {
-                return JoinRoomStatus.RoomNotFound;
+                return CreateFailedJoinResult(JoinRoomStatus.RoomNotFound);
             }
 
             string normalizedCode = roomCode.Trim().ToUpperInvariant();
-            JoinLobbyStatus joinStatus = LobbyRegistry.JoinLobby(player, normalizedCode);
+            JoinLobbyStatus joinStatus = LobbyRegistry.JoinLobby(player, normalizedCode, out List<LoggedInPlayer> lobbyPlayers);
 
-            if (joinStatus == JoinLobbyStatus.Success)
+            if (joinStatus != JoinLobbyStatus.Success)
             {
-                roomPlayer = player;
-
-                // TODO: Replace the console output with Serilog (standard 11).
-                Console.WriteLine("{0} joined room {1}", player.Username, normalizedCode);
-
-                // TODO: Notify the players already in the lobby through IRoomServiceCallback.
+                return CreateFailedJoinResult(ToJoinRoomStatus(joinStatus));
             }
 
-            return ToJoinRoomStatus(joinStatus);
+            roomPlayer = player;
+            RoomCallbackRegistry.Register(player.ProfileId, GetCallerCallback());
+
+            // TODO: Replace the console output with Serilog (standard 11).
+            Console.WriteLine("{0} joined room {1}", player.Username, normalizedCode);
+
+            RoomCallbackRegistry.Notify(
+                lobbyPlayers.Where(lobbyPlayer => lobbyPlayer.ProfileId != player.ProfileId),
+                callback => callback.NotifyPlayerJoined(player.Username));
+
+            return new JoinRoomResult
+            {
+                Status = JoinRoomStatus.Success,
+                PlayerUsernames = lobbyPlayers.Select(lobbyPlayer => lobbyPlayer.Username).ToList()
+            };
         }
 
         // TODO: Catch and log every exception, because a one-way operation cannot return a fault (standard 15.5).
@@ -64,10 +77,21 @@ namespace SushiGo.Services
                 return;
             }
 
-            LobbyRegistry.LeaveLobby(roomPlayer.ProfileId);
+            string leavingUsername = roomPlayer.Username;
+            List<LoggedInPlayer> remainingPlayers = LobbyRegistry.LeaveLobby(roomPlayer.ProfileId, out bool isLobbyClosed);
+            RoomCallbackRegistry.Remove(roomPlayer.ProfileId);
+
+            if (isLobbyClosed)
+            {
+                RoomCallbackRegistry.Notify(remainingPlayers, callback => callback.NotifyRoomClosed());
+            }
+            else
+            {
+                RoomCallbackRegistry.Notify(remainingPlayers, callback => callback.NotifyPlayerLeft(leavingUsername));
+            }
 
             // TODO: Replace the console output with Serilog (standard 11).
-            Console.WriteLine("{0} left their room", roomPlayer.Username);
+            Console.WriteLine("{0} left their room", leavingUsername);
 
             roomPlayer = null;
         }
@@ -82,9 +106,23 @@ namespace SushiGo.Services
             return player;
         }
 
+        private static IRoomServiceCallback GetCallerCallback()
+        {
+            return OperationContext.Current.GetCallbackChannel<IRoomServiceCallback>();
+        }
+
         private static bool IsValidRoomCode(string roomCode)
         {
             return roomCode != null && roomCode.Trim().Length == GameRules.RoomCodeLength;
+        }
+
+        private static JoinRoomResult CreateFailedJoinResult(JoinRoomStatus status)
+        {
+            return new JoinRoomResult
+            {
+                Status = status,
+                PlayerUsernames = new List<string>()
+            };
         }
 
         private static JoinRoomStatus ToJoinRoomStatus(JoinLobbyStatus joinStatus)
