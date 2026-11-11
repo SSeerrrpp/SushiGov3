@@ -288,4 +288,16 @@
   <data name="StatisticsGamesPlayedText" xml:space="preserve">
     <value>Partidas jugadas</value>
   </data>
+  <data name="ChangeAvatarButtonText" xml:space="preserve">
+    <value>Cambiar avatar</value>
+  </data>
+  <data name="ChangePasswordButtonText" xml:space="preserve">
+    <value>Cambiar contraseña</value>
+  </data>
+  <data name="ChangeColorButtonText" xml:space="preserve">
+    <value>Cambiar color</value>
+  </data>
+  <data name="LogOutToolTip" xml:space="preserve">
+    <value>Cerrar sesión</value>
+  </data>
 </root>

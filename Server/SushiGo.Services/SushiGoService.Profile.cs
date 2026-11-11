@@ -8,13 +8,20 @@ namespace SushiGo.Services
     public partial class SushiGoService : IProfileService
     {
         private readonly ProfileStatsDao profileStatsDao = new ProfileStatsDao();
+        private readonly ProfilePictureDao profilePictureDao = new ProfilePictureDao();
 
         public ProfileStats GetStatistics(Guid sessionToken)
         {
             LoggedInPlayer player = GetSessionPlayer(sessionToken);
-            ProfileStatsSummary summary = profileStatsDao.FindProfileStats(player.ProfileId);
 
-            if (summary == null)
+            return FindStatistics(player.ProfileId);
+        }
+
+        private ProfileStats FindStatistics(int profileId)
+        {
+            ProfileStatsSummary summary = profileStatsDao.FindProfileStats(profileId);
+            
+            if(summary == null)
             {
                 summary = new ProfileStatsSummary();
             }

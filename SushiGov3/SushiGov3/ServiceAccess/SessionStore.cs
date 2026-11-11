@@ -13,5 +13,11 @@ namespace SushiGov3.ServiceAccess
             SessionToken = sessionToken;
             Username = username;
         }
+
+        public static void Clear()
+        {
+            SessionToken = Guid.Empty;
+            Username = null;
+        }
     }
 }

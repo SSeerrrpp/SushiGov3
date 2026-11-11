@@ -4,7 +4,7 @@ using System.Linq;
 
 namespace SushiGo.DataAccess
 {
-    public class DebugAccountDao
+    public class AccountMaintenanceDao
     {
         private const string ProfilesOfAccountSql = "(SELECT id FROM Profile WHERE account_id = @accountId)";
 
@@ -16,13 +16,13 @@ namespace SushiGo.DataAccess
             "DELETE FROM Profile WHERE account_id = @accountId; " +
             "DELETE FROM Account WHERE id = @accountId;";
 
-        public List<DebugAccountSummary> GetAccounts()
+        public List<RegisteredAccountSummary> GetAccounts()
         {
             using (SushiGoContext context = new SushiGoContext())
             {
                 return context.Profiles
                     .OrderBy(profile => profile.AccountId)
-                    .Select(profile => new DebugAccountSummary
+                    .Select(profile => new RegisteredAccountSummary
                     {
                         AccountId = profile.AccountId,
                         Username = profile.Username,

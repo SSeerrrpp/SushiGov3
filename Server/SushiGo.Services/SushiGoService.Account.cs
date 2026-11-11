@@ -1,4 +1,5 @@
-﻿using SushiGo.DataAccess;
+﻿using System;
+using SushiGo.DataAccess;
 using SushiGo.Logic;
 using SushiGo.Services.Contracts;
 
@@ -74,6 +75,26 @@ namespace SushiGo.Services
 
             accountDao.CreateAccount(newAccount);
             return RegistrationStatus.Success;
+        }
+
+        public PlayerAccount GetAccount(Guid sessionToken)
+        {
+            LoggedInPlayer player = GetSessionPlayer(sessionToken);
+            AccountSummary summary = accountDao.FindAccountSummary(player.ProfileId);
+
+            return new PlayerAccount
+            {
+                Email = summary.Email,
+                Username = summary.Username,
+                FavoriteColor = summary.FavoriteColor,
+                Avatar = profilePictureDao.GetImage(player.ProfileId),
+                Statistics = FindStatistics(player.ProfileId)
+            };
+        }
+
+        public void LogOut(Guid sessionToken)
+        {
+            SessionRegistry.Remove(sessionToken);
         }
     }
 }

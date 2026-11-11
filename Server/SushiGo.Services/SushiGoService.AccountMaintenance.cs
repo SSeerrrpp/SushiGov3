@@ -7,11 +7,11 @@ namespace SushiGo.Services
 {
     public partial class SushiGoService : IAccountMaintenanceService
     {
-        private readonly DebugAccountDao debugAccountDao = new DebugAccountDao();
+        private readonly AccountMaintenanceDao accountMaintenanceDao = new AccountMaintenanceDao();
 
         public List<RegisteredAccount> GetRegisteredAccounts()
         {
-            return debugAccountDao.GetAccounts()
+            return accountMaintenanceDao.GetAccounts()
                 .Select(account => new RegisteredAccount
                 {
                     AccountId = account.AccountId,
@@ -24,7 +24,7 @@ namespace SushiGo.Services
 
         public void DeleteAccount(int accountId)
         {
-            debugAccountDao.DeleteAccount(accountId);
+            accountMaintenanceDao.DeleteAccount(accountId);
         }
     }
 }

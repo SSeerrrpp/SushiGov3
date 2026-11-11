@@ -25,7 +25,7 @@ namespace SushiGov3.Views
 
         private void BackButton_Click(object sender, RoutedEventArgs e)
         {
-            ShowView(new MainMenuView());
+            ViewNavigator.NavigateTo(this, new MainMenuView());
         }
 
         private async Task LoadStatisticsAsync()
@@ -39,7 +39,7 @@ namespace SushiGov3.Views
             }
             catch (FaultException<ServiceFault> fault)
             {
-                ShowServiceError(fault.Detail.ErrorCode);
+                ServiceErrorReporter.Report(this, fault.Detail.ErrorCode);
             }
             catch (CommunicationException)
             {
@@ -61,27 +61,6 @@ namespace SushiGov3.Views
             HighScoreText.Text = statistics.HighestScore.ToString();
             TotalScoreText.Text = statistics.TotalPoints.ToString();
             GamesPlayedText.Text = statistics.GamesPlayed.ToString();
-        }
-
-        private void ShowServiceError(ServiceErrorCode errorCode)
-        {
-            if (errorCode == ServiceErrorCode.SessionExpired)
-            {
-                MessageBox.Show(Strings.SessionExpiredMessage);
-                ShowView(new LogInMenuView());
-            }
-            else
-            {
-                MessageBox.Show(Strings.UnexpectedErrorMessage);
-            }
-        }
-
-        private void ShowView(UserControl nextView)
-        {
-            if (Window.GetWindow(this) is MainWindow mainWindow)
-            {
-                mainWindow.NavigateTo(nextView);
-            }
         }
     }
 }

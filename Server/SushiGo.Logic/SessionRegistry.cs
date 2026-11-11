@@ -19,5 +19,10 @@ namespace SushiGo.Logic
         {
             return sessions.TryGetValue(sessionToken, out player);
         }
+
+        public static void Remove(Guid sessionToken)
+        {
+            sessions.TryRemove(sessionToken, out _);
+        }
     }
 }

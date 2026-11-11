@@ -22,7 +22,7 @@ namespace SushiGov3.Views
         private void ChangeLanguageButton_Click(object sender, RoutedEventArgs e)
         {
             LanguageManager.ToggleLanguage();
-            ShowView(new MainMenuView());
+            ViewNavigator.NavigateTo(this, new MainMenuView());
         }
 
         private async void CreateRoomButton_Click(object sender, RoutedEventArgs e)
@@ -46,25 +46,18 @@ namespace SushiGov3.Views
 
         private void StatisticsButton_Click(object sender, RoutedEventArgs e)
         {
-            ShowView(new StatisticsView());
+            ViewNavigator.NavigateTo(this, new StatisticsView());
         }
 
         private void EditProfileButton_Click(object sender, RoutedEventArgs e)
         {
-            // TODO: Navigate to the edit profile view.
+            ViewNavigator.NavigateTo(this, new AccountView());
         }
 
         private void ExitButton_Click(object sender, RoutedEventArgs e)
         {
+            SessionStore.Clear();
             Application.Current.Shutdown();
-        }
-
-        private void ShowView(UserControl nextView)
-        {
-            if (Window.GetWindow(this) is MainWindow mainWindow)
-            {
-                mainWindow.NavigateTo(nextView);
-            }
         }
 
         private async Task CreateRoomAsync()
@@ -79,7 +72,7 @@ namespace SushiGov3.Views
             catch (FaultException<ServiceFault> fault)
             {
                 RoomConnectionStore.Close();
-                ShowServiceError(fault.Detail.ErrorCode);
+                ServiceErrorReporter.Report(this, fault.Detail.ErrorCode);
             }
             catch (CommunicationException)
             {
@@ -97,25 +90,12 @@ namespace SushiGov3.Views
         {
             if (result.Status == CreateRoomStatus.Success)
             {
-                ShowView(new RoomView(result.RoomCode, new[] { SessionStore.Username }));
+                ViewNavigator.NavigateTo(this, new RoomView(result.RoomCode, new[] { SessionStore.Username }));
             }
             else
             {
                 RoomConnectionStore.Close();
                 MessageBox.Show(Strings.AlreadyInRoomMessage);
-            }
-        }
-
-        private void ShowServiceError(ServiceErrorCode errorCode)
-        {
-            if (errorCode == ServiceErrorCode.SessionExpired)
-            {
-                MessageBox.Show(Strings.SessionExpiredMessage);
-                ShowView(new LogInMenuView());
-            }
-            else
-            {
-                MessageBox.Show(Strings.UnexpectedErrorMessage);
             }
         }
 
@@ -131,7 +111,7 @@ namespace SushiGov3.Views
             catch (FaultException<ServiceFault> fault)
             {
                 RoomConnectionStore.Close();
-                ShowServiceError(fault.Detail.ErrorCode);
+                ServiceErrorReporter.Report(this, fault.Detail.ErrorCode);
             }
             catch (CommunicationException)
             {
@@ -150,7 +130,7 @@ namespace SushiGov3.Views
             switch (result.Status)
             {
                 case JoinRoomStatus.Success:
-                    ShowView(new RoomView(roomCode.ToUpperInvariant(), result.PlayerUsernames));
+                    ViewNavigator.NavigateTo(this, new RoomView(roomCode.ToUpperInvariant(), result.PlayerUsernames));
                     return;
                 case JoinRoomStatus.RoomFull:
                     MessageBox.Show(Strings.RoomFullMessage);

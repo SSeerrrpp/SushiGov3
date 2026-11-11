@@ -2,7 +2,7 @@
 
 namespace SushiGo.DataAccess
 {
-    public class DebugAccountSummary
+    public class RegisteredAccountSummary
     {
         public int AccountId { get; set; }
 

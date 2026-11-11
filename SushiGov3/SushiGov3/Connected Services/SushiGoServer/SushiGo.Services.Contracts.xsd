@@ -43,6 +43,25 @@
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="RegistrationStatus" nillable="true" type="tns:RegistrationStatus" />
+  <xs:complexType name="PlayerAccount">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Avatar" nillable="true" type="xs:base64Binary" />
+      <xs:element minOccurs="0" name="Email" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="FavoriteColor" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Statistics" nillable="true" type="tns:ProfileStats" />
+      <xs:element minOccurs="0" name="Username" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PlayerAccount" nillable="true" type="tns:PlayerAccount" />
+  <xs:complexType name="ProfileStats">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="GamesPlayed" type="xs:int" />
+      <xs:element minOccurs="0" name="GamesWon" type="xs:int" />
+      <xs:element minOccurs="0" name="HighestScore" type="xs:int" />
+      <xs:element minOccurs="0" name="TotalPoints" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ProfileStats" nillable="true" type="tns:ProfileStats" />
   <xs:complexType name="CreateRoomResult">
     <xs:sequence>
       <xs:element minOccurs="0" name="RoomCode" nillable="true" type="xs:string" />
@@ -73,15 +92,6 @@
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="JoinRoomStatus" nillable="true" type="tns:JoinRoomStatus" />
-  <xs:complexType name="ProfileStats">
-    <xs:sequence>
-      <xs:element minOccurs="0" name="GamesPlayed" type="xs:int" />
-      <xs:element minOccurs="0" name="GamesWon" type="xs:int" />
-      <xs:element minOccurs="0" name="HighestScore" type="xs:int" />
-      <xs:element minOccurs="0" name="TotalPoints" type="xs:int" />
-    </xs:sequence>
-  </xs:complexType>
-  <xs:element name="ProfileStats" nillable="true" type="tns:ProfileStats" />
   <xs:complexType name="ArrayOfRegisteredAccount">
     <xs:sequence>
       <xs:element minOccurs="0" maxOccurs="unbounded" name="RegisteredAccount" nillable="true" type="tns:RegisteredAccount" />

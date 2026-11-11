@@ -48,11 +48,11 @@ namespace SushiGov3.Debugging
 
         private async Task LoadAccountsAsync()
         {
-            DebugServiceClient client = new DebugServiceClient();
+            AccountMaintenanceServiceClient client = new AccountMaintenanceServiceClient();
 
             try
             {
-                DebugAccount[] accounts = await client.GetAccountsAsync();
+                RegisteredAccount[] accounts = await client.GetRegisteredAccountsAsync();
                 AccountsItemsControl.ItemsSource = accounts;
                 StatusText.Text = string.Format(AccountCountFormat, accounts.Length);
             }
@@ -76,7 +76,7 @@ namespace SushiGov3.Debugging
 
         private async Task<bool> TryDeleteAccountAsync(int accountId)
         {
-            DebugServiceClient client = new DebugServiceClient();
+            AccountMaintenanceServiceClient client = new AccountMaintenanceServiceClient();
 
             try
             {

@@ -20,7 +20,7 @@ namespace SushiGov3.Views
         private void ChangeLanguageButton_Click(object sender, RoutedEventArgs e)
         {
             LanguageManager.ToggleLanguage();
-            ShowView(new LogInMenuView());
+            ViewNavigator.NavigateTo(this, new LogInMenuView());
         }
 
         private async void LogInButton_Click(object sender, RoutedEventArgs e)
@@ -43,15 +43,7 @@ namespace SushiGov3.Views
 
         private void RegisterButton_Click(object sender, RoutedEventArgs e)
         {
-            ShowView(new RegisterMenuView());
-        }
-
-        private void ShowView(UserControl nextView)
-        {
-            if (Window.GetWindow(this) is MainWindow mainWindow)
-            {
-                mainWindow.NavigateTo(nextView);
-            }
+            ViewNavigator.NavigateTo(this, new RegisterMenuView());
         }
 
         private async Task LogInAsync(string identifier, string password)
@@ -87,7 +79,7 @@ namespace SushiGov3.Views
             {
                 case LogInStatus.Success:
                     SessionStore.Start(result.SessionToken, result.Username);
-                    ShowView(new MainMenuView());
+                    ViewNavigator.NavigateTo(this, new MainMenuView());
                     break;
                 case LogInStatus.AccountDeactivated:
                     StatusMessage.Content = Strings.AccountDeactivatedMessage;

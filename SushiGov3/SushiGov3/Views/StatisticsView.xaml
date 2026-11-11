@@ -9,32 +9,6 @@
              Background="#F8EFD9"
              Loaded="StatisticsView_Loaded">
 
-    <UserControl.Resources>
-        <Style x:Key="FlatButtonStyle" TargetType="Button">
-            <Setter Property="FontFamily" Value="/Fonts/#Protest Strike" />
-            <Setter Property="Foreground" Value="#FFF6E9" />
-            <Setter Property="Cursor" Value="Hand" />
-            <Setter Property="HorizontalContentAlignment" Value="Left" />
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="Button">
-                        <Border Background="{TemplateBinding Background}">
-                            <ContentPresenter
-                                Margin="{TemplateBinding Padding}"
-                                HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                                VerticalAlignment="Center" />
-                        </Border>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True">
-                                <Setter Property="Opacity" Value="0.85" />
-                            </Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-    </UserControl.Resources>
-
     <Viewbox Stretch="Uniform">
         <Canvas Width="1920" Height="1080" 
                 TextElement.FontFamily="/Fonts/#Protest Strike"

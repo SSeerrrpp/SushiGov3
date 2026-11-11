@@ -33,24 +33,50 @@
       </xs:sequence>
     </xs:complexType>
   </xs:element>
-  <xs:element name="CreateRoom">
+  <xs:element name="GetAccount">
     <xs:complexType>
       <xs:sequence>
         <xs:element xmlns:q3="http://schemas.microsoft.com/2003/10/Serialization/" minOccurs="0" name="sessionToken" type="q3:guid" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
+  <xs:element name="GetAccountResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q4="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" minOccurs="0" name="GetAccountResult" nillable="true" type="q4:PlayerAccount" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="LogOut">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q5="http://schemas.microsoft.com/2003/10/Serialization/" minOccurs="0" name="sessionToken" type="q5:guid" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="LogOutResponse">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CreateRoom">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q6="http://schemas.microsoft.com/2003/10/Serialization/" minOccurs="0" name="sessionToken" type="q6:guid" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
   <xs:element name="CreateRoomResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q4="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" minOccurs="0" name="CreateRoomResult" nillable="true" type="q4:CreateRoomResult" />
+        <xs:element xmlns:q7="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" minOccurs="0" name="CreateRoomResult" nillable="true" type="q7:CreateRoomResult" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
   <xs:element name="JoinRoom">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q5="http://schemas.microsoft.com/2003/10/Serialization/" minOccurs="0" name="sessionToken" type="q5:guid" />
+        <xs:element xmlns:q8="http://schemas.microsoft.com/2003/10/Serialization/" minOccurs="0" name="sessionToken" type="q8:guid" />
         <xs:element minOccurs="0" name="roomCode" nillable="true" type="xs:string" />
       </xs:sequence>
     </xs:complexType>
@@ -58,7 +84,7 @@
   <xs:element name="JoinRoomResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q6="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" minOccurs="0" name="JoinRoomResult" nillable="true" type="q6:JoinRoomResult" />
+        <xs:element xmlns:q9="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" minOccurs="0" name="JoinRoomResult" nillable="true" type="q9:JoinRoomResult" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -89,14 +115,14 @@
   <xs:element name="GetStatistics">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q7="http://schemas.microsoft.com/2003/10/Serialization/" minOccurs="0" name="sessionToken" type="q7:guid" />
+        <xs:element xmlns:q10="http://schemas.microsoft.com/2003/10/Serialization/" minOccurs="0" name="sessionToken" type="q10:guid" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
   <xs:element name="GetStatisticsResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q8="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" minOccurs="0" name="GetStatisticsResult" nillable="true" type="q8:ProfileStats" />
+        <xs:element xmlns:q11="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" minOccurs="0" name="GetStatisticsResult" nillable="true" type="q11:ProfileStats" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -108,7 +134,7 @@
   <xs:element name="GetRegisteredAccountsResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q9="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" minOccurs="0" name="GetRegisteredAccountsResult" nillable="true" type="q9:ArrayOfRegisteredAccount" />
+        <xs:element xmlns:q12="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" minOccurs="0" name="GetRegisteredAccountsResult" nillable="true" type="q12:ArrayOfRegisteredAccount" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
