@@ -27,7 +27,10 @@ namespace SushiGo.Services
                 return new LogInResult { Status = LogInStatus.AccountDeactivated };
             }
 
-            LoggedInPlayer player = new LoggedInPlayer(credentials.ProfileId, credentials.Username);
+            LoggedInPlayer player = new LoggedInPlayer(
+                credentials.ProfileId,
+                credentials.Username,
+                credentials.FavoriteColor);
 
             return new LogInResult
             {

@@ -5,15 +5,15 @@ namespace SushiGov3.ServiceAccess
 {
     public class RoomServiceCallback : IRoomServiceCallback
     {
-        public event Action<string> PlayerJoined;
+        public event Action<RoomPlayer> PlayerJoined;
 
         public event Action<string> PlayerLeft;
 
         public event Action RoomClosed;
 
-        public void NotifyPlayerJoined(string username)
+        public void NotifyPlayerJoined(RoomPlayer player)
         {
-            PlayerJoined?.Invoke(username);
+            PlayerJoined?.Invoke(player);
         }
 
         public void NotifyPlayerLeft(string username)

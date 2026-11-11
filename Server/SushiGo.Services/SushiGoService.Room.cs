@@ -18,7 +18,11 @@ namespace SushiGo.Services
 
             if (!LobbyRegistry.TryCreateLobby(player, out Lobby lobby))
             {
-                return new CreateRoomResult { Status = CreateRoomStatus.AlreadyInRoom };
+                return new CreateRoomResult
+                {
+                    Status = CreateRoomStatus.AlreadyInRoom,
+                    Players = new List<RoomPlayer>()
+                };
             }
 
             roomPlayer = player;
@@ -30,7 +34,8 @@ namespace SushiGo.Services
             return new CreateRoomResult
             {
                 Status = CreateRoomStatus.Success,
-                RoomCode = lobby.Code
+                RoomCode = lobby.Code,
+                Players = new List<RoomPlayer> { ToRoomPlayer(player) }
             };
         }
 
@@ -45,7 +50,10 @@ namespace SushiGo.Services
             }
 
             string normalizedCode = roomCode.Trim().ToUpperInvariant();
-            JoinLobbyStatus joinStatus = LobbyRegistry.JoinLobby(player, normalizedCode, out List<LoggedInPlayer> lobbyPlayers);
+            JoinLobbyStatus joinStatus = LobbyRegistry.JoinLobby(
+                player,
+                normalizedCode,
+                out List<LoggedInPlayer> lobbyPlayers);
 
             if (joinStatus != JoinLobbyStatus.Success)
             {
@@ -58,14 +66,16 @@ namespace SushiGo.Services
             // TODO: Replace the console output with Serilog (standard 11).
             Console.WriteLine("{0} joined room {1}", player.Username, normalizedCode);
 
+            RoomPlayer joinedPlayer = ToRoomPlayer(player);
+
             RoomCallbackRegistry.Notify(
                 lobbyPlayers.Where(lobbyPlayer => lobbyPlayer.ProfileId != player.ProfileId),
-                callback => callback.NotifyPlayerJoined(player.Username));
+                callback => callback.NotifyPlayerJoined(joinedPlayer));
 
             return new JoinRoomResult
             {
                 Status = JoinRoomStatus.Success,
-                PlayerUsernames = lobbyPlayers.Select(lobbyPlayer => lobbyPlayer.Username).ToList()
+                Players = lobbyPlayers.Select(ToRoomPlayer).ToList()
             };
         }
 
@@ -78,7 +88,9 @@ namespace SushiGo.Services
             }
 
             string leavingUsername = roomPlayer.Username;
-            List<LoggedInPlayer> remainingPlayers = LobbyRegistry.LeaveLobby(roomPlayer.ProfileId, out bool isLobbyClosed);
+            List<LoggedInPlayer> remainingPlayers = LobbyRegistry.LeaveLobby(
+                roomPlayer.ProfileId,
+                out bool isLobbyClosed);
             RoomCallbackRegistry.Remove(roomPlayer.ProfileId);
 
             if (isLobbyClosed)
@@ -121,7 +133,16 @@ namespace SushiGo.Services
             return new JoinRoomResult
             {
                 Status = status,
-                PlayerUsernames = new List<string>()
+                Players = new List<RoomPlayer>()
+            };
+        }
+
+        private static RoomPlayer ToRoomPlayer(LoggedInPlayer player)
+        {
+            return new RoomPlayer
+            {
+                Username = player.Username,
+                FavoriteColor = player.FavoriteColor
             };
         }
 

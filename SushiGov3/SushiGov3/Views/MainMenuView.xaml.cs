@@ -97,7 +97,7 @@ namespace SushiGov3.Views
         {
             if (result.Status == CreateRoomStatus.Success)
             {
-                ShowView(new RoomView(result.RoomCode, new[] { SessionStore.Username }));
+                ShowView(new RoomView(result.RoomCode, result.Players, isHost: true));
             }
             else
             {
@@ -150,7 +150,7 @@ namespace SushiGov3.Views
             switch (result.Status)
             {
                 case JoinRoomStatus.Success:
-                    ShowView(new RoomView(roomCode.ToUpperInvariant(), result.PlayerUsernames));
+                    ShowView(new RoomView(roomCode.ToUpperInvariant(), result.Players, isHost: false));
                     return;
                 case JoinRoomStatus.RoomFull:
                     MessageBox.Show(Strings.RoomFullMessage);

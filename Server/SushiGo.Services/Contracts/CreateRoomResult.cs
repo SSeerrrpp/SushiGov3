@@ -1,4 +1,5 @@
-﻿using System.Runtime.Serialization;
+﻿using System.Collections.Generic;
+using System.Runtime.Serialization;
 
 namespace SushiGo.Services.Contracts
 {
@@ -10,5 +11,8 @@ namespace SushiGo.Services.Contracts
 
         [DataMember]
         public string RoomCode { get; set; }
+
+        [DataMember]
+        public List<RoomPlayer> Players { get; set; }
     }
 }

@@ -23,7 +23,14 @@ Full notes: [readMe/PROJECT_NOTES.md](readMe/PROJECT_NOTES.md)
 ## Structure
 
 ```
-Server/      SushiGo.Server.slnx — SushiGo.Host, SushiGo.Services, ScriptsBD
+Server/      SushiGo.Server.slnx — SushiGo.Host, SushiGo.Services (Contracts/), SushiGo.Logic, SushiGo.DataAccess, ScriptsBD
 SushiGov3/   SushiGov3.slnx — WPF client
-readMe/      project notes and coding standard
+readMe/      PROJECT_NOTES.md, CLAUDE_NOTES.md (where the work stands), coding standard
 ```
+
+## Testing on two PCs
+
+1. On the PC that runs the server, allow inbound TCP port 8090 in Windows Firewall and note its Wi-Fi IPv4 address (`ipconfig`; not the VirtualBox `192.168.56.1` adapter).
+2. Start `SushiGo.Host` on that PC.
+3. On the other PC, build the client (or copy a fresh `SushiGov3/SushiGov3/bin/Debug` folder), open `bin/Debug/SushiGov3.exe.config`, replace `localhost` with the server's IP in every endpoint, and run `SushiGov3.exe`.
+4. Never commit the IP: `App.config` stays on `localhost`.

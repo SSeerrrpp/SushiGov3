@@ -201,6 +201,8 @@ Each column maps to a C# `enum` with these exact values.
 - New profiles start with a default favorite color (`#2A9D8F`), set by `AccountDao.CreateAccount`; registration does not ask for a color, and players change it later in profile customization.
 - Data contracts have no Dto suffix, at the professor's request (standard Revision 5): they are named after the data they carry, such as LogInResult or PlayedCard. When a data contract shares its name with an entity or a DAO model, the Services file that uses both gives the entity or model a using alias that adds its kind (ProfileStatsEntity, PlayerSummaryModel).
 - A room holds at most 4 players (`Room.max_players` between 2 and 4).
+- The lobby before a match lives only in server memory (`LobbyRegistry` in SushiGo.Logic). Players are listed in join order, so the host is always player 1; when the host leaves, the room closes for everyone.
+- Room operations use a duplex WCF contract (`IRoomService` with `IRoomServiceCallback`). The client keeps one `RoomServiceClient` open while it is in a room (`RoomConnectionStore`), and the server notifies the other players when someone joins or leaves.
 - `Account.is_banned` was removed: bans are not in the functional requirements and there is no admin role to apply them.
 
 ## Pending Decisions

@@ -5,7 +5,7 @@ namespace SushiGo.Services.Contracts
     public interface IRoomServiceCallback
     {
         [OperationContract(IsOneWay = true)]
-        void NotifyPlayerJoined(string username);
+        void NotifyPlayerJoined(RoomPlayer player);
 
         [OperationContract(IsOneWay = true)]
         void NotifyPlayerLeft(string username);

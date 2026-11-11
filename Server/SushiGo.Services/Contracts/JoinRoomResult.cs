@@ -10,6 +10,6 @@ namespace SushiGo.Services.Contracts
         public JoinRoomStatus Status { get; set; }
 
         [DataMember]
-        public List<string> PlayerUsernames { get; set; }
+        public List<RoomPlayer> Players { get; set; }
     }
 }

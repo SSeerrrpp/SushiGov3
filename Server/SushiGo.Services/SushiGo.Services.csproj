@@ -45,6 +45,7 @@
   <ItemGroup>
     <Compile Include="Contracts\CreateRoomResult.cs" />
     <Compile Include="Contracts\CreateRoomStatus.cs" />
+    <Compile Include="Contracts\RoomPlayer.cs" />
     <Compile Include="FaultFactory.cs" />
     <Compile Include="Contracts\IProfileService.cs" />
     <Compile Include="Contracts\IRoomService.cs" />

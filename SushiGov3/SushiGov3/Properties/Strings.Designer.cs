@@ -124,6 +124,24 @@ namespace SushiGov3.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Copied!.
+        /// </summary>
+        public static string CopiedToolTip {
+            get {
+                return ResourceManager.GetString("CopiedToolTip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Copy.
+        /// </summary>
+        public static string CopyButtonText {
+            get {
+                return ResourceManager.GetString("CopyButtonText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Create account.
         /// </summary>
         public static string CreateAccountButtonText {
@@ -192,6 +210,15 @@ namespace SushiGov3.Properties {
         public static string ExitButtonText {
             get {
                 return ResourceManager.GetString("ExitButtonText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Game settings.
+        /// </summary>
+        public static string GameSettingsButtonText {
+            get {
+                return ResourceManager.GetString("GameSettingsButtonText", resourceCulture);
             }
         }
         
@@ -412,6 +439,15 @@ namespace SushiGov3.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to {0}'s Room.
+        /// </summary>
+        public static string RoomTitleText {
+            get {
+                return ResourceManager.GetString("RoomTitleText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Search for players....
         /// </summary>
         public static string SearchPlayersPlaceholder {
@@ -561,6 +597,15 @@ namespace SushiGov3.Properties {
         public static string UsernameTakenMessage {
             get {
                 return ResourceManager.GetString("UsernameTakenMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Waiting for the host to start the game....
+        /// </summary>
+        public static string WaitingForHostText {
+            get {
+                return ResourceManager.GetString("WaitingForHostText", resourceCulture);
             }
         }
         

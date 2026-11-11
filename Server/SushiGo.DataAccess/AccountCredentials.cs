@@ -8,6 +8,8 @@
 
         public string Username { get; set; }
 
+        public string FavoriteColor { get; set; }
+
         public bool IsDeactivated { get; set; }
 
         public string PasswordHash { get; set; }

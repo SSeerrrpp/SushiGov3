@@ -288,4 +288,19 @@
   <data name="StatisticsGamesPlayedText" xml:space="preserve">
     <value>GamesPlayed</value>
   </data>
+  <data name="RoomTitleText" xml:space="preserve">
+    <value>{0}'s Room</value>
+  </data>
+  <data name="GameSettingsButtonText" xml:space="preserve">
+    <value>Game settings</value>
+  </data>
+  <data name="WaitingForHostText" xml:space="preserve">
+    <value>Waiting for the host to start the game...</value>
+  </data>
+  <data name="CopyButtonText" xml:space="preserve">
+    <value>Copy</value>
+  </data>
+  <data name="CopiedToolTip" xml:space="preserve">
+    <value>Copied!</value>
+  </data>
 </root>

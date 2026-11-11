@@ -18,6 +18,7 @@ namespace SushiGo.DataAccess
                         AccountId = profile.AccountId,
                         ProfileId = profile.ProfileId,
                         Username = profile.Username,
+                        FavoriteColor = profile.FavoriteColor,
                         PasswordHash = profile.Account.PasswordHash,
                         IsDeactivated = profile.Account.IsDeactivated
                     })

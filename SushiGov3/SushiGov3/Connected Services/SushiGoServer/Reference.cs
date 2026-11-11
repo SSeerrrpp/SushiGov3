@@ -196,6 +196,9 @@ namespace SushiGov3.SushiGoServer {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private SushiGov3.SushiGoServer.RoomPlayer[] PlayersField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string RoomCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -208,6 +211,19 @@ namespace SushiGov3.SushiGoServer {
             }
             set {
                 this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public SushiGov3.SushiGoServer.RoomPlayer[] Players {
+            get {
+                return this.PlayersField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.PlayersField, value) != true)) {
+                    this.PlayersField = value;
+                    this.RaisePropertyChanged("Players");
+                }
             }
         }
         
@@ -247,6 +263,67 @@ namespace SushiGov3.SushiGoServer {
         }
     }
     
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="RoomPlayer", Namespace="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts")]
+    [System.SerializableAttribute()]
+    public partial class RoomPlayer : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string FavoriteColorField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string UsernameField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string FavoriteColor {
+            get {
+                return this.FavoriteColorField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.FavoriteColorField, value) != true)) {
+                    this.FavoriteColorField = value;
+                    this.RaisePropertyChanged("FavoriteColor");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Username {
+            get {
+                return this.UsernameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.UsernameField, value) != true)) {
+                    this.UsernameField = value;
+                    this.RaisePropertyChanged("Username");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="CreateRoomStatus", Namespace="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts")]
     public enum CreateRoomStatus : int {
@@ -268,7 +345,7 @@ namespace SushiGov3.SushiGoServer {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string[] PlayerUsernamesField;
+        private SushiGov3.SushiGoServer.RoomPlayer[] PlayersField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private SushiGov3.SushiGoServer.JoinRoomStatus StatusField;
@@ -284,14 +361,14 @@ namespace SushiGov3.SushiGoServer {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public string[] PlayerUsernames {
+        public SushiGov3.SushiGoServer.RoomPlayer[] Players {
             get {
-                return this.PlayerUsernamesField;
+                return this.PlayersField;
             }
             set {
-                if ((object.ReferenceEquals(this.PlayerUsernamesField, value) != true)) {
-                    this.PlayerUsernamesField = value;
-                    this.RaisePropertyChanged("PlayerUsernames");
+                if ((object.ReferenceEquals(this.PlayersField, value) != true)) {
+                    this.PlayersField = value;
+                    this.RaisePropertyChanged("Players");
                 }
             }
         }
@@ -614,7 +691,7 @@ namespace SushiGov3.SushiGoServer {
     public interface IRoomServiceCallback {
         
         [System.ServiceModel.OperationContractAttribute(IsOneWay=true, Action="http://tempuri.org/IRoomService/NotifyPlayerJoined")]
-        void NotifyPlayerJoined(string username);
+        void NotifyPlayerJoined(SushiGov3.SushiGoServer.RoomPlayer player);
         
         [System.ServiceModel.OperationContractAttribute(IsOneWay=true, Action="http://tempuri.org/IRoomService/NotifyPlayerLeft")]
         void NotifyPlayerLeft(string username);

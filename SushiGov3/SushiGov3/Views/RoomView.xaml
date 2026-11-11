@@ -3,36 +3,124 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-             xmlns:p="clr-namespace:SushiGov3.Properties"
+             xmlns:resources="clr-namespace:SushiGov3.Properties"
+             xmlns:views="clr-namespace:SushiGov3.Views"
              mc:Ignorable="d"
-             d:DesignHeight="450" d:DesignWidth="800"
-             Background="White">
-    <Grid>
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="47*"/>
-            <ColumnDefinition Width="753*"/>
-        </Grid.ColumnDefinitions>
-        <Button x:Name="CancelButton" Grid.Column="1" Content="{x:Static p:Strings.CancelButtonText}" HorizontalAlignment="Left" Margin="0,20,0,0" VerticalAlignment="Top" Width="100" Height="32" Click="CancelButton_Click"/>
-        <TextBlock x:Name="RoomCodeText" Grid.ColumnSpan="2" Text="{x:Static p:Strings.NoRoomCodeText}" HorizontalAlignment="Center" Margin="0,15,0,0" VerticalAlignment="Top" FontSize="36" FontWeight="Bold"/>
-        <Border Grid.ColumnSpan="2" HorizontalAlignment="Center" Margin="0,85,0,0" VerticalAlignment="Top" Width="440" Height="180" BorderBrush="Gray" BorderThickness="1">
-            <UniformGrid Rows="2" Columns="2">
-                <Border BorderBrush="LightGray" BorderThickness="1" Margin="4">
-                    <TextBlock x:Name="PlayerOneText" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="16" FontWeight="Bold"/>
+             d:DesignHeight="720" d:DesignWidth="1280"
+             Background="#FFF6E9">
+
+    <UserControl.Resources>
+
+        <Style x:Key="FlatButtonStyle" TargetType="Button">
+            <Setter Property="FontFamily" Value="/Fonts/#Protest Strike" />
+            <Setter Property="Foreground" Value="#FFF6E9" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Opacity" Value="0.85" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+    </UserControl.Resources>
+
+    <Viewbox Stretch="Uniform">
+        <Grid Width="1920" Height="1080" Background="#FFF6E9">
+
+            <Button x:Name="CancelButton"
+                    HorizontalAlignment="Left" VerticalAlignment="Top"
+                    Margin="0,60,0,0" Width="345" Height="115"
+                    Style="{StaticResource FlatButtonStyle}"
+                    Background="#BD4136"
+                    FontSize="64"
+                    Content="{x:Static resources:Strings.CancelButtonText}"
+                    Click="CancelButton_Click" />
+
+            <TextBlock x:Name="RoomTitleText"
+                       HorizontalAlignment="Center" VerticalAlignment="Top"
+                       Margin="0,85,0,0" MaxWidth="1200"
+                       TextTrimming="CharacterEllipsis"
+                       FontFamily="/Fonts/#Protest Strike"
+                       FontSize="100"
+                       Foreground="#BD4136" />
+
+            <Border HorizontalAlignment="Center" VerticalAlignment="Top"
+                    Margin="0,225,0,0" Width="860" Height="155"
+                    CornerRadius="20"
+                    Background="#D9D9D9">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <TextBlock x:Name="RoomCodeText"
+                               VerticalAlignment="Center"
+                               FontFamily="/Fonts/#Protest Strike"
+                               FontSize="120"
+                               Foreground="#1C1C1C" />
+                    <Button x:Name="CopyRoomCodeButton"
+                            VerticalAlignment="Center"
+                            Margin="40,0,0,0" Width="150" Height="64"
+                            Style="{StaticResource FlatButtonStyle}"
+                            Background="#1C1C1C"
+                            FontSize="36"
+                            Content="{x:Static resources:Strings.CopyButtonText}"
+                            Click="CopyRoomCodeButton_Click" />
+                </StackPanel>
+            </Border>
+
+            <Popup x:Name="CopiedPopup"
+                   PlacementTarget="{Binding ElementName=CopyRoomCodeButton}"
+                   Placement="Top"
+                   VerticalOffset="-6"
+                   AllowsTransparency="True"
+                   PopupAnimation="Fade">
+                <Border Background="#1C1C1C" CornerRadius="6" Padding="10,4">
+                    <TextBlock Text="{x:Static resources:Strings.CopiedToolTip}"
+                               FontSize="16"
+                               Foreground="#FFF6E9" />
                 </Border>
-                <Border BorderBrush="LightGray" BorderThickness="1" Margin="4">
-                    <TextBlock x:Name="PlayerTwoText" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="16"/>
-                </Border>
-                <Border BorderBrush="LightGray" BorderThickness="1" Margin="4">
-                    <TextBlock x:Name="PlayerThreeText" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="16"/>
-                </Border>
-                <Border BorderBrush="LightGray" BorderThickness="1" Margin="4">
-                    <TextBlock x:Name="PlayerFourText" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="16"/>
-                </Border>
-            </UniformGrid>
-        </Border>
-        <StackPanel Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,290,0,0" VerticalAlignment="Top">
-            <Button x:Name="RoomRulesButton" Content="{x:Static p:Strings.RoomRulesButtonText}" Width="180" Height="32" Margin="0,0,20,0"/>
-            <Button x:Name="StartGameButton" Content="{x:Static p:Strings.StartGameButtonText}" Width="180" Height="32"/>
-        </StackPanel>
-    </Grid>
+            </Popup>
+
+            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Top"
+                        Margin="0,440,0,0"
+                        Orientation="Horizontal">
+                <views:PlayerSlotView x:Name="PlayerOneSlotView" Margin="20,0" />
+                <views:PlayerSlotView x:Name="PlayerTwoSlotView" Margin="20,0" />
+                <views:PlayerSlotView x:Name="PlayerThreeSlotView" Margin="20,0" />
+                <views:PlayerSlotView x:Name="PlayerFourSlotView" Margin="20,0" />
+            </StackPanel>
+
+            <StackPanel x:Name="HostControlsPanel"
+                        HorizontalAlignment="Center" VerticalAlignment="Top"
+                        Margin="0,770,0,0">
+                <Button Width="510" Height="105"
+                        Style="{StaticResource FlatButtonStyle}"
+                        Background="#5A72C4"
+                        FontSize="64"
+                        Content="{x:Static resources:Strings.StartGameButtonText}" />
+                <Button Width="470" Height="60"
+                        Margin="0,24,0,0"
+                        Style="{StaticResource FlatButtonStyle}"
+                        Background="#EBA85C"
+                        FontSize="36"
+                        Content="{x:Static resources:Strings.GameSettingsButtonText}" />
+            </StackPanel>
+
+            <TextBlock x:Name="WaitingForHostText"
+                       HorizontalAlignment="Center" VerticalAlignment="Top"
+                       Margin="0,820,0,0"
+                       Visibility="Collapsed"
+                       FontFamily="/Fonts/#Protest Strike"
+                       FontSize="56"
+                       Foreground="#1C1C1C"
+                       Text="{x:Static resources:Strings.WaitingForHostText}" />
+
+        </Grid>
+    </Viewbox>
 </UserControl>
