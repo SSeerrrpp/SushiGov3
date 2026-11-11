@@ -26,6 +26,22 @@ namespace SushiGo.DataAccess
             }
         }
 
+        public AccountSummary FindAccountSummary(int accountId)
+        {
+            using (SushiGoContext context = new SushiGoContext())
+            {
+                return context.Profiles
+                    .Where(profile => profile.AccountId == accountId)
+                    .Select(profile => new AccountSummary
+                    {
+                        Email = profile.Account.Email,
+                        Username = profile.Username,
+                        FavoriteColor = profile.FavoriteColor
+                    })
+                    .FirstOrDefault();
+            }
+        }
+
         public void CreateAccount(NewAccount newAccount)
         {
             using (SushiGoContext context = new SushiGoContext())

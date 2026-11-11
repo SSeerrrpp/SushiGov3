@@ -1,4 +1,5 @@
-﻿using System.ServiceModel;
+﻿using System;
+using System.ServiceModel;
 
 namespace SushiGo.Services.Contracts
 {
@@ -12,5 +13,13 @@ namespace SushiGo.Services.Contracts
         [OperationContract]
         [FaultContract(typeof(ServiceFault))]
         RegistrationStatus Register(string username, string email, string password);
+
+        [OperationContract]
+        [FaultContract(typeof(ServiceFault))]
+        PlayerAccount GetAccount(Guid sessionToken);
+
+        [OperationContract]
+        [FaultContract(typeof(ServiceFault))]
+        void LogOut(Guid sessionToken);
     }
 }

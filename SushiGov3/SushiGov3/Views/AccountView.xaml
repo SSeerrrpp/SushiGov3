@@ -1,0 +1,113 @@
+﻿<UserControl x:Class="SushiGov3.Views.AccountView"
+             x:Name="Root"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:resources="clr-namespace:SushiGov3.Properties"
+             mc:Ignorable="d"
+             d:DesignHeight="720" d:DesignWidth="1280"
+             Background="#E3E1F8"
+             Loaded="AccountView_Loaded">
+
+    <UserControl.Resources>
+        <Style x:Key="LinkButtonStyle" TargetType="Button" BasedOn="{StaticResource FlatButtonStyle}">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="#000000" />
+            <Setter Property="FontSize" Value="20" />
+            <Setter Property="ContentTemplate">
+                <Setter.Value>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding}" TextDecorations="Underline" />
+                    </DataTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="ValueTextStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="36" />
+            <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+        </Style>
+    </UserControl.Resources>
+
+
+    <Viewbox Stretch="Uniform">
+        <Canvas Width="1440" Height="1024"
+                TextElement.FontFamily="/Fonts/#Protest Strike"
+                TextElement.FontSize="30">
+
+            <Button x:Name="BackButton"
+                    Canvas.Left="22" Canvas.Top="36" Width="53" Height="53"
+                    Style="{StaticResource FlatButtonStyle}"
+                    Background="Transparent"
+                    Padding="0"
+                    HorizontalContentAlignment="Center"
+                    ToolTip="{x:Static resources:Strings.BackButtonText}"
+                    Click="BackButton_Click">
+                <Image Source="{StaticResource BackArrowIcon}" Stretch="Uniform" />
+            </Button>
+
+            <Image x:Name="AvatarImage"
+                   Canvas.Left="387" Canvas.Top="259" Width="234" Height="234"
+                   Stretch="Uniform" />
+
+            <Button x:Name="ChangeAvatarButton"
+                    Canvas.Left="387" Canvas.Top="503" Width="234" Height="37"
+                    Style="{StaticResource LinkButtonStyle}"
+                    HorizontalContentAlignment="Center"
+                    Content="{x:Static resources:Strings.ChangeAvatarButtonText}" />
+
+            <TextBlock Canvas.Left="695" Canvas.Top="267"
+                       Text="{x:Static resources:Strings.UsernameLabel}" />
+            <TextBlock x:Name="UsernameText" Style="{StaticResource ValueTextStyle}"
+                       Canvas.Left="695" Canvas.Top="303" Width="650" />
+
+            <TextBlock Canvas.Left="695" Canvas.Top="394"
+                       Text="{x:Static resources:Strings.EmailLabel}" />
+            <TextBlock x:Name="EmailText" Style="{StaticResource ValueTextStyle}"
+                       Canvas.Left="695" Canvas.Top="430" Width="650" />
+
+            <Button x:Name="ChangePasswordButton"
+                    Canvas.Left="695" Canvas.Top="503" Width="280" Height="37"
+                    Style="{StaticResource LinkButtonStyle}"
+                    Content="{x:Static resources:Strings.ChangePasswordButtonText}" />
+
+            <Button x:Name="ChangeColorButton"
+                    Canvas.Left="1000" Canvas.Top="503" Width="240" Height="37"
+                    Style="{StaticResource LinkButtonStyle}"
+                    Content="{x:Static resources:Strings.ChangeColorButtonText}" />
+
+            <TextBlock Canvas.Left="100" Canvas.Top="634" Width="310" TextAlignment="Center"
+                       Text="{x:Static resources:Strings.StatisticsWinsText}" />
+            <TextBlock x:Name="WinsText" Style="{StaticResource ValueTextStyle}"
+                       Canvas.Left="100" Canvas.Top="686" Width="310" TextAlignment="Center" />
+
+            <TextBlock Canvas.Left="410" Canvas.Top="634" Width="310" TextAlignment="Center"
+                       Text="{x:Static resources:Strings.StatisticsHighScoreText}" />
+            <TextBlock x:Name="HighScoreText" Style="{StaticResource ValueTextStyle}"
+                       Canvas.Left="410" Canvas.Top="686" Width="310" TextAlignment="Center" />
+
+            <TextBlock Canvas.Left="720" Canvas.Top="634" Width="310" TextAlignment="Center"
+                       Text="{x:Static resources:Strings.StatisticsTotalScoreText}" />
+            <TextBlock x:Name="TotalScoreText" Style="{StaticResource ValueTextStyle}"
+                       Canvas.Left="720" Canvas.Top="686" Width="310" TextAlignment="Center" />
+
+            <TextBlock Canvas.Left="1030" Canvas.Top="634" Width="310" TextAlignment="Center"
+                       Text="{x:Static resources:Strings.StatisticsGamesPlayedText}" />
+            <TextBlock x:Name="GamesPlayedText" Style="{StaticResource ValueTextStyle}"
+                       Canvas.Left="1030" Canvas.Top="686" Width="310" TextAlignment="Center" />
+
+            <Button x:Name="LogOutButton"
+                    Canvas.Left="1314" Canvas.Top="924" Width="57" Height="57"
+                    Style="{StaticResource FlatButtonStyle}"
+                    Background="Transparent"
+                    Padding="0"
+                    HorizontalContentAlignment="Center"
+                    ToolTip="{x:Static resources:Strings.LogOutToolTip}"
+                    Click="LogOutButton_Click">
+                <Image Source="{StaticResource LogOutIcon}" Stretch="Uniform" />
+            </Button>
+
+        </Canvas>
+    </Viewbox>
+</UserControl>

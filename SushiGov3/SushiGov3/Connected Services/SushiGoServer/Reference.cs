@@ -188,6 +188,208 @@ namespace SushiGov3.SushiGoServer {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PlayerAccount", Namespace="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts")]
+    [System.SerializableAttribute()]
+    public partial class PlayerAccount : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private byte[] AvatarField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string EmailField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string FavoriteColorField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private SushiGov3.SushiGoServer.ProfileStats StatisticsField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string UsernameField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public byte[] Avatar {
+            get {
+                return this.AvatarField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.AvatarField, value) != true)) {
+                    this.AvatarField = value;
+                    this.RaisePropertyChanged("Avatar");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Email {
+            get {
+                return this.EmailField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.EmailField, value) != true)) {
+                    this.EmailField = value;
+                    this.RaisePropertyChanged("Email");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string FavoriteColor {
+            get {
+                return this.FavoriteColorField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.FavoriteColorField, value) != true)) {
+                    this.FavoriteColorField = value;
+                    this.RaisePropertyChanged("FavoriteColor");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public SushiGov3.SushiGoServer.ProfileStats Statistics {
+            get {
+                return this.StatisticsField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.StatisticsField, value) != true)) {
+                    this.StatisticsField = value;
+                    this.RaisePropertyChanged("Statistics");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Username {
+            get {
+                return this.UsernameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.UsernameField, value) != true)) {
+                    this.UsernameField = value;
+                    this.RaisePropertyChanged("Username");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="ProfileStats", Namespace="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts")]
+    [System.SerializableAttribute()]
+    public partial class ProfileStats : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int GamesPlayedField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int GamesWonField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int HighestScoreField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int TotalPointsField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int GamesPlayed {
+            get {
+                return this.GamesPlayedField;
+            }
+            set {
+                if ((this.GamesPlayedField.Equals(value) != true)) {
+                    this.GamesPlayedField = value;
+                    this.RaisePropertyChanged("GamesPlayed");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int GamesWon {
+            get {
+                return this.GamesWonField;
+            }
+            set {
+                if ((this.GamesWonField.Equals(value) != true)) {
+                    this.GamesWonField = value;
+                    this.RaisePropertyChanged("GamesWon");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int HighestScore {
+            get {
+                return this.HighestScoreField;
+            }
+            set {
+                if ((this.HighestScoreField.Equals(value) != true)) {
+                    this.HighestScoreField = value;
+                    this.RaisePropertyChanged("HighestScore");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int TotalPoints {
+            get {
+                return this.TotalPointsField;
+            }
+            set {
+                if ((this.TotalPointsField.Equals(value) != true)) {
+                    this.TotalPointsField = value;
+                    this.RaisePropertyChanged("TotalPoints");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="CreateRoomResult", Namespace="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts")]
     [System.SerializableAttribute()]
     public partial class CreateRoomResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
@@ -415,99 +617,6 @@ namespace SushiGov3.SushiGoServer {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="ProfileStats", Namespace="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts")]
-    [System.SerializableAttribute()]
-    public partial class ProfileStats : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
-        
-        [System.NonSerializedAttribute()]
-        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int GamesPlayedField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int GamesWonField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int HighestScoreField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int TotalPointsField;
-        
-        [global::System.ComponentModel.BrowsableAttribute(false)]
-        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
-            get {
-                return this.extensionDataField;
-            }
-            set {
-                this.extensionDataField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public int GamesPlayed {
-            get {
-                return this.GamesPlayedField;
-            }
-            set {
-                if ((this.GamesPlayedField.Equals(value) != true)) {
-                    this.GamesPlayedField = value;
-                    this.RaisePropertyChanged("GamesPlayed");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public int GamesWon {
-            get {
-                return this.GamesWonField;
-            }
-            set {
-                if ((this.GamesWonField.Equals(value) != true)) {
-                    this.GamesWonField = value;
-                    this.RaisePropertyChanged("GamesWon");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public int HighestScore {
-            get {
-                return this.HighestScoreField;
-            }
-            set {
-                if ((this.HighestScoreField.Equals(value) != true)) {
-                    this.HighestScoreField = value;
-                    this.RaisePropertyChanged("HighestScore");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public int TotalPoints {
-            get {
-                return this.TotalPointsField;
-            }
-            set {
-                if ((this.TotalPointsField.Equals(value) != true)) {
-                    this.TotalPointsField = value;
-                    this.RaisePropertyChanged("TotalPoints");
-                }
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="RegisteredAccount", Namespace="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts")]
     [System.SerializableAttribute()]
     public partial class RegisteredAccount : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
@@ -616,6 +725,20 @@ namespace SushiGov3.SushiGoServer {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAccountService/Register", ReplyAction="http://tempuri.org/IAccountService/RegisterResponse")]
         System.Threading.Tasks.Task<SushiGov3.SushiGoServer.RegistrationStatus> RegisterAsync(string username, string email, string password);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAccountService/GetAccount", ReplyAction="http://tempuri.org/IAccountService/GetAccountResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(SushiGov3.SushiGoServer.ServiceFault), Action="http://tempuri.org/IAccountService/GetAccountServiceFaultFault", Name="ServiceFault", Namespace="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts")]
+        SushiGov3.SushiGoServer.PlayerAccount GetAccount(System.Guid sessionToken);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAccountService/GetAccount", ReplyAction="http://tempuri.org/IAccountService/GetAccountResponse")]
+        System.Threading.Tasks.Task<SushiGov3.SushiGoServer.PlayerAccount> GetAccountAsync(System.Guid sessionToken);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAccountService/LogOut", ReplyAction="http://tempuri.org/IAccountService/LogOutResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(SushiGov3.SushiGoServer.ServiceFault), Action="http://tempuri.org/IAccountService/LogOutServiceFaultFault", Name="ServiceFault", Namespace="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts")]
+        void LogOut(System.Guid sessionToken);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAccountService/LogOut", ReplyAction="http://tempuri.org/IAccountService/LogOutResponse")]
+        System.Threading.Tasks.Task LogOutAsync(System.Guid sessionToken);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -659,6 +782,22 @@ namespace SushiGov3.SushiGoServer {
         
         public System.Threading.Tasks.Task<SushiGov3.SushiGoServer.RegistrationStatus> RegisterAsync(string username, string email, string password) {
             return base.Channel.RegisterAsync(username, email, password);
+        }
+        
+        public SushiGov3.SushiGoServer.PlayerAccount GetAccount(System.Guid sessionToken) {
+            return base.Channel.GetAccount(sessionToken);
+        }
+        
+        public System.Threading.Tasks.Task<SushiGov3.SushiGoServer.PlayerAccount> GetAccountAsync(System.Guid sessionToken) {
+            return base.Channel.GetAccountAsync(sessionToken);
+        }
+        
+        public void LogOut(System.Guid sessionToken) {
+            base.Channel.LogOut(sessionToken);
+        }
+        
+        public System.Threading.Tasks.Task LogOutAsync(System.Guid sessionToken) {
+            return base.Channel.LogOutAsync(sessionToken);
         }
     }
     

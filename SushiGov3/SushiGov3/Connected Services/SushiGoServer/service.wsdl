@@ -65,6 +65,24 @@
   <wsdl:message name="IAccountService_Register_ServiceFaultFault_FaultMessage">
     <wsdl:part xmlns:q2="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q2:ServiceFault" />
   </wsdl:message>
+  <wsdl:message name="IAccountService_GetAccount_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetAccount" />
+  </wsdl:message>
+  <wsdl:message name="IAccountService_GetAccount_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetAccountResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAccountService_GetAccount_ServiceFaultFault_FaultMessage">
+    <wsdl:part xmlns:q3="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q3:ServiceFault" />
+  </wsdl:message>
+  <wsdl:message name="IAccountService_LogOut_InputMessage">
+    <wsdl:part name="parameters" element="tns:LogOut" />
+  </wsdl:message>
+  <wsdl:message name="IAccountService_LogOut_OutputMessage">
+    <wsdl:part name="parameters" element="tns:LogOutResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAccountService_LogOut_ServiceFaultFault_FaultMessage">
+    <wsdl:part xmlns:q4="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q4:ServiceFault" />
+  </wsdl:message>
   <wsdl:message name="IRoomService_CreateRoom_InputMessage">
     <wsdl:part name="parameters" element="tns:CreateRoom" />
   </wsdl:message>
@@ -72,7 +90,7 @@
     <wsdl:part name="parameters" element="tns:CreateRoomResponse" />
   </wsdl:message>
   <wsdl:message name="IRoomService_CreateRoom_ServiceFaultFault_FaultMessage">
-    <wsdl:part xmlns:q3="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q3:ServiceFault" />
+    <wsdl:part xmlns:q5="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q5:ServiceFault" />
   </wsdl:message>
   <wsdl:message name="IRoomService_JoinRoom_InputMessage">
     <wsdl:part name="parameters" element="tns:JoinRoom" />
@@ -81,7 +99,7 @@
     <wsdl:part name="parameters" element="tns:JoinRoomResponse" />
   </wsdl:message>
   <wsdl:message name="IRoomService_JoinRoom_ServiceFaultFault_FaultMessage">
-    <wsdl:part xmlns:q4="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q4:ServiceFault" />
+    <wsdl:part xmlns:q6="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q6:ServiceFault" />
   </wsdl:message>
   <wsdl:message name="IRoomService_LeaveRoom_InputMessage">
     <wsdl:part name="parameters" element="tns:LeaveRoom" />
@@ -102,7 +120,7 @@
     <wsdl:part name="parameters" element="tns:GetStatisticsResponse" />
   </wsdl:message>
   <wsdl:message name="IProfileService_GetStatistics_ServiceFaultFault_FaultMessage">
-    <wsdl:part xmlns:q5="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q5:ServiceFault" />
+    <wsdl:part xmlns:q7="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q7:ServiceFault" />
   </wsdl:message>
   <wsdl:message name="IAccountMaintenanceService_GetRegisteredAccounts_InputMessage">
     <wsdl:part name="parameters" element="tns:GetRegisteredAccounts" />
@@ -111,7 +129,7 @@
     <wsdl:part name="parameters" element="tns:GetRegisteredAccountsResponse" />
   </wsdl:message>
   <wsdl:message name="IAccountMaintenanceService_GetRegisteredAccounts_ServiceFaultFault_FaultMessage">
-    <wsdl:part xmlns:q6="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q6:ServiceFault" />
+    <wsdl:part xmlns:q8="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q8:ServiceFault" />
   </wsdl:message>
   <wsdl:message name="IAccountMaintenanceService_DeleteAccount_InputMessage">
     <wsdl:part name="parameters" element="tns:DeleteAccount" />
@@ -120,7 +138,7 @@
     <wsdl:part name="parameters" element="tns:DeleteAccountResponse" />
   </wsdl:message>
   <wsdl:message name="IAccountMaintenanceService_DeleteAccount_ServiceFaultFault_FaultMessage">
-    <wsdl:part xmlns:q7="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q7:ServiceFault" />
+    <wsdl:part xmlns:q9="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q9:ServiceFault" />
   </wsdl:message>
   <wsdl:portType name="IAccountService">
     <wsdl:operation name="LogIn">
@@ -132,6 +150,16 @@
       <wsdl:input wsaw:Action="http://tempuri.org/IAccountService/Register" message="tns:IAccountService_Register_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IAccountService/RegisterResponse" message="tns:IAccountService_Register_OutputMessage" />
       <wsdl:fault wsaw:Action="http://tempuri.org/IAccountService/RegisterServiceFaultFault" name="ServiceFaultFault" message="tns:IAccountService_Register_ServiceFaultFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAccount">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAccountService/GetAccount" message="tns:IAccountService_GetAccount_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAccountService/GetAccountResponse" message="tns:IAccountService_GetAccount_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IAccountService/GetAccountServiceFaultFault" name="ServiceFaultFault" message="tns:IAccountService_GetAccount_ServiceFaultFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="LogOut">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAccountService/LogOut" message="tns:IAccountService_LogOut_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAccountService/LogOutResponse" message="tns:IAccountService_LogOut_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IAccountService/LogOutServiceFaultFault" name="ServiceFaultFault" message="tns:IAccountService_LogOut_ServiceFaultFault_FaultMessage" />
     </wsdl:operation>
   </wsdl:portType>
   <wsdl:portType msc:usingSession="true" name="IRoomService">
@@ -195,6 +223,30 @@
     </wsdl:operation>
     <wsdl:operation name="Register">
       <soap12:operation soapAction="http://tempuri.org/IAccountService/Register" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ServiceFaultFault">
+        <soap12:fault use="literal" name="ServiceFaultFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetAccount">
+      <soap12:operation soapAction="http://tempuri.org/IAccountService/GetAccount" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ServiceFaultFault">
+        <soap12:fault use="literal" name="ServiceFaultFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="LogOut">
+      <soap12:operation soapAction="http://tempuri.org/IAccountService/LogOut" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>

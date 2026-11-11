@@ -5,5 +5,6 @@
     <BitmapImage x:Key="StatisticsIcon" UriSource="/Resources/Images/Icons/StatisticsIcon.png" />
     <BitmapImage x:Key="SearchIcon" UriSource="/Resources/Images/Icons/SearchIcon.png" />
     <BitmapImage x:Key="BackArrowIcon" UriSource="/Resources/Images/Icons/BackArrowIcon.png" />
+    <BitmapImage x:Key="LogOutIcon" UriSource="/Resources/Images/Icons/LogOutIcon.png" />
 
 </ResourceDictionary>

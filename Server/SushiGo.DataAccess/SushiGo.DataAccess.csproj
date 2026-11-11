@@ -53,8 +53,11 @@
   <ItemGroup>
     <Compile Include="AccountCredentials.cs" />
     <Compile Include="AccountDao.cs" />
-    <Compile Include="DebugAccountDao.cs" />
-    <Compile Include="DebugAccountSummary.cs" />
+    <Compile Include="AccountMaintenanceDao.cs" />
+    <Compile Include="AccountSummary.cs" />
+    <Compile Include="Entities\ProfilePicture.cs" />
+    <Compile Include="ProfilePictureDao.cs" />
+    <Compile Include="RegisteredAccountSummary.cs" />
     <Compile Include="Entities\Account.cs" />
     <Compile Include="Entities\Profile.cs" />
     <Compile Include="Entities\ProfileStats.cs" />

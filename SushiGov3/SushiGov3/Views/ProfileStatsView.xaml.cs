@@ -14,15 +14,7 @@ namespace SushiGov3.Views
 
         private void BackButton_Click(object sender, RoutedEventArgs e)
         {
-            ShowView(new MainMenuView());
-        }
-
-        private void ShowView(UserControl nextView)
-        {
-            if (Window.GetWindow(this) is MainWindow mainWindow)
-            {
-                mainWindow.NavigateTo(nextView);
-            }
+            ViewNavigator.NavigateTo(this, new MainMenuView());
         }
     }
 }
