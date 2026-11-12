@@ -33,26 +33,29 @@ namespace SushiGo.Logic
         {
             lock (lobbiesLock)
             {
+                JoinLobbyStatus joinStatus;
                 lobbyPlayers = new List<LoggedInPlayer>();
 
                 if (FindLobbyOf(player.ProfileId) != null)
                 {
-                    return JoinLobbyStatus.AlreadyInLobby;
+                    joinStatus = JoinLobbyStatus.AlreadyInLobby;
                 }
-
-                if (!lobbies.TryGetValue(code, out Lobby lobby))
+                else if (!lobbies.TryGetValue(code, out Lobby lobby))
                 {
-                    return JoinLobbyStatus.LobbyNotFound;
+                    joinStatus = JoinLobbyStatus.LobbyNotFound;
                 }
-
-                if (lobby.IsFull)
+                else if (lobby.IsFull)
                 {
-                    return JoinLobbyStatus.LobbyFull;
+                    joinStatus = JoinLobbyStatus.LobbyFull;
+                }
+                else
+                {
+                    lobby.AddPlayer(player);
+                    lobbyPlayers = new List<LoggedInPlayer>(lobby.Players);
+                    joinStatus = JoinLobbyStatus.Success;
                 }
 
-                lobby.AddPlayer(player);
-                lobbyPlayers = new List<LoggedInPlayer>(lobby.Players);
-                return JoinLobbyStatus.Success;
+                return joinStatus;
             }
         }
 

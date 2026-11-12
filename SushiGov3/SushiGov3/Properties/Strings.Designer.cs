@@ -133,7 +133,7 @@ namespace SushiGov3.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Change pasword.
+        ///   Looks up a localized string similar to Change password.
         /// </summary>
         public static string ChangePasswordButtonText {
             get {
@@ -187,6 +187,25 @@ namespace SushiGov3.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to At the end of game, score points based on the number of copies played.
+        ///1:(+1), 2:(+3), 3:(+6), 4:(+10), 5:(+15).
+        /// </summary>
+        public static string DumplingCardDescription {
+            get {
+                return ResourceManager.GetString("DumplingCardDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Dumpling.
+        /// </summary>
+        public static string DumplingCardName {
+            get {
+                return ResourceManager.GetString("DumplingCardName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Edit Profile.
         /// </summary>
         public static string EditProfileButtonText {
@@ -201,6 +220,24 @@ namespace SushiGov3.Properties {
         public static string EditProfileToolTip {
             get {
                 return ResourceManager.GetString("EditProfileToolTip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Immediately after playing this card, score 1 point..
+        /// </summary>
+        public static string EggNigiriCardDescription {
+            get {
+                return ResourceManager.GetString("EggNigiriCardDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Egg Nigiri.
+        /// </summary>
+        public static string EggNigiriCardName {
+            get {
+                return ResourceManager.GetString("EggNigiriCardName", resourceCulture);
             }
         }
         
@@ -358,6 +395,24 @@ namespace SushiGov3.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to At the end of game, score 6 points if played the most copies of this card; score 3 points if played the second most amount of copies. If tied, points are split..
+        /// </summary>
+        public static string MakiRollCardDescription {
+            get {
+                return ResourceManager.GetString("MakiRollCardDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Maki Roll.
+        /// </summary>
+        public static string MakiRollCardName {
+            get {
+                return ResourceManager.GetString("MakiRollCardName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to NoCode.
         /// </summary>
         public static string NoRoomCodeText {
@@ -399,6 +454,24 @@ namespace SushiGov3.Properties {
         public static string PlayButtonText {
             get {
                 return ResourceManager.GetString("PlayButtonText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to At the end of game, score 6 points if played the most copies of this card. The player who played the least amount of copies loses 6 points. If tied, points are split..
+        /// </summary>
+        public static string PuddingCardDescription {
+            get {
+                return ResourceManager.GetString("PuddingCardDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Pudding.
+        /// </summary>
+        public static string PuddingCardName {
+            get {
+                return ResourceManager.GetString("PuddingCardName", resourceCulture);
             }
         }
         
@@ -484,6 +557,42 @@ namespace SushiGov3.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Immediately after playing this card, score 2 points..
+        /// </summary>
+        public static string SalmonNigiriCardDescription {
+            get {
+                return ResourceManager.GetString("SalmonNigiriCardDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Salmon Nigiri.
+        /// </summary>
+        public static string SalmonNigiriCardName {
+            get {
+                return ResourceManager.GetString("SalmonNigiriCardName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Immediately after playing 3 copies of this card, score 10 points..
+        /// </summary>
+        public static string SashimiCardDescription {
+            get {
+                return ResourceManager.GetString("SashimiCardDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sashimi.
+        /// </summary>
+        public static string SashimiCardName {
+            get {
+                return ResourceManager.GetString("SashimiCardName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Search for players....
         /// </summary>
         public static string SearchPlayersPlaceholder {
@@ -525,6 +634,24 @@ namespace SushiGov3.Properties {
         public static string SessionExpiredMessage {
             get {
                 return ResourceManager.GetString("SessionExpiredMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Immediately after playing this card, score 3 points..
+        /// </summary>
+        public static string SquidNigiriCardDescription {
+            get {
+                return ResourceManager.GetString("SquidNigiriCardDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Squid Nigiri.
+        /// </summary>
+        public static string SquidNigiriCardName {
+            get {
+                return ResourceManager.GetString("SquidNigiriCardName", resourceCulture);
             }
         }
         
@@ -601,6 +728,24 @@ namespace SushiGov3.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Immediately after playing 2 copies of this card, score 5 points..
+        /// </summary>
+        public static string TempuraCardDescription {
+            get {
+                return ResourceManager.GetString("TempuraCardDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Tempura.
+        /// </summary>
+        public static string TempuraCardName {
+            get {
+                return ResourceManager.GetString("TempuraCardName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Total Points.
         /// </summary>
         public static string TotalPointsTitleText {
@@ -642,6 +787,24 @@ namespace SushiGov3.Properties {
         public static string WaitingForHostText {
             get {
                 return ResourceManager.GetString("WaitingForHostText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to After this card is played, in the following round, the next Nigiri card played scores TRIPLE its amount of points..
+        /// </summary>
+        public static string WasabiCardDescription {
+            get {
+                return ResourceManager.GetString("WasabiCardDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Wasabi.
+        /// </summary>
+        public static string WasabiCardName {
+            get {
+                return ResourceManager.GetString("WasabiCardName", resourceCulture);
             }
         }
         

@@ -303,4 +303,71 @@
   <data name="CopiedToolTip" xml:space="preserve">
     <value>¡Copiado!</value>
   </data>
+  <data name="EggNigiriCardName" xml:space="preserve">
+    <value>Nigiri de huevo</value>
+  </data>
+  <data name="EggNigiriCardDescription" xml:space="preserve">
+    <value>Inmediatamente después de jugar esta carta, anota 1 punto.</value>
+  </data>
+  <data name="SalmonNigiriCardName" xml:space="preserve">
+    <value>Nigiri de salmón</value>
+  </data>
+  <data name="SalmonNigiriCardDescription" xml:space="preserve">
+    <value>Inmediatamente después de jugar esta carta, anota 2 puntos.</value>
+  </data>
+  <data name="SquidNigiriCardName" xml:space="preserve">
+    <value>Nigiri de calamar</value>
+  </data>
+  <data name="SquidNigiriCardDescription" xml:space="preserve">
+    <value>Inmediatamente después de jugar esta carta, anota 3 puntos.</value>
+  </data>
+  <data name="TempuraCardName" xml:space="preserve">
+    <value>Tempura</value>
+  </data>
+  <data name="TempuraCardDescription" xml:space="preserve">
+    <value>Inmediatamente después de jugar 2 copias de esta carta, anota 5 puntos.</value>
+  </data>
+  <data name="SashimiCardName" xml:space="preserve">
+    <value>Sashimi</value>
+  </data>
+  <data name="SashimiCardDescription" xml:space="preserve">
+    <value>Inmediatamente después de jugar 3 copias de esta carta, anota 10 puntos.</value>
+  </data>
+  <data name="DumplingCardName" xml:space="preserve">
+    <value>Dumpling</value>
+  </data>
+  <data name="DumplingCardDescription" xml:space="preserve">
+    <value>Al final del juego, anota puntos según el número de copias jugadas.
+1:(+1), 2:(+3), 3:(+6), 4:(+10), 5:(+15)</value>
+  </data>
+  <data name="MakiRollCardName" xml:space="preserve">
+    <value>Rol de Maki</value>
+  </data>
+  <data name="MakiRollCardDescription" xml:space="preserve">
+    <value>Al final del juego, anota 6 puntos si jugaste la mayor cantidad de copias de esta carta; anota 3 puntos si jugaste la segunda mayor cantidad de copias. Si hay un empate, los puntos son repartidos.</value>
+  </data>
+  <data name="PuddingCardName" xml:space="preserve">
+    <value>Pudding</value>
+  </data>
+  <data name="PuddingCardDescription" xml:space="preserve">
+    <value>Al final del juego, anota 6 puntos si jugaste la mayor cantidad de copias de esta carta. El jugador que jugó la menor cantidad de copias pierde 6 puntos. Si hay un empate, los puntos son repartidos.</value>
+  </data>
+  <data name="WasabiCardName" xml:space="preserve">
+    <value>Wasabi</value>
+  </data>
+  <data name="WasabiCardDescription" xml:space="preserve">
+    <value>Después de jugar esta carta, en la ronda siguiente, el siguiente Nigiri jugado anota el TRIPLE de sus puntos.</value>
+  </data>
+  <data name="ChangeAvatarButtonText" xml:space="preserve">
+    <value>Cambiar avatar</value>
+  </data>
+  <data name="ChangePasswordButtonText" xml:space="preserve">
+    <value>Cambiar contraseña</value>
+  </data>
+  <data name="ChangeColorButtonText" xml:space="preserve">
+    <value>Cambiar color</value>
+  </data>
+  <data name="LogOutToolTip" xml:space="preserve">
+    <value>Cerrar sesión</value>
+  </data>
 </root>

@@ -187,6 +187,22 @@ Each column maps to a C# `enum` with these exact values.
 
 - `RoomStatus` is shared by the rooms in memory and the match records in the database. A database row is created as InProgress when the match starts and ends as Finished or Cancelled; Waiting exists only in memory.
 
+## Card Catalog
+
+The game uses 9 cards. Each card has one root name that is its `text_key` and its `image_key`, and that names its texts and its image on the client: `<Root>CardName` and `<Root>CardDescription` in `Strings.resx` and `Strings.es.resx` (added 12/11/2026), and `Resources/Images/Cards/<Root>.png` (not created yet). The full player-facing descriptions are in the resource files; the table below summarizes the rules.
+
+| Root | English name | Spanish name | Scores | Rule |
+|---|---|---|---|---|
+| `EggNigiri` | Egg Nigiri | Nigiri de huevo | When played | 1 point |
+| `SalmonNigiri` | Salmon Nigiri | Nigiri de salmón | When played | 2 points |
+| `SquidNigiri` | Squid Nigiri | Nigiri de calamar | When played | 3 points |
+| `Tempura` | Tempura | Tempura | When played | 5 points after playing 2 copies |
+| `Sashimi` | Sashimi | Sashimi | When played | 10 points after playing 3 copies |
+| `Dumpling` | Dumpling | Dumpling | End of game | By copies played: 1 → 1, 2 → 3, 3 → 6, 4 → 10, 5 or more → 15 (maximum 15) |
+| `MakiRoll` | Maki Roll | Rol de Maki | End of game | Most copies: 6 points; second most: 3 points. Tied players split the points |
+| `Pudding` | Pudding | Pudding | End of game | Most copies: +6 points; fewest copies: −6 points. Tied players split the points (2 tied for fewest lose 3 each, 3 tied lose 2 each) |
+| `Wasabi` | Wasabi | Wasabi | Following round | The next Nigiri played in the following round scores triple. The bonus is kept until a Nigiri is played. Whether Wasabi is programmed is still undecided |
+
 ## Coding Standard
 
 - The team's C# coding standard is at Revision 6 (29/10/2026): it describes the server as one project per layer, adds the client test project, and exempts methods that only pass their work to a library from unit tests. Revision 5 (28/10/2026) removed the Dto suffix from WCF data contracts, and Revision 4 (22/10/2026) shortened the standard to the rules about how code is written and read.
@@ -204,8 +220,10 @@ Each column maps to a C# `enum` with these exact values.
 - The lobby before a match lives only in server memory (`LobbyRegistry` in SushiGo.Logic). Players are listed in join order, so the host is always player 1; when the host leaves, the room closes for everyone.
 - Room operations use a duplex WCF contract (`IRoomService` with `IRoomServiceCallback`). The client keeps one `RoomServiceClient` open while it is in a room (`RoomConnectionStore`), and the server notifies the other players when someone joins or leaves.
 - `Account.is_banned` was removed: bans are not in the functional requirements and there is no admin role to apply them.
+- The game uses the 9 cards in Card Catalog (Egg, Salmon and Squid Nigiri, Tempura, Sashimi, Dumpling, Maki Roll, Pudding, Wasabi). Chopsticks, Temaki Roll and Good/Evil Dumpling are not programmed.
 
 ## Pending Decisions
 
 - Where the shared status enums live now that the server is split into projects (see Solution Structure): Logic cannot reference DataAccess, so either add a small `SushiGo.Domain` project that every server project references (recommended), or put the enums in SushiGo.Logic and let DataAccess reference Logic.
-- Card catalog values (`text_key`, `type`, `base_value`, `default_quantity`, `image_key`) for the project's cards: Wasabi, Chopsticks, Maki Roll, Tempura Roll, Sashimi Roll, Good Dumpling, Evil Dumpling, Temaki Roll.
+- Card catalog values still to set for the cards in Card Catalog: `default_quantity` of each card (Serp will provide them), the `CardType` values for `Card.type`, and `base_value`.
+- Card rules still open: whether Wasabi is programmed; whether Tempura and Sashimi score again for every further 2 or 3 copies; whether the Pudding penalty applies in a 2-player match; how split points are rounded when they do not divide evenly.
