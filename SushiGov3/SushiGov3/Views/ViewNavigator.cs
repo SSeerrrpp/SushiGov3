@@ -1,15 +1,17 @@
 ﻿using System.Windows;
 using System.Windows.Controls;
+using SushiGov3.Properties;
 
 namespace SushiGov3.Views
 {
     public static class ViewNavigator
     {
-        public static void NavigateTo(UserControl currentView, UserControl nextView)
+        public static void NavigateTo(UserControl nextView)
         {
-            if (Window.GetWindow(currentView) is MainWindow window)
+            if (Application.Current.MainWindow is MainWindow mainWindow)
             {
-                window.NavigateTo(nextView);
+                mainWindow.Title = Strings.WindowTitle;
+                mainWindow.MainContent.Content = nextView;
             }
         }
     }
