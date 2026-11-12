@@ -1,4 +1,4 @@
-﻿using System;
+﻿using System.Security.Cryptography;
 using System.Text;
 
 namespace SushiGo.Logic
@@ -7,20 +7,22 @@ namespace SushiGo.Logic
     {
         private const string AllowedCharacters = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 
-        private static readonly Random random = new Random();
+        private static readonly int MaxByteValue = 256 - (256 % AllowedCharacters.Length);
 
-        private static readonly object randomLock = new object();
+        private static readonly RandomNumberGenerator generator = RandomNumberGenerator.Create();
 
         public static string GenerateCode()
         {
             StringBuilder code = new StringBuilder(GameRules.RoomCodeLength);
+            byte[] randomByte = new byte[1];
 
-            lock (randomLock)
+            while(code.Length < GameRules.RoomCodeLength)
             {
-                for (int i = 0; i < GameRules.RoomCodeLength; i++)
+                generator.GetBytes(randomByte);
+
+                if (randomByte[0] < MaxByteValue)
                 {
-                    int characterIndex = random.Next(AllowedCharacters.Length);
-                    code.Append(AllowedCharacters[characterIndex]);
+                    code.Append(AllowedCharacters[randomByte[0] % AllowedCharacters.Length]);
                 }
             }
 
