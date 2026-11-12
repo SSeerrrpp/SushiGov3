@@ -117,13 +117,6 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Compile Include="Debugging\DebugWindow.xaml.cs">
-      <DependentUpon>DebugWindow.xaml</DependentUpon>
-    </Compile>
-    <Page Include="Debugging\DebugWindow.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
     <Compile Include="Localization\LanguageManager.cs" />
     <Compile Include="Views\LogInMenuView.xaml.cs">
       <DependentUpon>LogInMenuView.xaml</DependentUpon>

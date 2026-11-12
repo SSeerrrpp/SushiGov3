@@ -5,13 +5,5 @@
         Title="{x:Static p:Strings.WindowTitle}" Height="450" Width="800">
     <Grid>
         <ContentControl x:Name="MainContent" />
-        <Button x:Name="DebugButton"
-                Content="Debug"
-                HorizontalAlignment="Right"
-                VerticalAlignment="Bottom"
-                Margin="0,0,10,10"
-                Width="70"
-                Height="26"
-                Click="DebugButton_Click" />
     </Grid>
 </Window>

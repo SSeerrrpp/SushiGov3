@@ -62,9 +62,6 @@
     <Compile Include="Contracts\IAccountService.cs" />
     <Compile Include="Contracts\LogInResult.cs" />
     <Compile Include="Contracts\LogInStatus.cs" />
-    <Compile Include="Contracts\IAccountMaintenanceService.cs" />
-    <Compile Include="Contracts\RegisteredAccount.cs" />
-    <Compile Include="SushiGoService.AccountMaintenance.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="SushiGoService.Profile.cs" />
     <Compile Include="SushiGoService.Room.cs" />
