@@ -26,8 +26,7 @@ namespace SushiGo.Logic
             }
         }
 
-        public static JoinLobbyStatus JoinLobby(
-            LoggedInPlayer player,
+        public static JoinLobbyStatus JoinLobby(LoggedInPlayer player,
             string code,
             out List<LoggedInPlayer> lobbyPlayers)
         {
