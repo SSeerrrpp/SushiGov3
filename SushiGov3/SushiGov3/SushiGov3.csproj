@@ -72,7 +72,11 @@
     <Compile Include="ServiceAccess\RoomConnectionStore.cs" />
     <Compile Include="ServiceAccess\RoomServiceCallback.cs" />
     <Compile Include="ServiceAccess\ServiceClientCloser.cs" />
+	<Compile Include="ServiceAccess\ServiceErrorReporter.cs" />
     <Compile Include="ServiceAccess\SessionStore.cs" />
+	<Compile Include="Views\AccountView.xaml.cs">
+		<DependentUpon>AccountView.xaml</DependentUpon>
+	</Compile>
     <Compile Include="Views\MainMenuView.xaml.cs">
       <DependentUpon>MainMenuView.xaml</DependentUpon>
     </Compile>
@@ -85,10 +89,15 @@
     <Compile Include="Views\StatisticsView.xaml.cs">
       <DependentUpon>StatisticsView.xaml</DependentUpon>
     </Compile>
+	<Compile Include="Views\ViewNavigator.cs" />
     <Page Include="Resources\Icons.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+	<Page Include="Views\AccountView.xaml">
+		<SubType>Designer</SubType>
+		<Generator>MSBuild:Compile</Generator>
+	</Page>
     <Page Include="Views\PlayerSlotView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -189,6 +198,9 @@
     <None Include="Connected Services\SushiGoServer\SushiGov3.SushiGoServer.LogInResult.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Connected Services\SushiGoServer\SushiGov3.SushiGoServer.PlayerAccount1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Connected Services\SushiGoServer\SushiGov3.SushiGoServer.ProfileStats.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -233,5 +245,8 @@
   <ItemGroup>
     <Resource Include="Resources\Images\Icons\BackArrowIcon.png" />
   </ItemGroup>
+    <ItemGroup>
+	    <Resource Include="Resources\Images\Icons\LogOutIcon.png" />
+    </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

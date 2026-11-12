@@ -61,12 +61,13 @@
     <Compile Include="Contracts\IAccountService.cs" />
     <Compile Include="Contracts\LogInResult.cs" />
     <Compile Include="Contracts\LogInStatus.cs" />
-    <Compile Include="Contracts\IDebugService.cs" />
-    <Compile Include="Contracts\DebugAccount.cs" />
-    <Compile Include="SushiGoService.Debug.cs" />
+	<Compile Include="Contracts\IAccountMaintenanceService.cs" />
+	<Compile Include="Contracts\RegisteredAccount.cs" />
+	<Compile Include="SushiGoService.AccountMaintenance.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="SushiGoService.Profile.cs" />
     <Compile Include="SushiGoService.Room.cs" />
+	<Compile Include="Contracts\PlayerAccount.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\SushiGo.DataAccess\SushiGo.DataAccess.csproj">
