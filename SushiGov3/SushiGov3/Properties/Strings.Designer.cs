@@ -870,5 +870,23 @@ namespace SushiGov3.Properties {
                 return ResourceManager.GetString("WindowTitle", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Cards in deck: {0}.
+        /// </summary>
+        public static string DeckCountText {
+            get {
+                return ResourceManager.GetString("DeckCountText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Reload.
+        /// </summary>
+        public static string ReloadButtonText {
+            get {
+                return ResourceManager.GetString("ReloadButtonText", resourceCulture);
+            }
+        }
     }
 }

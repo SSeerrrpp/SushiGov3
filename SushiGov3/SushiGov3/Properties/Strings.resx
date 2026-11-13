@@ -388,4 +388,10 @@
   <data name="PlaytestButtonText" xml:space="preserve">
     <value>Playtest</value>
   </data>
+  <data name="ReloadButtonText" xml:space="preserve">
+    <value>Reload</value>
+  </data>
+  <data name="DeckCountText" xml:space="preserve">
+    <value>Cards in deck: {0}</value>
+  </data>
 </root>

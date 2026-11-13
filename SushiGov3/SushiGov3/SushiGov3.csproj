@@ -95,15 +95,16 @@
     <Compile Include="Views\StatisticsView.xaml.cs">
       <DependentUpon>StatisticsView.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Views\CardResources.cs" />
     <Compile Include="Views\ViewNavigator.cs" />
     <Page Include="Resources\Icons.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-	<Page Include="Views\AccountView.xaml">
-		<SubType>Designer</SubType>
-		<Generator>MSBuild:Compile</Generator>
-	</Page>
+    <Page Include="Views\AccountView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="Views\PlaytestView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -254,6 +255,26 @@
   </ItemGroup>
   <ItemGroup>
     <Resource Include="Resources\Images\Icons\LogOutIcon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\SushiGo.Domain\SushiGo.Domain.csproj">
+      <Project>{a9d7ef99-d3f7-4108-8015-d27993be71de}</Project>
+      <Name>SushiGo.Domain</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\Artwork\Chopsticks.jpeg" />
+    <Resource Include="Resources\Images\Artwork\Dumpling.jpeg" />
+    <Resource Include="Resources\Images\Artwork\EggNigiri.jpeg" />
+    <Resource Include="Resources\Images\Artwork\MakiRoll1.jpeg" />
+    <Resource Include="Resources\Images\Artwork\MakiRoll2.jpeg" />
+    <Resource Include="Resources\Images\Artwork\MakiRoll3.jpeg" />
+    <Resource Include="Resources\Images\Artwork\Pudding.jpeg" />
+    <Resource Include="Resources\Images\Artwork\SalmonNigiri.jpeg" />
+    <Resource Include="Resources\Images\Artwork\Sashimi.jpeg" />
+    <Resource Include="Resources\Images\Artwork\SquidNigiri.jpeg" />
+    <Resource Include="Resources\Images\Artwork\Tempura.jpeg" />
+    <Resource Include="Resources\Images\Artwork\Wasabi.jpeg" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
