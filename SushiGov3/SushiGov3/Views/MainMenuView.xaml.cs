@@ -16,7 +16,6 @@ namespace SushiGov3.Views
         public MainMenuView()
         {
             InitializeComponent();
-            UsernameText.Text = SessionStore.Username;
         }
 
         private void ChangeLanguageButton_Click(object sender, RoutedEventArgs e)
@@ -42,16 +41,6 @@ namespace SushiGov3.Views
                 await JoinRoomAsync(roomCode);
                 JoinRoomInput.IsEnabled = true;
             }
-        }
-
-        private void StatisticsButton_Click(object sender, RoutedEventArgs e)
-        {
-            ViewNavigator.NavigateTo(new StatisticsView());
-        }
-
-        private void EditProfileButton_Click(object sender, RoutedEventArgs e)
-        {
-            ViewNavigator.NavigateTo(new AccountView());
         }
 
         private void ExitButton_Click(object sender, RoutedEventArgs e)

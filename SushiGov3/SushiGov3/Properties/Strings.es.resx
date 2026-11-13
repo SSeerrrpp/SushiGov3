@@ -232,7 +232,7 @@
     <value>Jugar</value>
   </data>
   <data name="ExitButtonText" xml:space="preserve">
-    <value>Salir</value>
+    <value>Cerrar</value>
   </data>
   <data name="JoinRoomPlaceholder" xml:space="preserve">
     <value>Unirse a sala</value>
@@ -369,5 +369,8 @@
   </data>
   <data name="LogOutToolTip" xml:space="preserve">
     <value>Cerrar sesión</value>
+  </data>
+  <data name="NoFriendsMessage" xml:space="preserve">
+    <value>Aún no tienes amigos</value>
   </data>
 </root>

@@ -126,28 +126,18 @@
       </xs:sequence>
     </xs:complexType>
   </xs:element>
-  <xs:element name="GetRegisteredAccounts">
-    <xs:complexType>
-      <xs:sequence />
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="GetRegisteredAccountsResponse">
+  <xs:element name="GetFriends">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q13="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" minOccurs="0" name="GetRegisteredAccountsResult" nillable="true" type="q13:ArrayOfRegisteredAccount" />
+        <xs:element xmlns:q13="http://schemas.microsoft.com/2003/10/Serialization/" minOccurs="0" name="sessionToken" type="q13:guid" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
-  <xs:element name="DeleteAccount">
+  <xs:element name="GetFriendsResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element minOccurs="0" name="accountId" type="xs:int" />
+        <xs:element xmlns:q14="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" minOccurs="0" name="GetFriendsResult" nillable="true" type="q14:ArrayOfFriend" />
       </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="DeleteAccountResponse">
-    <xs:complexType>
-      <xs:sequence />
     </xs:complexType>
   </xs:element>
 </xs:schema>

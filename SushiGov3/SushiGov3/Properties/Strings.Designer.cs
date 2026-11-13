@@ -269,7 +269,7 @@ namespace SushiGov3.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Exit.
+        ///   Looks up a localized string similar to Close.
         /// </summary>
         public static string ExitButtonText {
             get {
@@ -413,6 +413,15 @@ namespace SushiGov3.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to You don&apos;t have friends yet.
+        /// </summary>
+        public static string NoFriendsMessage {
+            get {
+                return ResourceManager.GetString("NoFriendsMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to NoCode.
         /// </summary>
         public static string NoRoomCodeText {
@@ -548,7 +557,7 @@ namespace SushiGov3.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to {0}'s Room.
+        ///   Looks up a localized string similar to {0}&apos;s Room.
         /// </summary>
         public static string RoomTitleText {
             get {
