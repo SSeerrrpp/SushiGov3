@@ -26,7 +26,7 @@ namespace SushiGov3.Views
 
         private void BackButton_Click(object sender, RoutedEventArgs e)
         {
-            ViewNavigator.NavigateTo(this, new MainMenuView());
+            ViewNavigator.NavigateTo(new MainMenuView());
         }
 
         private async void LogOutButton_Click(object sender, RoutedEventArgs e)
@@ -46,7 +46,7 @@ namespace SushiGov3.Views
             }
             catch (FaultException<ServiceFault> fault)
             {
-                ServiceErrorReporter.Report(this, fault.Detail.ErrorCode);
+                ServiceErrorReporter.Report(fault.Detail.ErrorCode);
             }
             catch (CommunicationException)
             {
@@ -123,7 +123,7 @@ namespace SushiGov3.Views
             }
 
             SessionStore.Clear();
-            ViewNavigator.NavigateTo(this, new LogInMenuView());
+            ViewNavigator.NavigateTo(new LogInMenuView());
         }
     }
 }

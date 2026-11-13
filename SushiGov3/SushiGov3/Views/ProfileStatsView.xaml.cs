@@ -14,7 +14,7 @@ namespace SushiGov3.Views
 
         private void BackButton_Click(object sender, RoutedEventArgs e)
         {
-            ViewNavigator.NavigateTo(this, new MainMenuView());
+            ViewNavigator.NavigateTo(new MainMenuView());
         }
     }
 }

@@ -25,7 +25,7 @@ namespace SushiGov3.Views
 
         private void BackButton_Click(object sender, RoutedEventArgs e)
         {
-            ViewNavigator.NavigateTo(this, new MainMenuView());
+            ViewNavigator.NavigateTo(new MainMenuView());
         }
 
         private async Task LoadStatisticsAsync()
@@ -39,7 +39,7 @@ namespace SushiGov3.Views
             }
             catch (FaultException<ServiceFault> fault)
             {
-                ServiceErrorReporter.Report(this, fault.Detail.ErrorCode);
+                ServiceErrorReporter.Report(fault.Detail.ErrorCode);
             }
             catch (CommunicationException)
             {

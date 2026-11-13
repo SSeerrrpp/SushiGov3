@@ -1,6 +1,4 @@
 ﻿using System.Windows;
-using System.Windows.Controls;
-using SushiGov3.Properties;
 
 namespace SushiGov3.Views
 {
@@ -9,13 +7,7 @@ namespace SushiGov3.Views
         public MainWindow()
         {
             InitializeComponent();
-            NavigateTo(new LogInMenuView());
-        }
-
-        public void NavigateTo(UserControl nextView)
-        {
-            Title = Strings.WindowTitle;
-            MainContent.Content = nextView;
+            ViewNavigator.NavigateTo(new LogInMenuView());
         }
     }
 }

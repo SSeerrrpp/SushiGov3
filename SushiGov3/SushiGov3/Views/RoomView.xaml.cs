@@ -40,7 +40,7 @@ namespace SushiGov3.Views
         private void CancelButton_Click(object sender, RoutedEventArgs e)
         {
             LeaveRoom();
-            ViewNavigator.NavigateTo(this, new MainMenuView());
+            ViewNavigator.NavigateTo(new MainMenuView());
         }
 
         private void CopyRoomCodeButton_Click(object sender, RoutedEventArgs e)
@@ -132,7 +132,7 @@ namespace SushiGov3.Views
             UnsubscribeFromRoomEvents();
             RoomConnectionStore.Close();
             MessageBox.Show(Strings.RoomClosedMessage);
-            ViewNavigator.NavigateTo(this, new MainMenuView());
+            ViewNavigator.NavigateTo(new MainMenuView());
         }
 
         private void OnCopiedPopupTimerTick(object sender, EventArgs e)

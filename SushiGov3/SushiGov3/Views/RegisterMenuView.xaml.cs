@@ -20,13 +20,13 @@ namespace SushiGov3.Views
 
         private void BackButton_Click(object sender, RoutedEventArgs e)
         {
-            ViewNavigator.NavigateTo(this, new LogInMenuView());
+            ViewNavigator.NavigateTo(new LogInMenuView());
         }
 
         private void ChangeLanguageButton_Click(object sender, RoutedEventArgs e)
         {
             LanguageManager.ToggleLanguage();
-            ViewNavigator.NavigateTo(this, new RegisterMenuView());
+            ViewNavigator.NavigateTo(new RegisterMenuView());
         }
 
         private async void CreateAccountButton_Click(object sender, RoutedEventArgs e)
@@ -91,7 +91,7 @@ namespace SushiGov3.Views
             if (status == RegistrationStatus.Success)
             {
                 MessageBox.Show(Strings.AccountCreatedMessage);
-                ViewNavigator.NavigateTo(this, new LogInMenuView());
+                ViewNavigator.NavigateTo(new LogInMenuView());
             }
             else
             {

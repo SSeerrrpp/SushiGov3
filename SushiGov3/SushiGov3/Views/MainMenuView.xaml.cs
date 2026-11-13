@@ -22,7 +22,7 @@ namespace SushiGov3.Views
         private void ChangeLanguageButton_Click(object sender, RoutedEventArgs e)
         {
             LanguageManager.ToggleLanguage();
-            ViewNavigator.NavigateTo(this, new MainMenuView());
+            ViewNavigator.NavigateTo(new MainMenuView());
         }
 
         private async void CreateRoomButton_Click(object sender, RoutedEventArgs e)
@@ -46,12 +46,12 @@ namespace SushiGov3.Views
 
         private void StatisticsButton_Click(object sender, RoutedEventArgs e)
         {
-            ViewNavigator.NavigateTo(this, new StatisticsView());
+            ViewNavigator.NavigateTo(new StatisticsView());
         }
 
         private void EditProfileButton_Click(object sender, RoutedEventArgs e)
         {
-            ViewNavigator.NavigateTo(this, new AccountView());
+            ViewNavigator.NavigateTo(new AccountView());
         }
 
         private void ExitButton_Click(object sender, RoutedEventArgs e)
@@ -72,7 +72,7 @@ namespace SushiGov3.Views
             catch (FaultException<ServiceFault> fault)
             {
                 RoomConnectionStore.Close();
-                ServiceErrorReporter.Report(this, fault.Detail.ErrorCode);
+                ServiceErrorReporter.Report(fault.Detail.ErrorCode);
             }
             catch (CommunicationException)
             {
@@ -90,7 +90,7 @@ namespace SushiGov3.Views
         {
             if (result.Status == CreateRoomStatus.Success)
             {
-                ViewNavigator.NavigateTo(this, new RoomView(result.RoomCode, result.Players, isHost: true));
+                ViewNavigator.NavigateTo(new RoomView(result.RoomCode, result.Players, isHost: true));
             }
             else
             {
@@ -111,7 +111,7 @@ namespace SushiGov3.Views
             catch (FaultException<ServiceFault> fault)
             {
                 RoomConnectionStore.Close();
-                ServiceErrorReporter.Report(this, fault.Detail.ErrorCode);
+                ServiceErrorReporter.Report(fault.Detail.ErrorCode);
             }
             catch (CommunicationException)
             {
@@ -131,7 +131,7 @@ namespace SushiGov3.Views
             {
                 case JoinRoomStatus.Success:
                     RoomView roomView = new RoomView(roomCode.ToUpperInvariant(), result.Players, isHost: false);
-                    ViewNavigator.NavigateTo(this, roomView);
+                    ViewNavigator.NavigateTo(roomView);
                     return;
                 case JoinRoomStatus.RoomFull:
                     MessageBox.Show(Strings.RoomFullMessage);
