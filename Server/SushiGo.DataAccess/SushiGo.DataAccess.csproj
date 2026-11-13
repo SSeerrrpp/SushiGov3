@@ -54,7 +54,11 @@
     <Compile Include="AccountCredentials.cs" />
     <Compile Include="AccountDao.cs" />
     <Compile Include="AccountSummary.cs" />
+    <Compile Include="Entities\Friendship.cs" />
+    <Compile Include="Entities\FriendshipStatus.cs" />
     <Compile Include="Entities\ProfilePicture.cs" />
+    <Compile Include="FriendshipDao.cs" />
+    <Compile Include="FriendSummary.cs" />
     <Compile Include="ProfilePictureDao.cs" />
     <Compile Include="Entities\Account.cs" />
     <Compile Include="Entities\Profile.cs" />

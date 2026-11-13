@@ -30,7 +30,7 @@
       </wsp:All>
     </wsp:ExactlyOne>
   </wsp:Policy>
-  <wsp:Policy wsu:Id="NetTcpBinding_IAccountMaintenanceService_policy">
+  <wsp:Policy wsu:Id="NetTcpBinding_IFriendshipService_policy">
     <wsp:ExactlyOne>
       <wsp:All>
         <msb:BinaryEncoding xmlns:msb="http://schemas.microsoft.com/ws/06/2004/mspolicy/netbinary1">
@@ -122,23 +122,14 @@
   <wsdl:message name="IProfileService_GetStatistics_ServiceFaultFault_FaultMessage">
     <wsdl:part xmlns:q7="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q7:ServiceFault" />
   </wsdl:message>
-  <wsdl:message name="IAccountMaintenanceService_GetRegisteredAccounts_InputMessage">
-    <wsdl:part name="parameters" element="tns:GetRegisteredAccounts" />
+  <wsdl:message name="IFriendshipService_GetFriends_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetFriends" />
   </wsdl:message>
-  <wsdl:message name="IAccountMaintenanceService_GetRegisteredAccounts_OutputMessage">
-    <wsdl:part name="parameters" element="tns:GetRegisteredAccountsResponse" />
+  <wsdl:message name="IFriendshipService_GetFriends_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetFriendsResponse" />
   </wsdl:message>
-  <wsdl:message name="IAccountMaintenanceService_GetRegisteredAccounts_ServiceFaultFault_FaultMessage">
+  <wsdl:message name="IFriendshipService_GetFriends_ServiceFaultFault_FaultMessage">
     <wsdl:part xmlns:q8="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q8:ServiceFault" />
-  </wsdl:message>
-  <wsdl:message name="IAccountMaintenanceService_DeleteAccount_InputMessage">
-    <wsdl:part name="parameters" element="tns:DeleteAccount" />
-  </wsdl:message>
-  <wsdl:message name="IAccountMaintenanceService_DeleteAccount_OutputMessage">
-    <wsdl:part name="parameters" element="tns:DeleteAccountResponse" />
-  </wsdl:message>
-  <wsdl:message name="IAccountMaintenanceService_DeleteAccount_ServiceFaultFault_FaultMessage">
-    <wsdl:part xmlns:q9="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q9:ServiceFault" />
   </wsdl:message>
   <wsdl:portType name="IAccountService">
     <wsdl:operation name="LogIn">
@@ -193,16 +184,11 @@
       <wsdl:fault wsaw:Action="http://tempuri.org/IProfileService/GetStatisticsServiceFaultFault" name="ServiceFaultFault" message="tns:IProfileService_GetStatistics_ServiceFaultFault_FaultMessage" />
     </wsdl:operation>
   </wsdl:portType>
-  <wsdl:portType name="IAccountMaintenanceService">
-    <wsdl:operation name="GetRegisteredAccounts">
-      <wsdl:input wsaw:Action="http://tempuri.org/IAccountMaintenanceService/GetRegisteredAccounts" message="tns:IAccountMaintenanceService_GetRegisteredAccounts_InputMessage" />
-      <wsdl:output wsaw:Action="http://tempuri.org/IAccountMaintenanceService/GetRegisteredAccountsResponse" message="tns:IAccountMaintenanceService_GetRegisteredAccounts_OutputMessage" />
-      <wsdl:fault wsaw:Action="http://tempuri.org/IAccountMaintenanceService/GetRegisteredAccountsServiceFaultFault" name="ServiceFaultFault" message="tns:IAccountMaintenanceService_GetRegisteredAccounts_ServiceFaultFault_FaultMessage" />
-    </wsdl:operation>
-    <wsdl:operation name="DeleteAccount">
-      <wsdl:input wsaw:Action="http://tempuri.org/IAccountMaintenanceService/DeleteAccount" message="tns:IAccountMaintenanceService_DeleteAccount_InputMessage" />
-      <wsdl:output wsaw:Action="http://tempuri.org/IAccountMaintenanceService/DeleteAccountResponse" message="tns:IAccountMaintenanceService_DeleteAccount_OutputMessage" />
-      <wsdl:fault wsaw:Action="http://tempuri.org/IAccountMaintenanceService/DeleteAccountServiceFaultFault" name="ServiceFaultFault" message="tns:IAccountMaintenanceService_DeleteAccount_ServiceFaultFault_FaultMessage" />
+  <wsdl:portType name="IFriendshipService">
+    <wsdl:operation name="GetFriends">
+      <wsdl:input wsaw:Action="http://tempuri.org/IFriendshipService/GetFriends" message="tns:IFriendshipService_GetFriends_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IFriendshipService/GetFriendsResponse" message="tns:IFriendshipService_GetFriends_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IFriendshipService/GetFriendsServiceFaultFault" name="ServiceFaultFault" message="tns:IFriendshipService_GetFriends_ServiceFaultFault_FaultMessage" />
     </wsdl:operation>
   </wsdl:portType>
   <wsdl:binding name="NetTcpBinding_IAccountService" type="tns:IAccountService">
@@ -328,24 +314,12 @@
       </wsdl:fault>
     </wsdl:operation>
   </wsdl:binding>
-  <wsdl:binding name="NetTcpBinding_IAccountMaintenanceService" type="tns:IAccountMaintenanceService">
-    <wsp:PolicyReference URI="#NetTcpBinding_IAccountMaintenanceService_policy">
+  <wsdl:binding name="NetTcpBinding_IFriendshipService" type="tns:IFriendshipService">
+    <wsp:PolicyReference URI="#NetTcpBinding_IFriendshipService_policy">
     </wsp:PolicyReference>
     <soap12:binding transport="http://schemas.microsoft.com/soap/tcp" />
-    <wsdl:operation name="GetRegisteredAccounts">
-      <soap12:operation soapAction="http://tempuri.org/IAccountMaintenanceService/GetRegisteredAccounts" style="document" />
-      <wsdl:input>
-        <soap12:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap12:body use="literal" />
-      </wsdl:output>
-      <wsdl:fault name="ServiceFaultFault">
-        <soap12:fault use="literal" name="ServiceFaultFault" namespace="" />
-      </wsdl:fault>
-    </wsdl:operation>
-    <wsdl:operation name="DeleteAccount">
-      <soap12:operation soapAction="http://tempuri.org/IAccountMaintenanceService/DeleteAccount" style="document" />
+    <wsdl:operation name="GetFriends">
+      <soap12:operation soapAction="http://tempuri.org/IFriendshipService/GetFriends" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>
@@ -376,10 +350,10 @@
         <wsa10:Address>net.tcp://localhost:8090/SushiGoService/ProfileService</wsa10:Address>
       </wsa10:EndpointReference>
     </wsdl:port>
-    <wsdl:port name="NetTcpBinding_IAccountMaintenanceService" binding="tns:NetTcpBinding_IAccountMaintenanceService">
-      <soap12:address location="net.tcp://localhost:8090/SushiGoService/AccountMaintenanceService" />
+    <wsdl:port name="NetTcpBinding_IFriendshipService" binding="tns:NetTcpBinding_IFriendshipService">
+      <soap12:address location="net.tcp://localhost:8090/SushiGoService/FriendshipService" />
       <wsa10:EndpointReference>
-        <wsa10:Address>net.tcp://localhost:8090/SushiGoService/AccountMaintenanceService</wsa10:Address>
+        <wsa10:Address>net.tcp://localhost:8090/SushiGoService/FriendshipService</wsa10:Address>
       </wsa10:EndpointReference>
     </wsdl:port>
   </wsdl:service>

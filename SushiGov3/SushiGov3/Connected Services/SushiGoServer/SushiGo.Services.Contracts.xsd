@@ -105,19 +105,18 @@
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="JoinRoomStatus" nillable="true" type="tns:JoinRoomStatus" />
-  <xs:complexType name="ArrayOfRegisteredAccount">
+  <xs:complexType name="ArrayOfFriend">
     <xs:sequence>
-      <xs:element minOccurs="0" maxOccurs="unbounded" name="RegisteredAccount" nillable="true" type="tns:RegisteredAccount" />
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="Friend" nillable="true" type="tns:Friend" />
     </xs:sequence>
   </xs:complexType>
-  <xs:element name="ArrayOfRegisteredAccount" nillable="true" type="tns:ArrayOfRegisteredAccount" />
-  <xs:complexType name="RegisteredAccount">
+  <xs:element name="ArrayOfFriend" nillable="true" type="tns:ArrayOfFriend" />
+  <xs:complexType name="Friend">
     <xs:sequence>
-      <xs:element minOccurs="0" name="AccountId" type="xs:int" />
-      <xs:element minOccurs="0" name="CreatedAt" type="xs:dateTime" />
-      <xs:element minOccurs="0" name="Email" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Avatar" nillable="true" type="xs:base64Binary" />
+      <xs:element minOccurs="0" name="FavoriteColor" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="Username" nillable="true" type="xs:string" />
     </xs:sequence>
   </xs:complexType>
-  <xs:element name="RegisteredAccount" nillable="true" type="tns:RegisteredAccount" />
+  <xs:element name="Friend" nillable="true" type="tns:Friend" />
 </xs:schema>

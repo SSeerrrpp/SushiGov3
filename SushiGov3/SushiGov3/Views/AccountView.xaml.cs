@@ -66,7 +66,7 @@ namespace SushiGov3.Views
         {
             UsernameText.Text = account.Username;
             EmailText.Text = account.Email;
-            Root.Background = CreateBrush(account.FavoriteColor);
+            AccountCard.Background = CreateBrush(account.FavoriteColor);
             AvatarImage.Source = CreateAvatarImage(account.Avatar);
             WinsText.Text = account.Statistics.GamesWon.ToString();
             HighScoreText.Text = account.Statistics.HighestScore.ToString();

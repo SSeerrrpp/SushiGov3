@@ -45,6 +45,8 @@
   <ItemGroup>
     <Compile Include="Contracts\CreateRoomResult.cs" />
     <Compile Include="Contracts\CreateRoomStatus.cs" />
+    <Compile Include="Contracts\Friend.cs" />
+    <Compile Include="Contracts\IFriendshipService.cs" />
     <Compile Include="Contracts\RoomPlayer.cs" />
     <Compile Include="Contracts\PlayerAccount.cs" />
     <Compile Include="FaultFactory.cs" />
@@ -63,6 +65,7 @@
     <Compile Include="Contracts\LogInResult.cs" />
     <Compile Include="Contracts\LogInStatus.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="SushiGoService.Friendship.cs" />
     <Compile Include="SushiGoService.Profile.cs" />
     <Compile Include="SushiGoService.Room.cs" />
   </ItemGroup>

@@ -5,14 +5,11 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:resources="clr-namespace:SushiGov3.Properties"
              mc:Ignorable="d"
+             xmlns:views="clr-namespace:SushiGov3.Views"
              d:DesignHeight="720" d:DesignWidth="1280"
              Background="#FFF6E9">
 
     <UserControl.Resources>
-
-        <SolidColorBrush x:Key="SidePanelBrush" Color="#E3DAC5" />
-        <SolidColorBrush x:Key="CardBrush" Color="#F1EAD8" />
-        <SolidColorBrush x:Key="DividerBrush" Color="#ADA79C" />
 
         <Style x:Key="RoomButtonsPanelStyle" TargetType="Grid">
             <Setter Property="Visibility" Value="Collapsed" />
@@ -46,35 +43,14 @@
             </Style.Triggers>
         </Style>
 
-        <Style x:Key="SidePanelStyle" TargetType="Border">
-            <Setter Property="Visibility" Value="Collapsed" />
-            <Style.Triggers>
-                <DataTrigger Binding="{Binding IsMouseOver, ElementName=ProfilePanel}" Value="True">
-                    <Setter Property="Visibility" Value="Visible" />
-                </DataTrigger>
-                <DataTrigger Binding="{Binding IsKeyboardFocusWithin, ElementName=SearchInput}" Value="True">
-                    <Setter Property="Visibility" Value="Visible" />
-                </DataTrigger>
-            </Style.Triggers>
-        </Style>
-
-        <Style x:Key="SearchPlaceholderStyle" TargetType="TextBlock">
-            <Setter Property="Visibility" Value="Collapsed" />
-            <Style.Triggers>
-                <DataTrigger Binding="{Binding Text, ElementName=SearchInput}" Value="">
-                    <Setter Property="Visibility" Value="Visible" />
-                </DataTrigger>
-            </Style.Triggers>
-        </Style>
-
     </UserControl.Resources>
 
-    
+
 
     <Viewbox Stretch="Uniform">
         <Canvas Width="1920" Height="1080" Background="#FFF6E9">
 
-            <Border Canvas.Left="0" Canvas.Top="101" Width="1272" Height="292" Background="#BD4136" />
+            <Border Canvas.Left="0" Canvas.Top="101" Width="1209" Height="292" Background="#BD4136" HorizontalAlignment="Left" VerticalAlignment="Center" />
             <TextBlock Canvas.Left="56" Canvas.Top="140" Width="1008" Height="240"
                        Text="{x:Static resources:Strings.SushiGoTitle}"
                        FontFamily="/Fonts/#Protest Strike"
@@ -144,141 +120,7 @@
                     FontSize="40"
                     Content="{x:Static resources:Strings.ExitButtonText}"
                     Click="ExitButton_Click" />
-
-        <Grid x:Name="ProfilePanel" Canvas.Left="1331" Canvas.Top="0"
-              Width="590" Height="1080" Background="Transparent">
-            <Grid.RowDefinitions>
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="*" />
-            </Grid.RowDefinitions>
-
-            <StackPanel Grid.Row="0" Margin="0,80,0,32" HorizontalAlignment="Center">
-                <Border Width="200" Height="200" CornerRadius="32"
-                Background="{StaticResource CardBrush}"
-                BorderBrush="#BD4136" BorderThickness="5">
-                    <Image x:Name="AvatarImage" Width="176" Height="176" Stretch="Uniform" />
-                </Border>
-
-                <Border Margin="0,20,0,0" Padding="32,4" CornerRadius="16" Background="#51D86E">
-                    <TextBlock x:Name="UsernameText"
-                       HorizontalAlignment="Center"
-                       FontFamily="/Fonts/#Protest Strike"
-                       FontSize="35"
-                       Foreground="#000000" />
-                </Border>
-            </StackPanel>
-
-            <Border Grid.Row="1" Margin="40,0,0,0" Padding="36,32"
-                    CornerRadius="40,0,0,0"
-                    Background="{StaticResource SidePanelBrush}"
-                    Style="{StaticResource SidePanelStyle}">
-                
-                <Grid>
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="*" />
-                            <RowDefinition Height="Auto" />
-                        </Grid.RowDefinitions>
-
-                        <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Center">
-                        <Button x:Name="EditProfileButton"
-                                Margin="0,0,20,0"
-                                Style="{StaticResource FlatButtonStyle}"
-                                Background="Transparent"
-                                Padding="0"
-                                HorizontalContentAlignment="Center"
-                                ToolTip="{x:Static resources:Strings.EditProfileToolTip}"
-                                Click="EditProfileButton_Click">
-                            <Border Width="110" Height="76" CornerRadius="18"
-                                    Background="{StaticResource CardBrush}">
-                                <Image Width="44" Height="44"
-                                    Source="{StaticResource PencilIcon}" Stretch="Uniform" />
-                            </Border>
-                        </Button>
-
-                        <Button x:Name="StatisticsButton"
-                                Style="{StaticResource FlatButtonStyle}"
-                                Background="Transparent"
-                                Padding="0"
-                                HorizontalContentAlignment="Center"
-                                ToolTip="{x:Static resources:Strings.StatisticsToolTip}"
-                                Click="StatisticsButton_Click">
-                            <Border Width="110" Height="76" CornerRadius="18"
-                                    Background="{StaticResource CardBrush}">
-                                <Image Width="52" Height="52"
-                                    Source="{StaticResource StatisticsIcon}" Stretch="Uniform" />
-                            </Border>
-                        </Button>
-                    </StackPanel>
-
-                    <Grid Grid.Row="1" Margin="0,28,0,24">
-                        <ScrollViewer VerticalScrollBarVisibility="Auto">
-                            <ItemsControl x:Name="FriendsItemsControl">
-                                <ItemsControl.ItemTemplate>
-                                    <DataTemplate>
-                                        <Border Margin="0,0,0,12" Padding="12" CornerRadius="18"
-                                                Background="{StaticResource CardBrush}">
-                                            <Grid>
-                                                <Grid.ColumnDefinitions>
-                                                    <ColumnDefinition Width="Auto" />
-                                                    <ColumnDefinition Width="*" />
-                                                </Grid.ColumnDefinitions>
-                                                <Image Width="56" Height="56" Source="{Binding Avatar}" />
-                                                <TextBlock Grid.Column="1"
-                                                    Margin="18,0,0,0"
-                                                    VerticalAlignment="Center"
-                                                    TextTrimming="CharacterEllipsis"
-                                                    FontFamily="/Fonts/#Protest Strike"
-                                                    FontSize="22"
-                                                    Foreground="#000000"
-                                                    Text="{Binding Username}" />
-                                            </Grid>
-                                        </Border>
-                                    </DataTemplate>
-                                </ItemsControl.ItemTemplate>
-                            </ItemsControl>
-                        </ScrollViewer>
-
-                        <TextBlock x:Name="FriendsMessage"
-                           VerticalAlignment="Top"
-                           TextWrapping="Wrap"
-                           FontFamily="/Fonts/#Protest Strike"
-                           FontSize="20"
-                           Foreground="#BD4136" />
-                    </Grid>
-
-                    <Border Grid.Row="2" Height="54" CornerRadius="27"
-                    Background="{StaticResource CardBrush}"
-                    BorderBrush="{StaticResource DividerBrush}" BorderThickness="2">
-                        <Grid>
-                            <TextBox x:Name="SearchInput"
-                             Margin="22,0,60,0"
-                             Padding="0"
-                             BorderThickness="0"
-                             Background="Transparent"
-                             VerticalContentAlignment="Center"
-                             FontFamily="/Fonts/#Protest Strike"
-                             FontSize="20" />
-                            <TextBlock Margin="22,0,60,0"
-                               VerticalAlignment="Center"
-                               IsHitTestVisible="False"
-                               FontFamily="/Fonts/#Protest Strike"
-                               FontSize="20"
-                               Foreground="#66000000"
-                               Style="{StaticResource SearchPlaceholderStyle}"
-                               Text="{x:Static resources:Strings.SearchPlayersPlaceholder}" />
-                            <Image Width="29" Height="29"
-                           Margin="0,0,18,0"
-                           HorizontalAlignment="Right"
-                           Source="{StaticResource SearchIcon}"
-                           Stretch="Uniform" />
-                        </Grid>
-                    </Border>
-                </Grid>
-
-            </Border>
-
-            </Grid>
+            <views:ProfileSidePanel Canvas.Left="1331" Canvas.Top="0" Width="590" Height="1080" />
         </Canvas>
     </Viewbox>
 </UserControl>

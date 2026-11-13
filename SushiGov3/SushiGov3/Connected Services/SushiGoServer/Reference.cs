@@ -617,21 +617,18 @@ namespace SushiGov3.SushiGoServer {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="RegisteredAccount", Namespace="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="Friend", Namespace="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts")]
     [System.SerializableAttribute()]
-    public partial class RegisteredAccount : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+    public partial class Friend : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int AccountIdField;
+        private byte[] AvatarField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.DateTime CreatedAtField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string EmailField;
+        private string FavoriteColorField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string UsernameField;
@@ -647,40 +644,27 @@ namespace SushiGov3.SushiGoServer {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public int AccountId {
+        public byte[] Avatar {
             get {
-                return this.AccountIdField;
+                return this.AvatarField;
             }
             set {
-                if ((this.AccountIdField.Equals(value) != true)) {
-                    this.AccountIdField = value;
-                    this.RaisePropertyChanged("AccountId");
+                if ((object.ReferenceEquals(this.AvatarField, value) != true)) {
+                    this.AvatarField = value;
+                    this.RaisePropertyChanged("Avatar");
                 }
             }
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.DateTime CreatedAt {
+        public string FavoriteColor {
             get {
-                return this.CreatedAtField;
+                return this.FavoriteColorField;
             }
             set {
-                if ((this.CreatedAtField.Equals(value) != true)) {
-                    this.CreatedAtField = value;
-                    this.RaisePropertyChanged("CreatedAt");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string Email {
-            get {
-                return this.EmailField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.EmailField, value) != true)) {
-                    this.EmailField = value;
-                    this.RaisePropertyChanged("Email");
+                if ((object.ReferenceEquals(this.FavoriteColorField, value) != true)) {
+                    this.FavoriteColorField = value;
+                    this.RaisePropertyChanged("FavoriteColor");
                 }
             }
         }
@@ -941,66 +925,50 @@ namespace SushiGov3.SushiGoServer {
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    [System.ServiceModel.ServiceContractAttribute(ConfigurationName="SushiGoServer.IAccountMaintenanceService")]
-    public interface IAccountMaintenanceService {
+    [System.ServiceModel.ServiceContractAttribute(ConfigurationName="SushiGoServer.IFriendshipService")]
+    public interface IFriendshipService {
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAccountMaintenanceService/GetRegisteredAccounts", ReplyAction="http://tempuri.org/IAccountMaintenanceService/GetRegisteredAccountsResponse")]
-        [System.ServiceModel.FaultContractAttribute(typeof(SushiGov3.SushiGoServer.ServiceFault), Action="http://tempuri.org/IAccountMaintenanceService/GetRegisteredAccountsServiceFaultFa" +
-            "ult", Name="ServiceFault", Namespace="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts")]
-        SushiGov3.SushiGoServer.RegisteredAccount[] GetRegisteredAccounts();
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IFriendshipService/GetFriends", ReplyAction="http://tempuri.org/IFriendshipService/GetFriendsResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(SushiGov3.SushiGoServer.ServiceFault), Action="http://tempuri.org/IFriendshipService/GetFriendsServiceFaultFault", Name="ServiceFault", Namespace="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts")]
+        SushiGov3.SushiGoServer.Friend[] GetFriends(System.Guid sessionToken);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAccountMaintenanceService/GetRegisteredAccounts", ReplyAction="http://tempuri.org/IAccountMaintenanceService/GetRegisteredAccountsResponse")]
-        System.Threading.Tasks.Task<SushiGov3.SushiGoServer.RegisteredAccount[]> GetRegisteredAccountsAsync();
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAccountMaintenanceService/DeleteAccount", ReplyAction="http://tempuri.org/IAccountMaintenanceService/DeleteAccountResponse")]
-        [System.ServiceModel.FaultContractAttribute(typeof(SushiGov3.SushiGoServer.ServiceFault), Action="http://tempuri.org/IAccountMaintenanceService/DeleteAccountServiceFaultFault", Name="ServiceFault", Namespace="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts")]
-        void DeleteAccount(int accountId);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAccountMaintenanceService/DeleteAccount", ReplyAction="http://tempuri.org/IAccountMaintenanceService/DeleteAccountResponse")]
-        System.Threading.Tasks.Task DeleteAccountAsync(int accountId);
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IFriendshipService/GetFriends", ReplyAction="http://tempuri.org/IFriendshipService/GetFriendsResponse")]
+        System.Threading.Tasks.Task<SushiGov3.SushiGoServer.Friend[]> GetFriendsAsync(System.Guid sessionToken);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    public interface IAccountMaintenanceServiceChannel : SushiGov3.SushiGoServer.IAccountMaintenanceService, System.ServiceModel.IClientChannel {
+    public interface IFriendshipServiceChannel : SushiGov3.SushiGoServer.IFriendshipService, System.ServiceModel.IClientChannel {
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    public partial class AccountMaintenanceServiceClient : System.ServiceModel.ClientBase<SushiGov3.SushiGoServer.IAccountMaintenanceService>, SushiGov3.SushiGoServer.IAccountMaintenanceService {
+    public partial class FriendshipServiceClient : System.ServiceModel.ClientBase<SushiGov3.SushiGoServer.IFriendshipService>, SushiGov3.SushiGoServer.IFriendshipService {
         
-        public AccountMaintenanceServiceClient() {
+        public FriendshipServiceClient() {
         }
         
-        public AccountMaintenanceServiceClient(string endpointConfigurationName) : 
+        public FriendshipServiceClient(string endpointConfigurationName) : 
                 base(endpointConfigurationName) {
         }
         
-        public AccountMaintenanceServiceClient(string endpointConfigurationName, string remoteAddress) : 
+        public FriendshipServiceClient(string endpointConfigurationName, string remoteAddress) : 
                 base(endpointConfigurationName, remoteAddress) {
         }
         
-        public AccountMaintenanceServiceClient(string endpointConfigurationName, System.ServiceModel.EndpointAddress remoteAddress) : 
+        public FriendshipServiceClient(string endpointConfigurationName, System.ServiceModel.EndpointAddress remoteAddress) : 
                 base(endpointConfigurationName, remoteAddress) {
         }
         
-        public AccountMaintenanceServiceClient(System.ServiceModel.Channels.Binding binding, System.ServiceModel.EndpointAddress remoteAddress) : 
+        public FriendshipServiceClient(System.ServiceModel.Channels.Binding binding, System.ServiceModel.EndpointAddress remoteAddress) : 
                 base(binding, remoteAddress) {
         }
         
-        public SushiGov3.SushiGoServer.RegisteredAccount[] GetRegisteredAccounts() {
-            return base.Channel.GetRegisteredAccounts();
+        public SushiGov3.SushiGoServer.Friend[] GetFriends(System.Guid sessionToken) {
+            return base.Channel.GetFriends(sessionToken);
         }
         
-        public System.Threading.Tasks.Task<SushiGov3.SushiGoServer.RegisteredAccount[]> GetRegisteredAccountsAsync() {
-            return base.Channel.GetRegisteredAccountsAsync();
-        }
-        
-        public void DeleteAccount(int accountId) {
-            base.Channel.DeleteAccount(accountId);
-        }
-        
-        public System.Threading.Tasks.Task DeleteAccountAsync(int accountId) {
-            return base.Channel.DeleteAccountAsync(accountId);
+        public System.Threading.Tasks.Task<SushiGov3.SushiGoServer.Friend[]> GetFriendsAsync(System.Guid sessionToken) {
+            return base.Channel.GetFriendsAsync(sessionToken);
         }
     }
 }
