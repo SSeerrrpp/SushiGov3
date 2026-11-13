@@ -80,6 +80,9 @@
     <Compile Include="Views\MainMenuView.xaml.cs">
       <DependentUpon>MainMenuView.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Views\PlaytestView.xaml.cs">
+      <DependentUpon>PlaytestView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Views\PlayerSlotView.xaml.cs">
       <DependentUpon>PlayerSlotView.xaml</DependentUpon>
     </Compile>
@@ -98,6 +101,10 @@
 		<SubType>Designer</SubType>
 		<Generator>MSBuild:Compile</Generator>
 	</Page>
+    <Page Include="Views\PlaytestView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="Views\PlayerSlotView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>

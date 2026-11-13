@@ -395,20 +395,56 @@ namespace SushiGov3.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to At the end of game, score 6 points if played the most copies of this card; score 3 points if played the second most amount of copies. If tied, points are split..
+        ///   Looks up a localized string similar to At the end of game, score 6 points if played the most copies of this card; score 3 points if played the second most amount of copies. If tied, points are split. (Counts as 1 roll)..
         /// </summary>
-        public static string MakiRollCardDescription {
+        public static string MakiRoll1CardDescription {
             get {
-                return ResourceManager.GetString("MakiRollCardDescription", resourceCulture);
+                return ResourceManager.GetString("MakiRoll1CardDescription", resourceCulture);
             }
         }
         
         /// <summary>
         ///   Looks up a localized string similar to Maki Roll.
         /// </summary>
-        public static string MakiRollCardName {
+        public static string MakiRoll1CardName {
             get {
-                return ResourceManager.GetString("MakiRollCardName", resourceCulture);
+                return ResourceManager.GetString("MakiRoll1CardName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to At the end of game, score 6 points if played the most copies of this card; score 3 points if played the second most amount of copies. If tied, points are split. (Counts as 2 rolls)..
+        /// </summary>
+        public static string MakiRoll2CardDescription {
+            get {
+                return ResourceManager.GetString("MakiRoll2CardDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Maki Roll.
+        /// </summary>
+        public static string MakiRoll2CardName {
+            get {
+                return ResourceManager.GetString("MakiRoll2CardName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to At the end of game, score 6 points if played the most copies of this card; score 3 points if played the second most amount of copies. If tied, points are split. (Counts as 3 rolls)..
+        /// </summary>
+        public static string MakiRoll3CardDescription {
+            get {
+                return ResourceManager.GetString("MakiRoll3CardDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Maki Roll.
+        /// </summary>
+        public static string MakiRoll3CardName {
+            get {
+                return ResourceManager.GetString("MakiRoll3CardName", resourceCulture);
             }
         }
         
@@ -454,6 +490,15 @@ namespace SushiGov3.Properties {
         public static string PlayButtonText {
             get {
                 return ResourceManager.GetString("PlayButtonText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Playtest.
+        /// </summary>
+        public static string PlaytestButtonText {
+            get {
+                return ResourceManager.GetString("PlaytestButtonText", resourceCulture);
             }
         }
         

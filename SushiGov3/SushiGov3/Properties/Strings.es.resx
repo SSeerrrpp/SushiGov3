@@ -340,11 +340,23 @@
     <value>Al final del juego, anota puntos según el número de copias jugadas.
 1:(+1), 2:(+3), 3:(+6), 4:(+10), 5:(+15)</value>
   </data>
-  <data name="MakiRollCardName" xml:space="preserve">
+  <data name="MakiRoll1CardName" xml:space="preserve">
     <value>Rol de Maki</value>
   </data>
-  <data name="MakiRollCardDescription" xml:space="preserve">
-    <value>Al final del juego, anota 6 puntos si jugaste la mayor cantidad de copias de esta carta; anota 3 puntos si jugaste la segunda mayor cantidad de copias. Si hay un empate, los puntos son repartidos.</value>
+  <data name="MakiRoll1CardDescription" xml:space="preserve">
+    <value>Al final del juego, anota 6 puntos si jugaste la mayor cantidad de copias de esta carta; anota 3 puntos si jugaste la segunda mayor cantidad de copias. Si hay un empate, los puntos son repartidos. (Cuenta como 1 rol)</value>
+  </data>
+  <data name="MakiRoll2CardName" xml:space="preserve">
+    <value>Rol de Maki</value>
+  </data>
+  <data name="MakiRoll2CardDescription" xml:space="preserve">
+    <value>Al final del juego, anota 6 puntos si jugaste la mayor cantidad de copias de esta carta; anota 3 puntos si jugaste la segunda mayor cantidad de copias. Si hay un empate, los puntos son repartidos. (Cuenta como 2 roles)</value>
+  </data>
+  <data name="MakiRoll3CardName" xml:space="preserve">
+    <value>Rol de Maki</value>
+  </data>
+  <data name="MakiRoll3CardDescription" xml:space="preserve">
+    <value>Al final del juego, anota 6 puntos si jugaste la mayor cantidad de copias de esta carta; anota 3 puntos si jugaste la segunda mayor cantidad de copias. Si hay un empate, los puntos son repartidos. (Cuenta como 3 roles)</value>
   </data>
   <data name="PuddingCardName" xml:space="preserve">
     <value>Pudding</value>
@@ -369,5 +381,8 @@
   </data>
   <data name="LogOutToolTip" xml:space="preserve">
     <value>Cerrar sesión</value>
+  </data>
+  <data name="PlaytestButtonText" xml:space="preserve">
+    <value>Playtest</value>
   </data>
 </root>

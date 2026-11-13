@@ -340,11 +340,23 @@
     <value>At the end of game, score points based on the number of copies played.
 1:(+1), 2:(+3), 3:(+6), 4:(+10), 5:(+15)</value>
   </data>
-  <data name="MakiRollCardName" xml:space="preserve">
+  <data name="MakiRoll1CardName" xml:space="preserve">
     <value>Maki Roll</value>
   </data>
-  <data name="MakiRollCardDescription" xml:space="preserve">
-    <value>At the end of game, score 6 points if played the most copies of this card; score 3 points if played the second most amount of copies. If tied, points are split.</value>
+  <data name="MakiRoll1CardDescription" xml:space="preserve">
+    <value>At the end of game, score 6 points if played the most copies of this card; score 3 points if played the second most amount of copies. If tied, points are split. (Counts as 1 roll)</value>
+  </data>
+  <data name="MakiRoll2CardName" xml:space="preserve">
+    <value>Maki Roll</value>
+  </data>
+  <data name="MakiRoll2CardDescription" xml:space="preserve">
+    <value>At the end of game, score 6 points if played the most copies of this card; score 3 points if played the second most amount of copies. If tied, points are split. (Counts as 2 rolls)</value>
+  </data>
+  <data name="MakiRoll3CardName" xml:space="preserve">
+    <value>Maki Roll</value>
+  </data>
+  <data name="MakiRoll3CardDescription" xml:space="preserve">
+    <value>At the end of game, score 6 points if played the most copies of this card; score 3 points if played the second most amount of copies. If tied, points are split. (Counts as 3 rolls)</value>
   </data>
   <data name="PuddingCardName" xml:space="preserve">
     <value>Pudding</value>
@@ -369,5 +381,8 @@
   </data>
   <data name="LogOutToolTip" xml:space="preserve">
     <value>Log Out</value>
+  </data>
+  <data name="PlaytestButtonText" xml:space="preserve">
+    <value>Playtest</value>
   </data>
 </root>

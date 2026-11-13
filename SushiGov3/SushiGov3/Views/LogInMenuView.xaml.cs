@@ -46,6 +46,11 @@ namespace SushiGov3.Views
             ViewNavigator.NavigateTo(new RegisterMenuView());
         }
 
+        private void PlaytestButton_Click(object sender, RoutedEventArgs e)
+        {
+            ViewNavigator.NavigateTo(new PlaytestView());
+        }
+
         private async Task LogInAsync(string identifier, string password)
         {
             AccountServiceClient client = new AccountServiceClient();

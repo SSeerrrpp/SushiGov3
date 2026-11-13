@@ -189,7 +189,7 @@ Each column maps to a C# `enum` with these exact values.
 
 ## Card Catalog
 
-The game uses 9 cards. Each card has one root name that is its `text_key` and its `image_key`, and that names its texts and its image on the client: `<Root>CardName` and `<Root>CardDescription` in `Strings.resx` and `Strings.es.resx` (added 12/11/2026), and `Resources/Images/Cards/<Root>.png` (not created yet). The full player-facing descriptions are in the resource files; the table below summarizes the rules.
+The game uses 11 cards: 9 card types, with Maki Roll in three versions. Each card has one root name that is its `text_key` and its `image_key`, and that names its texts and its image on the client: `<Root>CardName` and `<Root>CardDescription` in `Strings.resx` and `Strings.es.resx` (added 12/11/2026), and `Resources/Images/Artwork/<Root>.jpeg` (added 13/11/2026, Build Action Resource; `Chopsticks.jpeg` is also there but that card is not programmed). The full player-facing descriptions are in the resource files; the table below summarizes the rules.
 
 | Root | English name | Spanish name | Scores | Rule |
 |---|---|---|---|---|
@@ -199,7 +199,9 @@ The game uses 9 cards. Each card has one root name that is its `text_key` and it
 | `Tempura` | Tempura | Tempura | When played | 5 points after playing 2 copies |
 | `Sashimi` | Sashimi | Sashimi | When played | 10 points after playing 3 copies |
 | `Dumpling` | Dumpling | Dumpling | End of game | By copies played: 1 → 1, 2 → 3, 3 → 6, 4 → 10, 5 or more → 15 (maximum 15) |
-| `MakiRoll` | Maki Roll | Rol de Maki | End of game | Most copies: 6 points; second most: 3 points. Tied players split the points |
+| `MakiRoll1` | Maki Roll (counts as 1 roll) | Rol de Maki (cuenta como 1 rol) | End of game | Rolls are added up across all Maki cards played: most rolls 6 points; second most 3 points. Tied players split the points |
+| `MakiRoll2` | Maki Roll (counts as 2 rolls) | Rol de Maki (cuenta como 2 roles) | End of game | Rolls are added up across all Maki cards played: most rolls 6 points; second most 3 points. Tied players split the points |
+| `MakiRoll3` | Maki Roll (counts as 3 rolls) | Rol de Maki (cuenta como 3 roles) | End of game | Rolls are added up across all Maki cards played: most rolls 6 points; second most 3 points. Tied players split the points |
 | `Pudding` | Pudding | Pudding | End of game | Most copies: +6 points; fewest copies: −6 points. Tied players split the points (2 tied for fewest lose 3 each, 3 tied lose 2 each) |
 | `Wasabi` | Wasabi | Wasabi | Following round | The next Nigiri played in the following round scores triple. The bonus is kept until a Nigiri is played. Whether Wasabi is programmed is still undecided |
 
@@ -220,7 +222,7 @@ The game uses 9 cards. Each card has one root name that is its `text_key` and it
 - The lobby before a match lives only in server memory (`LobbyRegistry` in SushiGo.Logic). Players are listed in join order, so the host is always player 1; when the host leaves, the room closes for everyone.
 - Room operations use a duplex WCF contract (`IRoomService` with `IRoomServiceCallback`). The client keeps one `RoomServiceClient` open while it is in a room (`RoomConnectionStore`), and the server notifies the other players when someone joins or leaves.
 - `Account.is_banned` was removed: bans are not in the functional requirements and there is no admin role to apply them.
-- The game uses the 9 cards in Card Catalog (Egg, Salmon and Squid Nigiri, Tempura, Sashimi, Dumpling, Maki Roll, Pudding, Wasabi). Chopsticks, Temaki Roll and Good/Evil Dumpling are not programmed.
+- The game uses the 11 cards in Card Catalog (Egg, Salmon and Squid Nigiri, Tempura, Sashimi, Dumpling, Maki Roll with 1, 2 or 3 rolls, Pudding, Wasabi). Chopsticks, Temaki Roll and Good/Evil Dumpling are not programmed.
 
 ## Pending Decisions
 
