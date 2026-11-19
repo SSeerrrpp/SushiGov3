@@ -12,14 +12,33 @@ namespace SushiGov3.Views
 {
     public partial class AccountView : UserControl
     {
+        private readonly string username;
+
+        private readonly bool isOwner;
+
         public AccountView()
+            : this(SessionStore.Username)
+        {
+        }
+
+        public AccountView(string username)
         {
             InitializeComponent();
+            this.username = username;
+            isOwner = string.Equals(username, SessionStore.Username, StringComparison.OrdinalIgnoreCase);
+            ShowOwnerControls();
         }
 
         private async void AccountView_Loaded(object sender, RoutedEventArgs e)
         {
-            await LoadAccountAsync();
+            if (isOwner)
+            {
+                await LoadAccountAsync();
+            }
+            else
+            {
+                await LoadPlayerProfileAsync();
+            }
         }
 
         private void BackButton_Click(object sender, RoutedEventArgs e)
@@ -51,6 +70,14 @@ namespace SushiGov3.Views
         private void AccountSettingsView_Closed(object sender, EventArgs e)
         {
             HideAccountSettingsOverlay();
+        }
+
+        private void ShowOwnerControls()
+        {
+            Visibility ownerVisibility = isOwner ? Visibility.Visible : Visibility.Collapsed;
+            EmailText.Visibility = ownerVisibility;
+            EditProfileButton.Visibility = ownerVisibility;
+            LogOutButton.Visibility = ownerVisibility;
         }
 
         private async Task LoadAccountAsync()
@@ -86,10 +113,56 @@ namespace SushiGov3.Views
             EmailText.Text = string.Format(Strings.OwnEmailText, account.Email);
             AccountCard.BorderBrush = CreateBrush(account.FavoriteColor);
             AvatarImage.Source = AvatarResources.GetAvatar(account.AvatarId);
-            GamesPlayedText.Text = account.Statistics.GamesPlayed.ToString();
-            WinsText.Text = account.Statistics.GamesWon.ToString();
-            HighScoreText.Text = account.Statistics.HighestScore.ToString();
-            TotalScoreText.Text = account.Statistics.TotalPoints.ToString();
+            ShowStatistics(account.Statistics);
+        }
+
+        private void ShowStatistics(ProfileStats statistics)
+        {
+            GamesPlayedText.Text = statistics.GamesPlayed.ToString();
+            WinsText.Text = statistics.GamesWon.ToString();
+            HighScoreText.Text = statistics.HighestScore.ToString();
+            TotalScoreText.Text = statistics.TotalPoints.ToString();
+        }
+
+        private async Task LoadPlayerProfileAsync()
+        {
+            ProfileServiceClient client = new ProfileServiceClient();
+
+            try
+            {
+                PlayerProfileResult result = await client.GetPlayerProfileAsync(SessionStore.SessionToken, username);
+                ShowPlayerProfileResult(result);
+            }
+            catch (FaultException<ServiceFault> fault)
+            {
+                // TODO: Log this error with log4net (Phase A4).
+                ServiceErrorReporter.Report(fault.Detail.ErrorCode);
+            }
+            catch (Exception ex) when (ex is CommunicationException || ex is TimeoutException)
+            {
+                // TODO: Log this error with log4net (Phase A4).
+                MessageBox.Show(Strings.ServerConnectionErrorMessage);
+            }
+            finally
+            {
+                ServiceClientCloser.Close(client);
+            }
+        }
+
+        private void ShowPlayerProfileResult(PlayerProfileResult result)
+        {
+            if (result.Status == PlayerProfileStatus.PlayerNotFound)
+            {
+                MessageBox.Show(Strings.PlayerNotFoundMessage);
+                ViewNavigator.NavigateTo(new MainMenuView());
+                return;
+            }
+
+            PlayerProfile profile = result.Profile;
+            UsernameText.Text = profile.Username;
+            AccountCard.BorderBrush = CreateBrush(profile.FavoriteColor);
+            AvatarImage.Source = AvatarResources.GetAvatar(profile.AvatarId);
+            ShowStatistics(profile.Statistics);
         }
 
         private static SolidColorBrush CreateBrush(string hexColorCode)

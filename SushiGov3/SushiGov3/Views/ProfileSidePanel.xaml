@@ -21,7 +21,7 @@
                 <DataTrigger Binding="{Binding IsMouseOver, ElementName=ProfilePanel}" Value="True">
                     <Setter Property="Visibility" Value="Visible" />
                 </DataTrigger>
-                <DataTrigger Binding="{Binding IsKeyboardFocusWithin, ElementName=SearchInput}" Value="True">
+                <DataTrigger Binding="{Binding IsKeyboardFocusWithin, ElementName=ProfilePanel}" Value="True">
                     <Setter Property="Visibility" Value="Visible" />
                 </DataTrigger>
             </Style.Triggers>
@@ -136,37 +136,44 @@
                             <ItemsControl x:Name="SearchResultsItemsControl" Visibility="Collapsed">
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate>
-                                        <Border Margin="0,0,0,12" Padding="12" CornerRadius="18"
-                                            Background="{StaticResource CardBrush}">
-                                            <Grid>
-                                                <Grid.ColumnDefinitions>
-                                                    <ColumnDefinition Width="Auto" />
-                                                    <ColumnDefinition Width="*" />
-                                                    <ColumnDefinition Width="Auto" />
-                                                </Grid.ColumnDefinitions>
-                                                <Border Width="16" Height="56" CornerRadius="8"
-                                                        Background="{Binding FavoriteColor}" />
-                                                <TextBlock Grid.Column="1"
-                                                        Margin="18,0,0,0"
-                                                        VerticalAlignment="Center"
-                                                        TextTrimming="CharacterEllipsis"
-                                                        FontFamily="/Fonts/#Protest Strike"
-                                                        FontSize="22"
-                                                        Foreground="#000000"
-                                                        Text="{Binding Username}" />
-                                                <Border Grid.Column="2" Margin="12,0,0,0" Padding="14,4"
-                                                        VerticalAlignment="Center"
-                                                        CornerRadius="12"
-                                                        Background="#51D86E"
-                                                        Visibility="{Binding IsFriend,
-                                                            Converter={StaticResource BooleanToVisibilityConverter}}">
-                                                    <TextBlock FontFamily="/Fonts/#Protest Strike"
-                                                            FontSize="18"
+                                        <Button Margin="0,0,0,12"
+                                                Style="{StaticResource FlatButtonStyle}"
+                                                Background="Transparent"
+                                                Padding="0"
+                                                HorizontalContentAlignment="Stretch"
+                                                Click="SearchResultButton_Click">
+                                            <Border Padding="12" CornerRadius="18"
+                                                Background="{StaticResource CardBrush}">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="Auto" />
+                                                        <ColumnDefinition Width="*" />
+                                                        <ColumnDefinition Width="Auto" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <Border Width="16" Height="56" CornerRadius="8"
+                                                            Background="{Binding FavoriteColor}" />
+                                                    <TextBlock Grid.Column="1"
+                                                            Margin="18,0,0,0"
+                                                            VerticalAlignment="Center"
+                                                            TextTrimming="CharacterEllipsis"
+                                                            FontFamily="/Fonts/#Protest Strike"
+                                                            FontSize="22"
                                                             Foreground="#000000"
-                                                            Text="{x:Static resources:Strings.FriendTagText}" />
-                                                </Border>
-                                            </Grid>
-                                        </Border>
+                                                            Text="{Binding Username}" />
+                                                    <Border Grid.Column="2" Margin="12,0,0,0" Padding="14,4"
+                                                            VerticalAlignment="Center"
+                                                            CornerRadius="12"
+                                                            Background="#51D86E"
+                                                            Visibility="{Binding IsFriend,
+                                                                Converter={StaticResource BooleanToVisibilityConverter}}">
+                                                        <TextBlock FontFamily="/Fonts/#Protest Strike"
+                                                                FontSize="18"
+                                                                Foreground="#000000"
+                                                                Text="{x:Static resources:Strings.FriendTagText}" />
+                                                    </Border>
+                                                </Grid>
+                                            </Border>
+                                        </Button>
                                     </DataTemplate>
                                 </ItemsControl.ItemTemplate>
                             </ItemsControl>

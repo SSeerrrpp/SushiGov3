@@ -620,6 +620,15 @@ namespace SushiGov3.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to This player could not be found.
+        /// </summary>
+        public static string PlayerNotFoundMessage {
+            get {
+                return ResourceManager.GetString("PlayerNotFoundMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Playtest.
         /// </summary>
         public static string PlaytestButtonText {

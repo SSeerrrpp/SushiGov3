@@ -69,6 +69,14 @@ namespace SushiGov3.Views
             }
         }
 
+        private void SearchResultButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (sender is Button resultButton && resultButton.DataContext is FoundPlayer player)
+            {
+                ViewNavigator.NavigateTo(new AccountView(player.Username));
+            }
+        }
+
         private void ShowFavoriteColor()
         {
             if (SessionStore.FavoriteColor != null)

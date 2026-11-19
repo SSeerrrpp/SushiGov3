@@ -439,4 +439,7 @@
   <data name="OwnEmailText" xml:space="preserve">
     <value>{0} (solo tú puedes ver esto)</value>
   </data>
+  <data name="PlayerNotFoundMessage" xml:space="preserve">
+    <value>No se encontró a este jugador.</value>
+  </data>
 </root>
