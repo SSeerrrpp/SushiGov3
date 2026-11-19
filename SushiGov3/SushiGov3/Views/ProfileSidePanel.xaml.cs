@@ -2,12 +2,13 @@
 using SushiGov3.ServiceAccess;
 using SushiGov3.SushiGoServer;
 using System;
+using System.ComponentModel;
 using System.ServiceModel;
-using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using System.Windows.Media;
 
 namespace SushiGov3.Views
 {
@@ -19,10 +20,17 @@ namespace SushiGov3.Views
         {
             InitializeComponent();
             UsernameText.Text = SessionStore.Username;
+            AvatarImage.Source = AvatarResources.GetAvatar(SessionStore.AvatarId);
+            ShowFavoriteColor();
         }
 
         private async void ProfileSidePanel_Loaded(object sender, RoutedEventArgs e)
         {
+            if (DesignerProperties.GetIsInDesignMode(this))
+            {
+                return;
+            }
+
             await LoadFriendsAsync();
         }
 
@@ -58,6 +66,15 @@ namespace SushiGov3.Views
             if (SearchInput.Text.Length == 0)
             {
                 ShowFriendsList();
+            }
+        }
+
+        private void ShowFavoriteColor()
+        {
+            if (SessionStore.FavoriteColor != null)
+            {
+                Color profileColor = (Color)ColorConverter.ConvertFromString(SessionStore.FavoriteColor);
+                ProfileBorder.BorderBrush = new SolidColorBrush(profileColor);
             }
         }
 

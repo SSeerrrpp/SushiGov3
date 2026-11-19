@@ -17,5 +17,11 @@ namespace SushiGo.Logic
                 && username.Length <= RegistrationRules.MaxUsernameLength
                 && Regex.IsMatch(username, RegistrationRules.UsernamePattern);
         }
+
+        public static bool IsValidAvatarId(byte avatarId)
+        {
+            return avatarId >= ProfileRules.FirstAvatarId
+                && avatarId < ProfileRules.FirstAvatarId + ProfileRules.AvatarCount;
+        }
     }
 }

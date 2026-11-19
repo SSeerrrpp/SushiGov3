@@ -6,6 +6,10 @@
 
         public const int MinSearchQueryLength = 3;
 
-        public const int MaxSearchResults = 10;
+        public const int MaxSearchResults = 6;
+
+        public const byte FirstAvatarId = 1;
+
+        public const byte AvatarCount = 25;
     }
 }

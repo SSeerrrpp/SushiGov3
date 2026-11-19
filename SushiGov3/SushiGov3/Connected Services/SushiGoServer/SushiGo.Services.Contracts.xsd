@@ -3,6 +3,8 @@
   <xs:import namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
   <xs:complexType name="LogInResult">
     <xs:sequence>
+      <xs:element minOccurs="0" name="AvatarId" type="xs:unsignedByte" />
+      <xs:element minOccurs="0" name="FavoriteColor" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="SessionToken" type="ser:guid" />
       <xs:element minOccurs="0" name="Status" type="tns:LogInStatus" />
       <xs:element minOccurs="0" name="Username" nillable="true" type="xs:string" />
@@ -44,7 +46,7 @@
   <xs:element name="RegistrationStatus" nillable="true" type="tns:RegistrationStatus" />
   <xs:complexType name="PlayerAccount">
     <xs:sequence>
-      <xs:element minOccurs="0" name="Avatar" nillable="true" type="xs:base64Binary" />
+      <xs:element minOccurs="0" name="AvatarId" type="xs:unsignedByte" />
       <xs:element minOccurs="0" name="Email" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="FavoriteColor" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="Statistics" nillable="true" type="tns:ProfileStats" />
@@ -77,6 +79,7 @@
   <xs:element name="ArrayOfRoomPlayer" nillable="true" type="tns:ArrayOfRoomPlayer" />
   <xs:complexType name="RoomPlayer">
     <xs:sequence>
+      <xs:element minOccurs="0" name="AvatarId" type="xs:unsignedByte" />
       <xs:element minOccurs="0" name="FavoriteColor" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="Username" nillable="true" type="xs:string" />
     </xs:sequence>
@@ -112,6 +115,36 @@
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="UpdateFavoriteColorStatus" nillable="true" type="tns:UpdateFavoriteColorStatus" />
+  <xs:simpleType name="UpdateAvatarStatus">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Success" />
+      <xs:enumeration value="InvalidAvatar" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="UpdateAvatarStatus" nillable="true" type="tns:UpdateAvatarStatus" />
+  <xs:complexType name="PlayerProfileResult">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Profile" nillable="true" type="tns:PlayerProfile" />
+      <xs:element minOccurs="0" name="Status" type="tns:PlayerProfileStatus" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PlayerProfileResult" nillable="true" type="tns:PlayerProfileResult" />
+  <xs:complexType name="PlayerProfile">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AvatarId" type="xs:unsignedByte" />
+      <xs:element minOccurs="0" name="FavoriteColor" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Statistics" nillable="true" type="tns:ProfileStats" />
+      <xs:element minOccurs="0" name="Username" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PlayerProfile" nillable="true" type="tns:PlayerProfile" />
+  <xs:simpleType name="PlayerProfileStatus">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Success" />
+      <xs:enumeration value="PlayerNotFound" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="PlayerProfileStatus" nillable="true" type="tns:PlayerProfileStatus" />
   <xs:complexType name="ArrayOfFriend">
     <xs:sequence>
       <xs:element minOccurs="0" maxOccurs="unbounded" name="Friend" nillable="true" type="tns:Friend" />
@@ -120,7 +153,7 @@
   <xs:element name="ArrayOfFriend" nillable="true" type="tns:ArrayOfFriend" />
   <xs:complexType name="Friend">
     <xs:sequence>
-      <xs:element minOccurs="0" name="Avatar" nillable="true" type="xs:base64Binary" />
+      <xs:element minOccurs="0" name="AvatarId" type="xs:unsignedByte" />
       <xs:element minOccurs="0" name="FavoriteColor" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="Username" nillable="true" type="xs:string" />
     </xs:sequence>

@@ -31,13 +31,16 @@ namespace SushiGo.Services
             LoggedInPlayer player = new LoggedInPlayer(
                 credentials.ProfileId,
                 credentials.Username,
-                credentials.FavoriteColor);
+                credentials.FavoriteColor,
+                credentials.AvatarId);
 
             return new LogInResult
             {
                 Status = LogInStatus.Success,
                 SessionToken = SessionRegistry.Register(player),
-                Username = credentials.Username
+                Username = credentials.Username,
+                FavoriteColor = credentials.FavoriteColor,
+                AvatarId = credentials.AvatarId
             };
         }
 
@@ -90,7 +93,7 @@ namespace SushiGo.Services
                 Email = summary.Email,
                 Username = summary.Username,
                 FavoriteColor = summary.FavoriteColor,
-                Avatar = profilePictureDao.GetImage(player.ProfileId),
+                AvatarId = summary.AvatarId,
                 Statistics = FindStatistics(player.ProfileId)
             };
         }

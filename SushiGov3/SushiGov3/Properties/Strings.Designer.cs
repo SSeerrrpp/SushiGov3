@@ -79,6 +79,15 @@ namespace SushiGov3.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Account settings.
+        /// </summary>
+        public static string AccountSettingsTitleText {
+            get {
+                return ResourceManager.GetString("AccountSettingsTitleText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to You are already in a room..
         /// </summary>
         public static string AlreadyInRoomMessage {
@@ -138,6 +147,33 @@ namespace SushiGov3.Properties {
         public static string ChangePasswordButtonText {
             get {
                 return ResourceManager.GetString("ChangePasswordButtonText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Choose your avatar.
+        /// </summary>
+        public static string ChooseAvatarTitleText {
+            get {
+                return ResourceManager.GetString("ChooseAvatarTitleText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Close.
+        /// </summary>
+        public static string CloseButtonText {
+            get {
+                return ResourceManager.GetString("CloseButtonText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Coming soon.
+        /// </summary>
+        public static string ComingSoonToolTip {
+            get {
+                return ResourceManager.GetString("ComingSoonToolTip", resourceCulture);
             }
         }
         
@@ -215,7 +251,7 @@ namespace SushiGov3.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to EditProfile.
+        ///   Looks up a localized string similar to Edit profile.
         /// </summary>
         public static string EditProfileToolTip {
             get {
@@ -346,6 +382,15 @@ namespace SushiGov3.Properties {
         public static string HighestScoreTitleText {
             get {
                 return ResourceManager.GetString("HighestScoreTitleText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Choose one of the avatars shown..
+        /// </summary>
+        public static string InvalidAvatarMessage {
+            get {
+                return ResourceManager.GetString("InvalidAvatarMessage", resourceCulture);
             }
         }
         
@@ -526,6 +571,15 @@ namespace SushiGov3.Properties {
         public static string NoRoomCodeText {
             get {
                 return ResourceManager.GetString("NoRoomCodeText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} (only you can see this).
+        /// </summary>
+        public static string OwnEmailText {
+            get {
+                return ResourceManager.GetString("OwnEmailText", resourceCulture);
             }
         }
         
@@ -800,7 +854,7 @@ namespace SushiGov3.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to GamesPlayed.
+        ///   Looks up a localized string similar to Games played.
         /// </summary>
         public static string StatisticsGamesPlayedText {
             get {

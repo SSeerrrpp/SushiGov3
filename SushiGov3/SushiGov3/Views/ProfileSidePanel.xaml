@@ -4,6 +4,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:resources="clr-namespace:SushiGov3.Properties"
+             xmlns:views="clr-namespace:SushiGov3.Views"
              mc:Ignorable="d"
              Loaded="ProfileSidePanel_Loaded"
              d:DesignHeight="1080" d:DesignWidth="590">
@@ -12,6 +13,7 @@
         <SolidColorBrush x:Key="CardBrush" Color="#F1EAD8" />
         <SolidColorBrush x:Key="DividerBrush" Color="#ADA79C" />
         <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+        <views:AvatarIdToImageConverter x:Key="AvatarIdToImageConverter" />
 
         <Style x:Key="SidePanelStyle" TargetType="Border">
             <Setter Property="Visibility" Value="Collapsed" />
@@ -47,13 +49,13 @@
                     Style="{StaticResource SidePanelStyle}" />
 
         <StackPanel Grid.Row="0" Margin="0,80,0,32" HorizontalAlignment="Center">
-            <Border Width="200" Height="200" CornerRadius="32"
+            <Border x:Name="ProfileBorder" Width="200" Height="200" CornerRadius="32"
                     Background="{StaticResource CardBrush}"
                     BorderBrush="#BD4136" BorderThickness="5">
                     <Image x:Name="AvatarImage" Width="176" Height="176" Stretch="Uniform" />
             </Border>
 
-            <Border Margin="0,20,0,0" Padding="32,4" CornerRadius="16" Background="#51D86E">
+            <Border Margin="0,20,0,0" Padding="32,4" CornerRadius="16">
                 <TextBlock x:Name="UsernameText"
                HorizontalAlignment="Center"
                FontFamily="/Fonts/#Protest Strike"
@@ -116,7 +118,7 @@
                                                     <ColumnDefinition Width="Auto" />
                                                     <ColumnDefinition Width="*" />
                                                 </Grid.ColumnDefinitions>
-                                                <Image Width="56" Height="56" Source="{Binding Avatar}" />
+                                                <Image Width="56" Height="56" Source="{Binding AvatarId, Converter={StaticResource AvatarIdToImageConverter}}" />
                                                 <TextBlock Grid.Column="1"
                                                         Margin="18,0,0,0"
                                                         VerticalAlignment="Center"

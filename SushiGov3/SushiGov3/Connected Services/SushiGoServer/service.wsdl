@@ -131,6 +131,24 @@
   <wsdl:message name="IProfileService_UpdateFavoriteColor_ServiceFaultFault_FaultMessage">
     <wsdl:part xmlns:q8="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q8:ServiceFault" />
   </wsdl:message>
+  <wsdl:message name="IProfileService_UpdateAvatar_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateAvatar" />
+  </wsdl:message>
+  <wsdl:message name="IProfileService_UpdateAvatar_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateAvatarResponse" />
+  </wsdl:message>
+  <wsdl:message name="IProfileService_UpdateAvatar_ServiceFaultFault_FaultMessage">
+    <wsdl:part xmlns:q9="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q9:ServiceFault" />
+  </wsdl:message>
+  <wsdl:message name="IProfileService_GetPlayerProfile_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetPlayerProfile" />
+  </wsdl:message>
+  <wsdl:message name="IProfileService_GetPlayerProfile_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetPlayerProfileResponse" />
+  </wsdl:message>
+  <wsdl:message name="IProfileService_GetPlayerProfile_ServiceFaultFault_FaultMessage">
+    <wsdl:part xmlns:q10="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q10:ServiceFault" />
+  </wsdl:message>
   <wsdl:message name="IFriendshipService_GetFriends_InputMessage">
     <wsdl:part name="parameters" element="tns:GetFriends" />
   </wsdl:message>
@@ -138,7 +156,7 @@
     <wsdl:part name="parameters" element="tns:GetFriendsResponse" />
   </wsdl:message>
   <wsdl:message name="IFriendshipService_GetFriends_ServiceFaultFault_FaultMessage">
-    <wsdl:part xmlns:q9="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q9:ServiceFault" />
+    <wsdl:part xmlns:q11="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q11:ServiceFault" />
   </wsdl:message>
   <wsdl:message name="IFriendshipService_SearchPlayers_InputMessage">
     <wsdl:part name="parameters" element="tns:SearchPlayers" />
@@ -147,7 +165,7 @@
     <wsdl:part name="parameters" element="tns:SearchPlayersResponse" />
   </wsdl:message>
   <wsdl:message name="IFriendshipService_SearchPlayers_ServiceFaultFault_FaultMessage">
-    <wsdl:part xmlns:q10="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q10:ServiceFault" />
+    <wsdl:part xmlns:q12="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q12:ServiceFault" />
   </wsdl:message>
   <wsdl:portType name="IAccountService">
     <wsdl:operation name="LogIn">
@@ -205,6 +223,16 @@
       <wsdl:input wsaw:Action="http://tempuri.org/IProfileService/UpdateFavoriteColor" message="tns:IProfileService_UpdateFavoriteColor_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IProfileService/UpdateFavoriteColorResponse" message="tns:IProfileService_UpdateFavoriteColor_OutputMessage" />
       <wsdl:fault wsaw:Action="http://tempuri.org/IProfileService/UpdateFavoriteColorServiceFaultFault" name="ServiceFaultFault" message="tns:IProfileService_UpdateFavoriteColor_ServiceFaultFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateAvatar">
+      <wsdl:input wsaw:Action="http://tempuri.org/IProfileService/UpdateAvatar" message="tns:IProfileService_UpdateAvatar_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IProfileService/UpdateAvatarResponse" message="tns:IProfileService_UpdateAvatar_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IProfileService/UpdateAvatarServiceFaultFault" name="ServiceFaultFault" message="tns:IProfileService_UpdateAvatar_ServiceFaultFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPlayerProfile">
+      <wsdl:input wsaw:Action="http://tempuri.org/IProfileService/GetPlayerProfile" message="tns:IProfileService_GetPlayerProfile_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IProfileService/GetPlayerProfileResponse" message="tns:IProfileService_GetPlayerProfile_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IProfileService/GetPlayerProfileServiceFaultFault" name="ServiceFaultFault" message="tns:IProfileService_GetPlayerProfile_ServiceFaultFault_FaultMessage" />
     </wsdl:operation>
   </wsdl:portType>
   <wsdl:portType name="IFriendshipService">
@@ -343,6 +371,30 @@
     </wsdl:operation>
     <wsdl:operation name="UpdateFavoriteColor">
       <soap12:operation soapAction="http://tempuri.org/IProfileService/UpdateFavoriteColor" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ServiceFaultFault">
+        <soap12:fault use="literal" name="ServiceFaultFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateAvatar">
+      <soap12:operation soapAction="http://tempuri.org/IProfileService/UpdateAvatar" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ServiceFaultFault">
+        <soap12:fault use="literal" name="ServiceFaultFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetPlayerProfile">
+      <soap12:operation soapAction="http://tempuri.org/IProfileService/GetPlayerProfile" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>

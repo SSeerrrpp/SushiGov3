@@ -2,7 +2,7 @@
 
 This file is for Claude, read at the start of every chat. It holds **where the work stands, what still differs from the coding standard, how to work with the team, and the procedures that avoid known mistakes**. Design and decisions are in `PROJECT_NOTES.md`; code rules are in the coding standard (Revision 7). Chats restart often and have nothing but the project folder, so this file is written to be acted on without earlier context.
 
-Last updated: 18/11/2026, after the Revision 7 review of the coding standard. **No code was changed in that review**; the facts in sections 3–5 were checked against the disk on 18/11/2026.
+Last updated: 19/11/2026, after the favorite color and player search session (commit `201a8aa`). The facts in sections 3–5 were checked against the disk on 19/11/2026.
 
 ---
 
@@ -10,7 +10,7 @@ Last updated: 18/11/2026, after the Revision 7 review of the coding standard. **
 
 1. Read this file, then `PROJECT_NOTES.md`. For the standard, read the sections the task touches plus Appendix B (review checklist). The .docx in `readMe` is the copy to read on disk; check that its title page says **Revision 7**. If it still says Revision 6, the export has not been done yet: read the Google Doc (section 8.6) instead.
 2. Check the disk before trusting these notes. Serp and Leslie both push between chats:
-   - `git status` and `git log --oneline -10` (last commit seen here: `bac4cf6 Playtest1`, 13/11/2026);
+   - `git status` and `git log --oneline -10` (last commit seen here: `201a8aa Color, Amistades y Busqueda de jugadores`, 19/11/2026);
    - list the folders of section 3 and compare.
    When the disk and these notes differ, the disk is right: work from it and fix the notes.
 3. If the user has not said what to do, propose the next unchecked item of section 6.
@@ -47,34 +47,39 @@ Last updated: 18/11/2026, after the Revision 7 review of the coding standard. **
 
 These steps are for people and live in `README.md` (repo root): new-PC setup, run order, daily git workflow, Update Service Reference cleanup, the two-PC test and its connection troubleshooting. Point the user there instead of repeating them, and keep README.md correct when paths, names or scripts change. Standard 4.1 lists README.md at the root, so it is never deleted.
 
-## 3. Code on disk (checked 18/11/2026)
+## 3. Code on disk (checked 19/11/2026)
 
 Arrows (→) mark what must change to match standard 4.1. Everything else already matches its location.
 
 ```
-Sushi-Gov3/                         git root: README.md, profile_pictures.png (→ add .editorconfig)
+Sushi-Gov3/                         git root: README.md, profile_pictures.png (→ add .editorconfig);
+│                                     Gameplay Phases.txt (Serp's match-phase draft, untracked)
 ├─ readMe/                          PROJECT_NOTES.md, CLAUDE_NOTES.md, Coding_Standard_…docx (still Revision 6 → export Rev 7)
 ├─ SushiGo.Domain/                  → Server\SushiGo.Domain; holds Deck, CardCatalog, CardDefinition (→ SushiGo.Logic);
 │                                     in the client's .slnx, referenced only by the client (→ no client reference)
 ├─ Server/SushiGo.Server.slnx       DataAccess, Host, Logic, Services (→ add Domain, SushiGo.Server.Tests)
 │  ├─ SushiGo.Host/                 Program.cs (opens ServiceHost, Console.WriteLine), App.config (WCF, connection string)
 │  ├─ SushiGo.Services/             SushiGoService.Account/Friendship/Profile/Room.cs, FaultFactory, RoomCallbackRegistry
+│  │  │                             packages.config: EntityFramework 6.5.2 (only for EntityException, see section 7)
 │  │  └─ Contracts/                 IAccountService, IFriendshipService, IProfileService, IRoomService, IRoomServiceCallback,
 │  │                                LogInResult/Status, RegistrationStatus, PlayerAccount, Friend, ProfileStats,
-│  │                                CreateRoomResult/Status, JoinRoomResult/Status, RoomPlayer, ServiceFault, ServiceErrorCode
+│  │                                CreateRoomResult/Status, JoinRoomResult/Status, RoomPlayer, ServiceFault, ServiceErrorCode,
+│  │                                UpdateFavoriteColorStatus, SearchPlayersResult/Status, FoundPlayer
 │  │                                (→ add Notifications\ and Settings\ with email verification)
-│  ├─ SushiGo.Logic/                GameRules, RegistrationRules, RegistrationValidator, PasswordHasher, SessionRegistry,
-│  │                                LoggedInPlayer, RoomCodeGenerator, Lobby, LobbyRegistry, JoinLobbyStatus
-│  ├─ SushiGo.DataAccess/           SushiGoContext; AccountDao, FriendshipDao, ProfilePictureDao, ProfileStatsDao;
-│  │                                models AccountCredentials, AccountSummary, NewAccount, FriendSummary, ProfileStatsSummary
+│  ├─ SushiGo.Logic/                GameRules, RegistrationRules, RegistrationValidator, ProfileRules, ProfileValidator,
+│  │                                PasswordHasher, SessionRegistry, LoggedInPlayer, RoomCodeGenerator, Lobby,
+│  │                                LobbyRegistry, JoinLobbyStatus
+│  ├─ SushiGo.DataAccess/           SushiGoContext; AccountDao, FriendshipDao, ProfileDao, ProfilePictureDao, ProfileStatsDao;
+│  │                                models AccountCredentials, AccountSummary, NewAccount, FriendSummary, FoundPlayerSummary,
+│  │                                ProfileStatsSummary
 │  │  └─ Entities/                  Account, Profile, ProfilePicture, ProfileStats, Friendship, Room;
 │  │                                RoomStatus, FriendshipStatus (→ SushiGo.Domain)
-│  └─ dbScripts/                    create_tables.sql, insert_test_users.sql (new; old ScriptsBD deletion not committed)
+│  └─ dbScripts/                    create_tables.sql, insert_test_users.sql
 └─ SushiGov3/SushiGov3.slnx         → Client\SushiGo.Client.slnx
    └─ SushiGov3/                    → Client\SushiGo.Client, namespace SushiGo.Client.*
       ├─ App.xaml(.cs)              (→ log4net setup and global handler)
       ├─ Views/                     MainWindow, ViewNavigator, LogInMenuView, RegisterMenuView, MainMenuView, AccountView,
-      │                             RoomView, PlayerSlotView, StatisticsView, ProfileStatsView (unused), PlaytestView,
+      │                             RoomView, PlayerSlotView, StatisticsView, ProfileStatsView (unused → delete, A10), PlaytestView,
       │                             ProfileSidePanel (→ …View), CardResources;
       │                             orphans not in the csproj: RegisterMenu.xaml(.cs)
       ├─ ServiceAccess/             SessionStore, ServiceClientCloser, ServiceErrorReporter, RoomConnectionStore,
@@ -85,17 +90,17 @@ Sushi-Gov3/                         git root: README.md, profile_pictures.png (�
       └─ Connected Services/        SushiGoServer (generated)
 ```
 
-Service operations (8 request-response, 1 one-way):
+Service operations (10 request-response, 1 one-way):
 
 | Contract | Operations |
 |---|---|
 | IAccountService | `LogIn(identifier, password)`, `Register(username, email, password)`, `GetAccount(token)`, `LogOut(token)` |
-| IFriendshipService | `GetFriends(token)` |
-| IProfileService | `GetStatistics(token)` |
+| IFriendshipService | `GetFriends(token)`, `SearchPlayers(token, username)` |
+| IProfileService | `GetStatistics(token)`, `UpdateFavoriteColor(token, favoriteColor)` |
 | IRoomService (duplex) | `CreateRoom(token)`, `JoinRoom(token, roomCode)` (initiating); `LeaveRoom()` (one-way, terminating) |
 | IRoomServiceCallback | `NotifyPlayerJoined(RoomPlayer)`, `NotifyPlayerLeft(username)`, `NotifyRoomClosed()` (all one-way) |
 
-Every request-response operation declares `[FaultContract(typeof(ServiceFault))]`.
+Every request-response operation declares `[FaultContract(typeof(ServiceFault))]`. `UpdateFavoriteColor` and `SearchPlayers` are the only ones already in the Revision 7 shape (15.5 boundary + private `Try<Operation>`).
 
 ## 4. Feature status
 
@@ -104,15 +109,17 @@ Every request-response operation declares `[FaultContract(typeof(ServiceFault))]
 | Login / logout | Done. Username or email; token in `SessionRegistry`, kept by the client in `SessionStore`. `LogOut` removes the token |
 | Registration (v1) | Done, without email verification |
 | Main menu | Done (Leslie's layout). Play shows Create Room and a Join Room code box (Enter joins) |
-| Account view, profile side panel | Done (`GetAccount`) |
+| Account view, profile side panel | Done (`GetAccount`). Change Avatar and Change Password buttons have no handler yet |
+| Favorite color | Done 19/11/2026 (`UpdateFavoriteColor`): Change Color in AccountView opens `FavoriteColorOverlay`. Manual checkpoint not reported yet |
+| Player search | Done 19/11/2026 (`SearchPlayers`) in ProfileSidePanel. Manual checkpoint not reported yet; test `t_st` (section 7) |
 | Friends list | Read-only list done (`GetFriends`, `FriendshipDao.FindFriends`). No requests, accept or remove yet |
 | Statistics | Done (`GetStatistics` → `StatisticsView`) |
 | Lobby: create, join by code, leave, live slots, host/guest controls | Works; `RoomView(roomCode, players, isHost)` with `PlayerSlotView` |
 | Playtest screen | Local card-drawing test (`PlaytestView`); not connected to the server |
-| Faults | Contracts and `FaultFactory` exist. **No operation has the try/catch boundary**; only `SessionExpired` is thrown |
+| Faults | Contracts and `FaultFactory` exist. Only `UpdateFavoriteColor` and `SearchPlayers` have the try/catch boundary; the other 8 operations do not (A6) |
 | Logging, global handlers | **Not started.** `Console.WriteLine` in Program.cs and SushiGoService.Room.cs; TODOs mention Serilog |
 | Unit tests | **No test project** |
-| Email verification, password change, profile customization, friend requests/invitations, kick, chat, custom rules, match, end screen | Not started |
+| Email verification, password change, profile picture, friend requests/invitations, kick, chat, custom rules, match, end screen | Not started. Match phases: first draft in `Gameplay Phases.txt`, reviewed 19/11/2026 (PROJECT_NOTES section 9) |
 
 ## 5. How the existing features work
 
@@ -131,8 +138,16 @@ Every request-response operation declares `[FaultContract(typeof(ServiceFault))]
 - `RoomView` subscribes in its constructor and unsubscribes on leave or room closed; on `RoomClosed` it shows `RoomClosedMessage` and returns to the main menu. Callbacks arrive on the UI thread because the client is created in a UI handler (standard 14.4).
 - `MainMenuView`: Create → `RoomView(code, players, isHost: true)`; Join → `RoomView(CODE, result.Players, isHost: false)`.
 
+**Favorite color**
+- Server: `TryUpdateFavoriteColor` trims, checks `ProfileValidator.IsValidFavoriteColor` (`ProfileRules.FavoriteColorPattern`, the same as the database CHECK), saves the value in upper case with `ProfileDao.UpdateFavoriteColor`, and sets `player.FavoriteColor` on the session's `LoggedInPlayer`, so the next `CreateRoom`/`JoinRoom` shows the new color without logging in again. Invalid input returns `UpdateFavoriteColorStatus.InvalidColor`.
+- Client: `ChangeColorButton` (Leslie's) opens `FavoriteColorOverlay` in AccountView, filled with the current color. `FavoriteColorPreviewBar` shows the color while the text is valid. AccountView keeps its own `FavoriteColorPattern` and checks before calling. While the overlay is open, the controls behind it are disabled and Save/Cancel become `IsDefault`/`IsCancel`. On success the card is repainted and the overlay closes.
+
+**Player search**
+- Server: `TrySearchPlayers` trims and checks `ProfileValidator.IsValidSearchQuery` (length `ProfileRules.MinSearchQueryLength` (3) to `RegistrationRules.MaxUsernameLength`, `UsernamePattern`); otherwise `SearchPlayersStatus.InvalidQuery`. `FriendshipDao.FindPlayers(profileId, username, maxResults)` uses `Username.Contains` (no `ToLower()`), excludes the caller and deactivated accounts, orders by username, `Take(ProfileRules.MaxSearchResults)` (6), and projects username, color and `IsFriend` (accepted friendship either way). No avatars.
+- Client: Enter in `SearchInput` searches; below `MinSearchQueryLength` (client copy, 3) it shows `SearchTooShortMessage` without calling. Results go in `SearchResultsItemsControl` (color strip, username, green "Friend" tag) with `SearchMessage`; the friends list and `FriendsMessage` are hidden. Esc or an empty box brings the friends list back. During the call `SearchInput.IsReadOnly` is true instead of disabled, because the panel stays open only while the mouse is over it or `SearchInput` has focus; Enter and Esc are ignored meanwhile.
+
 **Client errors today**
-- Views catch `FaultException<ServiceFault>` and `CommunicationException` around service calls but do not log, because logging does not exist yet.
+- Views catch `FaultException<ServiceFault>` and `CommunicationException` around service calls but do not log, because logging does not exist yet. The new calls in AccountView and ProfileSidePanel already use the 10.2 shape (fault, then one filtered catch for `CommunicationException`/`TimeoutException`) with log4net TODOs.
 
 ## 6. Work plan
 
@@ -140,7 +155,7 @@ Do the phases in order. Phase A makes the code match Revision 7; it comes first 
 
 ### Phase A — make the code match Revision 7
 
-- [ ] **A1. Clean starting point.** Ask Serp to commit the pending changes (ScriptsBD → dbScripts) and to export Revision 7 over the .docx. Ask about the uncommitted `LogInMenuView` change that opens `PlaytestView` after login; it must go back to `MainMenuView` before delivery. README.md was rewritten on 18/11/2026 for the current layout (dbScripts, `SushiGov3` client paths).
+- [ ] **A1. Clean starting point.** Pending changes were committed in `201a8aa` (19/11/2026); login opens `MainMenuView` again and `PlaytestView` has its own button on the login screen. Still to do: export Revision 7 over the .docx (it still says Revision 6), and commit or ignore `Gameplay Phases.txt`. README.md was rewritten on 18/11/2026 for the current layout (dbScripts, `SushiGov3` client paths).
 - [ ] **A2. Rename the client (4.1, 6.9, 14.2).** Do this when Leslie has no uncommitted work, and tell her to pull and reopen. Steps in section 8.3.
 - [ ] **A3. SushiGo.Domain (4.1, 6.8).**
   - Move `SushiGo.Domain\` to `Server\SushiGo.Domain\`; add it to `SushiGo.Server.slnx`; remove it from the client solution and the client's references.
@@ -155,14 +170,16 @@ Do the phases in order. Phase A makes the code match Revision 7; it comes first 
   - Replace every `Console.WriteLine` with `logger.Info` (Program.cs, SushiGoService.Room.cs) and delete the Serilog TODOs. Info for login, room created or joined, match started or ended.
   - `RoomCallbackRegistry`: log `Warn` when it drops a callback (15.3).
   - Client: log in every catch block (10.2 example) and resolve the TODOs in `RoomView.xaml.cs`.
+  - Replace every `// TODO: Log this error with log4net (Phase A4).` added on 19/11/2026: two catch blocks each in `SushiGoService.Profile.cs` (`UpdateFavoriteColor`) and `SushiGoService.Friendship.cs` (`SearchPlayers`), where the catch needs an `ex` variable; two each in `AccountView.xaml.cs` (`UpdateFavoriteColorAsync`) and `ProfileSidePanel.xaml.cs` (`SearchPlayersAsync`).
 - [ ] **A5. Global handlers (10.6).** Host: `AppDomain.CurrentDomain.UnhandledException` → `logger.Fatal`. Client `App`: `DispatcherUnhandledException` → `logger.Error`, `MessageBox.Show(Strings.UnexpectedErrorMessage)` (the key exists), `e.Handled = true`.
 - [ ] **A6. Fault boundaries (15.5, 6.5).**
-  - Server: each of the 8 request-response operations becomes `try { return Try<Operation>(…); }`, then `catch (FaultException<ServiceFault>) { throw; }`, `catch (EntityException ex)` → log Error and `DatabaseUnavailable` (only operations that touch the database), and `catch (Exception ex)` → log Error and `Unexpected`. The public method holds only the boundary. `LeaveRoom` catches `Exception`, logs Error and never rethrows.
+  - Server: each of the 8 older request-response operations (`UpdateFavoriteColor` and `SearchPlayers` already have it) becomes `try { return Try<Operation>(…); }`, then `catch (FaultException<ServiceFault>) { throw; }`, `catch (EntityException ex)` → log Error and `DatabaseUnavailable` (only operations that touch the database), and `catch (Exception ex)` → log Error and `Unexpected`. The public method holds only the boundary. `LeaveRoom` catches `Exception`, logs Error and never rethrows.
   - Client: each service call catches `FaultException<ServiceFault>` first (log, `ServiceErrorReporter.Report`), then `catch (Exception ex) when (ex is CommunicationException || ex is TimeoutException)` (log, `ServerConnectionErrorMessage`), and closes the proxy with `ServiceClientCloser.Close` in `finally` (10.2, 10.5).
 - [ ] **A7. `.editorconfig` (Appendix A).** Copy Appendix A exactly to the repo root, run Code Cleanup on both solutions, fix what it reports, and check the 120-character lines (7.1).
 - [ ] **A8. SushiGo.Server.Tests (12).**
   - "Unit Test Project (.NET Framework)", .NET Framework 4.8; NuGet MSTest.TestFramework and MSTest.TestAdapter 3.8+, EntityFramework; reference `System.Transactions`; App.config with the Host's connection string; folders `Logic\`, `DataAccess\`, `Services\`.
-  - Required unit tests (every public Logic method with behavior): `RegistrationValidator`, `Lobby`, `LobbyRegistry` (clean the static registry after each test, 12.6), `SessionRegistry`, `Deck` once it is in Logic. Not needed: `GameRules`, `RegistrationRules`, `PasswordHasher` (only calls BCrypt).
+  - Required unit tests (every public Logic method with behavior): `RegistrationValidator`, `ProfileValidator`, `Lobby`, `LobbyRegistry` (clean the static registry after each test, 12.6), `SessionRegistry`, `Deck` once it is in Logic. Not needed: `GameRules`, `RegistrationRules`, `ProfileRules`, `PasswordHasher` (only calls BCrypt).
+  - `ProfileValidator` cases with `[DataRow]` (12.5): `IsValidFavoriteColor`: `#2A9D8F` and `#2a9d8f` true; `2A9D8F`, `#2A9D8`, `#2A9D8F0`, `#GGGGGG` and null false. `IsValidSearchQuery`: `tes` and 30 characters true; `te`, 31 characters, `te st`, `te-st` and null false.
   - `RoomCodeGenerator.GenerateCode()` uses a static `RandomNumberGenerator`; test its length and allowed characters, or pass the generator as a parameter (12.8).
   - Names `<Method>_<Scenario>_<ExpectedResult>`, Arrange/Act/Assert separated by blank lines (12.3, 12.4). Integration tests are optional: `[TestCategory("Integration")]`, inside a `TransactionScope` that is never completed.
   - SushiGo.Client.Tests appears in 4.1; create it (it may stay small) so the structure matches.
@@ -173,7 +190,7 @@ Do the phases in order. Phase A makes the code match Revision 7; it comes first 
   - `xmlns:p` → `xmlns:resources` and every `p:Strings.` → `resources:Strings.` in LogInMenuView, MainWindow, ProfileStatsView and RegisterMenuView.
   - Resource key `PlayButton` → `PlayButtonText` (both .resx, Strings.Designer.cs, usages).
   - Delete the template entries `Name1`, `Color1`, `Bitmap1`, `Icon1` from Strings.resx, Strings.es.resx and Resources.resx; delete Resources.resx too if nothing uses it.
-  - Delete whichever of `ProfileStatsView` / `StatisticsView` Leslie says is unused.
+  - Delete `ProfileStatsView` (decided 19/11/2026: `StatisticsView` stays); tell Leslie.
 - [ ] **A11. Checklist pass.** Go through Appendix B for every file: one type per file and file name, using order, members order (7.7), method size and complexity (8), no comments other than TODO/FIXME (9), files under 300 lines.
 - [ ] **A12. Email verification or the standard.** Build email verification with `Notifications\` and `Settings\` (4.1, 5), or agree to remove those folders from the standard (PROJECT_NOTES Pending decisions).
 
@@ -187,7 +204,11 @@ Do the phases in order. Phase A makes the code match Revision 7; it comes first 
 ## 7. Known problems
 
 - **Disconnects:** closing the window or a crash leaves the player in the lobby, and the others never get `NotifyPlayerLeft`. Nothing handles `Faulted`/`Closed` yet (Phase B1).
-- **Uncommitted changes on 18/11/2026:** ScriptsBD deleted and dbScripts added; `LogInMenuView.xaml(.cs)` and `PlaytestView.xaml.cs` modified; LogInMenuView navigates to `PlaytestView` after login.
+- **Uncommitted on 19/11/2026:** `ProfileRules.MaxSearchResults` changed from 10 to 6 by Serp; `Gameplay Phases.txt` untracked.
+- **Search wildcard not verified:** `_` is valid in usernames and is a wildcard in SQL `LIKE`. If searching `t_st` returns `test` players, EF6 is not escaping it in `FindPlayers`; fix it there.
+- **Shared state (15.6):** `TryUpdateFavoriteColor` writes `LoggedInPlayer.FavoriteColor` without a lock, while `LobbyRegistry` reads the same object. A reference write is atomic, but 15.6 asks for a lock or a concurrent collection. Proposed fix (not approved yet): a `SessionRegistry` method that makes the change under a lock.
+- **Entity Framework in SushiGo.Services:** installed on 19/11/2026 because 15.5 catches `EntityException`, which lives in EntityFramework.dll; standard 4.1 does not list Entity Framework for Services (PROJECT_NOTES section 9).
+- **Mixed shapes:** `SushiGoService.Profile.cs`, `SushiGoService.Friendship.cs` and `AccountView.xaml.cs` hold new Revision 7 methods next to older ones (A6). Open question for Serp: when editing an existing file, touch only the new lines (leave the rest to A7) or clean the whole file. On 19/11/2026 the `using` lines of `SushiGoService.Friendship.cs` were sorted and two unused ones removed; nothing else old was changed.
 - **Standard examples that differ from the code:** section 7.7's example uses `FriendshipDao.GetFriends`; the real method is `FindFriends`. It is only an example, but if a reviewer compares, either rename it in the standard (needs agreement, PROJECT_NOTES section 1) or accept it.
 - Every gap in Phase A is a known mismatch with Revision 7 until its box is ticked.
 
@@ -242,3 +263,4 @@ Revision 7 is final. Before proposing a change to the standard, check whether th
 - 10–11/11/2026: multiplayer lobby (create, join by code from another PC, live slots); fixed a client build break after Leslie renamed the debug contract (the debug window was later removed).
 - 12–13/11/2026: card texts in both resource files, card artwork, friends list, main menu changes, `ViewNavigator`, `PlaytestView`.
 - 17–18/11/2026: coding standard Revision 7 written section by section with Serp in the Google Doc (log4net instead of Serilog, permissive rules, SushiGo.Domain, fault boundary that rethrows `FaultException<ServiceFault>`, `TransactionScope` only, shared server state 15.6, abbreviations 16, AI usage 18, Appendix B checklist). No code changed. Both notes files and README.md rewritten for Revision 7.
+- 19/11/2026: favorite color (AccountView overlay, free `#RRGGBB` input) and player search (ProfileSidePanel, Enter) built in the Revision 7 shape, with log4net TODOs because A4 is not done; Entity Framework added to SushiGo.Services; committed as `201a8aa`. Reviewed the match-phase draft (`Gameplay Phases.txt`): open rule decisions in PROJECT_NOTES section 9. Wrote the prompt for the next session (UI polish pass, Leslie's views).

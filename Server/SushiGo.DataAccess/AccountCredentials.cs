@@ -10,6 +10,8 @@
 
         public string FavoriteColor { get; set; }
 
+        public byte AvatarId { get; set; }
+
         public bool IsDeactivated { get; set; }
 
         public string PasswordHash { get; set; }

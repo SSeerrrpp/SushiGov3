@@ -13,5 +13,13 @@ namespace SushiGo.Services.Contracts
         [OperationContract]
         [FaultContract(typeof(ServiceFault))]
         UpdateFavoriteColorStatus UpdateFavoriteColor(Guid sessionToken, string favoriteColor);
+
+        [OperationContract]
+        [FaultContract(typeof(ServiceFault))]
+        UpdateAvatarStatus UpdateAvatar(Guid sessionToken, byte avatarId);
+
+        [OperationContract]
+        [FaultContract(typeof(ServiceFault))]
+        PlayerProfileResult GetPlayerProfile(Guid sessionToken, string username);
     }
 }

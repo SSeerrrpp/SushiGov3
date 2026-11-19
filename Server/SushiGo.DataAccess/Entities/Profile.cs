@@ -20,6 +20,9 @@ namespace SushiGo.DataAccess.Entities
         [Column("fav_color")]
         public string FavoriteColor { get; set; }
 
+        [Column("avatar_id")]
+        public byte AvatarId { get; set; }
+
         [DatabaseGenerated(DatabaseGeneratedOption.Computed)]
         [Column("created_at")]
         public DateTime CreatedAt { get; set; }

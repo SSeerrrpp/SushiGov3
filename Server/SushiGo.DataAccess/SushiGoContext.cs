@@ -23,8 +23,6 @@ namespace SushiGo.DataAccess
 
         public DbSet<Room> Rooms { get; set; }
 
-        public DbSet<ProfilePicture> ProfilePictures { get; set; }
-
         public DbSet<Friendship> Friendships { get; set; }
     }
 }

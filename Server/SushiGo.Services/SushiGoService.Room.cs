@@ -142,7 +142,8 @@ namespace SushiGo.Services
             return new RoomPlayer
             {
                 Username = player.Username,
-                FavoriteColor = player.FavoriteColor
+                FavoriteColor = player.FavoriteColor,
+                AvatarId = player.AvatarId
             };
         }
 

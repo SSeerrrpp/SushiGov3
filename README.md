@@ -32,6 +32,16 @@ Multiplayer recreation of the *Sushi Go!* card game for two to four players. WPF
 - When you stop: build both solutions, then `git add -A`, `git commit -m "what you did"`, `git push`.
 - After a change to a server contract, start the server and run **Update Service Reference** on the client's `SushiGoServer` reference. Then delete the `<identity>` blocks it adds to the client `App.config` and keep `<security mode="None">` on every binding.
 
+## Rebuilding the database after a schema change
+
+When `create_tables.sql` changes, rebuild `sushi_go_db` without losing the accounts, profiles and friendships it already has. Stop the server first, then run these three scripts in SSMS, in order:
+
+1. `Server/dbScripts/backup_and_drop_database.sql` copies every table into a new `sushi_go_backup` database, then drops `sushi_go_db`. It stops without dropping anything if a copy fails or if `sushi_go_backup` already exists.
+2. `Server/dbScripts/create_tables.sql` creates the new, empty `sushi_go_db`.
+3. `Server/dbScripts/restore_database.sql` copies accounts, profiles, statistics, friendships and cards back with their original IDs and lists the restored profiles. It refuses to run if the new `sushi_go_db` already has accounts, or if the copy holds match records (`Room`, `Player`), which it does not restore yet. It drops `sushi_go_backup` only when every table has the same number of rows as the copy; otherwise it keeps it and shows an error.
+
+Do not run `insert_test_users.sql` after a rebuild: the test users come back with the restore.
+
 ## Testing on two PCs
 
 1. On the PC that runs the server, allow inbound TCP port 8090 in Windows Firewall and note its Wi-Fi IPv4 address (`ipconfig`; not the VirtualBox adapter `192.168.56.1`).

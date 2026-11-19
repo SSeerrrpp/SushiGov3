@@ -73,7 +73,7 @@ namespace SushiGov3.Views
             switch (result.Status)
             {
                 case LogInStatus.Success:
-                    SessionStore.Start(result.SessionToken, result.Username);
+                    SessionStore.Start(result.SessionToken, result.Username, result.FavoriteColor, result.AvatarId);
                     ViewNavigator.NavigateTo(new MainMenuView());
                     break;
                 case LogInStatus.AccountDeactivated:

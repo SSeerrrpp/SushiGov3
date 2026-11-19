@@ -23,6 +23,12 @@ namespace SushiGov3.SushiGoServer {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private byte AvatarIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string FavoriteColorField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Guid SessionTokenField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -38,6 +44,32 @@ namespace SushiGov3.SushiGoServer {
             }
             set {
                 this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public byte AvatarId {
+            get {
+                return this.AvatarIdField;
+            }
+            set {
+                if ((this.AvatarIdField.Equals(value) != true)) {
+                    this.AvatarIdField = value;
+                    this.RaisePropertyChanged("AvatarId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string FavoriteColor {
+            get {
+                return this.FavoriteColorField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.FavoriteColorField, value) != true)) {
+                    this.FavoriteColorField = value;
+                    this.RaisePropertyChanged("FavoriteColor");
+                }
             }
         }
         
@@ -196,7 +228,7 @@ namespace SushiGov3.SushiGoServer {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private byte[] AvatarField;
+        private byte AvatarIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string EmailField;
@@ -221,14 +253,14 @@ namespace SushiGov3.SushiGoServer {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public byte[] Avatar {
+        public byte AvatarId {
             get {
-                return this.AvatarField;
+                return this.AvatarIdField;
             }
             set {
-                if ((object.ReferenceEquals(this.AvatarField, value) != true)) {
-                    this.AvatarField = value;
-                    this.RaisePropertyChanged("Avatar");
+                if ((this.AvatarIdField.Equals(value) != true)) {
+                    this.AvatarIdField = value;
+                    this.RaisePropertyChanged("AvatarId");
                 }
             }
         }
@@ -475,6 +507,9 @@ namespace SushiGov3.SushiGoServer {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private byte AvatarIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string FavoriteColorField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -487,6 +522,19 @@ namespace SushiGov3.SushiGoServer {
             }
             set {
                 this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public byte AvatarId {
+            get {
+                return this.AvatarIdField;
+            }
+            set {
+                if ((this.AvatarIdField.Equals(value) != true)) {
+                    this.AvatarIdField = value;
+                    this.RaisePropertyChanged("AvatarId");
+                }
             }
         }
         
@@ -626,6 +674,182 @@ namespace SushiGov3.SushiGoServer {
         InvalidColor = 1,
     }
     
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="UpdateAvatarStatus", Namespace="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts")]
+    public enum UpdateAvatarStatus : int {
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Success = 0,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        InvalidAvatar = 1,
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PlayerProfileResult", Namespace="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts")]
+    [System.SerializableAttribute()]
+    public partial class PlayerProfileResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private SushiGov3.SushiGoServer.PlayerProfile ProfileField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private SushiGov3.SushiGoServer.PlayerProfileStatus StatusField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public SushiGov3.SushiGoServer.PlayerProfile Profile {
+            get {
+                return this.ProfileField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ProfileField, value) != true)) {
+                    this.ProfileField = value;
+                    this.RaisePropertyChanged("Profile");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public SushiGov3.SushiGoServer.PlayerProfileStatus Status {
+            get {
+                return this.StatusField;
+            }
+            set {
+                if ((this.StatusField.Equals(value) != true)) {
+                    this.StatusField = value;
+                    this.RaisePropertyChanged("Status");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PlayerProfile", Namespace="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts")]
+    [System.SerializableAttribute()]
+    public partial class PlayerProfile : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private byte AvatarIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string FavoriteColorField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private SushiGov3.SushiGoServer.ProfileStats StatisticsField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string UsernameField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public byte AvatarId {
+            get {
+                return this.AvatarIdField;
+            }
+            set {
+                if ((this.AvatarIdField.Equals(value) != true)) {
+                    this.AvatarIdField = value;
+                    this.RaisePropertyChanged("AvatarId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string FavoriteColor {
+            get {
+                return this.FavoriteColorField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.FavoriteColorField, value) != true)) {
+                    this.FavoriteColorField = value;
+                    this.RaisePropertyChanged("FavoriteColor");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public SushiGov3.SushiGoServer.ProfileStats Statistics {
+            get {
+                return this.StatisticsField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.StatisticsField, value) != true)) {
+                    this.StatisticsField = value;
+                    this.RaisePropertyChanged("Statistics");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Username {
+            get {
+                return this.UsernameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.UsernameField, value) != true)) {
+                    this.UsernameField = value;
+                    this.RaisePropertyChanged("Username");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PlayerProfileStatus", Namespace="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts")]
+    public enum PlayerProfileStatus : int {
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Success = 0,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        PlayerNotFound = 1,
+    }
+    
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="Friend", Namespace="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts")]
@@ -636,7 +860,7 @@ namespace SushiGov3.SushiGoServer {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private byte[] AvatarField;
+        private byte AvatarIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string FavoriteColorField;
@@ -655,14 +879,14 @@ namespace SushiGov3.SushiGoServer {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public byte[] Avatar {
+        public byte AvatarId {
             get {
-                return this.AvatarField;
+                return this.AvatarIdField;
             }
             set {
-                if ((object.ReferenceEquals(this.AvatarField, value) != true)) {
-                    this.AvatarField = value;
-                    this.RaisePropertyChanged("Avatar");
+                if ((this.AvatarIdField.Equals(value) != true)) {
+                    this.AvatarIdField = value;
+                    this.RaisePropertyChanged("AvatarId");
                 }
             }
         }
@@ -1053,6 +1277,20 @@ namespace SushiGov3.SushiGoServer {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IProfileService/UpdateFavoriteColor", ReplyAction="http://tempuri.org/IProfileService/UpdateFavoriteColorResponse")]
         System.Threading.Tasks.Task<SushiGov3.SushiGoServer.UpdateFavoriteColorStatus> UpdateFavoriteColorAsync(System.Guid sessionToken, string favoriteColor);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IProfileService/UpdateAvatar", ReplyAction="http://tempuri.org/IProfileService/UpdateAvatarResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(SushiGov3.SushiGoServer.ServiceFault), Action="http://tempuri.org/IProfileService/UpdateAvatarServiceFaultFault", Name="ServiceFault", Namespace="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts")]
+        SushiGov3.SushiGoServer.UpdateAvatarStatus UpdateAvatar(System.Guid sessionToken, byte avatarId);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IProfileService/UpdateAvatar", ReplyAction="http://tempuri.org/IProfileService/UpdateAvatarResponse")]
+        System.Threading.Tasks.Task<SushiGov3.SushiGoServer.UpdateAvatarStatus> UpdateAvatarAsync(System.Guid sessionToken, byte avatarId);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IProfileService/GetPlayerProfile", ReplyAction="http://tempuri.org/IProfileService/GetPlayerProfileResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(SushiGov3.SushiGoServer.ServiceFault), Action="http://tempuri.org/IProfileService/GetPlayerProfileServiceFaultFault", Name="ServiceFault", Namespace="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts")]
+        SushiGov3.SushiGoServer.PlayerProfileResult GetPlayerProfile(System.Guid sessionToken, string username);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IProfileService/GetPlayerProfile", ReplyAction="http://tempuri.org/IProfileService/GetPlayerProfileResponse")]
+        System.Threading.Tasks.Task<SushiGov3.SushiGoServer.PlayerProfileResult> GetPlayerProfileAsync(System.Guid sessionToken, string username);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -1096,6 +1334,22 @@ namespace SushiGov3.SushiGoServer {
         
         public System.Threading.Tasks.Task<SushiGov3.SushiGoServer.UpdateFavoriteColorStatus> UpdateFavoriteColorAsync(System.Guid sessionToken, string favoriteColor) {
             return base.Channel.UpdateFavoriteColorAsync(sessionToken, favoriteColor);
+        }
+        
+        public SushiGov3.SushiGoServer.UpdateAvatarStatus UpdateAvatar(System.Guid sessionToken, byte avatarId) {
+            return base.Channel.UpdateAvatar(sessionToken, avatarId);
+        }
+        
+        public System.Threading.Tasks.Task<SushiGov3.SushiGoServer.UpdateAvatarStatus> UpdateAvatarAsync(System.Guid sessionToken, byte avatarId) {
+            return base.Channel.UpdateAvatarAsync(sessionToken, avatarId);
+        }
+        
+        public SushiGov3.SushiGoServer.PlayerProfileResult GetPlayerProfile(System.Guid sessionToken, string username) {
+            return base.Channel.GetPlayerProfile(sessionToken, username);
+        }
+        
+        public System.Threading.Tasks.Task<SushiGov3.SushiGoServer.PlayerProfileResult> GetPlayerProfileAsync(System.Guid sessionToken, string username) {
+            return base.Channel.GetPlayerProfileAsync(sessionToken, username);
         }
     }
     

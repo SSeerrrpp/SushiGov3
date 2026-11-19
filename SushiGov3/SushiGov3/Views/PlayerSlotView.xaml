@@ -22,11 +22,8 @@
             </Grid>
 
             <Grid x:Name="PlayerPanel" Visibility="Collapsed">
-                <Ellipse Fill="#1C1C1C" />
-                <Ellipse x:Name="HeadEllipse" Width="84" Height="84"
-                         VerticalAlignment="Top" Margin="0,36,0,0" />
-                <Ellipse x:Name="BodyEllipse" Width="156" Height="130"
-                         VerticalAlignment="Top" Margin="0,128,0,0" />
+                <Ellipse x:Name="ColorEllipse" />
+                <Image x:Name="AvatarImage" Width="160" Height="160" Stretch="Uniform" />
             </Grid>
         </Grid>
 

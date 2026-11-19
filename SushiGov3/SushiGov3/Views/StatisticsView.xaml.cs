@@ -16,6 +16,7 @@ namespace SushiGov3.Views
         {
             InitializeComponent();
             UsernameText.Text = SessionStore.Username;
+            AvatarImage.Source = AvatarResources.GetAvatar(SessionStore.AvatarId);
         }
 
         private async void StatisticsView_Loaded(object sender, RoutedEventArgs e)
