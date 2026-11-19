@@ -1,17 +1,18 @@
-﻿using SushiGo.DataAccess;
+﻿using System;
+using System.Collections.Generic;
+using System.Data.Entity.Core;
+using System.Linq;
+using System.ServiceModel;
+using SushiGo.DataAccess;
 using SushiGo.Logic;
 using SushiGo.Services.Contracts;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace SushiGo.Services
 {
     public partial class SushiGoService : IFriendshipService
     {
         private readonly FriendshipDao friendshipDao = new FriendshipDao();
+
         public List<Friend> GetFriends(Guid sessionToken)
         {
             LoggedInPlayer player = GetSessionPlayer(sessionToken);
@@ -24,6 +25,66 @@ namespace SushiGo.Services
                     FavoriteColor = summary.FavoriteColor,
                     Avatar = summary.Avatar
                 }).ToList();
+        }
+
+        public SearchPlayersResult SearchPlayers(Guid sessionToken, string username)
+        {
+            try
+            {
+                return TrySearchPlayers(sessionToken, username);
+            }
+            catch (FaultException<ServiceFault>)
+            {
+                throw;
+            }
+            catch (EntityException)
+            {
+                // TODO: Log this error with log4net (Phase A4).
+                throw FaultFactory.Create(ServiceErrorCode.DatabaseUnavailable);
+            }
+            catch (Exception)
+            {
+                // TODO: Log this error with log4net (Phase A4).
+                throw FaultFactory.Create(ServiceErrorCode.Unexpected);
+            }
+        }
+
+        private SearchPlayersResult TrySearchPlayers(Guid sessionToken, string username)
+        {
+            LoggedInPlayer player = GetSessionPlayer(sessionToken);
+            string trimmedUsername = username?.Trim();
+
+            if (!ProfileValidator.IsValidSearchQuery(trimmedUsername))
+            {
+                return new SearchPlayersResult
+                {
+                    Status = SearchPlayersStatus.InvalidQuery,
+                    Players = new List<FoundPlayer>()
+                };
+            }
+
+            List<FoundPlayerSummary> summaries = friendshipDao.FindPlayers(
+                player.ProfileId,
+                trimmedUsername,
+                ProfileRules.MaxSearchResults);
+
+            return new SearchPlayersResult
+            {
+                Status = SearchPlayersStatus.Success,
+                Players = ToFoundPlayers(summaries)
+            };
+        }
+
+        private static List<FoundPlayer> ToFoundPlayers(List<FoundPlayerSummary> summaries)
+        {
+            return summaries
+                .Select(summary => new FoundPlayer
+                {
+                    Username = summary.Username,
+                    FavoriteColor = summary.FavoriteColor,
+                    IsFriend = summary.IsFriend
+                })
+                .ToList();
         }
     }
 }

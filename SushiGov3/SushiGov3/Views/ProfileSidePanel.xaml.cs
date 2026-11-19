@@ -7,11 +7,14 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
 
 namespace SushiGov3.Views
 {
     public partial class ProfileSidePanel : UserControl
     {
+        private const int MinSearchQueryLength = 3;
+
         public ProfileSidePanel()
         {
             InitializeComponent();
@@ -31,6 +34,31 @@ namespace SushiGov3.Views
         private void EditProfileButton_Click(object sender, RoutedEventArgs e)
         {
             ViewNavigator.NavigateTo(new AccountView());
+        }
+
+        private async void SearchInput_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (SearchInput.IsReadOnly)
+            {
+                return;
+            }
+
+            if (e.Key == Key.Escape)
+            {
+                SearchInput.Clear();
+            }
+            else if (e.Key == Key.Enter)
+            {
+                await SearchAsync(SearchInput.Text.Trim());
+            }
+        }
+
+        private void SearchInput_TextChanged(object sender, TextChangedEventArgs e)
+        {
+            if (SearchInput.Text.Length == 0)
+            {
+                ShowFriendsList();
+            }
         }
 
         private async Task LoadFriendsAsync()
@@ -64,6 +92,75 @@ namespace SushiGov3.Views
         {
             FriendsItemsControl.ItemsSource = friends;
             FriendsMessage.Text = friends.Length == 0 ? Strings.NoFriendsMessage : string.Empty;
+        }
+
+        private async Task SearchAsync(string username)
+        {
+            if (username.Length < MinSearchQueryLength)
+            {
+                ShowSearchResults(null, string.Format(Strings.SearchTooShortMessage, MinSearchQueryLength));
+                return;
+            }
+
+            SearchInput.IsReadOnly = true;
+            await SearchPlayersAsync(username);
+            SearchInput.IsReadOnly = false;
+        }
+
+        private async Task SearchPlayersAsync(string username)
+        {
+            FriendshipServiceClient client = new FriendshipServiceClient();
+
+            try
+            {
+                SearchPlayersResult result = await client.SearchPlayersAsync(SessionStore.SessionToken, username);
+                ShowSearchPlayersResult(result);
+            }
+            catch (FaultException<ServiceFault> fault)
+            {
+                // TODO: Log this error with log4net (Phase A4).
+                ServiceErrorReporter.Report(fault.Detail.ErrorCode);
+            }
+            catch (Exception ex) when (ex is CommunicationException || ex is TimeoutException)
+            {
+                // TODO: Log this error with log4net (Phase A4).
+                ShowSearchResults(null, Strings.ServerConnectionErrorMessage);
+            }
+            finally
+            {
+                ServiceClientCloser.Close(client);
+            }
+        }
+
+        private void ShowSearchPlayersResult(SearchPlayersResult result)
+        {
+            if (result.Status == SearchPlayersStatus.InvalidQuery)
+            {
+                ShowSearchResults(null, Strings.InvalidSearchMessage);
+                return;
+            }
+
+            string message = result.Players.Length == 0 ? Strings.NoPlayersFoundMessage : string.Empty;
+            ShowSearchResults(result.Players, message);
+        }
+
+        private void ShowSearchResults(FoundPlayer[] players, string message)
+        {
+            SearchResultsItemsControl.ItemsSource = players;
+            SearchMessage.Text = message;
+            FriendsItemsControl.Visibility = Visibility.Collapsed;
+            FriendsMessage.Visibility = Visibility.Collapsed;
+            SearchResultsItemsControl.Visibility = Visibility.Visible;
+            SearchMessage.Visibility = Visibility.Visible;
+        }
+
+        private void ShowFriendsList()
+        {
+            SearchResultsItemsControl.ItemsSource = null;
+            SearchResultsItemsControl.Visibility = Visibility.Collapsed;
+            SearchMessage.Visibility = Visibility.Collapsed;
+            FriendsItemsControl.Visibility = Visibility.Visible;
+            FriendsMessage.Visibility = Visibility.Visible;
         }
     }
 }

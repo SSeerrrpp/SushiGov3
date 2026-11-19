@@ -27,6 +27,23 @@
             <Setter Property="FontSize" Value="36" />
             <Setter Property="TextTrimming" Value="CharacterEllipsis" />
         </Style>
+
+        <Style x:Key="FavoriteColorPlaceholderStyle" TargetType="TextBlock">
+            <Setter Property="Visibility" Value="Collapsed" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding Text, ElementName=FavoriteColorInput}" Value="">
+                    <Setter Property="Visibility" Value="Visible" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="OverlayButtonStyle" TargetType="Button" BasedOn="{StaticResource FlatButtonStyle}">
+            <Setter Property="Width" Value="180" />
+            <Setter Property="Height" Value="56" />
+            <Setter Property="Margin" Value="20,0,0,0" />
+            <Setter Property="FontSize" Value="26" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+        </Style>
     </UserControl.Resources>
 
 
@@ -81,7 +98,8 @@
             <Button x:Name="ChangeColorButton"
                     Canvas.Left="1000" Canvas.Top="503" Width="240" Height="37"
                     Style="{StaticResource LinkButtonStyle}"
-                    Content="{x:Static resources:Strings.ChangeColorButtonText}" />
+                    Content="{x:Static resources:Strings.ChangeColorButtonText}"
+                    Click="ChangeColorButton_Click" />
 
             <TextBlock Canvas.Left="100" Canvas.Top="634" Width="310" TextAlignment="Center"
                        Text="{x:Static resources:Strings.StatisticsWinsText}" />
@@ -113,6 +131,84 @@
                     Click="LogOutButton_Click">
                 <Image Source="{StaticResource LogOutIcon}" Stretch="Uniform" />
             </Button>
+
+            <Grid x:Name="FavoriteColorOverlay"
+                  Width="1440" Height="1024"
+                  Background="#99000000"
+                  Visibility="Collapsed">
+                <Border Width="700" Padding="48,40"
+                        HorizontalAlignment="Center" VerticalAlignment="Center"
+                        Background="White"
+                        BorderBrush="#E0D4C0"
+                        BorderThickness="1"
+                        CornerRadius="16">
+                    <StackPanel>
+                        <TextBlock HorizontalAlignment="Center"
+                                   FontSize="40"
+                                   Text="{x:Static resources:Strings.FavoriteColorTitleText}" />
+
+                        <TextBlock Margin="0,32,0,8"
+                                   FontSize="26"
+                                   Text="{x:Static resources:Strings.FavoriteColorLabel}" />
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+
+                            <Border Height="64" CornerRadius="12"
+                                    Background="#F1EAD8"
+                                    BorderBrush="#ADA79C" BorderThickness="2">
+                                <Grid>
+                                    <TextBox x:Name="FavoriteColorInput"
+                                             Margin="18,0"
+                                             BorderThickness="0"
+                                             Background="Transparent"
+                                             VerticalContentAlignment="Center"
+                                             FontSize="30"
+                                             MaxLength="7"
+                                             TextChanged="FavoriteColorInput_TextChanged" />
+                                    <TextBlock Margin="18,0"
+                                               VerticalAlignment="Center"
+                                               IsHitTestVisible="False"
+                                               FontSize="30"
+                                               Foreground="#66000000"
+                                               Style="{StaticResource FavoriteColorPlaceholderStyle}"
+                                               Text="{x:Static resources:Strings.FavoriteColorPlaceholder}" />
+                                </Grid>
+                            </Border>
+
+                            <Border x:Name="FavoriteColorPreviewBar"
+                                    Grid.Column="1"
+                                    Width="120" Height="64" Margin="20,0,0,0"
+                                    CornerRadius="12"
+                                    BorderBrush="#ADA79C" BorderThickness="2"
+                                    Background="Transparent" />
+                        </Grid>
+
+                        <TextBlock x:Name="FavoriteColorMessage"
+                                   Margin="0,16,0,0"
+                                   MinHeight="30"
+                                   TextWrapping="Wrap"
+                                   FontSize="22"
+                                   Foreground="#BD4136" />
+
+                        <StackPanel Margin="0,24,0,0" Orientation="Horizontal" HorizontalAlignment="Right">
+                            <Button x:Name="CancelColorButton"
+                                    Style="{StaticResource OverlayButtonStyle}"
+                                    Background="#ADA79C"
+                                    Content="{x:Static resources:Strings.CancelButtonText}"
+                                    Click="CancelColorButton_Click" />
+                            <Button x:Name="SaveColorButton"
+                                    Style="{StaticResource OverlayButtonStyle}"
+                                    Background="#BD4136"
+                                    Content="{x:Static resources:Strings.SaveButtonText}"
+                                    Click="SaveColorButton_Click" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </Grid>
 
         </Canvas>
     </Viewbox>

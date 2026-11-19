@@ -1,6 +1,7 @@
 ﻿using System;
 using System.IO;
 using System.ServiceModel;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
@@ -14,6 +15,10 @@ namespace SushiGov3.Views
 {
     public partial class AccountView : UserControl
     {
+        private const string FavoriteColorPattern = @"^#[0-9A-Fa-f]{6}$";
+
+        private string favoriteColor;
+
         public AccountView()
         {
             InitializeComponent();
@@ -33,6 +38,40 @@ namespace SushiGov3.Views
         {
             LogOutButton.IsEnabled = false;
             await LogOutAsync();
+        }
+
+        private void ChangeColorButton_Click(object sender, RoutedEventArgs e)
+        {
+            ShowFavoriteColorOverlay();
+        }
+
+        private void FavoriteColorInput_TextChanged(object sender, TextChangedEventArgs e)
+        {
+            string newColor = FavoriteColorInput.Text.Trim();
+
+            FavoriteColorPreviewBar.Background = IsValidFavoriteColor(newColor)
+                ? CreateBrush(newColor)
+                : Brushes.Transparent;
+        }
+
+        private async void SaveColorButton_Click(object sender, RoutedEventArgs e)
+        {
+            string newColor = FavoriteColorInput.Text.Trim();
+
+            if (!IsValidFavoriteColor(newColor))
+            {
+                FavoriteColorMessage.Text = Strings.InvalidColorMessage;
+                return;
+            }
+
+            SetFavoriteColorFormEnabled(false);
+            await UpdateFavoriteColorAsync(newColor.ToUpperInvariant());
+            SetFavoriteColorFormEnabled(true);
+        }
+
+        private void CancelColorButton_Click(object sender, RoutedEventArgs e)
+        {
+            HideFavoriteColorOverlay();
         }
 
         private async Task LoadAccountAsync()
@@ -64,6 +103,7 @@ namespace SushiGov3.Views
 
         private void ShowAccount(PlayerAccount account)
         {
+            favoriteColor = account.FavoriteColor;
             UsernameText.Text = account.Username;
             EmailText.Text = account.Email;
             AccountCard.Background = CreateBrush(account.FavoriteColor);
@@ -124,6 +164,86 @@ namespace SushiGov3.Views
 
             SessionStore.Clear();
             ViewNavigator.NavigateTo(new LogInMenuView());
+        }
+
+        private void ShowFavoriteColorOverlay()
+        {
+            FavoriteColorInput.Text = favoriteColor;
+            FavoriteColorMessage.Text = string.Empty;
+            SetAccountControlsEnabled(false);
+            SaveColorButton.IsDefault = true;
+            CancelColorButton.IsCancel = true;
+            FavoriteColorOverlay.Visibility = Visibility.Visible;
+            FavoriteColorInput.Focus();
+            FavoriteColorInput.SelectAll();
+        }
+
+        private void HideFavoriteColorOverlay()
+        {
+            FavoriteColorOverlay.Visibility = Visibility.Collapsed;
+            SaveColorButton.IsDefault = false;
+            CancelColorButton.IsCancel = false;
+            SetAccountControlsEnabled(true);
+        }
+
+        private void SetAccountControlsEnabled(bool isEnabled)
+        {
+            BackButton.IsEnabled = isEnabled;
+            ChangeAvatarButton.IsEnabled = isEnabled;
+            ChangePasswordButton.IsEnabled = isEnabled;
+            ChangeColorButton.IsEnabled = isEnabled;
+            LogOutButton.IsEnabled = isEnabled;
+        }
+
+        private static bool IsValidFavoriteColor(string color)
+        {
+            return Regex.IsMatch(color, FavoriteColorPattern);
+        }
+
+        private void SetFavoriteColorFormEnabled(bool isEnabled)
+        {
+            FavoriteColorInput.IsEnabled = isEnabled;
+            SaveColorButton.IsEnabled = isEnabled;
+            CancelColorButton.IsEnabled = isEnabled;
+        }
+
+        private async Task UpdateFavoriteColorAsync(string newColor)
+        {
+            ProfileServiceClient client = new ProfileServiceClient();
+
+            try
+            {
+                UpdateFavoriteColorStatus status =
+                    await client.UpdateFavoriteColorAsync(SessionStore.SessionToken, newColor);
+                ShowUpdateFavoriteColorStatus(status, newColor);
+            }
+            catch (FaultException<ServiceFault> fault)
+            {
+                // TODO: Log this error with log4net (Phase A4).
+                ServiceErrorReporter.Report(fault.Detail.ErrorCode);
+            }
+            catch (Exception ex) when (ex is CommunicationException || ex is TimeoutException)
+            {
+                // TODO: Log this error with log4net (Phase A4).
+                FavoriteColorMessage.Text = Strings.ServerConnectionErrorMessage;
+            }
+            finally
+            {
+                ServiceClientCloser.Close(client);
+            }
+        }
+
+        private void ShowUpdateFavoriteColorStatus(UpdateFavoriteColorStatus status, string newColor)
+        {
+            if (status == UpdateFavoriteColorStatus.InvalidColor)
+            {
+                FavoriteColorMessage.Text = Strings.InvalidColorMessage;
+                return;
+            }
+
+            favoriteColor = newColor;
+            AccountCard.Background = CreateBrush(newColor);
+            HideFavoriteColorOverlay();
         }
     }
 }

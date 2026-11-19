@@ -122,6 +122,15 @@
   <wsdl:message name="IProfileService_GetStatistics_ServiceFaultFault_FaultMessage">
     <wsdl:part xmlns:q7="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q7:ServiceFault" />
   </wsdl:message>
+  <wsdl:message name="IProfileService_UpdateFavoriteColor_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateFavoriteColor" />
+  </wsdl:message>
+  <wsdl:message name="IProfileService_UpdateFavoriteColor_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateFavoriteColorResponse" />
+  </wsdl:message>
+  <wsdl:message name="IProfileService_UpdateFavoriteColor_ServiceFaultFault_FaultMessage">
+    <wsdl:part xmlns:q8="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q8:ServiceFault" />
+  </wsdl:message>
   <wsdl:message name="IFriendshipService_GetFriends_InputMessage">
     <wsdl:part name="parameters" element="tns:GetFriends" />
   </wsdl:message>
@@ -129,7 +138,16 @@
     <wsdl:part name="parameters" element="tns:GetFriendsResponse" />
   </wsdl:message>
   <wsdl:message name="IFriendshipService_GetFriends_ServiceFaultFault_FaultMessage">
-    <wsdl:part xmlns:q8="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q8:ServiceFault" />
+    <wsdl:part xmlns:q9="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q9:ServiceFault" />
+  </wsdl:message>
+  <wsdl:message name="IFriendshipService_SearchPlayers_InputMessage">
+    <wsdl:part name="parameters" element="tns:SearchPlayers" />
+  </wsdl:message>
+  <wsdl:message name="IFriendshipService_SearchPlayers_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SearchPlayersResponse" />
+  </wsdl:message>
+  <wsdl:message name="IFriendshipService_SearchPlayers_ServiceFaultFault_FaultMessage">
+    <wsdl:part xmlns:q10="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q10:ServiceFault" />
   </wsdl:message>
   <wsdl:portType name="IAccountService">
     <wsdl:operation name="LogIn">
@@ -183,12 +201,22 @@
       <wsdl:output wsaw:Action="http://tempuri.org/IProfileService/GetStatisticsResponse" message="tns:IProfileService_GetStatistics_OutputMessage" />
       <wsdl:fault wsaw:Action="http://tempuri.org/IProfileService/GetStatisticsServiceFaultFault" name="ServiceFaultFault" message="tns:IProfileService_GetStatistics_ServiceFaultFault_FaultMessage" />
     </wsdl:operation>
+    <wsdl:operation name="UpdateFavoriteColor">
+      <wsdl:input wsaw:Action="http://tempuri.org/IProfileService/UpdateFavoriteColor" message="tns:IProfileService_UpdateFavoriteColor_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IProfileService/UpdateFavoriteColorResponse" message="tns:IProfileService_UpdateFavoriteColor_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IProfileService/UpdateFavoriteColorServiceFaultFault" name="ServiceFaultFault" message="tns:IProfileService_UpdateFavoriteColor_ServiceFaultFault_FaultMessage" />
+    </wsdl:operation>
   </wsdl:portType>
   <wsdl:portType name="IFriendshipService">
     <wsdl:operation name="GetFriends">
       <wsdl:input wsaw:Action="http://tempuri.org/IFriendshipService/GetFriends" message="tns:IFriendshipService_GetFriends_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IFriendshipService/GetFriendsResponse" message="tns:IFriendshipService_GetFriends_OutputMessage" />
       <wsdl:fault wsaw:Action="http://tempuri.org/IFriendshipService/GetFriendsServiceFaultFault" name="ServiceFaultFault" message="tns:IFriendshipService_GetFriends_ServiceFaultFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SearchPlayers">
+      <wsdl:input wsaw:Action="http://tempuri.org/IFriendshipService/SearchPlayers" message="tns:IFriendshipService_SearchPlayers_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IFriendshipService/SearchPlayersResponse" message="tns:IFriendshipService_SearchPlayers_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IFriendshipService/SearchPlayersServiceFaultFault" name="ServiceFaultFault" message="tns:IFriendshipService_SearchPlayers_ServiceFaultFault_FaultMessage" />
     </wsdl:operation>
   </wsdl:portType>
   <wsdl:binding name="NetTcpBinding_IAccountService" type="tns:IAccountService">
@@ -313,6 +341,18 @@
         <soap12:fault use="literal" name="ServiceFaultFault" namespace="" />
       </wsdl:fault>
     </wsdl:operation>
+    <wsdl:operation name="UpdateFavoriteColor">
+      <soap12:operation soapAction="http://tempuri.org/IProfileService/UpdateFavoriteColor" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ServiceFaultFault">
+        <soap12:fault use="literal" name="ServiceFaultFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
   </wsdl:binding>
   <wsdl:binding name="NetTcpBinding_IFriendshipService" type="tns:IFriendshipService">
     <wsp:PolicyReference URI="#NetTcpBinding_IFriendshipService_policy">
@@ -320,6 +360,18 @@
     <soap12:binding transport="http://schemas.microsoft.com/soap/tcp" />
     <wsdl:operation name="GetFriends">
       <soap12:operation soapAction="http://tempuri.org/IFriendshipService/GetFriends" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ServiceFaultFault">
+        <soap12:fault use="literal" name="ServiceFaultFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="SearchPlayers">
+      <soap12:operation soapAction="http://tempuri.org/IFriendshipService/SearchPlayers" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>

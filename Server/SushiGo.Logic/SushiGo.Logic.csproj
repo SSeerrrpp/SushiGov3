@@ -63,6 +63,8 @@
     <Compile Include="LobbyRegistry.cs" />
     <Compile Include="LoggedInPlayer.cs" />
     <Compile Include="PasswordHasher.cs" />
+    <Compile Include="ProfileRules.cs" />
+    <Compile Include="ProfileValidator.cs" />
     <Compile Include="RegistrationRules.cs" />
     <Compile Include="RegistrationValidator.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

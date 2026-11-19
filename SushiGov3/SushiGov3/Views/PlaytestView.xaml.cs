@@ -12,7 +12,7 @@ namespace SushiGov3.Views
         private const int HandSize = 8;
         private const double CardWidth = 200;
         private const double CardHeight = 296;
-        private const double CardSpacing = 10;
+        private const double CardSpacing = 5;
         private const string ToolTipStyleKey = "CardToolTipStyle";
         private const string ToolTipNameStyleKey = "CardToolTipNameStyle";
         private const string ToolTipDividerStyleKey = "CardToolTipDividerStyle";

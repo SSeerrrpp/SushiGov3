@@ -219,6 +219,12 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <Resource Include="Fonts\ProtestStrike-Regular.ttf" />
+    <None Include="Connected Services\SushiGoServer\SushiGov3.SushiGoServer.SearchPlayersResult.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\SushiGoServer\SushiGov3.SushiGoServer.UpdateFavoriteColorStatus.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>

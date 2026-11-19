@@ -30,25 +30,15 @@ namespace SushiGov3.Views
 
             if (string.IsNullOrEmpty(identifier) || string.IsNullOrEmpty(password))
             {
-                StatusMessage.Content = Strings.EmptyFieldsMessage;
+                StatusLabel.Content = Strings.EmptyFieldsMessage;
             }
             else
             {
-                StatusMessage.Content = string.Empty;
+                StatusLabel.Content = string.Empty;
                 LogInButton.IsEnabled = false;
                 await LogInAsync(identifier, password);
                 LogInButton.IsEnabled = true;
             }
-        }
-
-        private void RegisterButton_Click(object sender, RoutedEventArgs e)
-        {
-            ViewNavigator.NavigateTo(new RegisterMenuView());
-        }
-
-        private void PlaytestButton_Click(object sender, RoutedEventArgs e)
-        {
-            ViewNavigator.NavigateTo(new PlaytestView());
         }
 
         private async Task LogInAsync(string identifier, string password)
@@ -62,15 +52,15 @@ namespace SushiGov3.Views
             }
             catch (FaultException<ServiceFault>)
             {
-                StatusMessage.Content = Strings.ServerConnectionErrorMessage;
+                StatusLabel.Content = Strings.ServerConnectionErrorMessage;
             }
             catch (CommunicationException)
             {
-                StatusMessage.Content = Strings.ServerConnectionErrorMessage;
+                StatusLabel.Content = Strings.ServerConnectionErrorMessage;
             }
             catch (TimeoutException)
             {
-                StatusMessage.Content = Strings.ServerConnectionErrorMessage;
+                StatusLabel.Content = Strings.ServerConnectionErrorMessage;
             }
             finally
             {
@@ -87,12 +77,22 @@ namespace SushiGov3.Views
                     ViewNavigator.NavigateTo(new MainMenuView());
                     break;
                 case LogInStatus.AccountDeactivated:
-                    StatusMessage.Content = Strings.AccountDeactivatedMessage;
+                    StatusLabel.Content = Strings.AccountDeactivatedMessage;
                     break;
                 default:
-                    StatusMessage.Content = Strings.InvalidCredentialsMessage;
+                    StatusLabel.Content = Strings.InvalidCredentialsMessage;
                     break;
             }
+        }
+
+        private void RegisterButton_Click(object sender, RoutedEventArgs e)
+        {
+            ViewNavigator.NavigateTo(new RegisterMenuView());
+        }
+
+        private void PlaytestButton_Click(object sender, RoutedEventArgs e)
+        {
+            ViewNavigator.NavigateTo(new PlaytestView());
         }
     }
 }

@@ -278,6 +278,42 @@ namespace SushiGov3.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Color code.
+        /// </summary>
+        public static string FavoriteColorLabel {
+            get {
+                return ResourceManager.GetString("FavoriteColorLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to #RRGGBB.
+        /// </summary>
+        public static string FavoriteColorPlaceholder {
+            get {
+                return ResourceManager.GetString("FavoriteColorPlaceholder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Choose your favorite color.
+        /// </summary>
+        public static string FavoriteColorTitleText {
+            get {
+                return ResourceManager.GetString("FavoriteColorTitleText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Friend.
+        /// </summary>
+        public static string FriendTagText {
+            get {
+                return ResourceManager.GetString("FriendTagText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Game settings.
         /// </summary>
         public static string GameSettingsButtonText {
@@ -314,6 +350,15 @@ namespace SushiGov3.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Write # followed by 6 hexadecimal digits, for example #2A9D8F.
+        /// </summary>
+        public static string InvalidColorMessage {
+            get {
+                return ResourceManager.GetString("InvalidColorMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Invalid username, email or password..
         /// </summary>
         public static string InvalidCredentialsMessage {
@@ -337,6 +382,15 @@ namespace SushiGov3.Properties {
         public static string InvalidPasswordMessage {
             get {
                 return ResourceManager.GetString("InvalidPasswordMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Usernames only contain letters, numbers and _.
+        /// </summary>
+        public static string InvalidSearchMessage {
+            get {
+                return ResourceManager.GetString("InvalidSearchMessage", resourceCulture);
             }
         }
         
@@ -454,6 +508,15 @@ namespace SushiGov3.Properties {
         public static string NoFriendsMessage {
             get {
                 return ResourceManager.GetString("NoFriendsMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No players found.
+        /// </summary>
+        public static string NoPlayersFoundMessage {
+            get {
+                return ResourceManager.GetString("NoPlayersFoundMessage", resourceCulture);
             }
         }
         
@@ -647,11 +710,29 @@ namespace SushiGov3.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Save.
+        /// </summary>
+        public static string SaveButtonText {
+            get {
+                return ResourceManager.GetString("SaveButtonText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Search for players....
         /// </summary>
         public static string SearchPlayersPlaceholder {
             get {
                 return ResourceManager.GetString("SearchPlayersPlaceholder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Type at least {0} characters to search.
+        /// </summary>
+        public static string SearchTooShortMessage {
+            get {
+                return ResourceManager.GetString("SearchTooShortMessage", resourceCulture);
             }
         }
         

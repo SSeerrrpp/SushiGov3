@@ -1,36 +1,43 @@
 # Sushi Go
 
-Multiplayer recreation of the *Sushi Go!* card game. WPF client + WCF server, .NET Framework 4.8, SQL Server.
+Multiplayer recreation of the *Sushi Go!* card game for two to four players. WPF client and WCF server on .NET Framework 4.8, with SQL Server. Team 8: Serp and Leslie.
 
-Full notes: [readMe/PROJECT_NOTES.md](readMe/PROJECT_NOTES.md)
+## Documentation
+
+| File | What it holds |
+|---|---|
+| [readMe/PROJECT_NOTES.md](readMe/PROJECT_NOTES.md) | Requirements, architecture, database, card rules and the team's decisions |
+| [readMe/Coding_Standard_Team8_Gonzalez_Ortega.docx](readMe/Coding_Standard_Team8_Gonzalez_Ortega.docx) | The coding standard (Revision 7): how code is written and how the solutions are organized (section 4.1) |
+| [readMe/CLAUDE_NOTES.md](readMe/CLAUDE_NOTES.md) | Where the work stands and what is next |
 
 ## Setting up on a new PC
 
-1. Install **Visual Studio 2026** (or the version that opens `.slnx` files) with the **.NET desktop development** workload. In the installer's *Individual components* tab, make sure **.NET Framework 4.8 targeting pack** and **Windows Communication Foundation** are checked.
-2. Install **SQL Server** (Developer or Express) and **SQL Server Management Studio**.
+1. Install **Visual Studio 2026** with the **.NET desktop development** workload. In the installer's *Individual components* tab, check **.NET Framework 4.8 targeting pack** and **Windows Communication Foundation**.
+2. Install **SQL Server Express** (instance `localhost\SQLEXPRESS`, Windows Authentication) and **SQL Server Management Studio**.
 3. Install **Git** (or GitHub Desktop) and clone:
    ```
-   git clone https://github.com/<your-user>/Sushi-Gov3.git
+   git clone https://github.com/SSeerrrpp/SushiGov3.git
    ```
-4. In SSMS, run `Server/ScriptsBD/crear_bd_tablas.sql`, then `Server/ScriptsBD/insertar_usuarios_prueba.sql`.
-5. Open `Server/SushiGo.Server.slnx` and `SushiGov3/SushiGov3.slnx` in Visual Studio and build.
+4. In SSMS, run `Server/dbScripts/create_tables.sql`, then `Server/dbScripts/insert_test_users.sql`. This creates the `sushi_go_db` database and the test users `test1` to `test4`; ask Serp for their password.
+5. Open `Server/SushiGo.Server.slnx` and `SushiGov3/SushiGov3.slnx` in Visual Studio and build both. NuGet restores the packages on the first build.
+
+## Running
+
+1. Start the server: in the server solution, set `SushiGo.Host` as the startup project and press **Ctrl+F5**. It listens on `net.tcp://localhost:8090/SushiGoService`.
+2. Start the client: in the client solution, press **F5**. Several clients can run on the same PC.
 
 ## Daily workflow between PCs
 
-- Before you start working: `git pull`
-- When you stop: `git add -A`, `git commit -m "what you did"`, `git push`
-
-## Structure
-
-```
-Server/      SushiGo.Server.slnx — SushiGo.Host, SushiGo.Services (Contracts/), SushiGo.Logic, SushiGo.DataAccess, ScriptsBD
-SushiGov3/   SushiGov3.slnx — WPF client
-readMe/      PROJECT_NOTES.md, CLAUDE_NOTES.md (where the work stands), coding standard
-```
+- Before you start working: `git pull`.
+- When you stop: build both solutions, then `git add -A`, `git commit -m "what you did"`, `git push`.
+- After a change to a server contract, start the server and run **Update Service Reference** on the client's `SushiGoServer` reference. Then delete the `<identity>` blocks it adds to the client `App.config` and keep `<security mode="None">` on every binding.
 
 ## Testing on two PCs
 
-1. On the PC that runs the server, allow inbound TCP port 8090 in Windows Firewall and note its Wi-Fi IPv4 address (`ipconfig`; not the VirtualBox `192.168.56.1` adapter).
+1. On the PC that runs the server, allow inbound TCP port 8090 in Windows Firewall and note its Wi-Fi IPv4 address (`ipconfig`; not the VirtualBox adapter `192.168.56.1`).
 2. Start `SushiGo.Host` on that PC.
-3. On the other PC, build the client (or copy a fresh `SushiGov3/SushiGov3/bin/Debug` folder), open `bin/Debug/SushiGov3.exe.config`, replace `localhost` with the server's IP in every endpoint, and run `SushiGov3.exe`.
-4. Never commit the IP: `App.config` stays on `localhost`.
+3. On the other PC, check the connection with `Test-NetConnection <ip> -Port 8090` in PowerShell.
+4. On the other PC, build the client (or copy a fresh `SushiGov3/SushiGov3/bin/Debug` folder), open `bin/Debug/SushiGov3.exe.config`, replace `localhost` with the server's IP in every endpoint, and run `SushiGov3.exe`.
+5. Never commit the IP: `App.config` stays on `localhost`.
+
+If the client says it cannot connect right after login, check for an old client build, `<identity>` blocks or a security mode other than `None` in the config, or the wrong IP.

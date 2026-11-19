@@ -28,5 +28,28 @@ namespace SushiGo.DataAccess
                     .ToList();
             }
         }
+
+        public List<FoundPlayerSummary> FindPlayers(int profileId, string username, int maxResults)
+        {
+            using (SushiGoContext context = new SushiGoContext())
+            {
+                return context.Profiles
+                    .Where(profile => profile.ProfileId != profileId
+                        && !profile.Account.IsDeactivated
+                        && profile.Username.Contains(username))
+                    .OrderBy(profile => profile.Username)
+                    .Take(maxResults)
+                    .Select(profile => new FoundPlayerSummary
+                    {
+                        Username = profile.Username,
+                        FavoriteColor = profile.FavoriteColor,
+                        IsFriend = context.Friendships.Any(friendship =>
+                            friendship.Status == FriendshipStatus.Accepted
+                            && ((friendship.RequesterId == profileId && friendship.ReceiverId == profile.ProfileId)
+                                || (friendship.ReceiverId == profileId && friendship.RequesterId == profile.ProfileId)))
+                    })
+                    .ToList();
+            }
+        }
     }
 }

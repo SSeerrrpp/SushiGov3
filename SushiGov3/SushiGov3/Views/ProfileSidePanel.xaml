@@ -11,6 +11,7 @@
         <SolidColorBrush x:Key="SidePanelBrush" Color="#E3DAC5" />
         <SolidColorBrush x:Key="CardBrush" Color="#F1EAD8" />
         <SolidColorBrush x:Key="DividerBrush" Color="#ADA79C" />
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
 
         <Style x:Key="SidePanelStyle" TargetType="Border">
             <Setter Property="Visibility" Value="Collapsed" />
@@ -104,30 +105,70 @@
 
                 <Grid Grid.Row="1" Margin="0,28,0,24">
                     <ScrollViewer VerticalScrollBarVisibility="Auto">
-                        <ItemsControl x:Name="FriendsItemsControl">
-                            <ItemsControl.ItemTemplate>
-                                <DataTemplate>
-                                    <Border Margin="0,0,0,12" Padding="12" CornerRadius="18"
-                                        Background="{StaticResource CardBrush}">
-                                        <Grid>
-                                            <Grid.ColumnDefinitions>
-                                                <ColumnDefinition Width="Auto" />
-                                                <ColumnDefinition Width="*" />
-                                            </Grid.ColumnDefinitions>
-                                            <Image Width="56" Height="56" Source="{Binding Avatar}" />
-                                            <TextBlock Grid.Column="1"
-                                                    Margin="18,0,0,0"
-                                                    VerticalAlignment="Center"
-                                                    TextTrimming="CharacterEllipsis"
-                                                    FontFamily="/Fonts/#Protest Strike"
-                                                    FontSize="22"
-                                                    Foreground="#000000"
-                                                    Text="{Binding Username}" />
-                                        </Grid>
-                                    </Border>
-                                </DataTemplate>
-                            </ItemsControl.ItemTemplate>
-                        </ItemsControl>
+                        <StackPanel>
+                            <ItemsControl x:Name="FriendsItemsControl">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Margin="0,0,0,12" Padding="12" CornerRadius="18"
+                                            Background="{StaticResource CardBrush}">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="Auto" />
+                                                    <ColumnDefinition Width="*" />
+                                                </Grid.ColumnDefinitions>
+                                                <Image Width="56" Height="56" Source="{Binding Avatar}" />
+                                                <TextBlock Grid.Column="1"
+                                                        Margin="18,0,0,0"
+                                                        VerticalAlignment="Center"
+                                                        TextTrimming="CharacterEllipsis"
+                                                        FontFamily="/Fonts/#Protest Strike"
+                                                        FontSize="22"
+                                                        Foreground="#000000"
+                                                        Text="{Binding Username}" />
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+
+                            <ItemsControl x:Name="SearchResultsItemsControl" Visibility="Collapsed">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Margin="0,0,0,12" Padding="12" CornerRadius="18"
+                                            Background="{StaticResource CardBrush}">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="Auto" />
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                </Grid.ColumnDefinitions>
+                                                <Border Width="16" Height="56" CornerRadius="8"
+                                                        Background="{Binding FavoriteColor}" />
+                                                <TextBlock Grid.Column="1"
+                                                        Margin="18,0,0,0"
+                                                        VerticalAlignment="Center"
+                                                        TextTrimming="CharacterEllipsis"
+                                                        FontFamily="/Fonts/#Protest Strike"
+                                                        FontSize="22"
+                                                        Foreground="#000000"
+                                                        Text="{Binding Username}" />
+                                                <Border Grid.Column="2" Margin="12,0,0,0" Padding="14,4"
+                                                        VerticalAlignment="Center"
+                                                        CornerRadius="12"
+                                                        Background="#51D86E"
+                                                        Visibility="{Binding IsFriend,
+                                                            Converter={StaticResource BooleanToVisibilityConverter}}">
+                                                    <TextBlock FontFamily="/Fonts/#Protest Strike"
+                                                            FontSize="18"
+                                                            Foreground="#000000"
+                                                            Text="{x:Static resources:Strings.FriendTagText}" />
+                                                </Border>
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
                     </ScrollViewer>
 
                     <TextBlock x:Name="FriendsMessage"
@@ -136,6 +177,14 @@
                        FontFamily="/Fonts/#Protest Strike"
                        FontSize="20"
                        Foreground="#BD4136" />
+
+                    <TextBlock x:Name="SearchMessage"
+                       VerticalAlignment="Top"
+                       TextWrapping="Wrap"
+                       FontFamily="/Fonts/#Protest Strike"
+                       FontSize="20"
+                       Foreground="#BD4136"
+                       Visibility="Collapsed" />
                 </Grid>
 
                 <Border Grid.Row="2" Height="54" CornerRadius="27"
@@ -149,7 +198,9 @@
                              Background="Transparent"
                              VerticalContentAlignment="Center"
                              FontFamily="/Fonts/#Protest Strike"
-                             FontSize="20" />
+                             FontSize="20"
+                             KeyDown="SearchInput_KeyDown"
+                             TextChanged="SearchInput_TextChanged" />
                         <TextBlock Margin="22,0,60,0"
                             VerticalAlignment="Center"
                             IsHitTestVisible="False"

@@ -59,6 +59,7 @@
     <Compile Include="Entities\ProfilePicture.cs" />
     <Compile Include="FriendshipDao.cs" />
     <Compile Include="FriendSummary.cs" />
+    <Compile Include="FoundPlayerSummary.cs" />
     <Compile Include="ProfilePictureDao.cs" />
     <Compile Include="Entities\Account.cs" />
     <Compile Include="Entities\Profile.cs" />
@@ -66,6 +67,7 @@
     <Compile Include="Entities\Room.cs" />
     <Compile Include="Entities\RoomStatus.cs" />
     <Compile Include="NewAccount.cs" />
+    <Compile Include="ProfileDao.cs" />
     <Compile Include="ProfileStatsDao.cs" />
     <Compile Include="ProfileStatsSummary.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

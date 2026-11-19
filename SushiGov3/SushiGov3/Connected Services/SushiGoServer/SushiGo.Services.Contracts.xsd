@@ -105,6 +105,13 @@
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="JoinRoomStatus" nillable="true" type="tns:JoinRoomStatus" />
+  <xs:simpleType name="UpdateFavoriteColorStatus">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Success" />
+      <xs:enumeration value="InvalidColor" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="UpdateFavoriteColorStatus" nillable="true" type="tns:UpdateFavoriteColorStatus" />
   <xs:complexType name="ArrayOfFriend">
     <xs:sequence>
       <xs:element minOccurs="0" maxOccurs="unbounded" name="Friend" nillable="true" type="tns:Friend" />
@@ -119,4 +126,32 @@
     </xs:sequence>
   </xs:complexType>
   <xs:element name="Friend" nillable="true" type="tns:Friend" />
+  <xs:complexType name="SearchPlayersResult">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Players" nillable="true" type="tns:ArrayOfFoundPlayer" />
+      <xs:element minOccurs="0" name="Status" type="tns:SearchPlayersStatus" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="SearchPlayersResult" nillable="true" type="tns:SearchPlayersResult" />
+  <xs:complexType name="ArrayOfFoundPlayer">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="FoundPlayer" nillable="true" type="tns:FoundPlayer" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfFoundPlayer" nillable="true" type="tns:ArrayOfFoundPlayer" />
+  <xs:complexType name="FoundPlayer">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="FavoriteColor" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="IsFriend" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Username" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="FoundPlayer" nillable="true" type="tns:FoundPlayer" />
+  <xs:simpleType name="SearchPlayersStatus">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Success" />
+      <xs:enumeration value="InvalidQuery" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="SearchPlayersStatus" nillable="true" type="tns:SearchPlayersStatus" />
 </xs:schema>

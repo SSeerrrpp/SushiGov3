@@ -1,52 +1,66 @@
 # SushiGo — Project Notes
 
-Video game recreation of the *Sushi Go!* card game.
+Video game recreation of the *Sushi Go!* card game. Team 8: **Serp** (lobby, WCF rooms, server) and **Leslie** (views and styling, statistics). Multiplayer over WCF, two to four players per room.
 
-## Tech Stack
+This file holds **what the game is and what the team decided**: requirements, architecture, database, cards and decisions. It changes when a decision is made, not when code is written.
 
-| Area | Technology |
+Last updated: 18/11/2026, after coding standard Revision 7.
+
+---
+
+## 1. The three documents and which one wins
+
+| Document | Holds | Wins when documents disagree about… |
+|---|---|---|
+| Coding standard, Revision 7 (`readMe/Coding_Standard_Team8_Gonzalez_Ortega.docx`) | How code is written, and the **target** solution structure (section 4.1) | Code rules, names, folders, project references |
+| `PROJECT_NOTES.md` (this file) | Requirements, design, database, game rules, decisions | Design and game rules |
+| `CLAUDE_NOTES.md` | Where the work stands, the gaps between the code and the standard, how sessions run | Nothing; it reports. The code on disk is the truth about what exists |
+
+- Revision 7 (18/11/2026) is the **final** revision. It is the reference for the final review of the code. When the code and the standard differ, **the code changes**.
+- The master copy of the standard is the Google Doc `Coding_Standard` (ID `1ZcgXVrralcfdgFVrDsbXxUdOJQDHqOyQIct47GVkV1M`). It is exported to Word over the .docx in `readMe`. After any edit to the Google Doc, export again so both match.
+- Changing the standard after Revision 7 needs both team members to agree. Each change updates the Google Doc, its section 0 (Version History) and section 18, the exported .docx and this file, in the same commit.
+- Section numbers cited below are sections of Revision 7.
+
+## 2. Tech stack
+
+Full list in standard section 4. In short: .NET Framework 4.8, C# 7.3 (LangVersion never changed), Visual Studio 2026, WPF client, WCF over net.tcp, Entity Framework 6 with SQL Server, log4net 3, MSTest 3.8+, BCrypt.Net-Next, Gmail SMTP through System.Net.Mail.
+
+## 3. Architecture
+
+### 3.1 Solutions and layers
+
+- Two Visual Studio solutions in one repository: the client (`Client\SushiGo.Client.slnx`) and the server (`Server\SushiGo.Server.slnx`). The client never references a server project, Entity Framework or the database; it reaches the server only through its WCF service reference.
+- The server has one project per layer. The tree, the allowed references and the libraries of each project are in **standard 4.1**; summary of the references (4.1 wins if this differs):
+
+| Project | References |
 |---|---|
-| IDE | Visual Studio |
-| Framework | .NET Framework 4.8 |
-| GUI | WPF |
-| Communication | WCF |
-| Database | SQL Server |
-| Architecture | Client-Server, split into two separate solutions |
+| SushiGo.Host | SushiGo.Services |
+| SushiGo.Services | SushiGo.Logic, SushiGo.DataAccess, SushiGo.Domain |
+| SushiGo.Logic | SushiGo.Domain |
+| SushiGo.DataAccess | SushiGo.Domain |
+| SushiGo.Domain | nothing; contains only enums shared by two or more of Logic, DataAccess and Contracts |
+| SushiGo.Server.Tests | Services, Logic, DataAccess, Domain |
+| SushiGo.Client | nothing; service reference only |
+| SushiGo.Client.Tests | SushiGo.Client |
 
-- The client never accesses the database directly; only the server does. Clients call WCF services.
+- SushiGo.Services is the only project that combines Logic and DataAccess and the only one that turns their results into data contracts. Logic and DataAccess do not log; Host, Services and the client do (standard 11).
+- The WCF contracts live in `SushiGo.Services\Contracts`, not in their own project: the client gets them from the service reference.
+- The code does not fully match this target yet. The list of gaps and the order to close them are in CLAUDE_NOTES.md.
 
-## Solution Structure
+### 3.2 WCF
 
-The professor suggested this structure, and the coding standard describes it in sections 4.1 and 6.10 (Revision 6). The server follows it since late October 2026. Still missing: the client is still the SushiGov3 project in the SushiGov3\ folder and must be renamed to SushiGo.Client in Client\, and neither test project exists yet.
+- One service class, `SushiGo.Services.SushiGoService`, a partial class with one file per contract (`SushiGoService.<Area>.cs`). Instance mode is the default per-session one: one instance per client session, calls from different players on different threads.
+- Request-response contracts for accounts, friends and profiles; duplex contracts with one-way callbacks for rooms, chat and matches (standard 15.1, 15.3).
+- `LogIn` returns a session token (`Guid`) that the server keeps in `SessionRegistry` with the player. Request-response operations take the token as their first parameter; duplex contracts take it only in their initiating operations and keep the player for the rest of the session. The server never trusts a profile ID sent by the client (standard 15.4).
+- Errors cross WCF only as `FaultException<ServiceFault>` with a `ServiceErrorCode`: `DatabaseUnavailable`, `SessionExpired`, `Unexpected` (standard 15.5). Expected outcomes are status enums in the result, not faults (standard 10.1).
+- State shared between players lives in static registries in SushiGo.Logic behind a lock or a concurrent collection; the service instance keeps only its own session's state (standard 15.6).
 
-```
-SushiGo/                       git root: .editorconfig, .gitignore, README.md
-├─ readMe/                     PROJECT_NOTES.md, coding standard
-├─ Server/
-│  ├─ SushiGo.Server.slnx
-│  ├─ SushiGo.Host/            console app that opens the ServiceHost; Logging/
-│  ├─ SushiGo.Services/        SushiGoService (one partial file per contract)
-│  │  ├─ Contracts/            WCF service contracts, callbacks, data contracts, enums, faults
-│  │  ├─ Notifications/        emails sent through Gmail SMTP
-│  │  └─ Settings/             configuration values read from App.config
-│  ├─ SushiGo.Logic/           game rules and account rules (PasswordHasher); no WCF, no EF
-│  ├─ SushiGo.DataAccess/      SushiGoContext, DAOs and their models
-│  │  └─ Entities/             one EF6 entity per table
-│  ├─ SushiGo.Server.Tests/    DataAccess/, Logic/, Services/
-│  └─ ScriptsBD/               SQL scripts (crear_bd_tablas.sql, insertar_usuarios_prueba.sql)
-└─ Client/
-   ├─ SushiGo.Client.slnx
-   ├─ SushiGo.Client/          WPF application
-   └─ SushiGo.Client.Tests/
-```
+### 3.3 Server memory versus database
 
-- The WCF contracts live inside SushiGo.Services, in a Contracts folder (namespace SushiGo.Services.Contracts), not in a project of their own: the services implement the contracts, and the client gets the service and data contracts from the service reference, never from a project reference.
-- Each layer is its own project, so the compiler enforces the dependencies through project references: Host → Services; Services → Logic, DataAccess; Logic and DataAccess never reference Services or each other.
-- NuGet packages: Entity Framework 6 in SushiGo.DataAccess and SushiGo.Host (the running program needs its configuration and provider); BCrypt.Net-Next in SushiGo.Logic. The Host's App.config holds the WCF configuration and the connection string.
-- Namespaces follow the project names: SushiGo.Services, SushiGo.DataAccess, SushiGo.Logic, SushiGo.Host.
-- One test project per solution: SushiGo.Server.Tests tests Logic, DataAccess and Services; SushiGo.Client.Tests tests the client's classes that do not touch the controls.
+- **In memory only:** sessions, lobbies, matches in progress (hands, cards in play, readiness), invitations, chat, pending verification codes. They are held by `…Registry` and `…Store` classes.
+- **In the database:** what must survive a restart: accounts, profiles, pictures, friendships, statistics, the card catalog and the result of every finished match.
 
-## Functional Requirements
+## 4. Functional requirements
 
 1. User registration
 2. Login
@@ -71,22 +85,25 @@ SushiGo/                       git root: .editorconfig, .gitignore, README.md
 | End-of-match screen | Server memory; saved to Room, Player and ProfileStats when the match ends |
 | Lobby, join room, friend invitations, kick, chat, custom rules | Server memory and WCF callbacks |
 
-## Database Design Principles
+The status of each requirement is in CLAUDE_NOTES.md.
 
-- **Live state in memory:** lobbies, rooms in progress, hands, cards in play, invitations and chat live only in server memory (Store and Registry classes). The database holds what must survive between sessions: accounts, profiles, friendships, statistics, the card catalog and the result of every match.
-- **Crash recovery is deferred:** if the server stops, matches in progress are lost. Restoring them is planned for the end of the project; the schema is designed so it can be added with new tables and columns, without changing the existing ones.
-- **Match results in one transaction:** when a match ends, the server inserts its `Room` row and one `Player` row per participant, and updates each participant's `ProfileStats`, in a single DAO method and transaction.
+## 5. Database design principles
+
+- **Live state in memory, history in the database** (section 3.3).
+- **Crash recovery is deferred:** if the server stops, matches in progress are lost. Restoring them is planned for the end of the project; the schema allows it with new tables and columns, without changing the existing ones.
+- **Match results in one transaction:** when a match ends, one DAO method inserts the `Room` row and one `Player` row per participant and updates each `ProfileStats`, inside a `TransactionScope` (standard 13.2). `context.Database.BeginTransaction()` is never used.
 - **Rules in code, values in the database:** scoring formulas and card behavior live in C#; the card catalog (`Card`) lives in the database. The rules a host chooses for a room live in memory and are saved with the match result.
 - **Dates:** all `DATETIME2` values are UTC (`SYSUTCDATETIME()`); the code uses `DateTime.UtcNow` and the client converts to local time.
 - **Foreign keys:** all `ON DELETE NO ACTION`; deletes are done in order from code inside a transaction.
-- **Localization:** card names and descriptions are resolved client-side through `Card.text_key`; card images through `Card.image_key`.
-- **Booleans:** SQL Server has no `BOOLEAN`; use `BIT NOT NULL DEFAULT 0`, which maps to `bool` in C#.
-- **Status enums:** every TINYINT status maps to a C# `enum` declared `: byte` with explicit values, shared by DataAccess, Logic and Contracts. Values are never reordered or renumbered; new values go at the end.
-- **Verification codes:** registration and password-reset codes live only in server memory (`PendingRegistrationStore`). An account is created only after its code is confirmed, so the database has no unverified accounts and no code table. A server crash discards pending codes; the player requests a new one.
+- **Collation:** the database is created case-insensitive, so queries compare names without `ToLower()` (standard 13.3). `create_tables.sql` states the collation explicitly in `CREATE DATABASE`.
+- **Localization:** card names and descriptions are resolved on the client through `Card.text_key`; card images through `Card.image_key`.
+- **Booleans:** `BIT NOT NULL DEFAULT 0`, mapped to `bool`.
+- **Status enums:** every TINYINT status maps to a C# `enum` declared `: byte` with explicit values (standard 6.8). Values are never reordered or renumbered; new values go at the end. Enums shared by Logic, DataAccess and Contracts live in SushiGo.Domain and are marked `[DataContract]` / `[EnumMember]` when they cross WCF.
+- **Verification codes:** registration and password-reset codes live only in server memory (planned `PendingRegistrationStore`). An account is created only after its code is confirmed, so the database has no unverified accounts and no code table. A server crash discards pending codes; the player requests a new one.
 
-## Database Schema
+## 6. Database schema
 
-Tables are listed in creation order. The runnable script is `Server\ScriptsBD\crear_bd_tablas.sql`.
+Tables in creation order. The runnable scripts are `Server\dbScripts\create_tables.sql` (database `sushi_go_db` and every table) and `Server\dbScripts\insert_test_users.sql` (test users `test1`–`test4`).
 
 ```
 Account
@@ -163,10 +180,11 @@ Player
   INDEX (profile_id)
 ```
 
-- `Room` is the record of a match that was played, not the live lobby. `room_code` is not unique because codes are reused; while a room is open, its code is checked against the rooms in memory.
-- `Player` is one participant's result in that match. Game state such as hands, cards in play, readiness and mute lives in memory.
+- `Room` is the record of a match that was played, not the live lobby. `room_code` is not unique because codes are reused; while a room is open, its code is checked against the lobbies in memory.
+- `Player` is one participant's result in that match. Hands, cards in play, readiness and mute live in memory.
+- The `Card` table exists but has no rows yet (see Pending decisions).
 
-## Relationships
+### Relationships
 
 - Account 1:1 Profile
 - Profile 1:1 ProfileStats; Profile 1:1 ProfilePicture
@@ -175,57 +193,90 @@ Player
 - Room 1:N Player; Profile 1:N Player
 - Card is a standalone catalog; its link to the cards in play exists only in memory
 
-## TINYINT Status Values
+### TINYINT status values
 
-Each column maps to a C# `enum` with these exact values.
+| Column | C# enum | Values |
+|---|---|---|
+| `Friendship.status` | `FriendshipStatus` | 0 Pending · 1 Accepted · 2 Declined |
+| `Room.status` | `RoomStatus` | 0 Waiting · 1 InProgress · 2 Finished · 3 Cancelled |
+| `Card.type` | `CardType` | One value per card behavior; values not decided yet |
 
-| Column | Values |
-|---|---|
-| `Friendship.status` | 0 Pending · 1 Accepted · 2 Declined |
-| `Room.status` | 0 Waiting · 1 InProgress · 2 Finished · 3 Cancelled |
-| `Card.type` | One value per card behavior in the catalog |
+- `RoomStatus` is shared by the lobbies in memory and the match records. A database row is created as InProgress when the match starts and ends as Finished or Cancelled; Waiting exists only in memory.
+- All three enums belong in SushiGo.Domain (standard 4.1, 6.8).
 
-- `RoomStatus` is shared by the rooms in memory and the match records in the database. A database row is created as InProgress when the match starts and ends as Finished or Cancelled; Waiting exists only in memory.
+## 7. Game rules
 
-## Card Catalog
+### 7.1 Room settings
 
-The game uses 11 cards: 9 card types, with Maki Roll in three versions. Each card has one root name that is its `text_key` and its `image_key`, and that names its texts and its image on the client: `<Root>CardName` and `<Root>CardDescription` in `Strings.resx` and `Strings.es.resx` (added 12/11/2026), and `Resources/Images/Artwork/<Root>.jpeg` (added 13/11/2026, Build Action Resource; `Chopsticks.jpeg` is also there but that card is not programmed). The full player-facing descriptions are in the resource files; the table below summarizes the rules.
+The host can change these per room; the limits are constants in `SushiGo.Logic.GameRules` (standard 6.7). The value chosen for a room is data in the `Lobby`, and is saved in `Room` when the match starts.
 
-| Root | English name | Spanish name | Scores | Rule |
-|---|---|---|---|---|
-| `EggNigiri` | Egg Nigiri | Nigiri de huevo | When played | 1 point |
-| `SalmonNigiri` | Salmon Nigiri | Nigiri de salmón | When played | 2 points |
-| `SquidNigiri` | Squid Nigiri | Nigiri de calamar | When played | 3 points |
-| `Tempura` | Tempura | Tempura | When played | 5 points after playing 2 copies |
-| `Sashimi` | Sashimi | Sashimi | When played | 10 points after playing 3 copies |
-| `Dumpling` | Dumpling | Dumpling | End of game | By copies played: 1 → 1, 2 → 3, 3 → 6, 4 → 10, 5 or more → 15 (maximum 15) |
-| `MakiRoll1` | Maki Roll (counts as 1 roll) | Rol de Maki (cuenta como 1 rol) | End of game | Rolls are added up across all Maki cards played: most rolls 6 points; second most 3 points. Tied players split the points |
-| `MakiRoll2` | Maki Roll (counts as 2 rolls) | Rol de Maki (cuenta como 2 roles) | End of game | Rolls are added up across all Maki cards played: most rolls 6 points; second most 3 points. Tied players split the points |
-| `MakiRoll3` | Maki Roll (counts as 3 rolls) | Rol de Maki (cuenta como 3 roles) | End of game | Rolls are added up across all Maki cards played: most rolls 6 points; second most 3 points. Tied players split the points |
-| `Pudding` | Pudding | Pudding | End of game | Most copies: +6 points; fewest copies: −6 points. Tied players split the points (2 tied for fewest lose 3 each, 3 tied lose 2 each) |
-| `Wasabi` | Wasabi | Wasabi | Following round | The next Nigiri played in the following round scores triple. The bonus is kept until a Nigiri is played. Whether Wasabi is programmed is still undecided |
+| Setting | Min | Max | Default |
+|---|---|---|---|
+| Players | 2 | 4 | 4 |
+| Rounds | 1 | 5 | 3 |
+| Turn time (seconds) | 5 | 60 | 15 |
 
-## Coding Standard
+- Room codes are 6 characters (`GameRules.RoomCodeLength`), generated by `RoomCodeGenerator` and compared in upper case.
+- Players are listed in join order, so the host is always player 1. When the host leaves, the room closes for everyone.
 
-- The team's C# coding standard is at Revision 6 (29/10/2026): it describes the server as one project per layer, adds the client test project, and exempts methods that only pass their work to a library from unit tests. Revision 5 (28/10/2026) removed the Dto suffix from WCF data contracts, and Revision 4 (22/10/2026) shortened the standard to the rules about how code is written and read.
-- A change to a convention updates the standard and this file in the same commit.
+### 7.2 Card catalog
 
-## Decisions
+The game uses 11 cards: 9 card types, with Maki Roll in three versions, 104 cards in total. Each card has one root name that is its `text_key` and its `image_key`, and names its texts and its image on the client: `<Root>CardName` and `<Root>CardDescription` in `Strings.resx` and `Strings.es.resx`, and `Resources/Images/Artwork/<Root>.jpeg` (Build Action Resource). The copies per deck are in `CardCatalog` (currently in SushiGo.Domain, moving to SushiGo.Logic). The full player-facing descriptions are in the resource files; the table summarizes the rules.
 
+| Root | Copies | English name | Spanish name | Scores | Rule |
+|---|---|---|---|---|---|
+| `EggNigiri` | 5 | Egg Nigiri | Nigiri de huevo | When played | 1 point |
+| `SalmonNigiri` | 10 | Salmon Nigiri | Nigiri de salmón | When played | 2 points |
+| `SquidNigiri` | 5 | Squid Nigiri | Nigiri de calamar | When played | 3 points |
+| `Tempura` | 14 | Tempura | Tempura | When played | 5 points after playing 2 copies |
+| `Sashimi` | 14 | Sashimi | Sashimi | When played | 10 points after playing 3 copies |
+| `Dumpling` | 14 | Dumpling | Dumpling | End of game | By copies played: 1 → 1, 2 → 3, 3 → 6, 4 → 10, 5 or more → 15 |
+| `MakiRoll1` | 6 | Maki Roll (counts as 1 roll) | Rol de Maki (cuenta como 1 rol) | End of game | Rolls added across all Maki cards: most rolls 6 points, second most 3 points; tied players split the points |
+| `MakiRoll2` | 12 | Maki Roll (counts as 2 rolls) | Rol de Maki (cuenta como 2 roles) | End of game | As MakiRoll1 |
+| `MakiRoll3` | 8 | Maki Roll (counts as 3 rolls) | Rol de Maki (cuenta como 3 roles) | End of game | As MakiRoll1 |
+| `Pudding` | 10 | Pudding | Pudding | End of game | Most copies +6 points, fewest −6 points; tied players split the points (2 tied for fewest lose 3 each, 3 tied lose 2 each) |
+| `Wasabi` | 6 | Wasabi | Wasabi | Following round | The next Nigiri played in the following round scores triple; the bonus is kept until a Nigiri is played. Whether Wasabi is programmed is undecided |
+
+- Chopsticks, Temaki Roll and Good/Evil Dumpling are not programmed. `Chopsticks.jpeg` is in the artwork folder but unused.
+
+## 8. Decisions
+
+Each line is settled. Reopen one only by agreement of both team members.
+
+**Architecture and server**
+- The server has one project per layer plus SushiGo.Domain for shared enums, as the professor suggested (standard 4.1). The client is renamed to `SushiGo.Client` in `Client\`.
+- `SushiGo.Domain` holds only enums used by two or more of Logic, DataAccess and Contracts: `RoomStatus`, `FriendshipStatus`, `CardType`. Classes such as `Deck`, `CardCatalog` and `CardDefinition` belong in SushiGo.Logic.
+- The lobby before a match lives only in server memory (`LobbyRegistry` in SushiGo.Logic).
+- Room operations use a duplex contract (`IRoomService` with `IRoomServiceCallback`). The client keeps one `RoomServiceClient` open while it is in a room (`RoomConnectionStore`); the server notifies the other players when someone joins or leaves. `RoomPlayer` carries `Username` and `FavoriteColor`.
+- Every service operation has a try/catch boundary that rethrows `FaultException<ServiceFault>`, maps `EntityException` to `DatabaseUnavailable` and anything else to `Unexpected`; its work is in a private `Try<Operation>` method. One-way operations such as `LeaveRoom` catch and log everything (standard 15.5).
+- Multi-step writes use `TransactionScope`, never `BeginTransaction`, so integration tests can roll back (standard 13.2).
+- `Account.is_banned` was removed: bans are not in the requirements and there is no admin role.
+- A room holds at most 4 players.
+
+**Logging**
+- log4net 3 replaces Serilog. Server log `logs\server.log` plus the console; client log `logs\client.log` shared with `MinimalLock`; files roll at 5 MB with five backups; INFO when delivered, DEBUG while developing (standard 11.1).
+- Logic and DataAccess never log; the place that handles an exception logs it once (standard 10.6, 11.4). Passwords, hashes, tokens, codes, emails and connection strings are never logged (standard 11.5).
+
+**Client**
+- One `MainWindow`; every screen and embedded control is a `…View` UserControl switched through `ViewNavigator.NavigateTo` (standard 14.1). Dialogs that ask for input are overlays; `MessageBox` only for single-OK messages.
+- All player text comes from `Strings.resx` / `Strings.es.resx` with the same keys in both; views use `xmlns:resources` (standard 14.2).
+- The client has a test project, SushiGo.Client.Tests, as the professor suggested; its tests are optional (standard 12).
+
+**Data and naming**
+- Data contracts have no Dto suffix, at the professor's request: they are named after the data they carry (`LogInResult`, `RoomPlayer`). When a data contract shares its name with an entity or a DAO model, the Services file that uses both gives the entity or model a using alias that adds its kind (`ProfileStatsEntity`).
+- New profiles start with favorite color `#2A9D8F`, set by `AccountDao.CreateAccount`; registration does not ask for a color.
+- A method that only passes its work to a library, such as `PasswordHasher.PasswordMatches`, needs no unit test.
+
+**Scope**
 - Chat is not stored: messages, including system messages such as a player being kicked, travel through WCF callbacks and live only while the room exists.
-- Message reporting is out of scope, so there is no Message or MessageReport table.
+- Message reporting is out of scope; there is no Message or MessageReport table.
 - Restoring matches after a server crash is deferred to the end of the project.
-- The client has a test project, SushiGo.Client.Tests, as the professor suggested (standard Revision 6). A method that only passes its work to a library, such as PasswordHasher.PasswordMatches, needs no unit test.
-- New profiles start with a default favorite color (`#2A9D8F`), set by `AccountDao.CreateAccount`; registration does not ask for a color, and players change it later in profile customization.
-- Data contracts have no Dto suffix, at the professor's request (standard Revision 5): they are named after the data they carry, such as LogInResult or PlayedCard. When a data contract shares its name with an entity or a DAO model, the Services file that uses both gives the entity or model a using alias that adds its kind (ProfileStatsEntity, PlayerSummaryModel).
-- A room holds at most 4 players (`Room.max_players` between 2 and 4).
-- The lobby before a match lives only in server memory (`LobbyRegistry` in SushiGo.Logic). Players are listed in join order, so the host is always player 1; when the host leaves, the room closes for everyone.
-- Room operations use a duplex WCF contract (`IRoomService` with `IRoomServiceCallback`). The client keeps one `RoomServiceClient` open while it is in a room (`RoomConnectionStore`), and the server notifies the other players when someone joins or leaves.
-- `Account.is_banned` was removed: bans are not in the functional requirements and there is no admin role to apply them.
-- The game uses the 11 cards in Card Catalog (Egg, Salmon and Squid Nigiri, Tempura, Sashimi, Dumpling, Maki Roll with 1, 2 or 3 rolls, Pudding, Wasabi). Chopsticks, Temaki Roll and Good/Evil Dumpling are not programmed.
+- The game uses the 11 cards in section 7.2.
 
-## Pending Decisions
+## 9. Pending decisions
 
-- Where the shared status enums live now that the server is split into projects (see Solution Structure): Logic cannot reference DataAccess, so either add a small `SushiGo.Domain` project that every server project references (recommended), or put the enums in SushiGo.Logic and let DataAccess reference Logic.
-- Card catalog values still to set for the cards in Card Catalog: `default_quantity` of each card (Serp will provide them), the `CardType` values for `Card.type`, and `base_value`.
-- Card rules still open: whether Wasabi is programmed; whether Tempura and Sashimi score again for every further 2 or 3 copies; whether the Pudding penalty applies in a 2-player match; how split points are rounded when they do not divide evenly.
+- **Card catalog in the database:** the `CardType` values (one per card behavior), `base_value` of each card, and the script that fills the `Card` table. `CardType` must exist before the Domain move is complete (standard 4.1 names it).
+- **Card rules:** whether Wasabi is programmed; whether Tempura and Sashimi score again for every further 2 or 3 copies; whether the Pudding penalty applies in a 2-player match; how split points are rounded when they do not divide evenly.
+- **Email verification:** standard 4.1 lists `SushiGo.Services\Notifications` (SMTP emails) and `Settings` (App.config values). They are created with email verification. If verification is not built before delivery, the two folders are missing and the standard no longer matches; then either build it or agree to remove them from 4.1.
+- **PlaytestView:** it uses `Deck` and `CardCatalog` from SushiGo.Domain, which the client must not reference. Remove it, or replace it with a screen fed by the server, before the Domain move.
+- **ProfileStatsView versus StatisticsView:** nothing opens `ProfileStatsView`. Leslie decides whether `StatisticsView` replaced it; the unused one is deleted.

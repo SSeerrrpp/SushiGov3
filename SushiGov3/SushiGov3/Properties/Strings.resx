@@ -394,4 +394,31 @@
   <data name="DeckCountText" xml:space="preserve">
     <value>Cards in deck: {0}</value>
   </data>
+  <data name="FavoriteColorLabel" xml:space="preserve">
+    <value>Color code</value>
+  </data>
+  <data name="FavoriteColorPlaceholder" xml:space="preserve">
+    <value>#RRGGBB</value>
+  </data>
+  <data name="FavoriteColorTitleText" xml:space="preserve">
+    <value>Choose your favorite color</value>
+  </data>
+  <data name="FriendTagText" xml:space="preserve">
+    <value>Friend</value>
+  </data>
+  <data name="InvalidColorMessage" xml:space="preserve">
+    <value>Write # followed by 6 hexadecimal digits, for example #2A9D8F</value>
+  </data>
+  <data name="InvalidSearchMessage" xml:space="preserve">
+    <value>Usernames only contain letters, numbers and _</value>
+  </data>
+  <data name="NoPlayersFoundMessage" xml:space="preserve">
+    <value>No players found</value>
+  </data>
+  <data name="SaveButtonText" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="SearchTooShortMessage" xml:space="preserve">
+    <value>Type at least {0} characters to search</value>
+  </data>
 </root>
