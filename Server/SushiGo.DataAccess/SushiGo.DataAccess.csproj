@@ -56,7 +56,6 @@
     <Compile Include="AccountSummary.cs" />
     <Compile Include="Entities\Friendship.cs" />
     <Compile Include="Entities\FriendshipStatus.cs" />
-    <Compile Include="Entities\ProfilePicture.cs" />
     <Compile Include="Entities\VerificationCode.cs" />
     <Compile Include="Entities\VerificationPurpose.cs" />
     <Compile Include="FriendshipDao.cs" />
