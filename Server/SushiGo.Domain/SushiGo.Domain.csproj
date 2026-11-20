@@ -36,6 +36,7 @@
     <Reference Include="System.Runtime.Serialization" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="CardType.cs" />
     <Compile Include="FriendshipStatus.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="RoomStatus.cs" />

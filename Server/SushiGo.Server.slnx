@@ -3,5 +3,6 @@
   <Project Path="SushiGo.Domain/SushiGo.Domain.csproj" Id="a9d7ef99-d3f7-4108-8015-d27993be71de" />
   <Project Path="SushiGo.Host/SushiGo.Host.csproj" Id="6e793881-afe8-44b5-9cac-193b74542d10" />
   <Project Path="SushiGo.Logic/SushiGo.Logic.csproj" Id="b9c9663a-e1f4-4449-9801-9dc44caca4ac" />
+  <Project Path="SushiGo.Server.Tests/SushiGo.Server.Tests.csproj" Id="8ad7a248-39e8-4744-9539-c432a2b28039" />
   <Project Path="SushiGo.Services/SushiGo.Services.csproj" Id="85c29fd6-b13c-4d0c-9ec7-ebf51822a7bd" />
 </Solution>

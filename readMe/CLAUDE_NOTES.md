@@ -59,8 +59,9 @@ Sushi-Gov3/                         git root: README.md, .gitignore (ignores Mai
 │                                     (source sheet of the 25 avatars) (→ add .editorconfig);
 │                                     Gameplay Phases.txt (Serp's match-phase draft, untracked)
 ├─ readMe/                          PROJECT_NOTES.md, CLAUDE_NOTES.md, Coding_Standard_…docx (still Revision 6 → export Rev 7)
-├─ Server/SushiGo.Server.slnx       DataAccess, Domain, Host, Logic, Services (→ add SushiGo.Server.Tests)
-│  ├─ SushiGo.Domain/               RoomStatus, FriendshipStatus ([DataContract], [EnumMember], : byte) (→ add CardType)
+├─ Server/SushiGo.Server.slnx       DataAccess, Domain, Host, Logic, Server.Tests, Services
+│  ├─ SushiGo.Domain/               RoomStatus, FriendshipStatus, CardType ([DataContract], [EnumMember], : byte)
+│  ├─ SushiGo.Server.Tests/         MSTest 4.5.3 (only this project has MSTest); Logic\MatchScoringTests
 │  ├─ SushiGo.Host/                 Program.cs (opens ServiceHost, Console.WriteLine), App.config, MailSettings.config (git-ignored)
 │  ├─ SushiGo.Services/             SushiGoService.Account/Friendship/Profile/Room/Verification.cs, FaultFactory,
 │  │  │                             RoomCallbackRegistry; packages.config: EntityFramework 6.5.2 (only for EntityException)
@@ -76,7 +77,8 @@ Sushi-Gov3/                         git root: README.md, .gitignore (ignores Mai
 │  ├─ SushiGo.Logic/                GameRules, RegistrationRules, RegistrationValidator, ProfileRules, ProfileValidator,
 │  │                                VerificationRules, VerificationCodeGenerator, PasswordHasher, SessionRegistry,
 │  │                                LoggedInPlayer, RoomCodeGenerator, Lobby, LobbyRegistry, JoinLobbyStatus,
-│  │                                Deck, CardCatalog, CardDefinition
+│  │                                Deck, CardCatalog (FindByRoot), CardDefinition (Root, Type, Value, DefaultQuantity),
+│  │                                ScoringRules, MatchScoring
 │  ├─ SushiGo.DataAccess/           SushiGoContext; AccountDao, FriendshipDao, ProfileDao, ProfileStatsDao, VerificationCodeDao;
 │  │  │                             models AccountCredentials, AccountSummary, NewAccount, FriendSummary, FoundPlayerSummary,
 │  │  │                             PlayerProfileSummary, ProfileStatsSummary
@@ -189,7 +191,7 @@ Phase A makes the code match Revision 7. Tick items here when done.
   - Server: the 10 operations without it (`LogIn`, `Register`, `GetAccount`, `LogOut`, `VerifyAccount`, `ResendVerificationCode`, `GetFriends`, `GetStatistics`, `CreateRoom`, `JoinRoom`) become `try { return Try<Operation>(…); }` with `catch (FaultException<ServiceFault>) { throw; }`, `catch (EntityException ex)` → log, `DatabaseUnavailable`, and `catch (Exception ex)` → log, `Unexpected`. `LeaveRoom` catches and logs everything. Consider a status enum instead of `bool` for `ResendVerificationCode` (10.1).
   - Client: each call catches `FaultException<ServiceFault>` first (`ServiceErrorReporter.Report`), then `catch (Exception ex) when (ex is CommunicationException || ex is TimeoutException)`, and closes the proxy in `finally` (10.2, 10.5). LogIn and Register still show `ServerConnectionErrorMessage` for a fault; `AccountView.LogOutAsync` has no fault catch.
 - [ ] **A7. `.editorconfig` (Appendix A).** Copy Appendix A to the repo root, run Code Cleanup on both solutions, fix what it reports, check 120-character lines (7.1).
-- [ ] **A8. SushiGo.Server.Tests (12).**
+- [ ] **A8. SushiGo.Server.Tests (12).** Project created 20/11/2026 with MSTest.TestFramework/TestAdapter 4.5.3 ("3.8+" in the standard; v4 supports .NET Framework 4.6.2+). Installing it once added MSTest to every server project by mistake (Manage Packages for Solution with all projects ticked); only the test project may reference it. Still to do from this item: App.config with the connection string and the DataAccess/Services folders when integration tests start.
   - "Unit Test Project (.NET Framework)" 4.8; MSTest.TestFramework and MSTest.TestAdapter 3.8+, EntityFramework; `System.Transactions`; App.config with the Host's connection string; folders `Logic\`, `DataAccess\`, `Services\`.
   - Required unit tests: `RegistrationValidator`, `ProfileValidator` (including `IsValidAvatarId`: 1 and 25 true, 0 and 26 false), `Lobby`, `LobbyRegistry` (clean the static registry, 12.6), `SessionRegistry`, `Deck`, `VerificationCodeGenerator`, and the match scoring when it exists.
   - `ProfileValidator` cases with `[DataRow]` (12.5): `IsValidFavoriteColor`: `#2A9D8F`, `#2a9d8f` true; `2A9D8F`, `#2A9D8`, `#2A9D8F0`, `#GGGGGG`, null false. `IsValidSearchQuery`: `tes`, 30 characters true; `te`, 31 characters, `te st`, `te-st`, null false.
@@ -211,10 +213,10 @@ Phase A makes the code match Revision 7. Tick items here when done.
 ### Phase B — the match
 
 Estimated 9–14 sessions (19/11/2026). Order:
-1. [x] **Rules decided** 20/11/2026: PROJECT_NOTES section 7.3 (numbered; cite them as "rule 4.3"). Clicking a card makes the player Ready; clicking it again makes them Unready (rule 4.2). Follow-up: `GameRules.MaxRoundsPerMatch` 5 → 3. The eleven `<Root>CardDescription` texts were rewritten for these rules on 20/11/2026.
+1. [x] **Rules decided** 20/11/2026: PROJECT_NOTES section 7.3 (numbered; cite them as "rule 4.3"). Clicking a card makes the player Ready; clicking it again makes them Unready (rule 4.2). `GameRules.MaxRoundsPerMatch` is 3 (20/11/2026). The eleven `<Root>CardDescription` texts were rewritten for these rules on 20/11/2026.
 2. [ ] **B1 disconnects:** client half committed in `5b942b7`; the server half (`SushiGoService.Room.cs`, Host `App.config` room binding) was still uncommitted when the match contract was written. Written 20/11/2026 (section 5, "Lobby"); tick after Serp's checkpoint (guest closes window, host closes window, guest killed in Task Manager, Wi-Fi off on a second PC, more than 10 idle minutes in a room, server stopped). Rule 8 of PROJECT_NOTES 7.3 (away players in a match) builds on it.
-3. **Logic:** `Match`, `MatchRegistry` (static, locked, 15.6), dealing and passing hands; `CardType` in Domain.
-4. **Scoring** as pure functions per card type, with unit tests (creates SushiGo.Server.Tests, A8).
+3. **Logic:** `Match`, `MatchPlayer`, `MatchRegistry` (static, locked, 15.6), dealing and passing hands (step 3b, next).
+4. [ ] **Scoring** (step 3a) written 20/11/2026: `CardType` in Domain; `CardDefinition.Type`/`Value` (Nigiri points, Maki rolls); `GameRules` hand sizes and waits; `ScoringRules` constants; `MatchScoring` pure functions on per-player lists (index = seat); 46 test cases in `MatchScoringTests`. Tick after Serp runs them green.
 5. **Service:** the contract was written 20/11/2026 (section 3 table; design: settings travel with `StartMatch`, cards are identified by root name, hands are sent per player in `TurnState`, other hand sizes are not sent because all hands have the same size). The four server operations are stubs with TODOs (`StartMatch` throws `NotImplementedException`); the client's `RoomServiceCallback` raises one C# event per callback (lists arrive as arrays). Still to do: the real operations and the server-side turn timer.
 6. **Client `MatchView`** (Leslie): hand, played cards per player, scoreboard, countdown; uses `CardResources`.
 7. **End of match:** results screen; save `Room`, `Player`, `ProfileStats` in one `TransactionScope` (13.2).
@@ -302,6 +304,7 @@ Revision 7 is final. Before proposing a change to the standard, check whether th
 - 17–18/11/2026: coding standard Revision 7 written section by section with Serp in the Google Doc. No code changed. Both notes files and README.md rewritten for Revision 7.
 - 19/11/2026 (morning): favorite color and player search in the Revision 7 shape; Entity Framework added to SushiGo.Services; committed as `201a8aa`. Reviewed the match-phase draft.
 - 19/11/2026 (day): UI polish pass started: inventory of every view and a plan (Phase C) given, not approved. Then, at Serp's request: designer guard in ProfileSidePanel; edge-anchored MainMenuView layout; favorite color in `LogInResult`/`SessionStore`; AccountView border only; review list of client inconsistencies; avatars (25 files cut from `profile_pictures.png`, `avatar_id`, `ProfilePicture` removed, `UpdateAvatar`, `GetPlayerProfile`, `FindAccountSummary` profile-ID bug fixed); database rebuild scripts and README section; AccountView redesign with `AccountSettingsView`; visitor mode from search results. Committed as `642de0f` and `5bff80d`. Leslie pushed email verification (`058caed`, `3327097`, `dc59eed`); `restore_database.sql` updated so restored accounts stay verified; `MailSettings.config` placed on Serp's PC.
+- 20/11/2026: step 3a (scoring) written and wired; MSTest removed from the production projects (restored to `8974d2c`); test project added to the server solution. Not built yet.
 - 20/11/2026: match contract written (2 contract interfaces changed, 9 data contracts added, server stubs, client callback events); not built yet.
 - 20/11/2026: card descriptions rewritten for the 7.3 rules (both languages); B1 written (server channel watching, room binding with keep-alives, client `Leave`/`ConnectionLost`, `MainWindow_Closing`), not built yet.
 - 20/11/2026: match rules written as PROJECT_NOTES 7.3 and approved by Serp (rule 4.2 changed: clicking a card means Ready); section 7.2 table corrected; "Card rules" and "Match phases" pending decisions closed.
