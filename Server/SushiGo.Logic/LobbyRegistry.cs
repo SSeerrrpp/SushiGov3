@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 
 namespace SushiGo.Logic
@@ -26,35 +27,54 @@ namespace SushiGo.Logic
             }
         }
 
-        public static JoinLobbyStatus JoinLobby(LoggedInPlayer player,
+        public static JoinLobbyStatus JoinLobby(
+            LoggedInPlayer player,
             string code,
             out List<LoggedInPlayer> lobbyPlayers)
         {
             lock (lobbiesLock)
             {
-                JoinLobbyStatus joinStatus;
                 lobbyPlayers = new List<LoggedInPlayer>();
+                lobbies.TryGetValue(code, out Lobby lobby);
+                JoinLobbyStatus joinStatus = CheckJoin(player, lobby);
 
-                if (FindLobbyOf(player.ProfileId) != null)
-                {
-                    joinStatus = JoinLobbyStatus.AlreadyInLobby;
-                }
-                else if (!lobbies.TryGetValue(code, out Lobby lobby))
-                {
-                    joinStatus = JoinLobbyStatus.LobbyNotFound;
-                }
-                else if (lobby.IsFull)
-                {
-                    joinStatus = JoinLobbyStatus.LobbyFull;
-                }
-                else
+                if (joinStatus == JoinLobbyStatus.Success)
                 {
                     lobby.AddPlayer(player);
                     lobbyPlayers = new List<LoggedInPlayer>(lobby.Players);
-                    joinStatus = JoinLobbyStatus.Success;
                 }
 
                 return joinStatus;
+            }
+        }
+
+        public static StartLobbyMatchStatus StartMatch(
+            int profileId,
+            MatchOptions options,
+            Random random,
+            out Match match)
+        {
+            lock (lobbiesLock)
+            {
+                match = null;
+                Lobby lobby = FindLobbyOf(profileId);
+                StartLobbyMatchStatus startStatus = CheckMatchStart(lobby, profileId, options);
+
+                if (startStatus != StartLobbyMatchStatus.Success)
+                {
+                    return startStatus;
+                }
+
+                Match newMatch = new Match(lobby.Code, lobby.Players, options, random);
+
+                if (!MatchRegistry.TryAdd(lobby.Code, newMatch))
+                {
+                    return StartLobbyMatchStatus.MatchInProgress;
+                }
+
+                lobby.StartMatch(options);
+                match = newMatch;
+                return StartLobbyMatchStatus.Success;
             }
         }
 
@@ -70,7 +90,7 @@ namespace SushiGo.Logic
                     return new List<LoggedInPlayer>();
                 }
 
-                if (playerLobby.HostProfileId == profileId)
+                if (playerLobby.HostProfileId == profileId && !playerLobby.IsMatchStarted)
                 {
                     lobbies.Remove(playerLobby.Code);
                     isLobbyClosed = true;
@@ -82,6 +102,68 @@ namespace SushiGo.Logic
 
                 return playerLobby.Players.Where(lobbyPlayer => lobbyPlayer.ProfileId != profileId).ToList();
             }
+        }
+
+        public static void EndMatch(string code)
+        {
+            lock (lobbiesLock)
+            {
+                MatchRegistry.Remove(code);
+
+                if (!lobbies.TryGetValue(code, out Lobby lobby))
+                {
+                    return;
+                }
+
+                if (lobby.HasPlayer(lobby.HostProfileId))
+                {
+                    lobby.EndMatch();
+                }
+                else
+                {
+                    lobbies.Remove(code);
+                }
+            }
+        }
+
+        private static JoinLobbyStatus CheckJoin(LoggedInPlayer player, Lobby lobby)
+        {
+            if (FindLobbyOf(player.ProfileId) != null)
+            {
+                return JoinLobbyStatus.AlreadyInLobby;
+            }
+
+            if (lobby == null)
+            {
+                return JoinLobbyStatus.LobbyNotFound;
+            }
+
+            if (lobby.IsMatchStarted)
+            {
+                return JoinLobbyStatus.MatchInProgress;
+            }
+
+            return lobby.IsFull ? JoinLobbyStatus.LobbyFull : JoinLobbyStatus.Success;
+        }
+
+        private static StartLobbyMatchStatus CheckMatchStart(Lobby lobby, int profileId, MatchOptions options)
+        {
+            if (lobby == null || lobby.HostProfileId != profileId)
+            {
+                return StartLobbyMatchStatus.NotHost;
+            }
+
+            if (lobby.IsMatchStarted)
+            {
+                return StartLobbyMatchStatus.MatchInProgress;
+            }
+
+            if (lobby.Players.Count < GameRules.MinPlayersPerRoom)
+            {
+                return StartLobbyMatchStatus.NotEnoughPlayers;
+            }
+
+            return options.IsWithinRules ? StartLobbyMatchStatus.Success : StartLobbyMatchStatus.InvalidSettings;
         }
 
         private static Lobby FindLobbyOf(int profileId)

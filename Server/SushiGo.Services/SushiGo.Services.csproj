@@ -89,7 +89,12 @@
     <Compile Include="Contracts\PlayerProfileStatus.cs" />
     <Compile Include="Notifications\IEmailSender.cs" />
     <Compile Include="Notifications\SmtpEmailSender.cs" />
+    <Compile Include="Matches\MatchContractMapper.cs" />
+    <Compile Include="Matches\MatchFlow.cs" />
+    <Compile Include="Matches\MatchFlowRegistry.cs" />
+    <Compile Include="Matches\MatchPhase.cs" />
     <Compile Include="RoomCallbackRegistry.cs" />
+    <Compile Include="RoomContractMapper.cs" />
     <Compile Include="Contracts\ServiceFault.cs" />
     <Compile Include="Settings\EmailSettings.cs" />
     <Compile Include="SushiGoService.Account.cs" />

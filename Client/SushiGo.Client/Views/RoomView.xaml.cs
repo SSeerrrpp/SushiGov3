@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
+using System.ServiceModel;
+using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Threading;
@@ -15,6 +17,19 @@ namespace SushiGo.Client.Views
         private const int HostSlotIndex = 0;
 
         private const int CopiedPopupMilliseconds = 1500;
+
+        private const int DefaultRoundsPerMatch = 3;
+
+        private const int DefaultTurnTimeSeconds = 15;
+
+        private static readonly Dictionary<StartMatchStatus, string> StartMatchMessageKeys =
+            new Dictionary<StartMatchStatus, string>
+            {
+                { StartMatchStatus.NotHost, nameof(Strings.NotHostMessage) },
+                { StartMatchStatus.NotEnoughPlayers, nameof(Strings.NotEnoughPlayersMessage) },
+                { StartMatchStatus.InvalidSettings, nameof(Strings.InvalidMatchSettingsMessage) },
+                { StartMatchStatus.MatchInProgress, nameof(Strings.MatchInProgressMessage) }
+            };
 
         private readonly string roomCode;
 
@@ -53,6 +68,13 @@ namespace SushiGo.Client.Views
             {
                 // TODO: Log that the room code could not be copied to the clipboard (standard 11).
             }
+        }
+
+        private async void StartGameButton_Click(object sender, RoutedEventArgs e)
+        {
+            StartGameButton.IsEnabled = false;
+            await StartMatchAsync();
+            StartGameButton.IsEnabled = true;
         }
 
         private DispatcherTimer CreateCopiedPopupTimer()
@@ -98,6 +120,7 @@ namespace SushiGo.Client.Views
                 callback.PlayerJoined += OnPlayerJoined;
                 callback.PlayerLeft += OnPlayerLeft;
                 callback.RoomClosed += OnRoomClosed;
+                callback.MatchStarting += OnMatchStarting;
             }
 
             RoomConnectionStore.ConnectionLost += OnConnectionLost;
@@ -112,6 +135,7 @@ namespace SushiGo.Client.Views
                 callback.PlayerJoined -= OnPlayerJoined;
                 callback.PlayerLeft -= OnPlayerLeft;
                 callback.RoomClosed -= OnRoomClosed;
+                callback.MatchStarting -= OnMatchStarting;
             }
 
             RoomConnectionStore.ConnectionLost -= OnConnectionLost;
@@ -136,6 +160,13 @@ namespace SushiGo.Client.Views
             RoomConnectionStore.Close();
             MessageBox.Show(Strings.RoomClosedMessage);
             ViewNavigator.NavigateTo(new MainMenuView());
+        }
+
+        private void OnMatchStarting(MatchSetup setup)
+        {
+            HideCopiedPopup();
+            UnsubscribeFromRoomEvents();
+            ViewNavigator.NavigateTo(new MatchView(setup));
         }
 
         private void OnConnectionLost(object sender, EventArgs e)
@@ -175,6 +206,46 @@ namespace SushiGo.Client.Views
             HideCopiedPopup();
             UnsubscribeFromRoomEvents();
             RoomConnectionStore.Leave();
+        }
+
+        private async Task StartMatchAsync()
+        {
+            RoomServiceClient client = RoomConnectionStore.Client;
+
+            if (client == null)
+            {
+                return;
+            }
+
+            MatchSettings settings = new MatchSettings
+            {
+                TotalRounds = DefaultRoundsPerMatch,
+                TurnTimeSeconds = DefaultTurnTimeSeconds
+            };
+
+            try
+            {
+                StartMatchStatus status = await client.StartMatchAsync(settings);
+                ShowStartMatchResult(status);
+            }
+            catch (FaultException<ServiceFault> fault)
+            {
+                ServiceErrorReporter.Report(fault.Detail.ErrorCode);
+            }
+            catch (Exception ex) when (ex is CommunicationException || ex is TimeoutException)
+            {
+                MessageBox.Show(Strings.ServerConnectionErrorMessage);
+            }
+        }
+
+        private static void ShowStartMatchResult(StartMatchStatus status)
+        {
+            if (status == StartMatchStatus.Success)
+            {
+                return;
+            }
+
+            MessageBox.Show(Strings.ResourceManager.GetString(StartMatchMessageKeys[status], Strings.Culture));
         }
     }
 }

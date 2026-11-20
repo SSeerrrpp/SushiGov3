@@ -469,4 +469,61 @@
   <data name="VerificationEmailFailedMessage" xml:space="preserve">
     <value>No pudimos enviar el correo. Tu cuenta se guardó; intenta reenviar el código.</value>
   </data>
+  <data name="InvalidMatchSettingsMessage" xml:space="preserve">
+    <value>La configuración de la partida no es válida.</value>
+  </data>
+  <data name="MatchInProgressMessage" xml:space="preserve">
+    <value>Ya hay una partida en curso en esta sala.</value>
+  </data>
+  <data name="MatchSettingsText" xml:space="preserve">
+    <value>{0} rondas · {1} segundos por turno</value>
+  </data>
+  <data name="NotEnoughPlayersMessage" xml:space="preserve">
+    <value>Se necesitan al menos dos jugadores para iniciar la partida.</value>
+  </data>
+  <data name="NotHostMessage" xml:space="preserve">
+    <value>Solo el anfitrión puede iniciar la partida.</value>
+  </data>
+  <data name="AwayText" xml:space="preserve">
+    <value>Ausente</value>
+  </data>
+  <data name="BackToMenuButtonText" xml:space="preserve">
+    <value>Volver al menú</value>
+  </data>
+  <data name="LastCardText" xml:space="preserve">
+    <value>Última carta: se jugará automáticamente.</value>
+  </data>
+  <data name="LastRoundTitleText" xml:space="preserve">
+    <value>Última ronda</value>
+  </data>
+  <data name="ListSeparatorText" xml:space="preserve">
+    <value>, </value>
+  </data>
+  <data name="MatchCancelledMessage" xml:space="preserve">
+    <value>No quedan suficientes jugadores, así que la partida se canceló.</value>
+  </data>
+  <data name="ReadyText" xml:space="preserve">
+    <value>Listo</value>
+  </data>
+  <data name="ResultLineText" xml:space="preserve">
+    <value>{0}. {1}: {2} puntos (rondas {3}; Pudding {4})</value>
+  </data>
+  <data name="ResultsTitleText" xml:space="preserve">
+    <value>Resultados</value>
+  </data>
+  <data name="RoundScoreLineText" xml:space="preserve">
+    <value>{0}: +{1} ({2} en total)</value>
+  </data>
+  <data name="RoundTurnText" xml:space="preserve">
+    <value>Ronda {0} de {1} · Turno {2}</value>
+  </data>
+  <data name="SeatScoreText" xml:space="preserve">
+    <value>{0} puntos · {1} Puddings</value>
+  </data>
+  <data name="WaitingForPlayersText" xml:space="preserve">
+    <value>Esperando a todos los jugadores…</value>
+  </data>
+  <data name="WinnerResultLineText" xml:space="preserve">
+    <value>{0}. {1}: {2} puntos (rondas {3}; Pudding {4}) - Ganador</value>
+  </data>
 </root>

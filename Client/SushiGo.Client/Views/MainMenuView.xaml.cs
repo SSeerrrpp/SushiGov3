@@ -128,6 +128,9 @@ namespace SushiGo.Client.Views
                 case JoinRoomStatus.AlreadyInRoom:
                     MessageBox.Show(Strings.AlreadyInRoomMessage);
                     break;
+                case JoinRoomStatus.MatchInProgress:
+                    MessageBox.Show(Strings.MatchInProgressMessage);
+                    break;
                 default:
                     MessageBox.Show(Strings.RoomNotFoundMessage);
                     break;

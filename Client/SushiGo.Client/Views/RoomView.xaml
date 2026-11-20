@@ -99,11 +99,13 @@
             <StackPanel x:Name="HostControlsPanel"
                         HorizontalAlignment="Center" VerticalAlignment="Top"
                         Margin="0,770,0,0">
-                <Button Width="510" Height="105"
+                <Button x:Name="StartGameButton"
+                        Width="510" Height="105"
                         Style="{StaticResource FlatButtonStyle}"
                         Background="#5A72C4"
                         FontSize="64"
-                        Content="{x:Static resources:Strings.StartGameButtonText}" />
+                        Content="{x:Static resources:Strings.StartGameButtonText}"
+                        Click="StartGameButton_Click" />
                 <Button Width="470" Height="60"
                         Margin="0,24,0,0"
                         Style="{StaticResource FlatButtonStyle}"

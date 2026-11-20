@@ -146,6 +146,26 @@ namespace SushiGo.Server.Tests.Logic
             CollectionAssert.AreEqual(ParseBooleans(expectedWinners), winners);
         }
 
+        [TestMethod]
+        [DataRow("40,35", "0,0", "1,2")]
+        [DataRow("40,40", "2,1", "1,2")]
+        [DataRow("40,40", "1,1", "1,1")]
+        [DataRow("30,40,40", "5,0,0", "3,1,1")]
+        [DataRow("40,30,30,20", "0,2,1,0", "1,2,3,4")]
+        [DataRow("40,30,30,20", "0,1,1,0", "1,2,2,4")]
+        public void FindPlacements_TotalsAndPuddings_ReturnsRulePlacements(
+            string totals,
+            string puddings,
+            string expectedPlacements)
+        {
+            List<int> totalPoints = ParseNumbers(totals);
+            List<int> puddingsPerPlayer = ParseNumbers(puddings);
+
+            List<int> placements = MatchScoring.FindPlacements(totalPoints, puddingsPerPlayer);
+
+            CollectionAssert.AreEqual(ParseNumbers(expectedPlacements), placements);
+        }
+
         private static List<CardDefinition> CreateCards(string cardRoots)
         {
             return cardRoots

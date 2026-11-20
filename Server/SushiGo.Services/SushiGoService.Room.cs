@@ -5,6 +5,7 @@ using System.ServiceModel;
 using System.Threading;
 using SushiGo.Logic;
 using SushiGo.Services.Contracts;
+using SushiGo.Services.Matches;
 
 namespace SushiGo.Services
 {
@@ -37,7 +38,7 @@ namespace SushiGo.Services
             {
                 Status = CreateRoomStatus.Success,
                 RoomCode = lobby.Code,
-                Players = new List<RoomPlayer> { ToRoomPlayer(player) }
+                Players = new List<RoomPlayer> { RoomContractMapper.ToRoomPlayer(player) }
             };
         }
 
@@ -59,7 +60,7 @@ namespace SushiGo.Services
 
             if (joinStatus != JoinLobbyStatus.Success)
             {
-                return CreateFailedJoinResult(ToJoinRoomStatus(joinStatus));
+                return CreateFailedJoinResult(RoomContractMapper.ToJoinRoomStatus(joinStatus));
             }
 
             roomPlayer = player;
@@ -69,7 +70,7 @@ namespace SushiGo.Services
             // TODO: Replace the console output with Serilog (standard 11).
             Console.WriteLine("{0} joined room {1}", player.Username, normalizedCode);
 
-            RoomPlayer joinedPlayer = ToRoomPlayer(player);
+            RoomPlayer joinedPlayer = RoomContractMapper.ToRoomPlayer(player);
 
             RoomCallbackRegistry.Notify(
                 lobbyPlayers.Where(lobbyPlayer => lobbyPlayer.ProfileId != player.ProfileId),
@@ -78,7 +79,7 @@ namespace SushiGo.Services
             return new JoinRoomResult
             {
                 Status = JoinRoomStatus.Success,
-                Players = lobbyPlayers.Select(ToRoomPlayer).ToList()
+                Players = lobbyPlayers.Select(RoomContractMapper.ToRoomPlayer).ToList()
             };
         }
 
@@ -96,23 +97,98 @@ namespace SushiGo.Services
 
         public StartMatchStatus StartMatch(MatchSettings settings)
         {
-            // TODO: Start the match when Match and MatchRegistry exist (Phase B, rules 1.1 to 1.3).
-            throw new NotImplementedException();
+            try
+            {
+                return TryStartMatch(settings);
+            }
+            catch (FaultException<ServiceFault>)
+            {
+                throw;
+            }
+            catch (Exception)
+            {
+                // TODO: Log this error with log4net (Phase A4).
+                throw FaultFactory.Create(ServiceErrorCode.Unexpected);
+            }
         }
 
         public void ReportMatchScreenReady()
         {
-            // TODO: Mark the caller's match screen as ready (Phase B, rule 1.3).
+            try
+            {
+                TryRunOnCurrentMatch((flow, profileId) => flow.ReportScreenReady(profileId));
+            }
+            catch (Exception)
+            {
+                // TODO: Log this error with log4net (Phase A4).
+            }
         }
 
         public void SelectCard(string cardRoot)
         {
-            // TODO: Select the card in the caller's hand and notify the others (Phase B, rule 4.2).
+            try
+            {
+                TryRunOnCurrentMatch((flow, profileId) => flow.SelectCard(profileId, cardRoot));
+            }
+            catch (Exception)
+            {
+                // TODO: Log this error with log4net (Phase A4).
+            }
         }
 
         public void ClearSelection()
         {
-            // TODO: Clear the caller's selection and notify the others (Phase B, rule 4.2).
+            try
+            {
+                TryRunOnCurrentMatch((flow, profileId) => flow.ClearSelection(profileId));
+            }
+            catch (Exception)
+            {
+                // TODO: Log this error with log4net (Phase A4).
+            }
+        }
+
+        private StartMatchStatus TryStartMatch(MatchSettings settings)
+        {
+            LoggedInPlayer host = roomPlayer;
+
+            if (host == null)
+            {
+                return StartMatchStatus.NotHost;
+            }
+
+            if (settings == null)
+            {
+                return StartMatchStatus.InvalidSettings;
+            }
+
+            MatchOptions options = new MatchOptions(settings.TotalRounds, settings.TurnTimeSeconds);
+            StartLobbyMatchStatus startStatus = LobbyRegistry.StartMatch(
+                host.ProfileId,
+                options,
+                new Random(),
+                out Match match);
+
+            if (startStatus == StartLobbyMatchStatus.Success)
+            {
+                MatchFlow flow = new MatchFlow(match);
+                MatchFlowRegistry.TryAdd(flow);
+                MatchSetup setup = MatchContractMapper.ToMatchSetup(match);
+                RoomCallbackRegistry.Notify(match.SeatedPlayers, callback => callback.NotifyMatchStarting(setup));
+                flow.Start();
+            }
+
+            return RoomContractMapper.ToStartMatchStatus(startStatus);
+        }
+
+        private void TryRunOnCurrentMatch(Action<MatchFlow, int> action)
+        {
+            LoggedInPlayer player = roomPlayer;
+
+            if (player != null && MatchFlowRegistry.TryFindByPlayer(player.ProfileId, out MatchFlow flow))
+            {
+                action(flow, player.ProfileId);
+            }
         }
 
         private void WatchRoomConnection()
@@ -140,6 +216,12 @@ namespace SushiGo.Services
                 leavingPlayer.ProfileId,
                 out bool isLobbyClosed);
             RoomCallbackRegistry.Remove(leavingPlayer.ProfileId);
+
+            if (MatchFlowRegistry.TryFindByPlayer(leavingPlayer.ProfileId, out MatchFlow flow))
+            {
+                flow.MarkAway(leavingPlayer.ProfileId);
+            }
+
             NotifyRoomOfDeparture(remainingPlayers, leavingPlayer.Username, isLobbyClosed);
 
             // TODO: Replace the console output with Serilog (standard 11).
@@ -188,33 +270,6 @@ namespace SushiGo.Services
                 Status = status,
                 Players = new List<RoomPlayer>()
             };
-        }
-
-        private static RoomPlayer ToRoomPlayer(LoggedInPlayer player)
-        {
-            return new RoomPlayer
-            {
-                Username = player.Username,
-                FavoriteColor = player.FavoriteColor,
-                AvatarId = player.AvatarId
-            };
-        }
-
-        private static JoinRoomStatus ToJoinRoomStatus(JoinLobbyStatus joinStatus)
-        {
-            switch (joinStatus)
-            {
-                case JoinLobbyStatus.Success:
-                    return JoinRoomStatus.Success;
-                case JoinLobbyStatus.LobbyNotFound:
-                    return JoinRoomStatus.RoomNotFound;
-                case JoinLobbyStatus.LobbyFull:
-                    return JoinRoomStatus.RoomFull;
-                case JoinLobbyStatus.AlreadyInLobby:
-                    return JoinRoomStatus.AlreadyInRoom;
-                default:
-                    throw new ArgumentOutOfRangeException(nameof(joinStatus));
-            }
         }
     }
 }

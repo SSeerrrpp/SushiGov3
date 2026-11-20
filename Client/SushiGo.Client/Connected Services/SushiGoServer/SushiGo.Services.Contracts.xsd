@@ -117,6 +117,7 @@
       <xs:enumeration value="RoomNotFound" />
       <xs:enumeration value="RoomFull" />
       <xs:enumeration value="AlreadyInRoom" />
+      <xs:enumeration value="MatchInProgress" />
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="JoinRoomStatus" nillable="true" type="tns:JoinRoomStatus" />

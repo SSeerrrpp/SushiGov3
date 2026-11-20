@@ -684,6 +684,9 @@ namespace SushiGo.Client.SushiGoServer {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         AlreadyInRoom = 3,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        MatchInProgress = 4,
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]

@@ -111,7 +111,12 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Logic\LobbyRegistryTests.cs" />
+    <Compile Include="Logic\MatchOptionsTests.cs" />
+    <Compile Include="Logic\MatchRegistryTests.cs" />
     <Compile Include="Logic\MatchScoringTests.cs" />
+    <Compile Include="Logic\MatchTests.cs" />
+    <Compile Include="Logic\TestMatches.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>

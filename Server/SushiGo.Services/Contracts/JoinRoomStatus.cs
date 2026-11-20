@@ -15,6 +15,9 @@ namespace SushiGo.Services.Contracts
         RoomFull = 2,
 
         [EnumMember]
-        AlreadyInRoom = 3
+        AlreadyInRoom = 3,
+
+        [EnumMember]
+        MatchInProgress = 4
     }
 }

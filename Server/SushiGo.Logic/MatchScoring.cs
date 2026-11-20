@@ -135,6 +135,13 @@ namespace SushiGo.Logic
                 .ToList();
         }
 
+        public static List<int> FindPlacements(IReadOnlyList<int> totalPoints, IReadOnlyList<int> puddingsPerPlayer)
+        {
+            return Enumerable.Range(0, totalPoints.Count)
+                .Select(player => CountPlayersAhead(totalPoints, puddingsPerPlayer, player) + 1)
+                .ToList();
+        }
+
         private static int ScoreSets(
             IReadOnlyList<CardDefinition> playedCards,
             CardType setType,
@@ -142,6 +149,17 @@ namespace SushiGo.Logic
             int setPoints)
         {
             return CountCards(playedCards, setType) / setSize * setPoints;
+        }
+
+        private static int CountPlayersAhead(
+            IReadOnlyList<int> totalPoints,
+            IReadOnlyList<int> puddingsPerPlayer,
+            int player)
+        {
+            return Enumerable.Range(0, totalPoints.Count)
+                .Count(otherPlayer => totalPoints[otherPlayer] > totalPoints[player]
+                    || (totalPoints[otherPlayer] == totalPoints[player]
+                        && puddingsPerPlayer[otherPlayer] > puddingsPerPlayer[player]));
         }
 
         private static int CountCards(IReadOnlyList<CardDefinition> playedCards, CardType type)

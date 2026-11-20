@@ -89,6 +89,12 @@
     <Compile Include="Views\ProfileSidePanel.xaml.cs">
       <DependentUpon>ProfileSidePanel.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Views\HandCard.cs" />
+    <Compile Include="Views\MatchBoard.cs" />
+    <Compile Include="Views\MatchSeat.cs" />
+    <Compile Include="Views\MatchView.xaml.cs">
+      <DependentUpon>MatchView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Views\RoomView.xaml.cs">
       <DependentUpon>RoomView.xaml</DependentUpon>
     </Compile>
@@ -119,6 +125,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="Views\ProfileSidePanel.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\MatchView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

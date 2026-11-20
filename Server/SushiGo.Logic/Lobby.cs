@@ -31,6 +31,8 @@ namespace SushiGo.Logic
 
         public bool IsFull => players.Count >= MaxPlayers;
 
+        public bool IsMatchStarted { get; private set; }
+
         public bool HasPlayer(int profileId)
         {
             return players.Any(player => player.ProfileId == profileId);
@@ -44,6 +46,18 @@ namespace SushiGo.Logic
         public void RemovePlayer(int profileId)
         {
             players.RemoveAll(player => player.ProfileId == profileId);
+        }
+
+        public void StartMatch(MatchOptions options)
+        {
+            TotalRounds = options.TotalRounds;
+            TurnTimeSeconds = options.TurnTimeSeconds;
+            IsMatchStarted = true;
+        }
+
+        public void EndMatch()
+        {
+            IsMatchStarted = false;
         }
     }
 }

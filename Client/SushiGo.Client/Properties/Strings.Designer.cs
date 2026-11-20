@@ -115,11 +115,29 @@ namespace SushiGo.Client.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Away.
+        /// </summary>
+        public static string AwayText {
+            get {
+                return ResourceManager.GetString("AwayText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Back.
         /// </summary>
         public static string BackButtonText {
             get {
                 return ResourceManager.GetString("BackButtonText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Back to menu.
+        /// </summary>
+        public static string BackToMenuButtonText {
+            get {
+                return ResourceManager.GetString("BackToMenuButtonText", resourceCulture);
             }
         }
         
@@ -467,6 +485,15 @@ namespace SushiGo.Client.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The match settings are not valid..
+        /// </summary>
+        public static string InvalidMatchSettingsMessage {
+            get {
+                return ResourceManager.GetString("InvalidMatchSettingsMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to The password must have 8 to 64 characters, with at least one uppercase letter, one number and one symbol..
         /// </summary>
         public static string InvalidPasswordMessage {
@@ -508,6 +535,33 @@ namespace SushiGo.Client.Properties {
         public static string JoinRoomPlaceholder {
             get {
                 return ResourceManager.GetString("JoinRoomPlaceholder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Last card: it will be played automatically..
+        /// </summary>
+        public static string LastCardText {
+            get {
+                return ResourceManager.GetString("LastCardText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Last round.
+        /// </summary>
+        public static string LastRoundTitleText {
+            get {
+                return ResourceManager.GetString("LastRoundTitleText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to , .
+        /// </summary>
+        public static string ListSeparatorText {
+            get {
+                return ResourceManager.GetString("ListSeparatorText", resourceCulture);
             }
         }
         
@@ -593,6 +647,33 @@ namespace SushiGo.Client.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Not enough players are left, so the match was cancelled..
+        /// </summary>
+        public static string MatchCancelledMessage {
+            get {
+                return ResourceManager.GetString("MatchCancelledMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A match is already in progress in this room..
+        /// </summary>
+        public static string MatchInProgressMessage {
+            get {
+                return ResourceManager.GetString("MatchInProgressMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} rounds · {1} seconds per turn.
+        /// </summary>
+        public static string MatchSettingsText {
+            get {
+                return ResourceManager.GetString("MatchSettingsText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to You don&apos;t have friends yet.
         /// </summary>
         public static string NoFriendsMessage {
@@ -616,6 +697,24 @@ namespace SushiGo.Client.Properties {
         public static string NoRoomCodeText {
             get {
                 return ResourceManager.GetString("NoRoomCodeText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to At least two players are needed to start the match..
+        /// </summary>
+        public static string NotEnoughPlayersMessage {
+            get {
+                return ResourceManager.GetString("NotEnoughPlayersMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Only the host can start the match..
+        /// </summary>
+        public static string NotHostMessage {
+            get {
+                return ResourceManager.GetString("NotHostMessage", resourceCulture);
             }
         }
         
@@ -692,6 +791,15 @@ namespace SushiGo.Client.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Ready.
+        /// </summary>
+        public static string ReadyText {
+            get {
+                return ResourceManager.GetString("ReadyText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Register.
         /// </summary>
         public static string RegisterButtonText {
@@ -715,6 +823,24 @@ namespace SushiGo.Client.Properties {
         public static string ResendCodeButtonText {
             get {
                 return ResourceManager.GetString("ResendCodeButtonText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0}. {1}: {2} points (rounds {3}; Pudding {4}).
+        /// </summary>
+        public static string ResultLineText {
+            get {
+                return ResourceManager.GetString("ResultLineText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Results.
+        /// </summary>
+        public static string ResultsTitleText {
+            get {
+                return ResourceManager.GetString("ResultsTitleText", resourceCulture);
             }
         }
         
@@ -782,6 +908,24 @@ namespace SushiGo.Client.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to {0}: +{1} ({2} total).
+        /// </summary>
+        public static string RoundScoreLineText {
+            get {
+                return ResourceManager.GetString("RoundScoreLineText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Round {0} of {1} · Turn {2}.
+        /// </summary>
+        public static string RoundTurnText {
+            get {
+                return ResourceManager.GetString("RoundTurnText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to At the end of the round, score 2 points. If played after a Wasabi, score triple (6 points)..
         /// </summary>
         public static string SalmonNigiriCardDescription {
@@ -841,6 +985,15 @@ namespace SushiGo.Client.Properties {
         public static string SearchTooShortMessage {
             get {
                 return ResourceManager.GetString("SearchTooShortMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} points · {1} Puddings.
+        /// </summary>
+        public static string SeatScoreText {
+            get {
+                return ResourceManager.GetString("SeatScoreText", resourceCulture);
             }
         }
         
@@ -1088,6 +1241,15 @@ namespace SushiGo.Client.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Waiting for every player….
+        /// </summary>
+        public static string WaitingForPlayersText {
+            get {
+                return ResourceManager.GetString("WaitingForPlayersText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to The next Nigiri you play this round scores triple. Without a Nigiri, Wasabi scores nothing..
         /// </summary>
         public static string WasabiCardDescription {
@@ -1113,5 +1275,14 @@ namespace SushiGo.Client.Properties {
                 return ResourceManager.GetString("WindowTitle", resourceCulture);
             }
         }
+        /// <summary>
+        ///   Looks up a localized string similar to {0}. {1}: {2} points (rounds {3}; Pudding {4}) - Winner.
+        /// </summary>
+        public static string WinnerResultLineText {
+            get {
+                return ResourceManager.GetString("WinnerResultLineText", resourceCulture);
+            }
+        }
+        
     }
 }

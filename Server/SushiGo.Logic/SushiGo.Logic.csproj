@@ -65,16 +65,24 @@
     <Compile Include="Lobby.cs" />
     <Compile Include="LobbyRegistry.cs" />
     <Compile Include="LoggedInPlayer.cs" />
+    <Compile Include="Match.cs" />
+    <Compile Include="MatchOptions.cs" />
+    <Compile Include="MatchPlayer.cs" />
+    <Compile Include="MatchRegistry.cs" />
     <Compile Include="MatchScoring.cs" />
+    <Compile Include="MatchStanding.cs" />
     <Compile Include="PasswordHasher.cs" />
+    <Compile Include="PlayedCard.cs" />
     <Compile Include="ProfileRules.cs" />
     <Compile Include="ProfileValidator.cs" />
     <Compile Include="RegistrationRules.cs" />
     <Compile Include="RegistrationValidator.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="RoomCodeGenerator.cs" />
+    <Compile Include="RoundScore.cs" />
     <Compile Include="ScoringRules.cs" />
     <Compile Include="SessionRegistry.cs" />
+    <Compile Include="StartLobbyMatchStatus.cs" />
     <Compile Include="VerificationCodeGenerator.cs" />
     <Compile Include="VerificationRules.cs" />
   </ItemGroup>

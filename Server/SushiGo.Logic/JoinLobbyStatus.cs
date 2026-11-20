@@ -8,6 +8,8 @@
 
         LobbyFull = 2,
 
-        AlreadyInLobby = 3
+        AlreadyInLobby = 3,
+
+        MatchInProgress = 4
     }
 }

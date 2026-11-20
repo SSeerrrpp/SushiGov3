@@ -469,4 +469,61 @@
   <data name="VerificationEmailFailedMessage" xml:space="preserve">
     <value>We could not send the email. Your account was saved; try resending the code.</value>
   </data>
+  <data name="InvalidMatchSettingsMessage" xml:space="preserve">
+    <value>The match settings are not valid.</value>
+  </data>
+  <data name="MatchInProgressMessage" xml:space="preserve">
+    <value>A match is already in progress in this room.</value>
+  </data>
+  <data name="MatchSettingsText" xml:space="preserve">
+    <value>{0} rounds · {1} seconds per turn</value>
+  </data>
+  <data name="NotEnoughPlayersMessage" xml:space="preserve">
+    <value>At least two players are needed to start the match.</value>
+  </data>
+  <data name="NotHostMessage" xml:space="preserve">
+    <value>Only the host can start the match.</value>
+  </data>
+  <data name="AwayText" xml:space="preserve">
+    <value>Away</value>
+  </data>
+  <data name="BackToMenuButtonText" xml:space="preserve">
+    <value>Back to menu</value>
+  </data>
+  <data name="LastCardText" xml:space="preserve">
+    <value>Last card: it will be played automatically.</value>
+  </data>
+  <data name="LastRoundTitleText" xml:space="preserve">
+    <value>Last round</value>
+  </data>
+  <data name="ListSeparatorText" xml:space="preserve">
+    <value>, </value>
+  </data>
+  <data name="MatchCancelledMessage" xml:space="preserve">
+    <value>Not enough players are left, so the match was cancelled.</value>
+  </data>
+  <data name="ReadyText" xml:space="preserve">
+    <value>Ready</value>
+  </data>
+  <data name="ResultLineText" xml:space="preserve">
+    <value>{0}. {1}: {2} points (rounds {3}; Pudding {4})</value>
+  </data>
+  <data name="ResultsTitleText" xml:space="preserve">
+    <value>Results</value>
+  </data>
+  <data name="RoundScoreLineText" xml:space="preserve">
+    <value>{0}: +{1} ({2} total)</value>
+  </data>
+  <data name="RoundTurnText" xml:space="preserve">
+    <value>Round {0} of {1} · Turn {2}</value>
+  </data>
+  <data name="SeatScoreText" xml:space="preserve">
+    <value>{0} points · {1} Puddings</value>
+  </data>
+  <data name="WaitingForPlayersText" xml:space="preserve">
+    <value>Waiting for every player…</value>
+  </data>
+  <data name="WinnerResultLineText" xml:space="preserve">
+    <value>{0}. {1}: {2} points (rounds {3}; Pudding {4}) - Winner</value>
+  </data>
 </root>
