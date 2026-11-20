@@ -62,7 +62,7 @@
     <Compile Include="FriendshipDao.cs" />
     <Compile Include="FriendSummary.cs" />
     <Compile Include="FoundPlayerSummary.cs" />
-    <Compile Include="ProfilePictureDao.cs" />
+    <Compile Include="PlayerProfileSummary.cs" />
     <Compile Include="Entities\Account.cs" />
     <Compile Include="Entities\Profile.cs" />
     <Compile Include="Entities\ProfileStats.cs" />

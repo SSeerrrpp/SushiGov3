@@ -4,7 +4,7 @@ Video game recreation of the *Sushi Go!* card game. Team 8: **Serp** (lobby, WCF
 
 This file holds **what the game is and what the team decided**: requirements, architecture, database, cards and decisions. It changes when a decision is made, not when code is written.
 
-Last updated: 18/11/2026, after coding standard Revision 7.
+Last updated: 19/11/2026, after the favorite color and player search features.
 
 ---
 
@@ -261,10 +261,18 @@ Each line is settled. Reopen one only by agreement of both team members.
 - One `MainWindow`; every screen and embedded control is a `…View` UserControl switched through `ViewNavigator.NavigateTo` (standard 14.1). Dialogs that ask for input are overlays; `MessageBox` only for single-OK messages.
 - All player text comes from `Strings.resx` / `Strings.es.resx` with the same keys in both; views use `xmlns:resources` (standard 14.2).
 - The client has a test project, SushiGo.Client.Tests, as the professor suggested; its tests are optional (standard 12).
+- `StatisticsView` is the statistics screen (opened from the side panel); `ProfileStatsView` is unused and is deleted (19/11/2026).
+- Profile editing lives in `AccountView` (opened by Edit Profile in the side panel). The favorite color is changed there in `FavoriteColorOverlay`, opened by Leslie's Change Color button.
+- The side panel's username badge keeps Leslie's fixed green; the favorite color shows on AccountView, lobby slots and search results.
+- Player search runs on Enter in the side panel's search box; results replace the friends list until the box is cleared or Esc is pressed. Each result shows username, favorite color and whether the player is already a friend, without avatars. Sending friend requests from the results is a later feature.
+- In the side panel, `SearchInput` is made read-only during the search call instead of disabled (standard 14.4), because the panel stays open only while that box has keyboard focus or the mouse is over it.
 
 **Data and naming**
 - Data contracts have no Dto suffix, at the professor's request: they are named after the data they carry (`LogInResult`, `RoomPlayer`). When a data contract shares its name with an entity or a DAO model, the Services file that uses both gives the entity or model a using alias that adds its kind (`ProfileStatsEntity`).
 - New profiles start with favorite color `#2A9D8F`, set by `AccountDao.CreateAccount`; registration does not ask for a color.
+- The favorite color is free `#RRGGBB` input, not a palette. Client and server check only the format, the same as the database CHECK (`ProfileRules.FavoriteColorPattern`, with a copy in AccountView); it is saved in upper case. Changing it also updates the player's session, so the next room shows it without logging in again.
+- `UpdateFavoriteColor` belongs to `IProfileService` (profile customization) and `SearchPlayers` to `IFriendshipService` (it feeds friend requests). Their rules live in `SushiGo.Logic.ProfileRules`: minimum search length 3 (copied in ProfileSidePanel) and at most 6 results; the maximum length is `RegistrationRules.MaxUsernameLength`.
+- Player search matches any part of the username, is case-insensitive through the database collation, and excludes the caller and deactivated accounts.
 - A method that only passes its work to a library, such as `PasswordHasher.PasswordMatches`, needs no unit test.
 
 **Scope**
@@ -279,4 +287,10 @@ Each line is settled. Reopen one only by agreement of both team members.
 - **Card rules:** whether Wasabi is programmed; whether Tempura and Sashimi score again for every further 2 or 3 copies; whether the Pudding penalty applies in a 2-player match; how split points are rounded when they do not divide evenly.
 - **Email verification:** standard 4.1 lists `SushiGo.Services\Notifications` (SMTP emails) and `Settings` (App.config values). They are created with email verification. If verification is not built before delivery, the two folders are missing and the standard no longer matches; then either build it or agree to remove them from 4.1.
 - **PlaytestView:** it uses `Deck` and `CardCatalog` from SushiGo.Domain, which the client must not reference. Remove it, or replace it with a screen fed by the server, before the Domain move.
-- **ProfileStatsView versus StatisticsView:** nothing opens `ProfileStatsView`. Leslie decides whether `StatisticsView` replaced it; the unused one is deleted.
+- **Entity Framework in SushiGo.Services:** standard 15.5 catches `EntityException`, which only exists in EntityFramework.dll, so Services now installs Entity Framework 6.5.2 (19/11/2026). Standard 4.1 does not list it in the Services row. Either both team members agree to add it to 4.1, or the gap is accepted.
+- **Session color and standard 15.6:** changing the favorite color writes `LoggedInPlayer.FavoriteColor` without a lock while `LobbyRegistry` can read it. Decide whether to move the change into a `SessionRegistry` method under a lock.
+- **Match phases** (first draft in `Gameplay Phases.txt`, 19/11/2026):
+  - Sushi Go deals full hands and players pass their remaining hand after each reveal; the draft deals one card per turn and never passes hands. Decide whether the game follows the real rule.
+  - The 104-card deck is too small for 3 or 4 players with 5 rounds (135 and 160 cards). Choose: reshuffle the discarded cards each round, limit rounds by player count, or lower the maximum rounds.
+  - When Maki, Dumpling, Tempura, Sashimi and Nigiri with Wasabi score (end of each round in the real game, against section 7.2), and which cards are discarded at the end of a round (all but Pudding in the real game).
+  - Whether a player confirms their card (lock-in) or only selects it; what happens after repeated timeouts or a disconnect; how a tied winner is decided (the real game uses Pudding count); where players go when the match ends.

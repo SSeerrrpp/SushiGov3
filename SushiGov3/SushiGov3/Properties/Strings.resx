@@ -268,7 +268,7 @@
     <value>Search for players...</value>
   </data>
   <data name="EditProfileToolTip" xml:space="preserve">
-    <value>EditProfile</value>
+    <value>Edit profile</value>
   </data>
   <data name="StatisticsToolTip" xml:space="preserve">
     <value>Statistics</value>
@@ -286,7 +286,7 @@
     <value>Total score</value>
   </data>
   <data name="StatisticsGamesPlayedText" xml:space="preserve">
-    <value>GamesPlayed</value>
+    <value>Games played</value>
   </data>
   <data name="RoomTitleText" xml:space="preserve">
     <value>{0}'s Room</value>
@@ -420,6 +420,27 @@
   </data>
   <data name="SearchTooShortMessage" xml:space="preserve">
     <value>Type at least {0} characters to search</value>
+  </data>
+  <data name="AccountSettingsTitleText" xml:space="preserve">
+    <value>Account settings</value>
+  </data>
+  <data name="ChooseAvatarTitleText" xml:space="preserve">
+    <value>Choose your avatar</value>
+  </data>
+  <data name="CloseButtonText" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="ComingSoonToolTip" xml:space="preserve">
+    <value>Coming soon</value>
+  </data>
+  <data name="InvalidAvatarMessage" xml:space="preserve">
+    <value>Choose one of the avatars shown.</value>
+  </data>
+  <data name="OwnEmailText" xml:space="preserve">
+    <value>{0} (only you can see this)</value>
+  </data>
+  <data name="PlayerNotFoundMessage" xml:space="preserve">
+    <value>This player could not be found.</value>
   </data>
   <data name="VerifyAccountTitleText" xml:space="preserve">
     <value>Verify your account</value>

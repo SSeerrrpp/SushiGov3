@@ -1,0 +1,230 @@
+﻿<UserControl x:Class="SushiGov3.Views.AccountSettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:resources="clr-namespace:SushiGov3.Properties"
+             xmlns:views="clr-namespace:SushiGov3.Views"
+             mc:Ignorable="d"
+             d:DesignHeight="960" d:DesignWidth="820">
+
+    <UserControl.Resources>
+        <views:AvatarIdToImageConverter x:Key="AvatarIdToImageConverter" />
+
+        <Style x:Key="SettingsTitleStyle" TargetType="TextBlock">
+            <Setter Property="HorizontalAlignment" Value="Center" />
+            <Setter Property="Margin" Value="0,0,0,32" />
+            <Setter Property="FontSize" Value="48" />
+        </Style>
+
+        <Style x:Key="MenuButtonStyle" TargetType="Button" BasedOn="{StaticResource FlatButtonStyle}">
+            <Setter Property="Height" Value="84" />
+            <Setter Property="Margin" Value="0,0,0,20" />
+            <Setter Property="FontSize" Value="34" />
+            <Setter Property="Background" Value="#5A72C4" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Style.Triggers>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter Property="Opacity" Value="0.45" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="OverlayButtonStyle" TargetType="Button" BasedOn="{StaticResource FlatButtonStyle}">
+            <Setter Property="Width" Value="180" />
+            <Setter Property="Height" Value="56" />
+            <Setter Property="Margin" Value="20,0,0,0" />
+            <Setter Property="FontSize" Value="26" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Style.Triggers>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter Property="Opacity" Value="0.45" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="SettingsMessageStyle" TargetType="TextBlock">
+            <Setter Property="Margin" Value="0,16,0,0" />
+            <Setter Property="MinHeight" Value="30" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+            <Setter Property="FontSize" Value="22" />
+            <Setter Property="Foreground" Value="#BD4136" />
+        </Style>
+
+        <Style x:Key="FavoriteColorPlaceholderStyle" TargetType="TextBlock">
+            <Setter Property="Visibility" Value="Collapsed" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding Text, ElementName=FavoriteColorInput}" Value="">
+                    <Setter Property="Visibility" Value="Visible" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="AvatarOptionStyle" TargetType="ListBoxItem">
+            <Setter Property="Margin" Value="5" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListBoxItem">
+                        <Border x:Name="OptionFrame"
+                                Width="120" Height="120"
+                                CornerRadius="18"
+                                BorderThickness="5"
+                                BorderBrush="Transparent"
+                                Background="Transparent">
+                            <ContentPresenter Margin="6" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="OptionFrame" Property="Background" Value="#F1EAD8" />
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="OptionFrame" Property="BorderBrush" Value="#BD4136" />
+                                <Setter TargetName="OptionFrame" Property="Background" Value="#F1EAD8" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+
+    <Border Padding="48,40"
+            Background="White"
+            BorderBrush="#E0D4C0"
+            BorderThickness="1"
+            CornerRadius="16"
+            TextElement.FontFamily="/Fonts/#Protest Strike"
+            TextElement.FontSize="30">
+        <Grid>
+            <StackPanel x:Name="SettingsMenuPanel">
+                <TextBlock Style="{StaticResource SettingsTitleStyle}"
+                           Text="{x:Static resources:Strings.AccountSettingsTitleText}" />
+
+                <Button x:Name="ChangeAvatarButton"
+                        Style="{StaticResource MenuButtonStyle}"
+                        Content="{x:Static resources:Strings.ChangeAvatarButtonText}"
+                        Click="ChangeAvatarButton_Click" />
+
+                <Button x:Name="ChangeColorButton"
+                        Style="{StaticResource MenuButtonStyle}"
+                        Content="{x:Static resources:Strings.ChangeColorButtonText}"
+                        Click="ChangeColorButton_Click" />
+
+                <Button Style="{StaticResource MenuButtonStyle}"
+                        IsEnabled="False"
+                        ToolTipService.ShowOnDisabled="True"
+                        ToolTip="{x:Static resources:Strings.ComingSoonToolTip}"
+                        Content="{x:Static resources:Strings.ChangePasswordButtonText}" />
+
+                <StackPanel Margin="0,12,0,0" Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button x:Name="CloseSettingsButton"
+                            Style="{StaticResource OverlayButtonStyle}"
+                            Background="#ADA79C"
+                            Content="{x:Static resources:Strings.CloseButtonText}"
+                            Click="CloseSettingsButton_Click" />
+                </StackPanel>
+            </StackPanel>
+
+            <StackPanel x:Name="AvatarPickerPanel" Visibility="Collapsed">
+                <TextBlock Style="{StaticResource SettingsTitleStyle}"
+                           Text="{x:Static resources:Strings.ChooseAvatarTitleText}" />
+
+                <ListBox x:Name="AvatarsListBox"
+                         HorizontalAlignment="Center"
+                         Background="Transparent"
+                         BorderThickness="0"
+                         ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                         ScrollViewer.VerticalScrollBarVisibility="Disabled"
+                         ItemContainerStyle="{StaticResource AvatarOptionStyle}">
+                    <ListBox.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <UniformGrid Columns="5" />
+                        </ItemsPanelTemplate>
+                    </ListBox.ItemsPanel>
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Image Stretch="Uniform"
+                                   Source="{Binding Converter={StaticResource AvatarIdToImageConverter}}" />
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+
+                <TextBlock x:Name="AvatarMessage" Style="{StaticResource SettingsMessageStyle}" />
+
+                <StackPanel Margin="0,16,0,0" Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button x:Name="CancelAvatarButton"
+                            Style="{StaticResource OverlayButtonStyle}"
+                            Background="#ADA79C"
+                            Content="{x:Static resources:Strings.CancelButtonText}"
+                            Click="CancelAvatarButton_Click" />
+                    <Button x:Name="SaveAvatarButton"
+                            Style="{StaticResource OverlayButtonStyle}"
+                            Background="#BD4136"
+                            Content="{x:Static resources:Strings.SaveButtonText}"
+                            Click="SaveAvatarButton_Click" />
+                </StackPanel>
+            </StackPanel>
+
+            <StackPanel x:Name="FavoriteColorPanel" Visibility="Collapsed">
+                <TextBlock Style="{StaticResource SettingsTitleStyle}"
+                           Text="{x:Static resources:Strings.FavoriteColorTitleText}" />
+
+                <TextBlock Margin="0,0,0,8"
+                           FontSize="26"
+                           Text="{x:Static resources:Strings.FavoriteColorLabel}" />
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <Border Height="64" CornerRadius="12"
+                            Background="#F1EAD8"
+                            BorderBrush="#ADA79C" BorderThickness="2">
+                        <Grid>
+                            <TextBox x:Name="FavoriteColorInput"
+                                     Margin="18,0"
+                                     BorderThickness="0"
+                                     Background="Transparent"
+                                     VerticalContentAlignment="Center"
+                                     FontSize="30"
+                                     MaxLength="7"
+                                     TextChanged="FavoriteColorInput_TextChanged" />
+                            <TextBlock Margin="18,0"
+                                       VerticalAlignment="Center"
+                                       IsHitTestVisible="False"
+                                       FontSize="30"
+                                       Foreground="#66000000"
+                                       Style="{StaticResource FavoriteColorPlaceholderStyle}"
+                                       Text="{x:Static resources:Strings.FavoriteColorPlaceholder}" />
+                        </Grid>
+                    </Border>
+
+                    <Border x:Name="FavoriteColorPreviewBar"
+                            Grid.Column="1"
+                            Width="120" Height="64" Margin="20,0,0,0"
+                            CornerRadius="12"
+                            BorderBrush="#ADA79C" BorderThickness="2"
+                            Background="Transparent" />
+                </Grid>
+
+                <TextBlock x:Name="FavoriteColorMessage" Style="{StaticResource SettingsMessageStyle}" />
+
+                <StackPanel Margin="0,24,0,0" Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button x:Name="CancelColorButton"
+                            Style="{StaticResource OverlayButtonStyle}"
+                            Background="#ADA79C"
+                            Content="{x:Static resources:Strings.CancelButtonText}"
+                            Click="CancelColorButton_Click" />
+                    <Button x:Name="SaveColorButton"
+                            Style="{StaticResource OverlayButtonStyle}"
+                            Background="#BD4136"
+                            Content="{x:Static resources:Strings.SaveButtonText}"
+                            Click="SaveColorButton_Click" />
+                </StackPanel>
+            </StackPanel>
+        </Grid>
+    </Border>
+</UserControl>

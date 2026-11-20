@@ -74,6 +74,10 @@
     <Compile Include="Contracts\SearchPlayersStatus.cs" />
     <Compile Include="Contracts\ServiceErrorCode.cs" />
     <Compile Include="Contracts\UpdateFavoriteColorStatus.cs" />
+    <Compile Include="Contracts\UpdateAvatarStatus.cs" />
+    <Compile Include="Contracts\PlayerProfile.cs" />
+    <Compile Include="Contracts\PlayerProfileResult.cs" />
+    <Compile Include="Contracts\PlayerProfileStatus.cs" />
     <Compile Include="Notifications\IEmailSender.cs" />
     <Compile Include="Notifications\SmtpEmailSender.cs" />
     <Compile Include="RoomCallbackRegistry.cs" />

@@ -16,7 +16,7 @@ namespace SushiGo.Services.Contracts
         public string FavoriteColor { get; set; }
 
         [DataMember]
-        public byte[] Avatar { get; set; }
+        public byte AvatarId { get; set; }
 
         [DataMember]
         public ProfileStats Statistics { get; set; }

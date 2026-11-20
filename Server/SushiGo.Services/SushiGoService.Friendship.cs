@@ -23,7 +23,7 @@ namespace SushiGo.Services
                 {
                     Username = summary.Username,
                     FavoriteColor = summary.FavoriteColor,
-                    Avatar = summary.Avatar
+                    AvatarId = summary.AvatarId
                 }).ToList();
         }
 

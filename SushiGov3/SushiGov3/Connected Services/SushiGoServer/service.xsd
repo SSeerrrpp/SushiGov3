@@ -170,24 +170,54 @@
       </xs:sequence>
     </xs:complexType>
   </xs:element>
+  <xs:element name="UpdateAvatar">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q15="http://schemas.microsoft.com/2003/10/Serialization/" minOccurs="0" name="sessionToken" type="q15:guid" />
+        <xs:element minOccurs="0" name="avatarId" type="xs:unsignedByte" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="UpdateAvatarResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q16="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" minOccurs="0" name="UpdateAvatarResult" type="q16:UpdateAvatarStatus" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetPlayerProfile">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q17="http://schemas.microsoft.com/2003/10/Serialization/" minOccurs="0" name="sessionToken" type="q17:guid" />
+        <xs:element minOccurs="0" name="username" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetPlayerProfileResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q18="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" minOccurs="0" name="GetPlayerProfileResult" nillable="true" type="q18:PlayerProfileResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
   <xs:element name="GetFriends">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q16="http://schemas.microsoft.com/2003/10/Serialization/" minOccurs="0" name="sessionToken" type="q16:guid" />
+        <xs:element xmlns:q19="http://schemas.microsoft.com/2003/10/Serialization/" minOccurs="0" name="sessionToken" type="q19:guid" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
   <xs:element name="GetFriendsResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q17="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" minOccurs="0" name="GetFriendsResult" nillable="true" type="q17:ArrayOfFriend" />
+        <xs:element xmlns:q20="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" minOccurs="0" name="GetFriendsResult" nillable="true" type="q20:ArrayOfFriend" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
   <xs:element name="SearchPlayers">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q18="http://schemas.microsoft.com/2003/10/Serialization/" minOccurs="0" name="sessionToken" type="q18:guid" />
+        <xs:element xmlns:q21="http://schemas.microsoft.com/2003/10/Serialization/" minOccurs="0" name="sessionToken" type="q21:guid" />
         <xs:element minOccurs="0" name="username" nillable="true" type="xs:string" />
       </xs:sequence>
     </xs:complexType>
@@ -195,7 +225,7 @@
   <xs:element name="SearchPlayersResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q19="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" minOccurs="0" name="SearchPlayersResult" nillable="true" type="q19:SearchPlayersResult" />
+        <xs:element xmlns:q22="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" minOccurs="0" name="SearchPlayersResult" nillable="true" type="q22:SearchPlayersResult" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>

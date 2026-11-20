@@ -14,9 +14,8 @@ namespace SushiGov3.Views
 
         public void ShowPlayer(RoomPlayer player, bool isHost)
         {
-            Brush favoriteColorBrush = CreateBrush(player.FavoriteColor);
-            HeadEllipse.Fill = favoriteColorBrush;
-            BodyEllipse.Fill = favoriteColorBrush;
+            ColorEllipse.Fill = CreateBrush(player.FavoriteColor);
+            AvatarImage.Source = AvatarResources.GetAvatar(player.AvatarId);
             UsernameText.Text = player.Username;
             UsernameText.FontWeight = isHost ? FontWeights.Bold : FontWeights.Normal;
             EmptyPanel.Visibility = Visibility.Collapsed;

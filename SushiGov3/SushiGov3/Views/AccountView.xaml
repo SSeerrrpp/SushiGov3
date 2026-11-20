@@ -4,210 +4,174 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:resources="clr-namespace:SushiGov3.Properties"
+             xmlns:views="clr-namespace:SushiGov3.Views"
              mc:Ignorable="d"
              d:DesignHeight="720" d:DesignWidth="1280"
              Background="#FFF6E9"
              Loaded="AccountView_Loaded">
 
     <UserControl.Resources>
-        <Style x:Key="LinkButtonStyle" TargetType="Button" BasedOn="{StaticResource FlatButtonStyle}">
+        <Style x:Key="IconButtonStyle" TargetType="Button" BasedOn="{StaticResource FlatButtonStyle}">
+            <Setter Property="Width" Value="72" />
+            <Setter Property="Height" Value="72" />
             <Setter Property="Background" Value="Transparent" />
-            <Setter Property="Foreground" Value="#000000" />
-            <Setter Property="FontSize" Value="20" />
-            <Setter Property="ContentTemplate">
-                <Setter.Value>
-                    <DataTemplate>
-                        <TextBlock Text="{Binding}" TextDecorations="Underline" />
-                    </DataTemplate>
-                </Setter.Value>
-            </Setter>
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
         </Style>
 
-        <Style x:Key="ValueTextStyle" TargetType="TextBlock">
-            <Setter Property="FontSize" Value="36" />
-            <Setter Property="TextTrimming" Value="CharacterEllipsis" />
-        </Style>
-
-        <Style x:Key="FavoriteColorPlaceholderStyle" TargetType="TextBlock">
-            <Setter Property="Visibility" Value="Collapsed" />
+        <Style x:Key="EditProfileButtonStyle" TargetType="Button" BasedOn="{StaticResource FlatButtonStyle}">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="Opacity" Value="0" />
             <Style.Triggers>
-                <DataTrigger Binding="{Binding Text, ElementName=FavoriteColorInput}" Value="">
-                    <Setter Property="Visibility" Value="Visible" />
-                </DataTrigger>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Trigger.EnterActions>
+                        <BeginStoryboard>
+                            <Storyboard>
+                                <DoubleAnimation Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.2" />
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </Trigger.EnterActions>
+                    <Trigger.ExitActions>
+                        <BeginStoryboard>
+                            <Storyboard>
+                                <DoubleAnimation Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.2" />
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </Trigger.ExitActions>
+                </Trigger>
+                <Trigger Property="IsKeyboardFocused" Value="True">
+                    <Trigger.EnterActions>
+                        <BeginStoryboard>
+                            <Storyboard>
+                                <DoubleAnimation Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.2" />
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </Trigger.EnterActions>
+                    <Trigger.ExitActions>
+                        <BeginStoryboard>
+                            <Storyboard>
+                                <DoubleAnimation Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.2" />
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </Trigger.ExitActions>
+                </Trigger>
             </Style.Triggers>
         </Style>
 
-        <Style x:Key="OverlayButtonStyle" TargetType="Button" BasedOn="{StaticResource FlatButtonStyle}">
-            <Setter Property="Width" Value="180" />
-            <Setter Property="Height" Value="56" />
-            <Setter Property="Margin" Value="20,0,0,0" />
-            <Setter Property="FontSize" Value="26" />
-            <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Style x:Key="StatisticLabelStyle" TargetType="TextBlock">
+            <Setter Property="HorizontalAlignment" Value="Center" />
+            <Setter Property="FontSize" Value="40" />
+        </Style>
+
+        <Style x:Key="StatisticValueStyle" TargetType="TextBlock">
+            <Setter Property="HorizontalAlignment" Value="Center" />
+            <Setter Property="Margin" Value="0,12,0,0" />
+            <Setter Property="FontSize" Value="64" />
         </Style>
     </UserControl.Resources>
 
-
     <Viewbox Stretch="Uniform">
-        <Canvas Width="1440" Height="1024"
+        <Canvas Width="1920" Height="1080"
                 TextElement.FontFamily="/Fonts/#Protest Strike"
-                TextElement.FontSize="30">
-
-            <Border x:Name="AccountCard"
-                    Canvas.Left="60" Canvas.Top="220" Width="1320" Height="560"
-                    Background="White"
-                    BorderBrush="#E0D4C0"
-                    BorderThickness="1"
-                    CornerRadius="16" />
+                TextElement.FontSize="30"
+                TextElement.Foreground="#1C1C1C">
 
             <Button x:Name="BackButton"
-                    Canvas.Left="22" Canvas.Top="36" Width="53" Height="53"
-                    Style="{StaticResource FlatButtonStyle}"
-                    Background="Transparent"
-                    Padding="0"
-                    HorizontalContentAlignment="Center"
+                    Canvas.Left="40" Canvas.Top="40"
+                    Style="{StaticResource IconButtonStyle}"
+                    IsCancel="True"
                     ToolTip="{x:Static resources:Strings.BackButtonText}"
                     Click="BackButton_Click">
                 <Image Source="{StaticResource BackArrowIcon}" Stretch="Uniform" />
             </Button>
 
-            <Image x:Name="AvatarImage"
-                   Canvas.Left="387" Canvas.Top="259" Width="234" Height="234"
-                   Stretch="Uniform" />
+            <Border x:Name="AccountCard"
+                    Canvas.Left="160" Canvas.Top="160" Width="1600" Height="760"
+                    BorderBrush="White"
+                    BorderThickness="4"
+                    CornerRadius="24" />
 
-            <Button x:Name="ChangeAvatarButton"
-                    Canvas.Left="387" Canvas.Top="503" Width="234" Height="37"
-                    Style="{StaticResource LinkButtonStyle}"
-                    HorizontalContentAlignment="Center"
-                    Content="{x:Static resources:Strings.ChangeAvatarButtonText}" />
+            <Grid Canvas.Left="260" Canvas.Top="240" Width="320" Height="320">
+                <Border CornerRadius="32"
+                        Background="#F1EAD8"
+                        BorderBrush="#ADA79C"
+                        BorderThickness="3">
+                    <Image x:Name="AvatarImage" Width="270" Height="270" Stretch="Uniform" />
+                </Border>
 
-            <TextBlock Canvas.Left="695" Canvas.Top="267"
-                       Text="{x:Static resources:Strings.UsernameLabel}" />
-            <TextBlock x:Name="UsernameText" Style="{StaticResource ValueTextStyle}"
-                       Canvas.Left="695" Canvas.Top="303" Width="650" />
+                <Button x:Name="EditProfileButton"
+                        Style="{StaticResource EditProfileButtonStyle}"
+                        ToolTip="{x:Static resources:Strings.EditProfileToolTip}"
+                        Click="EditProfileButton_Click">
+                    <Border Height="320" CornerRadius="32" Background="#B3FFF6E9">
+                        <Image Width="96" Height="96" Source="{StaticResource PencilIcon}" Stretch="Uniform" />
+                    </Border>
+                </Button>
+            </Grid>
 
-            <TextBlock Canvas.Left="695" Canvas.Top="394"
-                       Text="{x:Static resources:Strings.EmailLabel}" />
-            <TextBlock x:Name="EmailText" Style="{StaticResource ValueTextStyle}"
-                       Canvas.Left="695" Canvas.Top="430" Width="650" />
+            <Viewbox Canvas.Left="660" Canvas.Top="250" MaxWidth="1000" Height="150" StretchDirection="DownOnly">
+                <TextBlock x:Name="UsernameText" FontSize="110" />
+            </Viewbox>
 
-            <Button x:Name="ChangePasswordButton"
-                    Canvas.Left="695" Canvas.Top="503" Width="280" Height="37"
-                    Style="{StaticResource LinkButtonStyle}"
-                    Content="{x:Static resources:Strings.ChangePasswordButtonText}" />
+            <TextBlock x:Name="EmailText"
+                       Canvas.Left="666" Canvas.Top="430" Width="1000"
+                       FontSize="32"
+                       TextTrimming="CharacterEllipsis" />
 
-            <Button x:Name="ChangeColorButton"
-                    Canvas.Left="1000" Canvas.Top="503" Width="240" Height="37"
-                    Style="{StaticResource LinkButtonStyle}"
-                    Content="{x:Static resources:Strings.ChangeColorButtonText}"
-                    Click="ChangeColorButton_Click" />
+            <Grid Canvas.Left="160" Canvas.Top="640" Width="1600">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
 
-            <TextBlock Canvas.Left="100" Canvas.Top="634" Width="310" TextAlignment="Center"
-                       Text="{x:Static resources:Strings.StatisticsWinsText}" />
-            <TextBlock x:Name="WinsText" Style="{StaticResource ValueTextStyle}"
-                       Canvas.Left="100" Canvas.Top="686" Width="310" TextAlignment="Center" />
+                <StackPanel Grid.Column="0">
+                    <TextBlock Style="{StaticResource StatisticLabelStyle}"
+                               Text="{x:Static resources:Strings.StatisticsGamesPlayedText}" />
+                    <TextBlock x:Name="GamesPlayedText" Style="{StaticResource StatisticValueStyle}" />
+                </StackPanel>
 
-            <TextBlock Canvas.Left="410" Canvas.Top="634" Width="310" TextAlignment="Center"
-                       Text="{x:Static resources:Strings.StatisticsHighScoreText}" />
-            <TextBlock x:Name="HighScoreText" Style="{StaticResource ValueTextStyle}"
-                       Canvas.Left="410" Canvas.Top="686" Width="310" TextAlignment="Center" />
+                <StackPanel Grid.Column="1">
+                    <TextBlock Style="{StaticResource StatisticLabelStyle}"
+                               Text="{x:Static resources:Strings.StatisticsWinsText}" />
+                    <TextBlock x:Name="WinsText" Style="{StaticResource StatisticValueStyle}" />
+                </StackPanel>
 
-            <TextBlock Canvas.Left="720" Canvas.Top="634" Width="310" TextAlignment="Center"
-                       Text="{x:Static resources:Strings.StatisticsTotalScoreText}" />
-            <TextBlock x:Name="TotalScoreText" Style="{StaticResource ValueTextStyle}"
-                       Canvas.Left="720" Canvas.Top="686" Width="310" TextAlignment="Center" />
+                <StackPanel Grid.Column="2">
+                    <TextBlock Style="{StaticResource StatisticLabelStyle}"
+                               Text="{x:Static resources:Strings.StatisticsHighScoreText}" />
+                    <TextBlock x:Name="HighScoreText" Style="{StaticResource StatisticValueStyle}" />
+                </StackPanel>
 
-            <TextBlock Canvas.Left="1030" Canvas.Top="634" Width="310" TextAlignment="Center"
-                       Text="{x:Static resources:Strings.StatisticsGamesPlayedText}" />
-            <TextBlock x:Name="GamesPlayedText" Style="{StaticResource ValueTextStyle}"
-                       Canvas.Left="1030" Canvas.Top="686" Width="310" TextAlignment="Center" />
+                <StackPanel Grid.Column="3">
+                    <TextBlock Style="{StaticResource StatisticLabelStyle}"
+                               Text="{x:Static resources:Strings.StatisticsTotalScoreText}" />
+                    <TextBlock x:Name="TotalScoreText" Style="{StaticResource StatisticValueStyle}" />
+                </StackPanel>
+            </Grid>
 
             <Button x:Name="LogOutButton"
-                    Canvas.Left="1314" Canvas.Top="924" Width="57" Height="57"
-                    Style="{StaticResource FlatButtonStyle}"
-                    Background="Transparent"
-                    Padding="0"
-                    HorizontalContentAlignment="Center"
+                    Canvas.Left="1808" Canvas.Top="968"
+                    Style="{StaticResource IconButtonStyle}"
                     ToolTip="{x:Static resources:Strings.LogOutToolTip}"
                     Click="LogOutButton_Click">
                 <Image Source="{StaticResource LogOutIcon}" Stretch="Uniform" />
             </Button>
 
-            <Grid x:Name="FavoriteColorOverlay"
-                  Width="1440" Height="1024"
+            <Grid x:Name="AccountSettingsOverlay"
+                  Width="1920" Height="1080"
                   Background="#99000000"
                   Visibility="Collapsed">
-                <Border Width="700" Padding="48,40"
-                        HorizontalAlignment="Center" VerticalAlignment="Center"
-                        Background="White"
-                        BorderBrush="#E0D4C0"
-                        BorderThickness="1"
-                        CornerRadius="16">
-                    <StackPanel>
-                        <TextBlock HorizontalAlignment="Center"
-                                   FontSize="40"
-                                   Text="{x:Static resources:Strings.FavoriteColorTitleText}" />
-
-                        <TextBlock Margin="0,32,0,8"
-                                   FontSize="26"
-                                   Text="{x:Static resources:Strings.FavoriteColorLabel}" />
-
-                        <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="Auto" />
-                            </Grid.ColumnDefinitions>
-
-                            <Border Height="64" CornerRadius="12"
-                                    Background="#F1EAD8"
-                                    BorderBrush="#ADA79C" BorderThickness="2">
-                                <Grid>
-                                    <TextBox x:Name="FavoriteColorInput"
-                                             Margin="18,0"
-                                             BorderThickness="0"
-                                             Background="Transparent"
-                                             VerticalContentAlignment="Center"
-                                             FontSize="30"
-                                             MaxLength="7"
-                                             TextChanged="FavoriteColorInput_TextChanged" />
-                                    <TextBlock Margin="18,0"
-                                               VerticalAlignment="Center"
-                                               IsHitTestVisible="False"
-                                               FontSize="30"
-                                               Foreground="#66000000"
-                                               Style="{StaticResource FavoriteColorPlaceholderStyle}"
-                                               Text="{x:Static resources:Strings.FavoriteColorPlaceholder}" />
-                                </Grid>
-                            </Border>
-
-                            <Border x:Name="FavoriteColorPreviewBar"
-                                    Grid.Column="1"
-                                    Width="120" Height="64" Margin="20,0,0,0"
-                                    CornerRadius="12"
-                                    BorderBrush="#ADA79C" BorderThickness="2"
-                                    Background="Transparent" />
-                        </Grid>
-
-                        <TextBlock x:Name="FavoriteColorMessage"
-                                   Margin="0,16,0,0"
-                                   MinHeight="30"
-                                   TextWrapping="Wrap"
-                                   FontSize="22"
-                                   Foreground="#BD4136" />
-
-                        <StackPanel Margin="0,24,0,0" Orientation="Horizontal" HorizontalAlignment="Right">
-                            <Button x:Name="CancelColorButton"
-                                    Style="{StaticResource OverlayButtonStyle}"
-                                    Background="#ADA79C"
-                                    Content="{x:Static resources:Strings.CancelButtonText}"
-                                    Click="CancelColorButton_Click" />
-                            <Button x:Name="SaveColorButton"
-                                    Style="{StaticResource OverlayButtonStyle}"
-                                    Background="#BD4136"
-                                    Content="{x:Static resources:Strings.SaveButtonText}"
-                                    Click="SaveColorButton_Click" />
-                        </StackPanel>
-                    </StackPanel>
-                </Border>
+                <views:AccountSettingsView x:Name="AccountSettingsView"
+                                           Width="820"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center"
+                                           AvatarChanged="AccountSettingsView_AvatarChanged"
+                                           FavoriteColorChanged="AccountSettingsView_FavoriteColorChanged"
+                                           Closed="AccountSettingsView_Closed" />
             </Grid>
 
         </Canvas>

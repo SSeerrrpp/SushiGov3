@@ -20,10 +20,7 @@ namespace SushiGo.DataAccess
                     {
                         Username = profile.Username,
                         FavoriteColor = profile.FavoriteColor,
-                        Avatar = context.ProfilePictures
-                            .Where(profilePicture => profilePicture.ProfileId == profile.ProfileId)
-                            .Select(profilePicture => profilePicture.ImageData)
-                            .FirstOrDefault()
+                        AvatarId = profile.AvatarId
                     })
                     .ToList();
             }

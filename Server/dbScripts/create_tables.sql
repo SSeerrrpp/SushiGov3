@@ -4,7 +4,7 @@ GO
 
 IF DB_ID(N'sushi_go_db') IS NULL
 BEGIN
-    CREATE DATABASE sushi_go_db;
+    CREATE DATABASE sushi_go_db COLLATE Latin1_General_CI_AS;
 END
 GO
 
@@ -55,23 +55,14 @@ CREATE TABLE Profile
     account_id      INT                 NOT NULL,
     username        NVARCHAR(30)        NOT NULL,
     fav_color       CHAR(7)             NOT NULL,
+    avatar_id       TINYINT             NOT NULL CONSTRAINT DF_Profile_AvatarId DEFAULT 1,
     created_at      DATETIME2           NOT NULL CONSTRAINT DF_Profile_CreatedAt DEFAULT SYSUTCDATETIME(),
     CONSTRAINT PK_Profile PRIMARY KEY (id),
     CONSTRAINT UQ_Profile_AccountId UNIQUE (account_id),
     CONSTRAINT UQ_Profile_Username UNIQUE (username),
     CONSTRAINT FK_Profile_Account FOREIGN KEY (account_id) REFERENCES Account (id),
-    CONSTRAINT CK_Profile_FavColor CHECK (fav_color LIKE '#[0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f]')
-);
-GO
-
-CREATE TABLE ProfilePicture
-(
-    profile_id      INT                 NOT NULL,
-    image_data      VARBINARY(MAX)      NOT NULL,
-    content_type    VARCHAR(20)         NOT NULL,
-    updated_at      DATETIME2           NOT NULL CONSTRAINT DF_ProfilePicture_UpdatedAt DEFAULT SYSUTCDATETIME(),
-    CONSTRAINT PK_ProfilePicture PRIMARY KEY (profile_id),
-    CONSTRAINT FK_ProfilePicture_Profile FOREIGN KEY (profile_id) REFERENCES Profile (id)
+    CONSTRAINT CK_Profile_FavColor CHECK (fav_color LIKE '#[0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f]'),
+    CONSTRAINT CK_Profile_AvatarId CHECK (avatar_id BETWEEN 1 AND 25)
 );
 GO
 

@@ -4,8 +4,8 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:resources="clr-namespace:SushiGov3.Properties"
-             mc:Ignorable="d"
              xmlns:views="clr-namespace:SushiGov3.Views"
+             mc:Ignorable="d"
              d:DesignHeight="720" d:DesignWidth="1280"
              Background="#FFF6E9">
 
@@ -45,82 +45,96 @@
 
     </UserControl.Resources>
 
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
 
+        <Viewbox Grid.Column="0"
+                 Stretch="Uniform"
+                 HorizontalAlignment="Left"
+                 VerticalAlignment="Center">
+            <Canvas Width="1209" Height="1080">
 
-    <Viewbox Stretch="Uniform">
-        <Canvas Width="1920" Height="1080" Background="#FFF6E9">
+                <Border Canvas.Left="0" Canvas.Top="101" Width="1209" Height="292" Background="#BD4136" />
+                <TextBlock Canvas.Left="56" Canvas.Top="140" Width="1008" Height="240"
+                           Text="{x:Static resources:Strings.SushiGoTitle}"
+                           FontFamily="/Fonts/#Protest Strike"
+                           FontSize="200"
+                           LineHeight="240"
+                           LineStackingStrategy="BlockLineHeight"
+                           Foreground="#FFF6E9"
+                           TextWrapping="NoWrap" />
 
-            <Border Canvas.Left="0" Canvas.Top="101" Width="1209" Height="292" Background="#BD4136" HorizontalAlignment="Left" VerticalAlignment="Center" />
-            <TextBlock Canvas.Left="56" Canvas.Top="140" Width="1008" Height="240"
-                       Text="{x:Static resources:Strings.SushiGoTitle}"
-                       FontFamily="/Fonts/#Protest Strike"
-                       FontSize="200"
-                       LineHeight="240"
-                       LineStackingStrategy="BlockLineHeight"
-                       Foreground="#FFF6E9"
-                       TextWrapping="NoWrap" />
-
-            <Grid x:Name="PlayPanel" Canvas.Left="0" Canvas.Top="469" Width="922" Height="227">
-                <Button x:Name="PlayButton"
-                        Style="{StaticResource FlatButtonStyle}"
-                        Background="#5A72C4"
-                        Padding="56,0,0,0"
-                        FontSize="140"
-                        Content="{x:Static resources:Strings.PlayButtonText}" />
-
-                <Grid Style="{StaticResource RoomButtonsPanelStyle}">
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="*" />
-                        <RowDefinition Height="*" />
-                    </Grid.RowDefinitions>
-
-                    <Button x:Name="CreateRoomButton"
-                            Grid.Row="0"
+                <Grid x:Name="PlayPanel" Canvas.Left="0" Canvas.Top="469" Width="922" Height="227">
+                    <Button x:Name="PlayButton"
                             Style="{StaticResource FlatButtonStyle}"
                             Background="#5A72C4"
-                            HorizontalContentAlignment="Center"
-                            FontSize="70"
-                            Content="{x:Static resources:Strings.CreateRoomButtonText}"
-                            Click="CreateRoomButton_Click" />
+                            Padding="56,0,0,0"
+                            FontSize="140"
+                            Content="{x:Static resources:Strings.PlayButtonText}" />
 
-                    <Grid Grid.Row="1">
-                        <TextBox x:Name="JoinRoomInput"
-                                 Style="{StaticResource JoinRoomInputStyle}"
-                                 MaxLength="6"
-                                 CharacterCasing="Upper"
-                                 KeyDown="JoinRoomInput_KeyDown" />
+                    <Grid Style="{StaticResource RoomButtonsPanelStyle}">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
 
-                        <TextBlock HorizontalAlignment="Center"
-                                   VerticalAlignment="Center"
-                                   IsHitTestVisible="False"
-                                   FontFamily="/Fonts/#Protest Strike"
-                                   FontSize="70"
-                                   Foreground="#FFF6E9"
-                                   Opacity="0.7"
-                                   Style="{StaticResource JoinRoomPlaceholderStyle}"
-                                   Text="{x:Static resources:Strings.JoinRoomPlaceholder}" />
+                        <Button x:Name="CreateRoomButton"
+                                Grid.Row="0"
+                                Style="{StaticResource FlatButtonStyle}"
+                                Background="#5A72C4"
+                                HorizontalContentAlignment="Center"
+                                FontSize="70"
+                                Content="{x:Static resources:Strings.CreateRoomButtonText}"
+                                Click="CreateRoomButton_Click" />
+
+                        <Grid Grid.Row="1">
+                            <TextBox x:Name="JoinRoomInput"
+                                     Style="{StaticResource JoinRoomInputStyle}"
+                                     MaxLength="6"
+                                     CharacterCasing="Upper"
+                                     KeyDown="JoinRoomInput_KeyDown" />
+
+                            <TextBlock HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"
+                                       IsHitTestVisible="False"
+                                       FontFamily="/Fonts/#Protest Strike"
+                                       FontSize="70"
+                                       Foreground="#FFF6E9"
+                                       Opacity="0.7"
+                                       Style="{StaticResource JoinRoomPlaceholderStyle}"
+                                       Text="{x:Static resources:Strings.JoinRoomPlaceholder}" />
+                        </Grid>
                     </Grid>
                 </Grid>
-            </Grid>
 
-            <Button x:Name="ChangeLanguageButton"
-                    Canvas.Left="0" Canvas.Top="733" Width="592" Height="116"
-                    Style="{StaticResource FlatButtonStyle}"
-                    Background="#EBA85C"
-                    Padding="57,0,0,0"
-                    FontSize="70"
-                    Content="{x:Static resources:Strings.ChangeLanguageButtonText}"
-                    Click="ChangeLanguageButton_Click" />
+                <Button x:Name="ChangeLanguageButton"
+                        Canvas.Left="0" Canvas.Top="733" Width="592" Height="116"
+                        Style="{StaticResource FlatButtonStyle}"
+                        Background="#EBA85C"
+                        Padding="57,0,0,0"
+                        FontSize="70"
+                        Content="{x:Static resources:Strings.ChangeLanguageButtonText}"
+                        Click="ChangeLanguageButton_Click" />
 
-            <Button x:Name="ExitButton"
-                    Canvas.Left="0" Canvas.Top="875" Width="270" Height="84"
-                    Style="{StaticResource FlatButtonStyle}"
-                    Background="#BD4136"
-                    Padding="62,0,0,0"
-                    FontSize="40"
-                    Content="{x:Static resources:Strings.ExitButtonText}"
-                    Click="ExitButton_Click" />
-            <views:ProfileSidePanel Canvas.Left="1331" Canvas.Top="0" Width="590" Height="1080" />
-        </Canvas>
-    </Viewbox>
+                <Button x:Name="ExitButton"
+                        Canvas.Left="0" Canvas.Top="875" Width="270" Height="84"
+                        Style="{StaticResource FlatButtonStyle}"
+                        Background="#BD4136"
+                        Padding="62,0,0,0"
+                        FontSize="40"
+                        Content="{x:Static resources:Strings.ExitButtonText}"
+                        Click="ExitButton_Click" />
+
+            </Canvas>
+        </Viewbox>
+
+        <Viewbox Grid.Column="1"
+                 Stretch="Uniform"
+                 HorizontalAlignment="Right">
+            <views:ProfileSidePanel Width="590" Height="1080" />
+        </Viewbox>
+    </Grid>
 </UserControl>

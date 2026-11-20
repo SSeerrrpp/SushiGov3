@@ -9,6 +9,8 @@ namespace SushiGo.DataAccess
     {
         private const string DefaultFavoriteColor = "#2A9D8F";
 
+        private const byte DefaultAvatarId = 1;
+
         public AccountCredentials FindCredentials(string identifier)
         {
             using (SushiGoContext context = new SushiGoContext())
@@ -21,6 +23,7 @@ namespace SushiGo.DataAccess
                         ProfileId = profile.ProfileId,
                         Username = profile.Username,
                         FavoriteColor = profile.FavoriteColor,
+                        AvatarId = profile.AvatarId,
                         PasswordHash = profile.Account.PasswordHash,
                         IsDeactivated = profile.Account.IsDeactivated,
                         Email = profile.Account.Email,
@@ -30,17 +33,18 @@ namespace SushiGo.DataAccess
             }
         }
 
-        public AccountSummary FindAccountSummary(int accountId)
+        public AccountSummary FindAccountSummary(int profileId)
         {
             using (SushiGoContext context = new SushiGoContext())
             {
                 return context.Profiles
-                    .Where(profile => profile.AccountId == accountId)
+                    .Where(profile => profile.ProfileId == profileId)
                     .Select(profile => new AccountSummary
                     {
                         Email = profile.Account.Email,
                         Username = profile.Username,
-                        FavoriteColor = profile.FavoriteColor
+                        FavoriteColor = profile.FavoriteColor,
+                        AvatarId = profile.AvatarId
                     })
                     .FirstOrDefault();
             }
@@ -60,7 +64,8 @@ namespace SushiGo.DataAccess
                 {
                     Account = account,
                     Username = newAccount.Username,
-                    FavoriteColor = DefaultFavoriteColor
+                    FavoriteColor = DefaultFavoriteColor,
+                    AvatarId = DefaultAvatarId
                 };
 
                 ProfileStats profileStats = new ProfileStats

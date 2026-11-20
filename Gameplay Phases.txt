@@ -1,0 +1,48 @@
+0 - Entry Phase
+0.1 - Wait for players to switch view from Lobby to Room, send signal when ready.
+
+1 - Paint Phase
+1.1 - Paint Room
+1.2 - Paint scoreboard.
+1.3 - Paint Chat / Log
+1.4 - Paint Deck
+1.5 - Paint Cards
+
+2 - Setup Phase
+2.1 - Carry picked game rules
+2.2 - Initialize deck
+2.3 - Shuffle deck
+2.4 - Pick first turn player
+
+3 - Draw Phase
+3.1.1 - Player draws 1 card.
+3.1.2 - Next player draws 1 card.
+UNTIL MEETING CardsPerHand
+
+4 - Play Phase
+4.1 - Start timer checking selected game rule
+4.2 - Player clicks a card. (Can click another one to deselect current one and pick another)
+4.3 - If timer reaches 0 or all players ready: Play selected card OR pick random card from hand.
+4.3.2 - (If cardsInHand is 1, wait 3 seconds then play).
+4.3.3 - (If chosen random card twice, disconnect player ??)
+4.4 - Place down cards selected
+
+5 - Resolution Phase
+5.1 - Show played cards.
+5.2 - Score immediately scoreable cards.
+5.3 - Update scoreboard.
+5.4 - If cardsInHand is not 0, return to 4 - Play Phase
+5.5 - If cardsInHand is 0 && roundsLeft is not 0, return to 3 - Draw Phase
+5.6 - If end of round, score Maki rolls.
+5.7 - If no more rounds, go to 6 - Scoring phase
+
+6 - Final Scoring phase
+6.1 - Score pudding cards.
+6.2 - Update scores.
+
+7 - End phase
+7.1 - Update player stats
+7.2 - Declare winner
+7.3 - Show match summary
+7.4 - Wait for end timer
+7.5 - Disconnect players

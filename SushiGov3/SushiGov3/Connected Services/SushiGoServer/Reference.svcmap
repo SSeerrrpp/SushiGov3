@@ -23,7 +23,7 @@
   </MetadataSources>
   <Metadata>
     <MetadataFile FileName="service.wsdl" MetadataType="Wsdl" ID="d249869c-1c22-44bc-9069-203a32dba510" SourceId="1" SourceUrl="net.tcp://localhost:8090/SushiGoService/mex" />
-    <MetadataFile FileName="service.xsd" MetadataType="Schema" ID="ffd6f981-b854-45d0-9582-e11c065656c9" SourceId="1" SourceUrl="net.tcp://localhost:8090/SushiGoService/mex" />
+    <MetadataFile FileName="service2.xsd" MetadataType="Schema" ID="ef7a9a86-1597-409c-919d-ef536b869ef7" SourceId="1" SourceUrl="net.tcp://localhost:8090/SushiGoService/mex" />
     <MetadataFile FileName="service1.xsd" MetadataType="Schema" ID="8fe72768-8ec9-4f2a-b1dc-a3dd5089a715" SourceId="1" SourceUrl="net.tcp://localhost:8090/SushiGoService/mex" />
     <MetadataFile FileName="SushiGo.Services.Contracts.xsd" MetadataType="Schema" ID="feaa50f5-4a79-4e11-8533-20d0d1ec6eb5" SourceId="1" SourceUrl="net.tcp://localhost:8090/SushiGoService/mex" />
   </Metadata>

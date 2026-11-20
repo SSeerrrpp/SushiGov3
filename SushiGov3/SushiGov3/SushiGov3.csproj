@@ -74,6 +74,9 @@
     <Compile Include="ServiceAccess\ServiceClientCloser.cs" />
     <Compile Include="ServiceAccess\ServiceErrorReporter.cs" />
     <Compile Include="ServiceAccess\SessionStore.cs" />
+    <Compile Include="Views\AccountSettingsView.xaml.cs">
+      <DependentUpon>AccountSettingsView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Views\AccountView.xaml.cs">
       <DependentUpon>AccountView.xaml</DependentUpon>
     </Compile>
@@ -95,12 +98,18 @@
     <Compile Include="Views\StatisticsView.xaml.cs">
       <DependentUpon>StatisticsView.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Views\AvatarIdToImageConverter.cs" />
+    <Compile Include="Views\AvatarResources.cs" />
     <Compile Include="Views\CardResources.cs" />
     <Compile Include="Views\VerifyAccountView.xaml.cs">
       <DependentUpon>VerifyAccountView.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\ViewNavigator.cs" />
     <Page Include="Resources\Icons.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\AccountSettingsView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -232,6 +241,15 @@
     <None Include="Connected Services\SushiGoServer\SushiGov3.SushiGoServer.UpdateFavoriteColorStatus.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Connected Services\SushiGoServer\SushiGov3.SushiGoServer.PlayerAccount.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\SushiGoServer\SushiGov3.SushiGoServer.PlayerProfileResult.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\SushiGoServer\SushiGov3.SushiGoServer.UpdateAvatarStatus.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Connected Services\SushiGoServer\SushiGov3.SushiGoServer.VerificationStatus.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -291,6 +309,31 @@
     <Resource Include="Resources\Images\Artwork\SquidNigiri.jpeg" />
     <Resource Include="Resources\Images\Artwork\Tempura.jpeg" />
     <Resource Include="Resources\Images\Artwork\Wasabi.jpeg" />
+    <Resource Include="Resources\Images\Avatars\Avatar01.png" />
+    <Resource Include="Resources\Images\Avatars\Avatar02.png" />
+    <Resource Include="Resources\Images\Avatars\Avatar03.png" />
+    <Resource Include="Resources\Images\Avatars\Avatar04.png" />
+    <Resource Include="Resources\Images\Avatars\Avatar05.png" />
+    <Resource Include="Resources\Images\Avatars\Avatar06.png" />
+    <Resource Include="Resources\Images\Avatars\Avatar07.png" />
+    <Resource Include="Resources\Images\Avatars\Avatar08.png" />
+    <Resource Include="Resources\Images\Avatars\Avatar09.png" />
+    <Resource Include="Resources\Images\Avatars\Avatar10.png" />
+    <Resource Include="Resources\Images\Avatars\Avatar11.png" />
+    <Resource Include="Resources\Images\Avatars\Avatar12.png" />
+    <Resource Include="Resources\Images\Avatars\Avatar13.png" />
+    <Resource Include="Resources\Images\Avatars\Avatar14.png" />
+    <Resource Include="Resources\Images\Avatars\Avatar15.png" />
+    <Resource Include="Resources\Images\Avatars\Avatar16.png" />
+    <Resource Include="Resources\Images\Avatars\Avatar17.png" />
+    <Resource Include="Resources\Images\Avatars\Avatar18.png" />
+    <Resource Include="Resources\Images\Avatars\Avatar19.png" />
+    <Resource Include="Resources\Images\Avatars\Avatar20.png" />
+    <Resource Include="Resources\Images\Avatars\Avatar21.png" />
+    <Resource Include="Resources\Images\Avatars\Avatar22.png" />
+    <Resource Include="Resources\Images\Avatars\Avatar23.png" />
+    <Resource Include="Resources\Images\Avatars\Avatar24.png" />
+    <Resource Include="Resources\Images\Avatars\Avatar25.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
