@@ -65,7 +65,7 @@ namespace SushiGov3.Views
             try
             {
                 RegistrationStatus status = await client.RegisterAsync(username, email, password);
-                ShowRegistrationResult(status);
+                ShowRegistrationResult(status, email);
             }
             catch (FaultException<ServiceFault>)
             {
@@ -86,17 +86,21 @@ namespace SushiGov3.Views
             }
         }
 
-        private void ShowRegistrationResult(RegistrationStatus status)
+        private void ShowRegistrationResult(RegistrationStatus status, string email)
         {
             if (status == RegistrationStatus.Success)
             {
                 MessageBox.Show(Strings.AccountCreatedMessage);
-                ViewNavigator.NavigateTo(new LogInMenuView());
+                ViewNavigator.NavigateTo(new VerifyAccountView(email));
+            }
+            else if (status == RegistrationStatus.VerificationEmailFailed)
+            {
+                MessageBox.Show(Strings.VerificationEmailFailedMessage);
+                ViewNavigator.NavigateTo(new VerifyAccountView(email));
             }
             else
             {
                 StatusMessage.Content = GetRegistrationErrorMessage(status);
-
             }
         }
 

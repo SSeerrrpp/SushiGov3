@@ -12,6 +12,9 @@ namespace SushiGo.Services.Contracts
         InvalidCredentials = 1,
 
         [EnumMember]
-        AccountDeactivated = 2
+        AccountDeactivated = 2,
+
+        [EnumMember]
+        AccountNotVerified = 3
     }
 }

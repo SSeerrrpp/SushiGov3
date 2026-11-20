@@ -21,5 +21,13 @@ namespace SushiGo.Services.Contracts
         [OperationContract]
         [FaultContract(typeof(ServiceFault))]
         void LogOut(Guid sessionToken);
+
+        [OperationContract]
+        [FaultContract(typeof(ServiceFault))]
+        VerificationStatus VerifyAccount(string identifier, string code);
+
+        [OperationContract]
+        [FaultContract(typeof(ServiceFault))]
+        bool ResendVerificationCode(string identifier);
     }
 }

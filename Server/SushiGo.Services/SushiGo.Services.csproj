@@ -42,6 +42,7 @@
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Configuration" />
     <Reference Include="System.Core" />
     <Reference Include="System.Runtime.Serialization" />
     <Reference Include="System.ServiceModel" />
@@ -60,6 +61,7 @@
     <Compile Include="Contracts\IFriendshipService.cs" />
     <Compile Include="Contracts\RoomPlayer.cs" />
     <Compile Include="Contracts\PlayerAccount.cs" />
+    <Compile Include="Contracts\VerificationStatus.cs" />
     <Compile Include="FaultFactory.cs" />
     <Compile Include="Contracts\IProfileService.cs" />
     <Compile Include="Contracts\IRoomService.cs" />
@@ -72,8 +74,11 @@
     <Compile Include="Contracts\SearchPlayersStatus.cs" />
     <Compile Include="Contracts\ServiceErrorCode.cs" />
     <Compile Include="Contracts\UpdateFavoriteColorStatus.cs" />
+    <Compile Include="Notifications\IEmailSender.cs" />
+    <Compile Include="Notifications\SmtpEmailSender.cs" />
     <Compile Include="RoomCallbackRegistry.cs" />
     <Compile Include="Contracts\ServiceFault.cs" />
+    <Compile Include="Settings\EmailSettings.cs" />
     <Compile Include="SushiGoService.Account.cs" />
     <Compile Include="Contracts\IAccountService.cs" />
     <Compile Include="Contracts\LogInResult.cs" />
@@ -82,6 +87,7 @@
     <Compile Include="SushiGoService.Friendship.cs" />
     <Compile Include="SushiGoService.Profile.cs" />
     <Compile Include="SushiGoService.Room.cs" />
+    <Compile Include="SushiGoService.Verification.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\SushiGo.DataAccess\SushiGo.DataAccess.csproj">

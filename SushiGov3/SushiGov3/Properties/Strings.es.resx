@@ -163,7 +163,7 @@
     <value>Las contraseñas no coinciden.</value>
   </data>
   <data name="AccountCreatedMessage" xml:space="preserve">
-    <value>Tu cuenta fue creada. Ya puedes iniciar sesión.</value>
+    <value>Cuenta creada. Enviamos un código de verificación a tu correo.</value>
   </data>
   <data name="EmailTakenMessage" xml:space="preserve">
     <value>Ya existe una cuenta con ese correo electrónico.</value>
@@ -420,5 +420,41 @@
   </data>
   <data name="SearchTooShortMessage" xml:space="preserve">
     <value>Escribe al menos {0} caracteres para buscar</value>
+  </data>
+  <data name="VerifyAccountTitleText" xml:space="preserve">
+    <value>Verifica tu cuenta</value>
+  </data>
+  <data name="VerificationInstructionsText" xml:space="preserve">
+    <value>Escribe el código de 6 dígitos que enviamos a tu correo.</value>
+  </data>
+  <data name="VerificationCodeLabel" xml:space="preserve">
+    <value>Código de verificación</value>
+  </data>
+  <data name="VerifyButtonText" xml:space="preserve">
+    <value>Verificar</value>
+  </data>
+  <data name="ResendCodeButtonText" xml:space="preserve">
+    <value>Reenviar código</value>
+  </data>
+  <data name="AccountVerifiedMessage" xml:space="preserve">
+    <value>Tu cuenta está verificada. Ya puedes iniciar sesión.</value>
+  </data>
+  <data name="AccountNotVerifiedMessage" xml:space="preserve">
+    <value>Tu cuenta aún no está verificada. Escribe tu código o pide uno nuevo.</value>
+  </data>
+  <data name="InvalidCodeMessage" xml:space="preserve">
+    <value>El código es incorrecto.</value>
+  </data>
+  <data name="CodeExpiredMessage" xml:space="preserve">
+    <value>El código ya no es válido. Pide uno nuevo.</value>
+  </data>
+  <data name="TooManyAttemptsMessage" xml:space="preserve">
+    <value>Demasiados intentos fallidos. Pide un código nuevo.</value>
+  </data>
+  <data name="CodeResentMessage" xml:space="preserve">
+    <value>Te enviamos un código nuevo.</value>
+  </data>
+  <data name="VerificationEmailFailedMessage" xml:space="preserve">
+    <value>No pudimos enviar el correo. Tu cuenta se guardó; intenta reenviar el código.</value>
   </data>
 </root>

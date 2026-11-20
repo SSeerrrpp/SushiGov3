@@ -36,6 +36,7 @@ namespace SushiGo.DataAccess
                 return context.Profiles
                     .Where(profile => profile.ProfileId != profileId
                         && !profile.Account.IsDeactivated
+                        && profile.Account.IsVerified
                         && profile.Username.Contains(username))
                     .OrderBy(profile => profile.Username)
                     .Take(maxResults)

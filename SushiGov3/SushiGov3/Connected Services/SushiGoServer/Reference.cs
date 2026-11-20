@@ -102,6 +102,9 @@ namespace SushiGov3.SushiGoServer {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         AccountDeactivated = 2,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        AccountNotVerified = 3,
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -184,6 +187,9 @@ namespace SushiGov3.SushiGoServer {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         EmailTaken = 5,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        VerificationEmailFailed = 6,
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -386,6 +392,23 @@ namespace SushiGov3.SushiGoServer {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
             }
         }
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="VerificationStatus", Namespace="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts")]
+    public enum VerificationStatus : int {
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Success = 0,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        InvalidCode = 1,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        CodeExpired = 2,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        TooManyAttempts = 3,
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -883,6 +906,20 @@ namespace SushiGov3.SushiGoServer {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAccountService/LogOut", ReplyAction="http://tempuri.org/IAccountService/LogOutResponse")]
         System.Threading.Tasks.Task LogOutAsync(System.Guid sessionToken);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAccountService/VerifyAccount", ReplyAction="http://tempuri.org/IAccountService/VerifyAccountResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(SushiGov3.SushiGoServer.ServiceFault), Action="http://tempuri.org/IAccountService/VerifyAccountServiceFaultFault", Name="ServiceFault", Namespace="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts")]
+        SushiGov3.SushiGoServer.VerificationStatus VerifyAccount(string identifier, string code);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAccountService/VerifyAccount", ReplyAction="http://tempuri.org/IAccountService/VerifyAccountResponse")]
+        System.Threading.Tasks.Task<SushiGov3.SushiGoServer.VerificationStatus> VerifyAccountAsync(string identifier, string code);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAccountService/ResendVerificationCode", ReplyAction="http://tempuri.org/IAccountService/ResendVerificationCodeResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(SushiGov3.SushiGoServer.ServiceFault), Action="http://tempuri.org/IAccountService/ResendVerificationCodeServiceFaultFault", Name="ServiceFault", Namespace="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts")]
+        bool ResendVerificationCode(string identifier);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAccountService/ResendVerificationCode", ReplyAction="http://tempuri.org/IAccountService/ResendVerificationCodeResponse")]
+        System.Threading.Tasks.Task<bool> ResendVerificationCodeAsync(string identifier);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -942,6 +979,22 @@ namespace SushiGov3.SushiGoServer {
         
         public System.Threading.Tasks.Task LogOutAsync(System.Guid sessionToken) {
             return base.Channel.LogOutAsync(sessionToken);
+        }
+        
+        public SushiGov3.SushiGoServer.VerificationStatus VerifyAccount(string identifier, string code) {
+            return base.Channel.VerifyAccount(identifier, code);
+        }
+        
+        public System.Threading.Tasks.Task<SushiGov3.SushiGoServer.VerificationStatus> VerifyAccountAsync(string identifier, string code) {
+            return base.Channel.VerifyAccountAsync(identifier, code);
+        }
+        
+        public bool ResendVerificationCode(string identifier) {
+            return base.Channel.ResendVerificationCode(identifier);
+        }
+        
+        public System.Threading.Tasks.Task<bool> ResendVerificationCodeAsync(string identifier) {
+            return base.Channel.ResendVerificationCodeAsync(identifier);
         }
     }
     

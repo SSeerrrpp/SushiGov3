@@ -1,0 +1,99 @@
+﻿<UserControl x:Class="SushiGov3.Views.VerifyAccountView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:p="clr-namespace:SushiGov3.Properties"
+             mc:Ignorable="d"
+             d:DesignHeight="720" d:DesignWidth="1280">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <Grid Background="#FFF6E9">
+
+            <TextBlock HorizontalAlignment="Center"
+                       VerticalAlignment="Top"
+                       FontFamily="/Fonts/#Protest Strike"
+                       FontSize="64"
+                       Foreground="#9B2424"
+                       Text="{x:Static p:Strings.VerifyAccountTitleText}"
+                       Margin="0,24,0,0"/>
+
+            <Button x:Name="ChangeLanguageButton"
+                    Content="{x:Static p:Strings.ChangeLanguageButtonText}"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Top"
+                    Width="180"
+                    Height="25"
+                    Background="#9B2424"
+                    Margin="0,106,0,0"
+                    Click="ChangeLanguageButton_Click"/>
+
+            <Button x:Name="BackButton"
+                    Content="{x:Static p:Strings.BackButtonText}"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Top"
+                    Margin="10,20,0,0"
+                    Width="100"
+                    Height="30"
+                    Background="#9B2424"
+                    Click="BackButton_Click"/>
+
+            <Border Width="330"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Top"
+                    Background="White"
+                    BorderBrush="#E0D4C0"
+                    BorderThickness="1"
+                    CornerRadius="16"
+                    Margin="0,150,0,0">
+
+                <StackPanel Margin="40,10,40,20" HorizontalAlignment="Center">
+
+                    <TextBlock Text="{x:Static p:Strings.VerificationInstructionsText}"
+                               TextWrapping="Wrap"
+                               FontFamily="Segoe UI"
+                               Width="232"
+                               Margin="0,5,0,5"/>
+
+                    <TextBlock Text="{x:Static p:Strings.VerificationCodeLabel}"
+                               HorizontalAlignment="Left"
+                               FontFamily="Segoe UI"
+                               Margin="9,5,0,0"/>
+
+                    <TextBox x:Name="CodeInput"
+                             MaxLength="6"
+                             Width="232"
+                             Margin="0,5,0,0"/>
+
+                    <Button x:Name="VerifyButton"
+                            Content="{x:Static p:Strings.VerifyButtonText}"
+                            Width="232"
+                            Height="30"
+                            Margin="0,10,0,0"
+                            FontFamily="Segoe UI"
+                            Click="VerifyButton_Click"/>
+
+                    <Button x:Name="ResendCodeButton"
+                            Content="{x:Static p:Strings.ResendCodeButtonText}"
+                            Width="232"
+                            Height="30"
+                            Margin="0,10,0,0"
+                            FontFamily="Segoe UI"
+                            Click="ResendCodeButton_Click"/>
+
+                    <Label x:Name="StatusMessage"
+                           Content=""
+                           HorizontalAlignment="Center"
+                           Margin="0,10,0,0"
+                           Width="232">
+                        <Label.ContentTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding}" TextWrapping="Wrap"/>
+                            </DataTemplate>
+                        </Label.ContentTemplate>
+                    </Label>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </ScrollViewer>
+</UserControl>

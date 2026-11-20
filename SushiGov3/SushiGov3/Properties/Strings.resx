@@ -163,7 +163,7 @@
     <value>The passwords do not match.</value>
   </data>
   <data name="AccountCreatedMessage" xml:space="preserve">
-    <value>Your account was created. You can now log in.</value>
+    <value>Account created. We sent a verification code to your email.</value>
   </data>
   <data name="EmailTakenMessage" xml:space="preserve">
     <value>An account with that email already exists.</value>
@@ -420,5 +420,41 @@
   </data>
   <data name="SearchTooShortMessage" xml:space="preserve">
     <value>Type at least {0} characters to search</value>
+  </data>
+  <data name="VerifyAccountTitleText" xml:space="preserve">
+    <value>Verify your account</value>
+  </data>
+  <data name="VerificationInstructionsText" xml:space="preserve">
+    <value>Enter the 6-digit code we sent to your email.</value>
+  </data>
+  <data name="VerificationCodeLabel" xml:space="preserve">
+    <value>Verification code</value>
+  </data>
+  <data name="VerifyButtonText" xml:space="preserve">
+    <value>Verify</value>
+  </data>
+  <data name="ResendCodeButtonText" xml:space="preserve">
+    <value>Resend code</value>
+  </data>
+  <data name="AccountVerifiedMessage" xml:space="preserve">
+    <value>Your account is verified. You can now log in.</value>
+  </data>
+  <data name="AccountNotVerifiedMessage" xml:space="preserve">
+    <value>Your account is not verified yet. Enter your code or request a new one.</value>
+  </data>
+  <data name="InvalidCodeMessage" xml:space="preserve">
+    <value>The code is incorrect.</value>
+  </data>
+  <data name="CodeExpiredMessage" xml:space="preserve">
+    <value>The code is no longer valid. Request a new one.</value>
+  </data>
+  <data name="TooManyAttemptsMessage" xml:space="preserve">
+    <value>Too many failed attempts. Request a new code.</value>
+  </data>
+  <data name="CodeResentMessage" xml:space="preserve">
+    <value>We sent you a new code.</value>
+  </data>
+  <data name="VerificationEmailFailedMessage" xml:space="preserve">
+    <value>We could not send the email. Your account was saved; try resending the code.</value>
   </data>
 </root>

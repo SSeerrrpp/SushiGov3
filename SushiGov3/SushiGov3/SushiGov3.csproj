@@ -96,6 +96,9 @@
       <DependentUpon>StatisticsView.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\CardResources.cs" />
+    <Compile Include="Views\VerifyAccountView.xaml.cs">
+      <DependentUpon>VerifyAccountView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Views\ViewNavigator.cs" />
     <Page Include="Resources\Icons.xaml">
       <SubType>Designer</SubType>
@@ -163,6 +166,10 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="Views\VerifyAccountView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Properties\AssemblyInfo.cs">
@@ -223,6 +230,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Connected Services\SushiGoServer\SushiGov3.SushiGoServer.UpdateFavoriteColorStatus.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\SushiGoServer\SushiGov3.SushiGoServer.VerificationStatus.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Properties\Settings.settings">

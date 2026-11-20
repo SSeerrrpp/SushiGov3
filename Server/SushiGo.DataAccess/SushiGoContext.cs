@@ -26,5 +26,7 @@ namespace SushiGo.DataAccess
         public DbSet<ProfilePicture> ProfilePictures { get; set; }
 
         public DbSet<Friendship> Friendships { get; set; }
+        
+        public DbSet<VerificationCode> VerificationCodes { get; set; }
     }
 }

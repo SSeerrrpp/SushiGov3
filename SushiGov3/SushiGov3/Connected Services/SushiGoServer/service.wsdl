@@ -83,6 +83,24 @@
   <wsdl:message name="IAccountService_LogOut_ServiceFaultFault_FaultMessage">
     <wsdl:part xmlns:q4="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q4:ServiceFault" />
   </wsdl:message>
+  <wsdl:message name="IAccountService_VerifyAccount_InputMessage">
+    <wsdl:part name="parameters" element="tns:VerifyAccount" />
+  </wsdl:message>
+  <wsdl:message name="IAccountService_VerifyAccount_OutputMessage">
+    <wsdl:part name="parameters" element="tns:VerifyAccountResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAccountService_VerifyAccount_ServiceFaultFault_FaultMessage">
+    <wsdl:part xmlns:q5="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q5:ServiceFault" />
+  </wsdl:message>
+  <wsdl:message name="IAccountService_ResendVerificationCode_InputMessage">
+    <wsdl:part name="parameters" element="tns:ResendVerificationCode" />
+  </wsdl:message>
+  <wsdl:message name="IAccountService_ResendVerificationCode_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ResendVerificationCodeResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAccountService_ResendVerificationCode_ServiceFaultFault_FaultMessage">
+    <wsdl:part xmlns:q6="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q6:ServiceFault" />
+  </wsdl:message>
   <wsdl:message name="IRoomService_CreateRoom_InputMessage">
     <wsdl:part name="parameters" element="tns:CreateRoom" />
   </wsdl:message>
@@ -90,7 +108,7 @@
     <wsdl:part name="parameters" element="tns:CreateRoomResponse" />
   </wsdl:message>
   <wsdl:message name="IRoomService_CreateRoom_ServiceFaultFault_FaultMessage">
-    <wsdl:part xmlns:q5="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q5:ServiceFault" />
+    <wsdl:part xmlns:q7="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q7:ServiceFault" />
   </wsdl:message>
   <wsdl:message name="IRoomService_JoinRoom_InputMessage">
     <wsdl:part name="parameters" element="tns:JoinRoom" />
@@ -99,7 +117,7 @@
     <wsdl:part name="parameters" element="tns:JoinRoomResponse" />
   </wsdl:message>
   <wsdl:message name="IRoomService_JoinRoom_ServiceFaultFault_FaultMessage">
-    <wsdl:part xmlns:q6="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q6:ServiceFault" />
+    <wsdl:part xmlns:q8="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q8:ServiceFault" />
   </wsdl:message>
   <wsdl:message name="IRoomService_LeaveRoom_InputMessage">
     <wsdl:part name="parameters" element="tns:LeaveRoom" />
@@ -120,7 +138,7 @@
     <wsdl:part name="parameters" element="tns:GetStatisticsResponse" />
   </wsdl:message>
   <wsdl:message name="IProfileService_GetStatistics_ServiceFaultFault_FaultMessage">
-    <wsdl:part xmlns:q7="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q7:ServiceFault" />
+    <wsdl:part xmlns:q9="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q9:ServiceFault" />
   </wsdl:message>
   <wsdl:message name="IProfileService_UpdateFavoriteColor_InputMessage">
     <wsdl:part name="parameters" element="tns:UpdateFavoriteColor" />
@@ -129,7 +147,7 @@
     <wsdl:part name="parameters" element="tns:UpdateFavoriteColorResponse" />
   </wsdl:message>
   <wsdl:message name="IProfileService_UpdateFavoriteColor_ServiceFaultFault_FaultMessage">
-    <wsdl:part xmlns:q8="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q8:ServiceFault" />
+    <wsdl:part xmlns:q10="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q10:ServiceFault" />
   </wsdl:message>
   <wsdl:message name="IFriendshipService_GetFriends_InputMessage">
     <wsdl:part name="parameters" element="tns:GetFriends" />
@@ -138,7 +156,7 @@
     <wsdl:part name="parameters" element="tns:GetFriendsResponse" />
   </wsdl:message>
   <wsdl:message name="IFriendshipService_GetFriends_ServiceFaultFault_FaultMessage">
-    <wsdl:part xmlns:q9="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q9:ServiceFault" />
+    <wsdl:part xmlns:q11="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q11:ServiceFault" />
   </wsdl:message>
   <wsdl:message name="IFriendshipService_SearchPlayers_InputMessage">
     <wsdl:part name="parameters" element="tns:SearchPlayers" />
@@ -147,7 +165,7 @@
     <wsdl:part name="parameters" element="tns:SearchPlayersResponse" />
   </wsdl:message>
   <wsdl:message name="IFriendshipService_SearchPlayers_ServiceFaultFault_FaultMessage">
-    <wsdl:part xmlns:q10="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q10:ServiceFault" />
+    <wsdl:part xmlns:q12="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q12:ServiceFault" />
   </wsdl:message>
   <wsdl:portType name="IAccountService">
     <wsdl:operation name="LogIn">
@@ -169,6 +187,16 @@
       <wsdl:input wsaw:Action="http://tempuri.org/IAccountService/LogOut" message="tns:IAccountService_LogOut_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IAccountService/LogOutResponse" message="tns:IAccountService_LogOut_OutputMessage" />
       <wsdl:fault wsaw:Action="http://tempuri.org/IAccountService/LogOutServiceFaultFault" name="ServiceFaultFault" message="tns:IAccountService_LogOut_ServiceFaultFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="VerifyAccount">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAccountService/VerifyAccount" message="tns:IAccountService_VerifyAccount_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAccountService/VerifyAccountResponse" message="tns:IAccountService_VerifyAccount_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IAccountService/VerifyAccountServiceFaultFault" name="ServiceFaultFault" message="tns:IAccountService_VerifyAccount_ServiceFaultFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ResendVerificationCode">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAccountService/ResendVerificationCode" message="tns:IAccountService_ResendVerificationCode_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAccountService/ResendVerificationCodeResponse" message="tns:IAccountService_ResendVerificationCode_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IAccountService/ResendVerificationCodeServiceFaultFault" name="ServiceFaultFault" message="tns:IAccountService_ResendVerificationCode_ServiceFaultFault_FaultMessage" />
     </wsdl:operation>
   </wsdl:portType>
   <wsdl:portType msc:usingSession="true" name="IRoomService">
@@ -261,6 +289,30 @@
     </wsdl:operation>
     <wsdl:operation name="LogOut">
       <soap12:operation soapAction="http://tempuri.org/IAccountService/LogOut" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ServiceFaultFault">
+        <soap12:fault use="literal" name="ServiceFaultFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="VerifyAccount">
+      <soap12:operation soapAction="http://tempuri.org/IAccountService/VerifyAccount" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ServiceFaultFault">
+        <soap12:fault use="literal" name="ServiceFaultFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="ResendVerificationCode">
+      <soap12:operation soapAction="http://tempuri.org/IAccountService/ResendVerificationCode" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>

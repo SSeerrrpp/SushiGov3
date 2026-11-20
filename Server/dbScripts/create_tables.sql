@@ -26,10 +26,26 @@ CREATE TABLE Account
     email           NVARCHAR(254)       NOT NULL,
     password_hash   NVARCHAR(255)       NOT NULL,
     is_deactivated  BIT                 NOT NULL CONSTRAINT DF_Account_IsDeactivated DEFAULT 0,
+    is_verified     BIT                 NOT NULL CONSTRAINT DF_Account_IsVerified DEFAULT 0,
     created_at      DATETIME2           NOT NULL CONSTRAINT DF_Account_CreatedAt DEFAULT SYSUTCDATETIME(),
     last_login_at   DATETIME2           NULL,
     CONSTRAINT PK_Account PRIMARY KEY (id),
     CONSTRAINT UQ_Account_Email UNIQUE (email)
+);
+GO
+
+CREATE TABLE VerificationCode
+(
+    id              INT IDENTITY(1,1)   NOT NULL,
+    account_id      INT                 NOT NULL,
+    purpose         TINYINT             NOT NULL,
+    code            CHAR(6)             NOT NULL,
+    expires_at      DATETIME2           NOT NULL,
+    failed_attempts INT                 NOT NULL CONSTRAINT DF_VerificationCode_FailedAttempts DEFAULT 0,
+    CONSTRAINT PK_VerificationCode PRIMARY KEY (id),
+    CONSTRAINT UQ_VerificationCode_AccountPurpose UNIQUE (account_id, purpose),
+    CONSTRAINT FK_VerificationCode_Account FOREIGN KEY (account_id) REFERENCES Account (id),
+    CONSTRAINT CK_VerificationCode_Purpose CHECK (purpose IN (1, 2))
 );
 GO
 

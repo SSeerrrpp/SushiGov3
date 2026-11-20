@@ -21,6 +21,9 @@ namespace SushiGo.Services.Contracts
         UsernameTaken = 4,
 
         [EnumMember]
-        EmailTaken = 5
+        EmailTaken = 5,
+
+        [EnumMember]
+        VerificationEmailFailed = 6
     }
 }

@@ -1,5 +1,7 @@
-﻿using System.Linq;
-using SushiGo.DataAccess.Entities;
+﻿using SushiGo.DataAccess.Entities;
+using System;
+using System.Collections.Generic;
+using System.Linq;
 
 namespace SushiGo.DataAccess
 {
@@ -20,7 +22,9 @@ namespace SushiGo.DataAccess
                         Username = profile.Username,
                         FavoriteColor = profile.FavoriteColor,
                         PasswordHash = profile.Account.PasswordHash,
-                        IsDeactivated = profile.Account.IsDeactivated
+                        IsDeactivated = profile.Account.IsDeactivated,
+                        Email = profile.Account.Email,
+                        IsVerified = profile.Account.IsVerified
                     })
                     .FirstOrDefault();
             }
@@ -42,7 +46,7 @@ namespace SushiGo.DataAccess
             }
         }
 
-        public void CreateAccount(NewAccount newAccount)
+        public int CreateAccount(NewAccount newAccount)
         {
             using (SushiGoContext context = new SushiGoContext())
             {
@@ -65,6 +69,31 @@ namespace SushiGo.DataAccess
                 };
 
                 context.ProfileStats.Add(profileStats);
+                context.SaveChanges();
+
+                return account.AccountId;
+            }
+        }
+
+        public void DeleteExpiredUnverifiedAccounts(DateTime createdBefore)
+        {
+            using (SushiGoContext context = new SushiGoContext())
+            {
+                List<Profile> expiredProfiles = context.Profiles
+                    .Where(profile => !profile.Account.IsVerified && profile.Account.CreatedAt < createdBefore)
+                    .ToList();
+                List<int> accountIds = expiredProfiles.Select(profile => profile.AccountId).ToList();
+                List<int> profileIds = expiredProfiles.Select(profile => profile.ProfileId).ToList();
+
+                context.VerificationCodes.RemoveRange(
+                    context.VerificationCodes.Where(code => accountIds.Contains(code.AccountId)));
+                context.SaveChanges();
+
+                context.ProfileStats.RemoveRange(
+                    context.ProfileStats.Where(stats => profileIds.Contains(stats.ProfileId)));
+                context.Profiles.RemoveRange(expiredProfiles);
+                context.Accounts.RemoveRange(
+                    context.Accounts.Where(account => accountIds.Contains(account.AccountId)));
                 context.SaveChanges();
             }
         }

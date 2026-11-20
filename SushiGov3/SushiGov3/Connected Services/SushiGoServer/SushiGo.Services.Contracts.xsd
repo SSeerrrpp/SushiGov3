@@ -14,6 +14,7 @@
       <xs:enumeration value="Success" />
       <xs:enumeration value="InvalidCredentials" />
       <xs:enumeration value="AccountDeactivated" />
+      <xs:enumeration value="AccountNotVerified" />
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="LogInStatus" nillable="true" type="tns:LogInStatus" />
@@ -39,6 +40,7 @@
       <xs:enumeration value="InvalidPassword" />
       <xs:enumeration value="UsernameTaken" />
       <xs:enumeration value="EmailTaken" />
+      <xs:enumeration value="VerificationEmailFailed" />
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="RegistrationStatus" nillable="true" type="tns:RegistrationStatus" />
@@ -61,6 +63,15 @@
     </xs:sequence>
   </xs:complexType>
   <xs:element name="ProfileStats" nillable="true" type="tns:ProfileStats" />
+  <xs:simpleType name="VerificationStatus">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Success" />
+      <xs:enumeration value="InvalidCode" />
+      <xs:enumeration value="CodeExpired" />
+      <xs:enumeration value="TooManyAttempts" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="VerificationStatus" nillable="true" type="tns:VerificationStatus" />
   <xs:complexType name="CreateRoomResult">
     <xs:sequence>
       <xs:element minOccurs="0" name="Players" nillable="true" type="tns:ArrayOfRoomPlayer" />

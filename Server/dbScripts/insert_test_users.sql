@@ -31,8 +31,8 @@ BEGIN TRY
         (N'test3@example.com', N'test3', '#F4A261'),
         (N'test4@example.com', N'test4', '#457B9D');
 
-    INSERT INTO Account (email, password_hash)
-    SELECT u.email, @password_hash
+    INSERT INTO Account (email, password_hash, is_verified)
+    SELECT u.email, @password_hash, 1
     FROM @usuarios u
     WHERE NOT EXISTS (SELECT 1 FROM Account a WHERE a.email = u.email);
 

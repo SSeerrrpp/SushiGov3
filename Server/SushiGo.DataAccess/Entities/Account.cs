@@ -26,5 +26,8 @@ namespace SushiGo.DataAccess.Entities
 
         [Column("last_login_at")]
         public DateTime? LastLoginAt { get; set; }
+
+        [Column("is_verified")]
+        public bool IsVerified { get; set; }
     }
 }

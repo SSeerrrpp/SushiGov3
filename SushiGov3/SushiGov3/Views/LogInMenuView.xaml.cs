@@ -48,7 +48,7 @@ namespace SushiGov3.Views
             try
             {
                 LogInResult result = await client.LogInAsync(identifier, password);
-                ShowLogInResult(result);
+                ShowLogInResult(result, identifier);
             }
             catch (FaultException<ServiceFault>)
             {
@@ -68,7 +68,7 @@ namespace SushiGov3.Views
             }
         }
 
-        private void ShowLogInResult(LogInResult result)
+        private void ShowLogInResult(LogInResult result, string identifier)
         {
             switch (result.Status)
             {
@@ -78,6 +78,10 @@ namespace SushiGov3.Views
                     break;
                 case LogInStatus.AccountDeactivated:
                     StatusLabel.Content = Strings.AccountDeactivatedMessage;
+                    break;
+                case LogInStatus.AccountNotVerified:
+                    MessageBox.Show(Strings.AccountNotVerifiedMessage);
+                    ViewNavigator.NavigateTo(new VerifyAccountView(identifier));
                     break;
                 default:
                     StatusLabel.Content = Strings.InvalidCredentialsMessage;

@@ -61,7 +61,7 @@ namespace SushiGov3.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Your account was created. You can now log in..
+        ///   Looks up a localized string similar to Account created. We sent a verification code to your email..
         /// </summary>
         public static string AccountCreatedMessage {
             get {
@@ -75,6 +75,24 @@ namespace SushiGov3.Properties {
         public static string AccountDeactivatedMessage {
             get {
                 return ResourceManager.GetString("AccountDeactivatedMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Your account is not verified yet. Enter your code or request a new one..
+        /// </summary>
+        public static string AccountNotVerifiedMessage {
+            get {
+                return ResourceManager.GetString("AccountNotVerifiedMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Your account is verified. You can now log in..
+        /// </summary>
+        public static string AccountVerifiedMessage {
+            get {
+                return ResourceManager.GetString("AccountVerifiedMessage", resourceCulture);
             }
         }
         
@@ -142,6 +160,24 @@ namespace SushiGov3.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The code is no longer valid. Request a new one..
+        /// </summary>
+        public static string CodeExpiredMessage {
+            get {
+                return ResourceManager.GetString("CodeExpiredMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to We sent you a new code..
+        /// </summary>
+        public static string CodeResentMessage {
+            get {
+                return ResourceManager.GetString("CodeResentMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Confirm password.
         /// </summary>
         public static string ConfirmPasswordLabel {
@@ -183,6 +219,15 @@ namespace SushiGov3.Properties {
         public static string CreateRoomButtonText {
             get {
                 return ResourceManager.GetString("CreateRoomButtonText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Cards in deck: {0}.
+        /// </summary>
+        public static string DeckCountText {
+            get {
+                return ResourceManager.GetString("DeckCountText", resourceCulture);
             }
         }
         
@@ -350,6 +395,15 @@ namespace SushiGov3.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The code is incorrect..
+        /// </summary>
+        public static string InvalidCodeMessage {
+            get {
+                return ResourceManager.GetString("InvalidCodeMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Write # followed by 6 hexadecimal digits, for example #2A9D8F.
         /// </summary>
         public static string InvalidColorMessage {
@@ -449,7 +503,7 @@ namespace SushiGov3.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to At the end of game, score 6 points if played the most copies of this card; score 3 points if played the second most amount of copies. If tied, points are split. (Counts as 1 roll)..
+        ///   Looks up a localized string similar to At the end of game, score 6 points if played the most copies of this card; score 3 points if played the second most amount of copies. If tied, points are split. (Counts as 1 roll).
         /// </summary>
         public static string MakiRoll1CardDescription {
             get {
@@ -467,7 +521,7 @@ namespace SushiGov3.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to At the end of game, score 6 points if played the most copies of this card; score 3 points if played the second most amount of copies. If tied, points are split. (Counts as 2 rolls)..
+        ///   Looks up a localized string similar to At the end of game, score 6 points if played the most copies of this card; score 3 points if played the second most amount of copies. If tied, points are split. (Counts as 2 rolls).
         /// </summary>
         public static string MakiRoll2CardDescription {
             get {
@@ -485,7 +539,7 @@ namespace SushiGov3.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to At the end of game, score 6 points if played the most copies of this card; score 3 points if played the second most amount of copies. If tied, points are split. (Counts as 3 rolls)..
+        ///   Looks up a localized string similar to At the end of game, score 6 points if played the most copies of this card; score 3 points if played the second most amount of copies. If tied, points are split. (Counts as 3 rolls).
         /// </summary>
         public static string MakiRoll3CardDescription {
             get {
@@ -607,6 +661,24 @@ namespace SushiGov3.Properties {
         public static string RegisterTitleText {
             get {
                 return ResourceManager.GetString("RegisterTitleText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Reload.
+        /// </summary>
+        public static string ReloadButtonText {
+            get {
+                return ResourceManager.GetString("ReloadButtonText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Resend code.
+        /// </summary>
+        public static string ResendCodeButtonText {
+            get {
+                return ResourceManager.GetString("ResendCodeButtonText", resourceCulture);
             }
         }
         
@@ -881,6 +953,15 @@ namespace SushiGov3.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Too many failed attempts. Request a new code..
+        /// </summary>
+        public static string TooManyAttemptsMessage {
+            get {
+                return ResourceManager.GetString("TooManyAttemptsMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Total Points.
         /// </summary>
         public static string TotalPointsTitleText {
@@ -917,6 +998,51 @@ namespace SushiGov3.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Verification code.
+        /// </summary>
+        public static string VerificationCodeLabel {
+            get {
+                return ResourceManager.GetString("VerificationCodeLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to We could not send the email. Your account was saved; try resending the code..
+        /// </summary>
+        public static string VerificationEmailFailedMessage {
+            get {
+                return ResourceManager.GetString("VerificationEmailFailedMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enter the 6-digit code we sent to your email..
+        /// </summary>
+        public static string VerificationInstructionsText {
+            get {
+                return ResourceManager.GetString("VerificationInstructionsText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Verify your account.
+        /// </summary>
+        public static string VerifyAccountTitleText {
+            get {
+                return ResourceManager.GetString("VerifyAccountTitleText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Verify.
+        /// </summary>
+        public static string VerifyButtonText {
+            get {
+                return ResourceManager.GetString("VerifyButtonText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Waiting for the host to start the game....
         /// </summary>
         public static string WaitingForHostText {
@@ -949,24 +1075,6 @@ namespace SushiGov3.Properties {
         public static string WindowTitle {
             get {
                 return ResourceManager.GetString("WindowTitle", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Cards in deck: {0}.
-        /// </summary>
-        public static string DeckCountText {
-            get {
-                return ResourceManager.GetString("DeckCountText", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Reload.
-        /// </summary>
-        public static string ReloadButtonText {
-            get {
-                return ResourceManager.GetString("ReloadButtonText", resourceCulture);
             }
         }
     }

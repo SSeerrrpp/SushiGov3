@@ -28,6 +28,11 @@ namespace SushiGo.Services
                 return new LogInResult { Status = LogInStatus.AccountDeactivated };
             }
 
+            if (!credentials.IsVerified)
+            {
+                return new LogInResult { Status = LogInStatus.AccountNotVerified };
+            }
+
             LoggedInPlayer player = new LoggedInPlayer(
                 credentials.ProfileId,
                 credentials.Username,
@@ -43,41 +48,53 @@ namespace SushiGo.Services
 
         public RegistrationStatus Register(string username, string email, string password)
         {
-            if (accountDao.FindCredentials(username) != null)
+            string trimmedUsername = username?.Trim();
+            string trimmedEmail = email?.Trim();
+            RegistrationStatus status;
+
+            accountDao.DeleteExpiredUnverifiedAccounts(
+                DateTime.UtcNow.AddHours(-VerificationRules.UnverifiedAccountLifetimeHours));
+
+            if (!RegistrationValidator.IsValidUsername(trimmedUsername))
             {
-                return RegistrationStatus.UsernameTaken;
+                status = RegistrationStatus.InvalidUsername;
             }
-
-            if (accountDao.FindCredentials(email) != null)
+            else if (!RegistrationValidator.IsValidEmail(trimmedEmail))
             {
-                return RegistrationStatus.EmailTaken;
+                status = RegistrationStatus.InvalidEmail;
             }
-
-            if (!RegistrationValidator.IsValidPassword(password))
+            else if (!RegistrationValidator.IsValidPassword(password))
             {
-                return RegistrationStatus.InvalidPassword;
+                status = RegistrationStatus.InvalidPassword;
             }
-
-            if (!RegistrationValidator.IsValidUsername(username))
+            else if (accountDao.FindCredentials(trimmedUsername) != null)
             {
-                return RegistrationStatus.InvalidUsername;
+                status = RegistrationStatus.UsernameTaken;
             }
-
-            if (!RegistrationValidator.IsValidEmail(email))
+            else if (accountDao.FindCredentials(trimmedEmail) != null)
             {
-                return RegistrationStatus.InvalidEmail;
+                status = RegistrationStatus.EmailTaken;
             }
+            else
+            {
+                status = CreateUnverifiedAccount(trimmedUsername, trimmedEmail, password);
+            }
+            return status;
+        }
 
-            string passwordHash = PasswordHasher.HashPassword(password);
+        private RegistrationStatus CreateUnverifiedAccount(string username, string email, string password)
+        {
+            NewAccount newAccount = new NewAccount
+            {
+                Username = username,
+                Email = email,
+                PasswordHash = PasswordHasher.HashPassword(password)
+            };
 
-            NewAccount newAccount = new NewAccount();
+            int accountId = accountDao.CreateAccount(newAccount);
+            bool isCodeSent = SendNewVerificationCode(accountId, email);
 
-            newAccount.Username = username.Trim();
-            newAccount.Email = email.Trim();
-            newAccount.PasswordHash = passwordHash;
-
-            accountDao.CreateAccount(newAccount);
-            return RegistrationStatus.Success;
+            return isCodeSent ? RegistrationStatus.Success : RegistrationStatus.VerificationEmailFailed;
         }
 
         public PlayerAccount GetAccount(Guid sessionToken)
