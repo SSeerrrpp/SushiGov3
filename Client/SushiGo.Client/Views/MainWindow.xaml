@@ -1,0 +1,9 @@
+﻿<Window x:Class="SushiGo.Client.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:p="clr-namespace:SushiGo.Client.Properties"
+        Title="{x:Static p:Strings.WindowTitle}" Height="450" Width="800">
+    <Grid>
+        <ContentControl x:Name="MainContent" />
+    </Grid>
+</Window>

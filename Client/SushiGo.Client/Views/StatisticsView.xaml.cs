@@ -1,0 +1,67 @@
+﻿using System;
+using System.ServiceModel;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
+using SushiGo.Client.Properties;
+using SushiGo.Client.ServiceAccess;
+using SushiGo.Client.SushiGoServer;
+
+namespace SushiGo.Client.Views
+{
+
+    public partial class StatisticsView : UserControl
+    {
+        public StatisticsView()
+        {
+            InitializeComponent();
+            UsernameText.Text = SessionStore.Username;
+            AvatarImage.Source = AvatarResources.GetAvatar(SessionStore.AvatarId);
+        }
+
+        private async void StatisticsView_Loaded(object sender, RoutedEventArgs e)
+        {
+            await LoadStatisticsAsync();
+        }
+
+        private void BackButton_Click(object sender, RoutedEventArgs e)
+        {
+            ViewNavigator.NavigateTo(new MainMenuView());
+        }
+
+        private async Task LoadStatisticsAsync()
+        {
+            ProfileServiceClient client = new ProfileServiceClient();
+
+            try
+            {
+                ProfileStats statistics = await client.GetStatisticsAsync(SessionStore.SessionToken);
+                ShowStatistics(statistics);
+            }
+            catch (FaultException<ServiceFault> fault)
+            {
+                ServiceErrorReporter.Report(fault.Detail.ErrorCode);
+            }
+            catch (CommunicationException)
+            {
+                MessageBox.Show(Strings.ServerConnectionErrorMessage);
+            }
+            catch (TimeoutException)
+            {
+                MessageBox.Show(Strings.ServerConnectionErrorMessage);
+            }
+            finally
+            {
+                ServiceClientCloser.Close(client);
+            }
+        }
+
+        private void ShowStatistics(ProfileStats statistics)
+        {
+            WinsText.Text = statistics.GamesWon.ToString();
+            HighScoreText.Text = statistics.HighestScore.ToString();
+            TotalScoreText.Text = statistics.TotalPoints.ToString();
+            GamesPlayedText.Text = statistics.GamesPlayed.ToString();
+        }
+    }
+}

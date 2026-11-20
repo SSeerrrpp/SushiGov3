@@ -98,6 +98,10 @@
       <Project>{715d95ed-10c4-43e7-9d4d-ef5a52bd2db9}</Project>
       <Name>SushiGo.DataAccess</Name>
     </ProjectReference>
+    <ProjectReference Include="..\SushiGo.Domain\SushiGo.Domain.csproj">
+      <Project>{a9d7ef99-d3f7-4108-8015-d27993be71de}</Project>
+      <Name>SushiGo.Domain</Name>
+    </ProjectReference>
     <ProjectReference Include="..\SushiGo.Logic\SushiGo.Logic.csproj">
       <Project>{b9c9663a-e1f4-4449-9801-9dc44caca4ac}</Project>
       <Name>SushiGo.Logic</Name>

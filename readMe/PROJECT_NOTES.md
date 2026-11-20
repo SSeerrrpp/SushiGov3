@@ -4,7 +4,7 @@ Video game recreation of the *Sushi Go!* card game. Team 8: **Serp** (lobby, WCF
 
 This file holds **what the game is and what the team decided**: requirements, architecture, database, cards and decisions. It changes when a decision is made, not when code is written.
 
-Last updated: 19/11/2026, after the favorite color and player search features.
+Last updated: 20/11/2026, after the avatars, the AccountView redesign, Leslie's email verification, the Domain move and the client rename.
 
 ---
 
@@ -57,8 +57,8 @@ Full list in standard section 4. In short: .NET Framework 4.8, C# 7.3 (LangVersi
 
 ### 3.3 Server memory versus database
 
-- **In memory only:** sessions, lobbies, matches in progress (hands, cards in play, readiness), invitations, chat, pending verification codes. They are held by `…Registry` and `…Store` classes.
-- **In the database:** what must survive a restart: accounts, profiles, pictures, friendships, statistics, the card catalog and the result of every finished match.
+- **In memory only:** sessions, lobbies, matches in progress (hands, cards in play, readiness), invitations, chat. They are held by `…Registry` and `…Store` classes.
+- **In the database:** what must survive a restart: accounts (with their verification state and pending verification codes), profiles (with favorite color and avatar number), friendships, statistics, the card catalog and the result of every finished match.
 
 ## 4. Functional requirements
 
@@ -78,9 +78,9 @@ Full list in standard section 4. In short: .NET Framework 4.8, C# 7.3 (LangVersi
 
 | Requirement | Where it lives |
 |---|---|
-| Registration, login, password change | Account, Profile; verification codes in server memory |
+| Registration, login, password change | Account (`is_verified`), Profile; codes in VerificationCode |
 | Friends list | Friendship |
-| Profile customization | Profile, ProfilePicture |
+| Profile customization | Profile (`fav_color`, `avatar_id`); avatar images ship with the client |
 | Player statistics | ProfileStats |
 | End-of-match screen | Server memory; saved to Room, Player and ProfileStats when the match ends |
 | Lobby, join room, friend invitations, kick, chat, custom rules | Server memory and WCF callbacks |
@@ -99,7 +99,8 @@ The status of each requirement is in CLAUDE_NOTES.md.
 - **Localization:** card names and descriptions are resolved on the client through `Card.text_key`; card images through `Card.image_key`.
 - **Booleans:** `BIT NOT NULL DEFAULT 0`, mapped to `bool`.
 - **Status enums:** every TINYINT status maps to a C# `enum` declared `: byte` with explicit values (standard 6.8). Values are never reordered or renumbered; new values go at the end. Enums shared by Logic, DataAccess and Contracts live in SushiGo.Domain and are marked `[DataContract]` / `[EnumMember]` when they cross WCF.
-- **Verification codes:** registration and password-reset codes live only in server memory (planned `PendingRegistrationStore`). An account is created only after its code is confirmed, so the database has no unverified accounts and no code table. A server crash discards pending codes; the player requests a new one.
+- **Verification codes** (as built by Leslie, 19/11/2026; this replaced the earlier in-memory design, see section 9): registration creates the account with `is_verified = 0` and stores a 6-digit code in `VerificationCode` (one row per account and purpose, 15 minutes, 5 failed attempts). Login refuses unverified accounts. Unverified accounts older than 24 hours are deleted at the next registration.
+- **Avatars:** the images live on the client (`Resources/Images/Avatars/Avatar01–25.png`); the database stores only the number (`Profile.avatar_id`, 1–25).
 
 ## 6. Database schema
 
@@ -111,22 +112,29 @@ Account
   email            NVARCHAR(254)       NOT NULL  UNIQUE
   password_hash    NVARCHAR(255)       NOT NULL
   is_deactivated   BIT                 NOT NULL  DEFAULT 0
+  is_verified      BIT                 NOT NULL  DEFAULT 0
   created_at       DATETIME2           NOT NULL  DEFAULT SYSUTCDATETIME()
   last_login_at    DATETIME2           NULL
+
+VerificationCode
+  id               INT IDENTITY        PK
+  account_id       INT                 NOT NULL  FK → Account(id)
+  purpose          TINYINT             NOT NULL
+  code             CHAR(6)             NOT NULL
+  expires_at       DATETIME2           NOT NULL
+  failed_attempts  INT                 NOT NULL  DEFAULT 0
+  UNIQUE (account_id, purpose)
+  CHECK (purpose IN (1, 2))
 
 Profile
   id               INT IDENTITY        PK
   account_id       INT                 NOT NULL  UNIQUE  FK → Account(id)
   username         NVARCHAR(30)        NOT NULL  UNIQUE
   fav_color        CHAR(7)             NOT NULL
+  avatar_id        TINYINT             NOT NULL  DEFAULT 1
   created_at       DATETIME2           NOT NULL  DEFAULT SYSUTCDATETIME()
   CHECK (fav_color LIKE '#[0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f]')
-
-ProfilePicture
-  profile_id       INT                 PK  FK → Profile(id)
-  image_data       VARBINARY(MAX)      NOT NULL
-  content_type     VARCHAR(20)         NOT NULL
-  updated_at       DATETIME2           NOT NULL  DEFAULT SYSUTCDATETIME()
+  CHECK (avatar_id BETWEEN 1 AND 25)
 
 ProfileStats
   profile_id       INT                 PK  FK → Profile(id)
@@ -187,7 +195,8 @@ Player
 ### Relationships
 
 - Account 1:1 Profile
-- Profile 1:1 ProfileStats; Profile 1:1 ProfilePicture
+- Account 1:N VerificationCode (at most one per purpose)
+- Profile 1:1 ProfileStats
 - Profile N:N Profile through Friendship
 - Profile 1:N Room, as host
 - Room 1:N Player; Profile 1:N Player
@@ -200,9 +209,10 @@ Player
 | `Friendship.status` | `FriendshipStatus` | 0 Pending · 1 Accepted · 2 Declined |
 | `Room.status` | `RoomStatus` | 0 Waiting · 1 InProgress · 2 Finished · 3 Cancelled |
 | `Card.type` | `CardType` | One value per card behavior; values not decided yet |
+| `VerificationCode.purpose` | `VerificationPurpose` | 1 AccountVerification · 2 PasswordChange |
 
 - `RoomStatus` is shared by the lobbies in memory and the match records. A database row is created as InProgress when the match starts and ends as Finished or Cancelled; Waiting exists only in memory.
-- All three enums belong in SushiGo.Domain (standard 4.1, 6.8).
+- `RoomStatus` and `FriendshipStatus` are in SushiGo.Domain (20/11/2026); `CardType` goes there when its values are decided. `VerificationPurpose` stays in `SushiGo.DataAccess.Entities` because only DataAccess and the service class use it (standard 4.1, 6.8).
 
 ## 7. Game rules
 
@@ -221,7 +231,7 @@ The host can change these per room; the limits are constants in `SushiGo.Logic.G
 
 ### 7.2 Card catalog
 
-The game uses 11 cards: 9 card types, with Maki Roll in three versions, 104 cards in total. Each card has one root name that is its `text_key` and its `image_key`, and names its texts and its image on the client: `<Root>CardName` and `<Root>CardDescription` in `Strings.resx` and `Strings.es.resx`, and `Resources/Images/Artwork/<Root>.jpeg` (Build Action Resource). The copies per deck are in `CardCatalog` (currently in SushiGo.Domain, moving to SushiGo.Logic). The full player-facing descriptions are in the resource files; the table summarizes the rules.
+The game uses 11 cards: 9 card types, with Maki Roll in three versions, 104 cards in total. Each card has one root name that is its `text_key` and its `image_key`, and names its texts and its image on the client: `<Root>CardName` and `<Root>CardDescription` in `Strings.resx` and `Strings.es.resx`, and `Resources/Images/Artwork/<Root>.jpeg` (Build Action Resource). The copies per deck are in `CardCatalog` (SushiGo.Logic). The full player-facing descriptions are in the resource files; the table summarizes the rules.
 
 | Root | Copies | English name | Spanish name | Scores | Rule |
 |---|---|---|---|---|---|
@@ -244,14 +254,17 @@ The game uses 11 cards: 9 card types, with Maki Roll in three versions, 104 card
 Each line is settled. Reopen one only by agreement of both team members.
 
 **Architecture and server**
-- The server has one project per layer plus SushiGo.Domain for shared enums, as the professor suggested (standard 4.1). The client is renamed to `SushiGo.Client` in `Client\`.
-- `SushiGo.Domain` holds only enums used by two or more of Logic, DataAccess and Contracts: `RoomStatus`, `FriendshipStatus`, `CardType`. Classes such as `Deck`, `CardCatalog` and `CardDefinition` belong in SushiGo.Logic.
+- The server has one project per layer plus SushiGo.Domain for shared enums, as the professor suggested (standard 4.1). The client is `SushiGo.Client` in `Client\` (renamed 20/11/2026).
+- `SushiGo.Domain` holds only enums used by two or more of Logic, DataAccess and Contracts: `RoomStatus`, `FriendshipStatus`, `CardType`. Classes such as `Deck`, `CardCatalog` and `CardDefinition` belong in SushiGo.Logic (moved 20/11/2026). The client never references Domain.
 - The lobby before a match lives only in server memory (`LobbyRegistry` in SushiGo.Logic).
-- Room operations use a duplex contract (`IRoomService` with `IRoomServiceCallback`). The client keeps one `RoomServiceClient` open while it is in a room (`RoomConnectionStore`); the server notifies the other players when someone joins or leaves. `RoomPlayer` carries `Username` and `FavoriteColor`.
+- Room operations use a duplex contract (`IRoomService` with `IRoomServiceCallback`). The client keeps one `RoomServiceClient` open while it is in a room (`RoomConnectionStore`); the server notifies the other players when someone joins or leaves. `RoomPlayer` carries `Username`, `FavoriteColor` and `AvatarId`.
 - Every service operation has a try/catch boundary that rethrows `FaultException<ServiceFault>`, maps `EntityException` to `DatabaseUnavailable` and anything else to `Unexpected`; its work is in a private `Try<Operation>` method. One-way operations such as `LeaveRoom` catch and log everything (standard 15.5).
 - Multi-step writes use `TransactionScope`, never `BeginTransaction`, so integration tests can roll back (standard 13.2).
 - `Account.is_banned` was removed: bans are not in the requirements and there is no admin role.
 - A room holds at most 4 players.
+- The session (`LoggedInPlayer` on the server, `SessionStore` on the client) keeps the favorite color and avatar from login; saving either updates both, so rooms show the new values without logging in again.
+- Another player's profile comes from `GetPlayerProfile` (`IProfileService`), which never sends the email: the server decides what a visitor sees (standard 15.4).
+- Email settings (Gmail sender and app password) live in `SushiGo.Host\MailSettings.config`, which is git-ignored and shared privately.
 
 **Logging**
 - log4net 3 replaces Serilog. Server log `logs\server.log` plus the console; client log `logs\client.log` shared with `MinimalLock`; files roll at 5 MB with five backups; INFO when delivered, DEBUG while developing (standard 11.1).
@@ -262,16 +275,21 @@ Each line is settled. Reopen one only by agreement of both team members.
 - All player text comes from `Strings.resx` / `Strings.es.resx` with the same keys in both; views use `xmlns:resources` (standard 14.2).
 - The client has a test project, SushiGo.Client.Tests, as the professor suggested; its tests are optional (standard 12).
 - `StatisticsView` is the statistics screen (opened from the side panel); `ProfileStatsView` is unused and is deleted (19/11/2026).
-- Profile editing lives in `AccountView` (opened by Edit Profile in the side panel). The favorite color is changed there in `FavoriteColorOverlay`, opened by Leslie's Change Color button.
-- The side panel's username badge keeps Leslie's fixed green; the favorite color shows on AccountView, lobby slots and search results.
-- Player search runs on Enter in the side panel's search box; results replace the friends list until the box is cleared or Esc is pressed. Each result shows username, favorite color and whether the player is already a friend, without avatars. Sending friend requests from the results is a later feature.
-- In the side panel, `SearchInput` is made read-only during the search call instead of disabled (standard 14.4), because the panel stays open only while that box has keyboard focus or the mouse is over it.
+- `PlaytestView` was removed (20/11/2026); the match screen will be fed by the server.
+- `AccountView` follows Serp's sketch (19/11/2026): avatar, username, email "(only you can see this)", statistics in the order Games played, Wins, Highscore, Total score, and the favorite color as the card's border only. It has two modes: owner (own account; email, edit pencil and Log Out visible) and visitor (another player's profile; none of those). Visitor mode will host Add/Remove Friend.
+- Profile editing is in `AccountSettingsView`, an overlay opened by a pencil that fades in over the avatar: Change avatar (5×5 picker, select then Save), Change color (free `#RRGGBB`), Change password (shown disabled until it is built).
+- The side panel shows the favorite color as the border of the avatar frame; the username has no colored badge (Serp, 19/11/2026). The favorite color also shows on AccountView, lobby slots and search results.
+- Avatars: 25 images cut from `profile_pictures.png` (numbered row by row), shown in the side panel, AccountView, Statistics, the friends list and the lobby slots (inside a circle of the player's color, replacing the silhouette). Not in search results.
+- MainMenuView anchors the menu to the left edge and the side panel to the right edge when the window is resized (one Viewbox per edge).
+- Player search runs on Enter in the side panel's search box; results replace the friends list until the box is cleared or Esc is pressed. Each result shows username, favorite color and whether the player is already a friend, without avatars. Clicking a result opens that player's AccountView in visitor mode. Sending friend requests is a later feature.
+- In the side panel, `SearchInput` is made read-only during the search call instead of disabled (standard 14.4), because the panel stays open only while something inside it has keyboard focus or the mouse is over it.
 
 **Data and naming**
 - Data contracts have no Dto suffix, at the professor's request: they are named after the data they carry (`LogInResult`, `RoomPlayer`). When a data contract shares its name with an entity or a DAO model, the Services file that uses both gives the entity or model a using alias that adds its kind (`ProfileStatsEntity`).
-- New profiles start with favorite color `#2A9D8F`, set by `AccountDao.CreateAccount`; registration does not ask for a color.
+- New profiles start with favorite color `#2A9D8F` and avatar 1, set by `AccountDao.CreateAccount`; registration asks for neither.
 - The favorite color is free `#RRGGBB` input, not a palette. Client and server check only the format, the same as the database CHECK (`ProfileRules.FavoriteColorPattern`, with a copy in AccountView); it is saved in upper case. Changing it also updates the player's session, so the next room shows it without logging in again.
 - `UpdateFavoriteColor` belongs to `IProfileService` (profile customization) and `SearchPlayers` to `IFriendshipService` (it feeds friend requests). Their rules live in `SushiGo.Logic.ProfileRules`: minimum search length 3 (copied in ProfileSidePanel) and at most 6 results; the maximum length is `RegistrationRules.MaxUsernameLength`.
+- `UpdateAvatar` and `GetPlayerProfile` belong to `IProfileService`. Avatar numbers are 1 to `ProfileRules.AvatarCount` (25), checked by the client, the server and the database CHECK.
 - Player search matches any part of the username, is case-insensitive through the database collation, and excludes the caller and deactivated accounts.
 - A method that only passes its work to a library, such as `PasswordHasher.PasswordMatches`, needs no unit test.
 
@@ -280,17 +298,18 @@ Each line is settled. Reopen one only by agreement of both team members.
 - Message reporting is out of scope; there is no Message or MessageReport table.
 - Restoring matches after a server crash is deferred to the end of the project.
 - The game uses the 11 cards in section 7.2.
+- After a schema change the database is rebuilt with `backup_and_drop_database.sql`, `create_tables.sql` and `restore_database.sql` (README), keeping accounts, profiles, statistics and friendships. There is no migration tool.
 
 ## 9. Pending decisions
 
-- **Card catalog in the database:** the `CardType` values (one per card behavior), `base_value` of each card, and the script that fills the `Card` table. `CardType` must exist before the Domain move is complete (standard 4.1 names it).
+- **Card catalog in the database:** the `CardType` values (one per card behavior), `base_value` of each card, and the script that fills the `Card` table. `CardType` goes in SushiGo.Domain (standard 4.1 names it); the rest of the Domain move is done.
 - **Card rules:** whether Wasabi is programmed; whether Tempura and Sashimi score again for every further 2 or 3 copies; whether the Pudding penalty applies in a 2-player match; how split points are rounded when they do not divide evenly.
-- **Email verification:** standard 4.1 lists `SushiGo.Services\Notifications` (SMTP emails) and `Settings` (App.config values). They are created with email verification. If verification is not built before delivery, the two folders are missing and the standard no longer matches; then either build it or agree to remove them from 4.1.
-- **PlaytestView:** it uses `Deck` and `CardCatalog` from SushiGo.Domain, which the client must not reference. Remove it, or replace it with a screen fed by the server, before the Domain move.
+- **Verification codes in the database:** the recorded design kept codes only in server memory and created accounts only after confirmation. Leslie built it with `Account.is_verified` and a `VerificationCode` table instead (19/11/2026), which survives a server restart and is ready for password change. Both team members should confirm this design so section 5 is final.
 - **Entity Framework in SushiGo.Services:** standard 15.5 catches `EntityException`, which only exists in EntityFramework.dll, so Services now installs Entity Framework 6.5.2 (19/11/2026). Standard 4.1 does not list it in the Services row. Either both team members agree to add it to 4.1, or the gap is accepted.
-- **Session color and standard 15.6:** changing the favorite color writes `LoggedInPlayer.FavoriteColor` without a lock while `LobbyRegistry` can read it. Decide whether to move the change into a `SessionRegistry` method under a lock.
+- **Session color, avatar and standard 15.6:** changing the favorite color or the avatar writes `LoggedInPlayer` without a lock while `LobbyRegistry` can read it. Decide whether to move the change into a `SessionRegistry` method under a lock.
 - **Match phases** (first draft in `Gameplay Phases.txt`, 19/11/2026):
   - Sushi Go deals full hands and players pass their remaining hand after each reveal; the draft deals one card per turn and never passes hands. Decide whether the game follows the real rule.
   - The 104-card deck is too small for 3 or 4 players with 5 rounds (135 and 160 cards). Choose: reshuffle the discarded cards each round, limit rounds by player count, or lower the maximum rounds.
   - When Maki, Dumpling, Tempura, Sashimi and Nigiri with Wasabi score (end of each round in the real game, against section 7.2), and which cards are discarded at the end of a round (all but Pudding in the real game).
   - Whether a player confirms their card (lock-in) or only selects it; what happens after repeated timeouts or a disconnect; how a tied winner is decided (the real game uses Pudding count); where players go when the match ends.
+  - Claude's recommendation (19/11/2026, not decided): follow the real rules (full hands passed after each simultaneous pick; 10/9/8 cards for 2/3/4 players; at most 3 rounds; round-end scoring except Pudding; everything but Pudding discarded each round), free selection until Ready or the timer ends with a random card on timeout, disconnected players auto-play, Pudding breaks ties, no Pudding penalty with 2 players, split points rounded down, and players return to the room after the results screen.

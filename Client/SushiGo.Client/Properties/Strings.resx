@@ -1,0 +1,472 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ChangeLanguageButtonText" xml:space="preserve">
+    <value>Change Language</value>
+  </data>
+  <data name="LogInButtonText" xml:space="preserve">
+    <value>Log In</value>
+  </data>
+  <data name="EmptyFieldsMessage" xml:space="preserve">
+    <value>You must fill all of the fields.</value>
+  </data>
+  <data name="PasswordLabel" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="UsernameLabel" xml:space="preserve">
+    <value>Username</value>
+  </data>
+  <data name="InvalidCredentialsMessage" xml:space="preserve">
+    <value>Invalid username, email or password.</value>
+  </data>
+  <data name="WindowTitle" xml:space="preserve">
+    <value>Sushi-Go</value>
+  </data>
+  <data name="AccountDeactivatedMessage" xml:space="preserve">
+    <value>This account has been deactivated.</value>
+  </data>
+  <data name="ServerConnectionErrorMessage" xml:space="preserve">
+    <value>Could not connect to the server. Try again later.</value>
+  </data>
+  <data name="RegisterButtonText" xml:space="preserve">
+    <value>Register</value>
+  </data>
+  <data name="EmailLabel" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="ConfirmPasswordLabel" xml:space="preserve">
+    <value>Confirm password</value>
+  </data>
+  <data name="CreateAccountButtonText" xml:space="preserve">
+    <value>Create account</value>
+  </data>
+  <data name="BackButtonText" xml:space="preserve">
+    <value>Back</value>
+  </data>
+  <data name="PasswordsDoNotMatchMessage" xml:space="preserve">
+    <value>The passwords do not match.</value>
+  </data>
+  <data name="AccountCreatedMessage" xml:space="preserve">
+    <value>Account created. We sent a verification code to your email.</value>
+  </data>
+  <data name="EmailTakenMessage" xml:space="preserve">
+    <value>An account with that email already exists.</value>
+  </data>
+  <data name="InvalidEmailMessage" xml:space="preserve">
+    <value>Enter a valid email address, for example name@example.com.</value>
+  </data>
+  <data name="InvalidPasswordMessage" xml:space="preserve">
+    <value>The password must have 8 to 64 characters, with at least one uppercase letter, one number and one symbol.</value>
+  </data>
+  <data name="InvalidUsernameMessage" xml:space="preserve">
+    <value>The username must have 3 to 30 characters and use only letters, numbers and underscores (_).</value>
+  </data>
+  <data name="UsernameTakenMessage" xml:space="preserve">
+    <value>That username is already taken.</value>
+  </data>
+  <data name="CreateRoomButtonText" xml:space="preserve">
+    <value>Create Room</value>
+  </data>
+  <data name="EditProfileButtonText" xml:space="preserve">
+    <value>Edit Profile</value>
+  </data>
+  <data name="RoomCodeLabel" xml:space="preserve">
+    <value>Enter Room Code</value>
+  </data>
+  <data name="SeeStatsButtonText" xml:space="preserve">
+    <value>See Stats</value>
+  </data>
+  <data name="CancelButtonText" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="NoRoomCodeText" xml:space="preserve">
+    <value>NoCode</value>
+  </data>
+  <data name="RoomRulesButtonText" xml:space="preserve">
+    <value>Room Rules</value>
+  </data>
+  <data name="StartGameButtonText" xml:space="preserve">
+    <value>Start Game</value>
+  </data>
+  <data name="GamesPlayedTitleText" xml:space="preserve">
+    <value>Games Played</value>
+  </data>
+  <data name="GamesWonTitleText" xml:space="preserve">
+    <value>Games Won</value>
+  </data>
+  <data name="HighestScoreTitleText" xml:space="preserve">
+    <value>Highest Score</value>
+  </data>
+  <data name="StatNotFoundText" xml:space="preserve">
+    <value>Not Found</value>
+  </data>
+  <data name="TotalPointsTitleText" xml:space="preserve">
+    <value>Total Points</value>
+  </data>
+  <data name="LogInTitleText" xml:space="preserve">
+    <value>Log In</value>
+  </data>
+  <data name="SushiGoTitle" xml:space="preserve">
+    <value>SUSHI GO!</value>
+  </data>
+  <data name="PlayButtonText" xml:space="preserve">
+    <value>Play</value>
+  </data>
+  <data name="PlayButton" xml:space="preserve">
+    <value>Play</value>
+  </data>
+  <data name="ExitButtonText" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="JoinRoomPlaceholder" xml:space="preserve">
+    <value>Join Room</value>
+  </data>
+  <data name="AlreadyInRoomMessage" xml:space="preserve">
+    <value>You are already in a room.</value>
+  </data>
+  <data name="RoomClosedMessage" xml:space="preserve">
+    <value>The host closed the room.</value>
+  </data>
+  <data name="RoomCodeText" xml:space="preserve">
+    <value>Room code: {0}</value>
+  </data>
+  <data name="SessionExpiredMessage" xml:space="preserve">
+    <value>Your session has expired. Log in again.</value>
+  </data>
+  <data name="UnexpectedErrorMessage" xml:space="preserve">
+    <value>Something went wrong on the server. Try again later.</value>
+  </data>
+  <data name="RoomFullMessage" xml:space="preserve">
+    <value>That room is full.</value>
+  </data>
+  <data name="RoomNotFoundMessage" xml:space="preserve">
+    <value>No room was found with that code.</value>
+  </data>
+  <data name="RegisterTitleText" xml:space="preserve">
+    <value>Register</value>
+  </data>
+  <data name="JoinRoomButtonText" xml:space="preserve">
+    <value>Join Room</value>
+  </data>
+  <data name="SearchPlayersPlaceholder" xml:space="preserve">
+    <value>Search for players...</value>
+  </data>
+  <data name="EditProfileToolTip" xml:space="preserve">
+    <value>Edit profile</value>
+  </data>
+  <data name="StatisticsToolTip" xml:space="preserve">
+    <value>Statistics</value>
+  </data>
+  <data name="ServerErrorMessage" xml:space="preserve">
+    <value>The server could not complete the request.</value>
+  </data>
+  <data name="StatisticsWinsText" xml:space="preserve">
+    <value>Wins</value>
+  </data>
+  <data name="StatisticsHighScoreText" xml:space="preserve">
+    <value>Highscore</value>
+  </data>
+  <data name="StatisticsTotalScoreText" xml:space="preserve">
+    <value>Total score</value>
+  </data>
+  <data name="StatisticsGamesPlayedText" xml:space="preserve">
+    <value>Games played</value>
+  </data>
+  <data name="RoomTitleText" xml:space="preserve">
+    <value>{0}'s Room</value>
+  </data>
+  <data name="GameSettingsButtonText" xml:space="preserve">
+    <value>Game settings</value>
+  </data>
+  <data name="WaitingForHostText" xml:space="preserve">
+    <value>Waiting for the host to start the game...</value>
+  </data>
+  <data name="CopyButtonText" xml:space="preserve">
+    <value>Copy</value>
+  </data>
+  <data name="CopiedToolTip" xml:space="preserve">
+    <value>Copied!</value>
+  </data>
+  <data name="EggNigiriCardName" xml:space="preserve">
+    <value>Egg Nigiri</value>
+  </data>
+  <data name="EggNigiriCardDescription" xml:space="preserve">
+    <value>Immediately after playing this card, score 1 point.</value>
+  </data>
+  <data name="SalmonNigiriCardName" xml:space="preserve">
+    <value>Salmon Nigiri</value>
+  </data>
+  <data name="SalmonNigiriCardDescription" xml:space="preserve">
+    <value>Immediately after playing this card, score 2 points.</value>
+  </data>
+  <data name="SquidNigiriCardName" xml:space="preserve">
+    <value>Squid Nigiri</value>
+  </data>
+  <data name="SquidNigiriCardDescription" xml:space="preserve">
+    <value>Immediately after playing this card, score 3 points.</value>
+  </data>
+  <data name="TempuraCardName" xml:space="preserve">
+    <value>Tempura</value>
+  </data>
+  <data name="TempuraCardDescription" xml:space="preserve">
+    <value>Immediately after playing 2 copies of this card, score 5 points.</value>
+  </data>
+  <data name="SashimiCardName" xml:space="preserve">
+    <value>Sashimi</value>
+  </data>
+  <data name="SashimiCardDescription" xml:space="preserve">
+    <value>Immediately after playing 3 copies of this card, score 10 points.</value>
+  </data>
+  <data name="DumplingCardName" xml:space="preserve">
+    <value>Dumpling</value>
+  </data>
+  <data name="DumplingCardDescription" xml:space="preserve">
+    <value>At the end of game, score points based on the number of copies played.
+1:(+1), 2:(+3), 3:(+6), 4:(+10), 5:(+15)</value>
+  </data>
+  <data name="MakiRoll1CardName" xml:space="preserve">
+    <value>Maki Roll</value>
+  </data>
+  <data name="MakiRoll1CardDescription" xml:space="preserve">
+    <value>At the end of game, score 6 points if played the most copies of this card; score 3 points if played the second most amount of copies. If tied, points are split. (Counts as 1 roll)</value>
+  </data>
+  <data name="MakiRoll2CardName" xml:space="preserve">
+    <value>Maki Roll</value>
+  </data>
+  <data name="MakiRoll2CardDescription" xml:space="preserve">
+    <value>At the end of game, score 6 points if played the most copies of this card; score 3 points if played the second most amount of copies. If tied, points are split. (Counts as 2 rolls)</value>
+  </data>
+  <data name="MakiRoll3CardName" xml:space="preserve">
+    <value>Maki Roll</value>
+  </data>
+  <data name="MakiRoll3CardDescription" xml:space="preserve">
+    <value>At the end of game, score 6 points if played the most copies of this card; score 3 points if played the second most amount of copies. If tied, points are split. (Counts as 3 rolls)</value>
+  </data>
+  <data name="PuddingCardName" xml:space="preserve">
+    <value>Pudding</value>
+  </data>
+  <data name="PuddingCardDescription" xml:space="preserve">
+    <value>At the end of game, score 6 points if played the most copies of this card. The player who played the least amount of copies loses 6 points. If tied, points are split.</value>
+  </data>
+  <data name="WasabiCardName" xml:space="preserve">
+    <value>Wasabi</value>
+  </data>
+  <data name="WasabiCardDescription" xml:space="preserve">
+    <value>After this card is played, in the following round, the next Nigiri card played scores TRIPLE its amount of points.</value>
+  </data>
+  <data name="ChangeAvatarButtonText" xml:space="preserve">
+    <value>Change avatar</value>
+  </data>
+  <data name="ChangePasswordButtonText" xml:space="preserve">
+    <value>Change password</value>
+  </data>
+  <data name="ChangeColorButtonText" xml:space="preserve">
+    <value>Change color</value>
+  </data>
+  <data name="LogOutToolTip" xml:space="preserve">
+    <value>Log Out</value>
+  </data>
+  <data name="NoFriendsMessage" xml:space="preserve">
+    <value>You don't have friends yet</value>
+  </data>
+  <data name="FavoriteColorLabel" xml:space="preserve">
+    <value>Color code</value>
+  </data>
+  <data name="FavoriteColorPlaceholder" xml:space="preserve">
+    <value>#RRGGBB</value>
+  </data>
+  <data name="FavoriteColorTitleText" xml:space="preserve">
+    <value>Choose your favorite color</value>
+  </data>
+  <data name="FriendTagText" xml:space="preserve">
+    <value>Friend</value>
+  </data>
+  <data name="InvalidColorMessage" xml:space="preserve">
+    <value>Write # followed by 6 hexadecimal digits, for example #2A9D8F</value>
+  </data>
+  <data name="InvalidSearchMessage" xml:space="preserve">
+    <value>Usernames only contain letters, numbers and _</value>
+  </data>
+  <data name="NoPlayersFoundMessage" xml:space="preserve">
+    <value>No players found</value>
+  </data>
+  <data name="SaveButtonText" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="SearchTooShortMessage" xml:space="preserve">
+    <value>Type at least {0} characters to search</value>
+  </data>
+  <data name="AccountSettingsTitleText" xml:space="preserve">
+    <value>Account settings</value>
+  </data>
+  <data name="ChooseAvatarTitleText" xml:space="preserve">
+    <value>Choose your avatar</value>
+  </data>
+  <data name="CloseButtonText" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="ComingSoonToolTip" xml:space="preserve">
+    <value>Coming soon</value>
+  </data>
+  <data name="InvalidAvatarMessage" xml:space="preserve">
+    <value>Choose one of the avatars shown.</value>
+  </data>
+  <data name="OwnEmailText" xml:space="preserve">
+    <value>{0} (only you can see this)</value>
+  </data>
+  <data name="PlayerNotFoundMessage" xml:space="preserve">
+    <value>This player could not be found.</value>
+  </data>
+  <data name="VerifyAccountTitleText" xml:space="preserve">
+    <value>Verify your account</value>
+  </data>
+  <data name="VerificationInstructionsText" xml:space="preserve">
+    <value>Enter the 6-digit code we sent to your email.</value>
+  </data>
+  <data name="VerificationCodeLabel" xml:space="preserve">
+    <value>Verification code</value>
+  </data>
+  <data name="VerifyButtonText" xml:space="preserve">
+    <value>Verify</value>
+  </data>
+  <data name="ResendCodeButtonText" xml:space="preserve">
+    <value>Resend code</value>
+  </data>
+  <data name="AccountVerifiedMessage" xml:space="preserve">
+    <value>Your account is verified. You can now log in.</value>
+  </data>
+  <data name="AccountNotVerifiedMessage" xml:space="preserve">
+    <value>Your account is not verified yet. Enter your code or request a new one.</value>
+  </data>
+  <data name="InvalidCodeMessage" xml:space="preserve">
+    <value>The code is incorrect.</value>
+  </data>
+  <data name="CodeExpiredMessage" xml:space="preserve">
+    <value>The code is no longer valid. Request a new one.</value>
+  </data>
+  <data name="TooManyAttemptsMessage" xml:space="preserve">
+    <value>Too many failed attempts. Request a new code.</value>
+  </data>
+  <data name="CodeResentMessage" xml:space="preserve">
+    <value>We sent you a new code.</value>
+  </data>
+  <data name="VerificationEmailFailedMessage" xml:space="preserve">
+    <value>We could not send the email. Your account was saved; try resending the code.</value>
+  </data>
+</root>

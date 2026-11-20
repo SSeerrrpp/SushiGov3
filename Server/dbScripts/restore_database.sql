@@ -28,11 +28,20 @@ BEGIN TRY
 
     BEGIN TRANSACTION;
 
-    SET IDENTITY_INSERT Account ON;
-    INSERT INTO Account (id, email, password_hash, is_deactivated, created_at, last_login_at)
-    SELECT id, email, password_hash, is_deactivated, created_at, last_login_at
-    FROM sushi_go_backup.dbo.Account;
-    SET IDENTITY_INSERT Account OFF;
+    DECLARE @verified_source NVARCHAR(20) =
+        CASE
+            WHEN COL_LENGTH(N'sushi_go_backup.dbo.Account', N'is_verified') IS NULL THEN N'1'
+            ELSE N'is_verified'
+        END;
+
+    DECLARE @insert_accounts NVARCHAR(MAX) =
+        N'SET IDENTITY_INSERT Account ON; '
+        + N'INSERT INTO Account (id, email, password_hash, is_deactivated, is_verified, created_at, last_login_at) '
+        + N'SELECT id, email, password_hash, is_deactivated, ' + @verified_source + N', created_at, last_login_at '
+        + N'FROM sushi_go_backup.dbo.Account; '
+        + N'SET IDENTITY_INSERT Account OFF;';
+
+    EXEC sp_executesql @insert_accounts;
 
     DECLARE @avatar_source NVARCHAR(20) =
         CASE

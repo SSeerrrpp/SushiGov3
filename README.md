@@ -19,7 +19,7 @@ Multiplayer recreation of the *Sushi Go!* card game for two to four players. WPF
    git clone https://github.com/SSeerrrpp/SushiGov3.git
    ```
 4. In SSMS, run `Server/dbScripts/create_tables.sql`, then `Server/dbScripts/insert_test_users.sql`. This creates the `sushi_go_db` database and the test users `test1` to `test4`; ask Serp for their password.
-5. Open `Server/SushiGo.Server.slnx` and `SushiGov3/SushiGov3.slnx` in Visual Studio and build both. NuGet restores the packages on the first build.
+5. Open `Server/SushiGo.Server.slnx` and `Client/SushiGo.Client.slnx` in Visual Studio and build both. NuGet restores the packages on the first build.
 
 ## Running
 
@@ -47,7 +47,7 @@ Do not run `insert_test_users.sql` after a rebuild: the test users come back wit
 1. On the PC that runs the server, allow inbound TCP port 8090 in Windows Firewall and note its Wi-Fi IPv4 address (`ipconfig`; not the VirtualBox adapter `192.168.56.1`).
 2. Start `SushiGo.Host` on that PC.
 3. On the other PC, check the connection with `Test-NetConnection <ip> -Port 8090` in PowerShell.
-4. On the other PC, build the client (or copy a fresh `SushiGov3/SushiGov3/bin/Debug` folder), open `bin/Debug/SushiGov3.exe.config`, replace `localhost` with the server's IP in every endpoint, and run `SushiGov3.exe`.
+4. On the other PC, build the client (or copy a fresh `Client/SushiGo.Client/bin/Debug` folder), open `bin/Debug/SushiGo.Client.exe.config`, replace `localhost` with the server's IP in every endpoint, and run `SushiGo.Client.exe`.
 5. Never commit the IP: `App.config` stays on `localhost`.
 
 If the client says it cannot connect right after login, check for an old client build, `<identity>` blocks or a security mode other than `None` in the config, or the wrong IP.

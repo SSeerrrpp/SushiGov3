@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
 using SushiGo.DataAccess.Entities;
+using SushiGo.Domain;
 
 namespace SushiGo.DataAccess
 {
@@ -12,7 +13,7 @@ namespace SushiGo.DataAccess
             {
                 return context.Profiles
                     .Where(profile => context.Friendships.Any(friendship=>
-                    friendship.Status == Entities.FriendshipStatus.Accepted
+                    friendship.Status == FriendshipStatus.Accepted
                     &&((friendship.RequesterId == profileId && friendship.ReceiverId == profile.ProfileId)
                     || (friendship.ReceiverId == profileId && friendship.RequesterId == profile.ProfileId))))
                     .OrderBy(profile => profile.Username)

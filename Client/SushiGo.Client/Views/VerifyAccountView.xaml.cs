@@ -1,0 +1,150 @@
+﻿using System;
+using System.ServiceModel;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
+using SushiGo.Client.Localization;
+using SushiGo.Client.Properties;
+using SushiGo.Client.ServiceAccess;
+using SushiGo.Client.SushiGoServer;
+
+namespace SushiGo.Client.Views
+{
+    public partial class VerifyAccountView : UserControl
+    {
+        private readonly string identifier;
+
+        public VerifyAccountView(string identifier)
+        {
+            InitializeComponent();
+            this.identifier = identifier;
+        }
+
+        private void BackButton_Click(object sender, RoutedEventArgs e)
+        {
+            ViewNavigator.NavigateTo(new LogInMenuView());
+        }
+
+        private void ChangeLanguageButton_Click(object sender, RoutedEventArgs e)
+        {
+            LanguageManager.ToggleLanguage();
+            ViewNavigator.NavigateTo(new VerifyAccountView(identifier));
+        }
+
+        private async void VerifyButton_Click(object sender, RoutedEventArgs e)
+        {
+            string code = CodeInput.Text.Trim();
+
+            if (string.IsNullOrEmpty(code))
+            {
+                StatusMessage.Content = Strings.EmptyFieldsMessage;
+            }
+            else
+            {
+                StatusMessage.Content = string.Empty;
+                VerifyButton.IsEnabled = false;
+                await VerifyAsync(code);
+                VerifyButton.IsEnabled = true;
+            }
+        }
+
+        private async void ResendCodeButton_Click(object sender, RoutedEventArgs e)
+        {
+            StatusMessage.Content = string.Empty;
+            ResendCodeButton.IsEnabled = false;
+            await ResendCodeAsync();
+            ResendCodeButton.IsEnabled = true;
+        }
+
+        private async Task VerifyAsync(string code)
+        {
+            AccountServiceClient client = new AccountServiceClient();
+
+            try
+            {
+                VerificationStatus status = await client.VerifyAccountAsync(identifier, code);
+                ShowVerificationResult(status);
+            }
+            catch (FaultException<ServiceFault>)
+            {
+                StatusMessage.Content = Strings.ServerConnectionErrorMessage;
+            }
+            catch (CommunicationException)
+            {
+                StatusMessage.Content = Strings.ServerConnectionErrorMessage;
+            }
+            catch (TimeoutException)
+            {
+                StatusMessage.Content = Strings.ServerConnectionErrorMessage;
+            }
+            finally
+            {
+                ServiceClientCloser.Close(client);
+            }
+        }
+
+        private async Task ResendCodeAsync()
+        {
+            AccountServiceClient client = new AccountServiceClient();
+
+            try
+            {
+                bool isCodeSent = await client.ResendVerificationCodeAsync(identifier);
+                StatusMessage.Content = isCodeSent
+                    ? Strings.CodeResentMessage
+                    : Strings.VerificationEmailFailedMessage;
+            }
+            catch (FaultException<ServiceFault>)
+            {
+                StatusMessage.Content = Strings.ServerConnectionErrorMessage;
+            }
+            catch (CommunicationException)
+            {
+                StatusMessage.Content = Strings.ServerConnectionErrorMessage;
+            }
+            catch (TimeoutException)
+            {
+                StatusMessage.Content = Strings.ServerConnectionErrorMessage;
+            }
+            finally
+            {
+                ServiceClientCloser.Close(client);
+            }
+        }
+
+        private void ShowVerificationResult(VerificationStatus status)
+        {
+            if (status == VerificationStatus.Success)
+            {
+                MessageBox.Show(Strings.AccountVerifiedMessage);
+                ViewNavigator.NavigateTo(new LogInMenuView());
+            }
+            else
+            {
+                StatusMessage.Content = GetVerificationErrorMessage(status);
+            }
+        }
+
+        private static string GetVerificationErrorMessage(VerificationStatus status)
+        {
+            string message;
+            switch (status)
+            {
+                case VerificationStatus.InvalidCode:
+                    message = Strings.InvalidCodeMessage;
+                    break;
+                case VerificationStatus.CodeExpired:
+                    message = Strings.CodeExpiredMessage;
+                    break;
+                case VerificationStatus.TooManyAttempts:
+                    message = Strings.TooManyAttemptsMessage;
+                    break;
+                default:
+                    message = Strings.UnexpectedErrorMessage;
+                    break;
+            }
+
+            return message;
+        }
+    }
+}

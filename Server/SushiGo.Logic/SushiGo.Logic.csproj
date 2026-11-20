@@ -57,6 +57,9 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="CardCatalog.cs" />
+    <Compile Include="CardDefinition.cs" />
+    <Compile Include="Deck.cs" />
     <Compile Include="GameRules.cs" />
     <Compile Include="JoinLobbyStatus.cs" />
     <Compile Include="Lobby.cs" />
@@ -75,6 +78,12 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\SushiGo.Domain\SushiGo.Domain.csproj">
+      <Project>{a9d7ef99-d3f7-4108-8015-d27993be71de}</Project>
+      <Name>SushiGo.Domain</Name>
+    </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

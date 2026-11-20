@@ -1,0 +1,135 @@
+﻿using System;
+using System.Linq;
+using System.ServiceModel;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
+using SushiGo.Client.Localization;
+using SushiGo.Client.Properties;
+using SushiGo.Client.ServiceAccess;
+using SushiGo.Client.SushiGoServer;
+
+namespace SushiGo.Client.Views
+{
+    public partial class RegisterMenuView : UserControl
+    {
+        public RegisterMenuView()
+        {
+            InitializeComponent();
+        }
+
+        private void BackButton_Click(object sender, RoutedEventArgs e)
+        {
+            ViewNavigator.NavigateTo(new LogInMenuView());
+        }
+
+        private void ChangeLanguageButton_Click(object sender, RoutedEventArgs e)
+        {
+            LanguageManager.ToggleLanguage();
+            ViewNavigator.NavigateTo(new RegisterMenuView());
+        }
+
+        private async void CreateAccountButton_Click(object sender, RoutedEventArgs e)
+        {
+            string username = UsernameInput.Text.Trim();
+            string email = EmailInput.Text.Trim();
+            string password = PasswordInput.Password;
+            string confirmPassword = ConfirmPasswordInput.Password;
+
+            if (HasEmptyField(username, email, password, confirmPassword))
+            {
+                StatusMessage.Content = Strings.EmptyFieldsMessage;
+            }
+            else if (password != confirmPassword)
+            {
+                StatusMessage.Content = Strings.PasswordsDoNotMatchMessage;
+            }
+            else
+            {
+                StatusMessage.Content = string.Empty;
+                CreateAccountButton.IsEnabled = false;
+                await RegisterAsync(username, email, password);
+                CreateAccountButton.IsEnabled = true;
+            }
+        }
+
+        private static bool HasEmptyField(params string[] fields)
+        {
+            return fields.Any(string.IsNullOrEmpty);
+        }
+
+        private async Task RegisterAsync(string username, string email, string password)
+        {
+            AccountServiceClient client = new AccountServiceClient();
+
+            try
+            {
+                RegistrationStatus status = await client.RegisterAsync(username, email, password);
+                ShowRegistrationResult(status, email);
+            }
+            catch (FaultException<ServiceFault>)
+            {
+                StatusMessage.Content = Strings.ServerConnectionErrorMessage;
+            }
+            catch (CommunicationException)
+            {
+                StatusMessage.Content = Strings.ServerConnectionErrorMessage;
+            }
+            catch (TimeoutException)
+            {
+                StatusMessage.Content = Strings.ServerConnectionErrorMessage;
+            }
+            finally
+            {
+                CreateAccountButton.IsEnabled = true;
+                ServiceClientCloser.Close(client);
+            }
+        }
+
+        private void ShowRegistrationResult(RegistrationStatus status, string email)
+        {
+            if (status == RegistrationStatus.Success)
+            {
+                MessageBox.Show(Strings.AccountCreatedMessage);
+                ViewNavigator.NavigateTo(new VerifyAccountView(email));
+            }
+            else if (status == RegistrationStatus.VerificationEmailFailed)
+            {
+                MessageBox.Show(Strings.VerificationEmailFailedMessage);
+                ViewNavigator.NavigateTo(new VerifyAccountView(email));
+            }
+            else
+            {
+                StatusMessage.Content = GetRegistrationErrorMessage(status);
+            }
+        }
+
+        private static string GetRegistrationErrorMessage(RegistrationStatus status)
+        {
+            string message;
+            switch (status)
+            {
+                case RegistrationStatus.InvalidUsername:
+                    message = Strings.InvalidUsernameMessage;
+                    break;
+                case RegistrationStatus.InvalidEmail:
+                    message = Strings.InvalidEmailMessage;
+                    break;
+                case RegistrationStatus.InvalidPassword:
+                    message = Strings.InvalidPasswordMessage;
+                    break;
+                case RegistrationStatus.UsernameTaken:
+                    message = Strings.UsernameTakenMessage;
+                    break;
+                case RegistrationStatus.EmailTaken:
+                    message = Strings.EmailTakenMessage;
+                    break;
+                default:
+                    message = Strings.UnexpectedErrorMessage;
+                    break;
+            }
+
+            return message;
+        }
+    }
+}
