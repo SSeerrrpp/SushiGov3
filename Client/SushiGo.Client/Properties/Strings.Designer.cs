@@ -259,8 +259,8 @@ namespace SushiGo.Client.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to At the end of game, score points based on the number of copies played.
-        ///1:(+1), 2:(+3), 3:(+6), 4:(+10), 5:(+15).
+        ///   Looks up a localized string similar to At the end of the round, score points based on the number of Dumplings played.
+        ///1:(+1), 2:(+3), 3:(+6), 4:(+10), 5 or more:(+15).
         /// </summary>
         public static string DumplingCardDescription {
             get {
@@ -296,7 +296,7 @@ namespace SushiGo.Client.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Immediately after playing this card, score 1 point..
+        ///   Looks up a localized string similar to At the end of the round, score 1 point. If played after a Wasabi, score triple (3 points)..
         /// </summary>
         public static string EggNigiriCardDescription {
             get {
@@ -539,7 +539,7 @@ namespace SushiGo.Client.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to At the end of game, score 6 points if played the most copies of this card; score 3 points if played the second most amount of copies. If tied, points are split. (Counts as 1 roll).
+        ///   Looks up a localized string similar to At the end of the round, add up the rolls on all your Maki cards. Most rolls scores 6 points; second most scores 3 points. Ties split the points. (Counts as 1 roll).
         /// </summary>
         public static string MakiRoll1CardDescription {
             get {
@@ -557,7 +557,7 @@ namespace SushiGo.Client.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to At the end of game, score 6 points if played the most copies of this card; score 3 points if played the second most amount of copies. If tied, points are split. (Counts as 2 rolls).
+        ///   Looks up a localized string similar to At the end of the round, add up the rolls on all your Maki cards. Most rolls scores 6 points; second most scores 3 points. Ties split the points. (Counts as 2 rolls).
         /// </summary>
         public static string MakiRoll2CardDescription {
             get {
@@ -575,7 +575,7 @@ namespace SushiGo.Client.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to At the end of game, score 6 points if played the most copies of this card; score 3 points if played the second most amount of copies. If tied, points are split. (Counts as 3 rolls).
+        ///   Looks up a localized string similar to At the end of the round, add up the rolls on all your Maki cards. Most rolls scores 6 points; second most scores 3 points. Ties split the points. (Counts as 3 rolls).
         /// </summary>
         public static string MakiRoll3CardDescription {
             get {
@@ -674,7 +674,7 @@ namespace SushiGo.Client.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to At the end of game, score 6 points if played the most copies of this card. The player who played the least amount of copies loses 6 points. If tied, points are split..
+        ///   Looks up a localized string similar to At the end of the match, the player with the most Puddings scores 6 points and the player with the fewest loses 6 points (not with 2 players). Ties split the points. Puddings are kept between rounds..
         /// </summary>
         public static string PuddingCardDescription {
             get {
@@ -782,7 +782,7 @@ namespace SushiGo.Client.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Immediately after playing this card, score 2 points..
+        ///   Looks up a localized string similar to At the end of the round, score 2 points. If played after a Wasabi, score triple (6 points)..
         /// </summary>
         public static string SalmonNigiriCardDescription {
             get {
@@ -800,7 +800,7 @@ namespace SushiGo.Client.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Immediately after playing 3 copies of this card, score 10 points..
+        ///   Looks up a localized string similar to At the end of the round, score 10 points for each set of 3 Sashimi played..
         /// </summary>
         public static string SashimiCardDescription {
             get {
@@ -881,7 +881,7 @@ namespace SushiGo.Client.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Immediately after playing this card, score 3 points..
+        ///   Looks up a localized string similar to At the end of the round, score 3 points. If played after a Wasabi, score triple (9 points)..
         /// </summary>
         public static string SquidNigiriCardDescription {
             get {
@@ -971,7 +971,7 @@ namespace SushiGo.Client.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Immediately after playing 2 copies of this card, score 5 points..
+        ///   Looks up a localized string similar to At the end of the round, score 5 points for each pair of Tempura played..
         /// </summary>
         public static string TempuraCardDescription {
             get {
@@ -1088,7 +1088,7 @@ namespace SushiGo.Client.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to After this card is played, in the following round, the next Nigiri card played scores TRIPLE its amount of points..
+        ///   Looks up a localized string similar to The next Nigiri you play this round scores triple. Without a Nigiri, Wasabi scores nothing..
         /// </summary>
         public static string WasabiCardDescription {
             get {

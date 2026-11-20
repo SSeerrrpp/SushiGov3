@@ -307,68 +307,68 @@
     <value>Egg Nigiri</value>
   </data>
   <data name="EggNigiriCardDescription" xml:space="preserve">
-    <value>Immediately after playing this card, score 1 point.</value>
+    <value>At the end of the round, score 1 point. If played after a Wasabi, score triple (3 points).</value>
   </data>
   <data name="SalmonNigiriCardName" xml:space="preserve">
     <value>Salmon Nigiri</value>
   </data>
   <data name="SalmonNigiriCardDescription" xml:space="preserve">
-    <value>Immediately after playing this card, score 2 points.</value>
+    <value>At the end of the round, score 2 points. If played after a Wasabi, score triple (6 points).</value>
   </data>
   <data name="SquidNigiriCardName" xml:space="preserve">
     <value>Squid Nigiri</value>
   </data>
   <data name="SquidNigiriCardDescription" xml:space="preserve">
-    <value>Immediately after playing this card, score 3 points.</value>
+    <value>At the end of the round, score 3 points. If played after a Wasabi, score triple (9 points).</value>
   </data>
   <data name="TempuraCardName" xml:space="preserve">
     <value>Tempura</value>
   </data>
   <data name="TempuraCardDescription" xml:space="preserve">
-    <value>Immediately after playing 2 copies of this card, score 5 points.</value>
+    <value>At the end of the round, score 5 points for each pair of Tempura played.</value>
   </data>
   <data name="SashimiCardName" xml:space="preserve">
     <value>Sashimi</value>
   </data>
   <data name="SashimiCardDescription" xml:space="preserve">
-    <value>Immediately after playing 3 copies of this card, score 10 points.</value>
+    <value>At the end of the round, score 10 points for each set of 3 Sashimi played.</value>
   </data>
   <data name="DumplingCardName" xml:space="preserve">
     <value>Dumpling</value>
   </data>
   <data name="DumplingCardDescription" xml:space="preserve">
-    <value>At the end of game, score points based on the number of copies played.
-1:(+1), 2:(+3), 3:(+6), 4:(+10), 5:(+15)</value>
+    <value>At the end of the round, score points based on the number of Dumplings played.
+1:(+1), 2:(+3), 3:(+6), 4:(+10), 5 or more:(+15)</value>
   </data>
   <data name="MakiRoll1CardName" xml:space="preserve">
     <value>Maki Roll</value>
   </data>
   <data name="MakiRoll1CardDescription" xml:space="preserve">
-    <value>At the end of game, score 6 points if played the most copies of this card; score 3 points if played the second most amount of copies. If tied, points are split. (Counts as 1 roll)</value>
+    <value>At the end of the round, add up the rolls on all your Maki cards. Most rolls scores 6 points; second most scores 3 points. Ties split the points. (Counts as 1 roll)</value>
   </data>
   <data name="MakiRoll2CardName" xml:space="preserve">
     <value>Maki Roll</value>
   </data>
   <data name="MakiRoll2CardDescription" xml:space="preserve">
-    <value>At the end of game, score 6 points if played the most copies of this card; score 3 points if played the second most amount of copies. If tied, points are split. (Counts as 2 rolls)</value>
+    <value>At the end of the round, add up the rolls on all your Maki cards. Most rolls scores 6 points; second most scores 3 points. Ties split the points. (Counts as 2 rolls)</value>
   </data>
   <data name="MakiRoll3CardName" xml:space="preserve">
     <value>Maki Roll</value>
   </data>
   <data name="MakiRoll3CardDescription" xml:space="preserve">
-    <value>At the end of game, score 6 points if played the most copies of this card; score 3 points if played the second most amount of copies. If tied, points are split. (Counts as 3 rolls)</value>
+    <value>At the end of the round, add up the rolls on all your Maki cards. Most rolls scores 6 points; second most scores 3 points. Ties split the points. (Counts as 3 rolls)</value>
   </data>
   <data name="PuddingCardName" xml:space="preserve">
     <value>Pudding</value>
   </data>
   <data name="PuddingCardDescription" xml:space="preserve">
-    <value>At the end of game, score 6 points if played the most copies of this card. The player who played the least amount of copies loses 6 points. If tied, points are split.</value>
+    <value>At the end of the match, the player with the most Puddings scores 6 points and the player with the fewest loses 6 points (not with 2 players). Ties split the points. Puddings are kept between rounds.</value>
   </data>
   <data name="WasabiCardName" xml:space="preserve">
     <value>Wasabi</value>
   </data>
   <data name="WasabiCardDescription" xml:space="preserve">
-    <value>After this card is played, in the following round, the next Nigiri card played scores TRIPLE its amount of points.</value>
+    <value>The next Nigiri you play this round scores triple. Without a Nigiri, Wasabi scores nothing.</value>
   </data>
   <data name="ChangeAvatarButtonText" xml:space="preserve">
     <value>Change avatar</value>

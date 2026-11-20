@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
-using System.ServiceModel;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Threading;
@@ -100,6 +99,8 @@ namespace SushiGo.Client.Views
                 callback.PlayerLeft += OnPlayerLeft;
                 callback.RoomClosed += OnRoomClosed;
             }
+
+            RoomConnectionStore.ConnectionLost += OnConnectionLost;
         }
 
         private void UnsubscribeFromRoomEvents()
@@ -112,6 +113,8 @@ namespace SushiGo.Client.Views
                 callback.PlayerLeft -= OnPlayerLeft;
                 callback.RoomClosed -= OnRoomClosed;
             }
+
+            RoomConnectionStore.ConnectionLost -= OnConnectionLost;
         }
 
         private void OnPlayerJoined(RoomPlayer player)
@@ -132,6 +135,20 @@ namespace SushiGo.Client.Views
             UnsubscribeFromRoomEvents();
             RoomConnectionStore.Close();
             MessageBox.Show(Strings.RoomClosedMessage);
+            ViewNavigator.NavigateTo(new MainMenuView());
+        }
+
+        private void OnConnectionLost(object sender, EventArgs e)
+        {
+            Application.Current.Dispatcher.Invoke(ShowConnectionLost);
+        }
+
+        private void ShowConnectionLost()
+        {
+            HideCopiedPopup();
+            UnsubscribeFromRoomEvents();
+            RoomConnectionStore.Close();
+            MessageBox.Show(Strings.ServerConnectionErrorMessage);
             ViewNavigator.NavigateTo(new MainMenuView());
         }
 
@@ -157,23 +174,7 @@ namespace SushiGo.Client.Views
         {
             HideCopiedPopup();
             UnsubscribeFromRoomEvents();
-
-            try
-            {
-                RoomConnectionStore.Client.LeaveRoom();
-            }
-            catch (CommunicationException)
-            {
-                // TODO: Log that the server could not be told the player left (standard 11).
-            }
-            catch (TimeoutException)
-            {
-                // TODO: Log that the server could not be told the player left (standard 11).
-            }
-            finally
-            {
-                RoomConnectionStore.Close();
-            }
+            RoomConnectionStore.Leave();
         }
     }
 }

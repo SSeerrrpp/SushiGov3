@@ -1,4 +1,6 @@
-﻿using System.Windows;
+﻿using System.ComponentModel;
+using System.Windows;
+using SushiGo.Client.ServiceAccess;
 
 namespace SushiGo.Client.Views
 {
@@ -8,6 +10,11 @@ namespace SushiGo.Client.Views
         {
             InitializeComponent();
             ViewNavigator.NavigateTo(new LogInMenuView());
+        }
+
+        private void MainWindow_Closing(object sender, CancelEventArgs e)
+        {
+            RoomConnectionStore.Leave();
         }
     }
 }

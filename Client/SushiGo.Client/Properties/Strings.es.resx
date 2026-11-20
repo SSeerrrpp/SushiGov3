@@ -307,68 +307,68 @@
     <value>Nigiri de huevo</value>
   </data>
   <data name="EggNigiriCardDescription" xml:space="preserve">
-    <value>Inmediatamente después de jugar esta carta, anota 1 punto.</value>
+    <value>Al final de la ronda, anota 1 punto. Si se juega después de un Wasabi, anota el triple (3 puntos).</value>
   </data>
   <data name="SalmonNigiriCardName" xml:space="preserve">
     <value>Nigiri de salmón</value>
   </data>
   <data name="SalmonNigiriCardDescription" xml:space="preserve">
-    <value>Inmediatamente después de jugar esta carta, anota 2 puntos.</value>
+    <value>Al final de la ronda, anota 2 puntos. Si se juega después de un Wasabi, anota el triple (6 puntos).</value>
   </data>
   <data name="SquidNigiriCardName" xml:space="preserve">
     <value>Nigiri de calamar</value>
   </data>
   <data name="SquidNigiriCardDescription" xml:space="preserve">
-    <value>Inmediatamente después de jugar esta carta, anota 3 puntos.</value>
+    <value>Al final de la ronda, anota 3 puntos. Si se juega después de un Wasabi, anota el triple (9 puntos).</value>
   </data>
   <data name="TempuraCardName" xml:space="preserve">
     <value>Tempura</value>
   </data>
   <data name="TempuraCardDescription" xml:space="preserve">
-    <value>Inmediatamente después de jugar 2 copias de esta carta, anota 5 puntos.</value>
+    <value>Al final de la ronda, anota 5 puntos por cada par de Tempura jugado.</value>
   </data>
   <data name="SashimiCardName" xml:space="preserve">
     <value>Sashimi</value>
   </data>
   <data name="SashimiCardDescription" xml:space="preserve">
-    <value>Inmediatamente después de jugar 3 copias de esta carta, anota 10 puntos.</value>
+    <value>Al final de la ronda, anota 10 puntos por cada grupo de 3 Sashimi jugados.</value>
   </data>
   <data name="DumplingCardName" xml:space="preserve">
     <value>Dumpling</value>
   </data>
   <data name="DumplingCardDescription" xml:space="preserve">
-    <value>Al final del juego, anota puntos según el número de copias jugadas.
-1:(+1), 2:(+3), 3:(+6), 4:(+10), 5:(+15)</value>
+    <value>Al final de la ronda, anota puntos según el número de Dumplings jugados.
+1:(+1), 2:(+3), 3:(+6), 4:(+10), 5 o más:(+15)</value>
   </data>
   <data name="MakiRoll1CardName" xml:space="preserve">
     <value>Rol de Maki</value>
   </data>
   <data name="MakiRoll1CardDescription" xml:space="preserve">
-    <value>Al final del juego, anota 6 puntos si jugaste la mayor cantidad de copias de esta carta; anota 3 puntos si jugaste la segunda mayor cantidad de copias. Si hay un empate, los puntos son repartidos. (Cuenta como 1 rol)</value>
+    <value>Al final de la ronda, suma los roles de todas tus cartas de Maki. Quien tenga más roles anota 6 puntos; el segundo lugar anota 3 puntos. Los empates reparten los puntos. (Cuenta como 1 rol)</value>
   </data>
   <data name="MakiRoll2CardName" xml:space="preserve">
     <value>Rol de Maki</value>
   </data>
   <data name="MakiRoll2CardDescription" xml:space="preserve">
-    <value>Al final del juego, anota 6 puntos si jugaste la mayor cantidad de copias de esta carta; anota 3 puntos si jugaste la segunda mayor cantidad de copias. Si hay un empate, los puntos son repartidos. (Cuenta como 2 roles)</value>
+    <value>Al final de la ronda, suma los roles de todas tus cartas de Maki. Quien tenga más roles anota 6 puntos; el segundo lugar anota 3 puntos. Los empates reparten los puntos. (Cuenta como 2 roles)</value>
   </data>
   <data name="MakiRoll3CardName" xml:space="preserve">
     <value>Rol de Maki</value>
   </data>
   <data name="MakiRoll3CardDescription" xml:space="preserve">
-    <value>Al final del juego, anota 6 puntos si jugaste la mayor cantidad de copias de esta carta; anota 3 puntos si jugaste la segunda mayor cantidad de copias. Si hay un empate, los puntos son repartidos. (Cuenta como 3 roles)</value>
+    <value>Al final de la ronda, suma los roles de todas tus cartas de Maki. Quien tenga más roles anota 6 puntos; el segundo lugar anota 3 puntos. Los empates reparten los puntos. (Cuenta como 3 roles)</value>
   </data>
   <data name="PuddingCardName" xml:space="preserve">
     <value>Pudding</value>
   </data>
   <data name="PuddingCardDescription" xml:space="preserve">
-    <value>Al final del juego, anota 6 puntos si jugaste la mayor cantidad de copias de esta carta. El jugador que jugó la menor cantidad de copias pierde 6 puntos. Si hay un empate, los puntos son repartidos.</value>
+    <value>Al final de la partida, quien tenga más Puddings anota 6 puntos y quien tenga menos pierde 6 puntos (no con 2 jugadores). Los empates reparten los puntos. Los Puddings se conservan entre rondas.</value>
   </data>
   <data name="WasabiCardName" xml:space="preserve">
     <value>Wasabi</value>
   </data>
   <data name="WasabiCardDescription" xml:space="preserve">
-    <value>Después de jugar esta carta, en la ronda siguiente, el siguiente Nigiri jugado anota el TRIPLE de sus puntos.</value>
+    <value>El siguiente Nigiri que juegues en esta ronda anota el triple. Sin un Nigiri, el Wasabi no anota nada.</value>
   </data>
   <data name="ChangeAvatarButtonText" xml:space="preserve">
     <value>Cambiar avatar</value>
