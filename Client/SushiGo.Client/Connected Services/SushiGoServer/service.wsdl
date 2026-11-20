@@ -13,6 +13,12 @@
   <wsp:Policy wsu:Id="NetTcpBinding_IRoomService_policy">
     <wsp:ExactlyOne>
       <wsp:All>
+        <wsrm:RMAssertion xmlns:wsrm="http://schemas.xmlsoap.org/ws/2005/02/rm/policy">
+          <wsrm:InactivityTimeout Milliseconds="30000">
+          </wsrm:InactivityTimeout>
+          <wsrm:AcknowledgementInterval Milliseconds="200">
+          </wsrm:AcknowledgementInterval>
+        </wsrm:RMAssertion>
         <msb:BinaryEncoding xmlns:msb="http://schemas.microsoft.com/ws/06/2004/mspolicy/netbinary1">
         </msb:BinaryEncoding>
         <wsaw:UsingAddressing>
@@ -45,6 +51,7 @@
       <xsd:import namespace="http://tempuri.org/" />
       <xsd:import namespace="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" />
       <xsd:import namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xsd:import namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
     </xsd:schema>
   </wsdl:types>
   <wsdl:message name="IAccountService_LogIn_InputMessage">
@@ -122,6 +129,24 @@
   <wsdl:message name="IRoomService_LeaveRoom_InputMessage">
     <wsdl:part name="parameters" element="tns:LeaveRoom" />
   </wsdl:message>
+  <wsdl:message name="IRoomService_StartMatch_InputMessage">
+    <wsdl:part name="parameters" element="tns:StartMatch" />
+  </wsdl:message>
+  <wsdl:message name="IRoomService_StartMatch_OutputMessage">
+    <wsdl:part name="parameters" element="tns:StartMatchResponse" />
+  </wsdl:message>
+  <wsdl:message name="IRoomService_StartMatch_ServiceFaultFault_FaultMessage">
+    <wsdl:part xmlns:q9="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q9:ServiceFault" />
+  </wsdl:message>
+  <wsdl:message name="IRoomService_ReportMatchScreenReady_InputMessage">
+    <wsdl:part name="parameters" element="tns:ReportMatchScreenReady" />
+  </wsdl:message>
+  <wsdl:message name="IRoomService_SelectCard_InputMessage">
+    <wsdl:part name="parameters" element="tns:SelectCard" />
+  </wsdl:message>
+  <wsdl:message name="IRoomService_ClearSelection_InputMessage">
+    <wsdl:part name="parameters" element="tns:ClearSelection" />
+  </wsdl:message>
   <wsdl:message name="IRoomService_NotifyPlayerJoined_OutputCallbackMessage">
     <wsdl:part name="parameters" element="tns:NotifyPlayerJoined" />
   </wsdl:message>
@@ -131,6 +156,30 @@
   <wsdl:message name="IRoomService_NotifyRoomClosed_OutputCallbackMessage">
     <wsdl:part name="parameters" element="tns:NotifyRoomClosed" />
   </wsdl:message>
+  <wsdl:message name="IRoomService_NotifyMatchStarting_OutputCallbackMessage">
+    <wsdl:part name="parameters" element="tns:NotifyMatchStarting" />
+  </wsdl:message>
+  <wsdl:message name="IRoomService_NotifyTurnStarted_OutputCallbackMessage">
+    <wsdl:part name="parameters" element="tns:NotifyTurnStarted" />
+  </wsdl:message>
+  <wsdl:message name="IRoomService_NotifyPlayerReadyChanged_OutputCallbackMessage">
+    <wsdl:part name="parameters" element="tns:NotifyPlayerReadyChanged" />
+  </wsdl:message>
+  <wsdl:message name="IRoomService_NotifyCardsRevealed_OutputCallbackMessage">
+    <wsdl:part name="parameters" element="tns:NotifyCardsRevealed" />
+  </wsdl:message>
+  <wsdl:message name="IRoomService_NotifyRoundScored_OutputCallbackMessage">
+    <wsdl:part name="parameters" element="tns:NotifyRoundScored" />
+  </wsdl:message>
+  <wsdl:message name="IRoomService_NotifyMatchEnded_OutputCallbackMessage">
+    <wsdl:part name="parameters" element="tns:NotifyMatchEnded" />
+  </wsdl:message>
+  <wsdl:message name="IRoomService_NotifyPlayerAway_OutputCallbackMessage">
+    <wsdl:part name="parameters" element="tns:NotifyPlayerAway" />
+  </wsdl:message>
+  <wsdl:message name="IRoomService_NotifyMatchCancelled_OutputCallbackMessage">
+    <wsdl:part name="parameters" element="tns:NotifyMatchCancelled" />
+  </wsdl:message>
   <wsdl:message name="IProfileService_GetStatistics_InputMessage">
     <wsdl:part name="parameters" element="tns:GetStatistics" />
   </wsdl:message>
@@ -138,7 +187,7 @@
     <wsdl:part name="parameters" element="tns:GetStatisticsResponse" />
   </wsdl:message>
   <wsdl:message name="IProfileService_GetStatistics_ServiceFaultFault_FaultMessage">
-    <wsdl:part xmlns:q9="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q9:ServiceFault" />
+    <wsdl:part xmlns:q10="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q10:ServiceFault" />
   </wsdl:message>
   <wsdl:message name="IProfileService_UpdateFavoriteColor_InputMessage">
     <wsdl:part name="parameters" element="tns:UpdateFavoriteColor" />
@@ -147,7 +196,7 @@
     <wsdl:part name="parameters" element="tns:UpdateFavoriteColorResponse" />
   </wsdl:message>
   <wsdl:message name="IProfileService_UpdateFavoriteColor_ServiceFaultFault_FaultMessage">
-    <wsdl:part xmlns:q10="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q10:ServiceFault" />
+    <wsdl:part xmlns:q11="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q11:ServiceFault" />
   </wsdl:message>
   <wsdl:message name="IProfileService_UpdateAvatar_InputMessage">
     <wsdl:part name="parameters" element="tns:UpdateAvatar" />
@@ -156,7 +205,7 @@
     <wsdl:part name="parameters" element="tns:UpdateAvatarResponse" />
   </wsdl:message>
   <wsdl:message name="IProfileService_UpdateAvatar_ServiceFaultFault_FaultMessage">
-    <wsdl:part xmlns:q11="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q11:ServiceFault" />
+    <wsdl:part xmlns:q12="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q12:ServiceFault" />
   </wsdl:message>
   <wsdl:message name="IProfileService_GetPlayerProfile_InputMessage">
     <wsdl:part name="parameters" element="tns:GetPlayerProfile" />
@@ -165,7 +214,7 @@
     <wsdl:part name="parameters" element="tns:GetPlayerProfileResponse" />
   </wsdl:message>
   <wsdl:message name="IProfileService_GetPlayerProfile_ServiceFaultFault_FaultMessage">
-    <wsdl:part xmlns:q12="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q12:ServiceFault" />
+    <wsdl:part xmlns:q13="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q13:ServiceFault" />
   </wsdl:message>
   <wsdl:message name="IFriendshipService_GetFriends_InputMessage">
     <wsdl:part name="parameters" element="tns:GetFriends" />
@@ -174,7 +223,7 @@
     <wsdl:part name="parameters" element="tns:GetFriendsResponse" />
   </wsdl:message>
   <wsdl:message name="IFriendshipService_GetFriends_ServiceFaultFault_FaultMessage">
-    <wsdl:part xmlns:q13="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q13:ServiceFault" />
+    <wsdl:part xmlns:q14="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q14:ServiceFault" />
   </wsdl:message>
   <wsdl:message name="IFriendshipService_SearchPlayers_InputMessage">
     <wsdl:part name="parameters" element="tns:SearchPlayers" />
@@ -183,7 +232,7 @@
     <wsdl:part name="parameters" element="tns:SearchPlayersResponse" />
   </wsdl:message>
   <wsdl:message name="IFriendshipService_SearchPlayers_ServiceFaultFault_FaultMessage">
-    <wsdl:part xmlns:q14="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q14:ServiceFault" />
+    <wsdl:part xmlns:q15="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q15:ServiceFault" />
   </wsdl:message>
   <wsdl:portType name="IAccountService">
     <wsdl:operation name="LogIn">
@@ -231,6 +280,20 @@
     <wsdl:operation msc:isInitiating="false" msc:isTerminating="true" name="LeaveRoom">
       <wsdl:input wsaw:Action="http://tempuri.org/IRoomService/LeaveRoom" message="tns:IRoomService_LeaveRoom_InputMessage" />
     </wsdl:operation>
+    <wsdl:operation msc:isInitiating="false" msc:isTerminating="false" name="StartMatch">
+      <wsdl:input wsaw:Action="http://tempuri.org/IRoomService/StartMatch" message="tns:IRoomService_StartMatch_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IRoomService/StartMatchResponse" message="tns:IRoomService_StartMatch_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IRoomService/StartMatchServiceFaultFault" name="ServiceFaultFault" message="tns:IRoomService_StartMatch_ServiceFaultFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation msc:isInitiating="false" msc:isTerminating="false" name="ReportMatchScreenReady">
+      <wsdl:input wsaw:Action="http://tempuri.org/IRoomService/ReportMatchScreenReady" message="tns:IRoomService_ReportMatchScreenReady_InputMessage" />
+    </wsdl:operation>
+    <wsdl:operation msc:isInitiating="false" msc:isTerminating="false" name="SelectCard">
+      <wsdl:input wsaw:Action="http://tempuri.org/IRoomService/SelectCard" message="tns:IRoomService_SelectCard_InputMessage" />
+    </wsdl:operation>
+    <wsdl:operation msc:isInitiating="false" msc:isTerminating="false" name="ClearSelection">
+      <wsdl:input wsaw:Action="http://tempuri.org/IRoomService/ClearSelection" message="tns:IRoomService_ClearSelection_InputMessage" />
+    </wsdl:operation>
     <wsdl:operation msc:isInitiating="true" msc:isTerminating="false" name="NotifyPlayerJoined">
       <wsdl:output wsaw:Action="http://tempuri.org/IRoomService/NotifyPlayerJoined" message="tns:IRoomService_NotifyPlayerJoined_OutputCallbackMessage" />
     </wsdl:operation>
@@ -239,6 +302,30 @@
     </wsdl:operation>
     <wsdl:operation msc:isInitiating="true" msc:isTerminating="false" name="NotifyRoomClosed">
       <wsdl:output wsaw:Action="http://tempuri.org/IRoomService/NotifyRoomClosed" message="tns:IRoomService_NotifyRoomClosed_OutputCallbackMessage" />
+    </wsdl:operation>
+    <wsdl:operation msc:isInitiating="true" msc:isTerminating="false" name="NotifyMatchStarting">
+      <wsdl:output wsaw:Action="http://tempuri.org/IRoomService/NotifyMatchStarting" message="tns:IRoomService_NotifyMatchStarting_OutputCallbackMessage" />
+    </wsdl:operation>
+    <wsdl:operation msc:isInitiating="true" msc:isTerminating="false" name="NotifyTurnStarted">
+      <wsdl:output wsaw:Action="http://tempuri.org/IRoomService/NotifyTurnStarted" message="tns:IRoomService_NotifyTurnStarted_OutputCallbackMessage" />
+    </wsdl:operation>
+    <wsdl:operation msc:isInitiating="true" msc:isTerminating="false" name="NotifyPlayerReadyChanged">
+      <wsdl:output wsaw:Action="http://tempuri.org/IRoomService/NotifyPlayerReadyChanged" message="tns:IRoomService_NotifyPlayerReadyChanged_OutputCallbackMessage" />
+    </wsdl:operation>
+    <wsdl:operation msc:isInitiating="true" msc:isTerminating="false" name="NotifyCardsRevealed">
+      <wsdl:output wsaw:Action="http://tempuri.org/IRoomService/NotifyCardsRevealed" message="tns:IRoomService_NotifyCardsRevealed_OutputCallbackMessage" />
+    </wsdl:operation>
+    <wsdl:operation msc:isInitiating="true" msc:isTerminating="false" name="NotifyRoundScored">
+      <wsdl:output wsaw:Action="http://tempuri.org/IRoomService/NotifyRoundScored" message="tns:IRoomService_NotifyRoundScored_OutputCallbackMessage" />
+    </wsdl:operation>
+    <wsdl:operation msc:isInitiating="true" msc:isTerminating="false" name="NotifyMatchEnded">
+      <wsdl:output wsaw:Action="http://tempuri.org/IRoomService/NotifyMatchEnded" message="tns:IRoomService_NotifyMatchEnded_OutputCallbackMessage" />
+    </wsdl:operation>
+    <wsdl:operation msc:isInitiating="true" msc:isTerminating="false" name="NotifyPlayerAway">
+      <wsdl:output wsaw:Action="http://tempuri.org/IRoomService/NotifyPlayerAway" message="tns:IRoomService_NotifyPlayerAway_OutputCallbackMessage" />
+    </wsdl:operation>
+    <wsdl:operation msc:isInitiating="true" msc:isTerminating="false" name="NotifyMatchCancelled">
+      <wsdl:output wsaw:Action="http://tempuri.org/IRoomService/NotifyMatchCancelled" message="tns:IRoomService_NotifyMatchCancelled_OutputCallbackMessage" />
     </wsdl:operation>
   </wsdl:portType>
   <wsdl:portType name="IProfileService">
@@ -386,6 +473,36 @@
         <soap12:body use="literal" />
       </wsdl:input>
     </wsdl:operation>
+    <wsdl:operation name="StartMatch">
+      <soap12:operation soapAction="http://tempuri.org/IRoomService/StartMatch" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ServiceFaultFault">
+        <soap12:fault use="literal" name="ServiceFaultFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="ReportMatchScreenReady">
+      <soap12:operation soapAction="http://tempuri.org/IRoomService/ReportMatchScreenReady" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+    </wsdl:operation>
+    <wsdl:operation name="SelectCard">
+      <soap12:operation soapAction="http://tempuri.org/IRoomService/SelectCard" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+    </wsdl:operation>
+    <wsdl:operation name="ClearSelection">
+      <soap12:operation soapAction="http://tempuri.org/IRoomService/ClearSelection" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+    </wsdl:operation>
     <wsdl:operation name="NotifyPlayerJoined">
       <soap12:operation soapAction="http://tempuri.org/IRoomService/NotifyPlayerJoined" style="document" />
       <wsdl:output>
@@ -400,6 +517,54 @@
     </wsdl:operation>
     <wsdl:operation name="NotifyRoomClosed">
       <soap12:operation soapAction="http://tempuri.org/IRoomService/NotifyRoomClosed" style="document" />
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="NotifyMatchStarting">
+      <soap12:operation soapAction="http://tempuri.org/IRoomService/NotifyMatchStarting" style="document" />
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="NotifyTurnStarted">
+      <soap12:operation soapAction="http://tempuri.org/IRoomService/NotifyTurnStarted" style="document" />
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="NotifyPlayerReadyChanged">
+      <soap12:operation soapAction="http://tempuri.org/IRoomService/NotifyPlayerReadyChanged" style="document" />
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="NotifyCardsRevealed">
+      <soap12:operation soapAction="http://tempuri.org/IRoomService/NotifyCardsRevealed" style="document" />
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="NotifyRoundScored">
+      <soap12:operation soapAction="http://tempuri.org/IRoomService/NotifyRoundScored" style="document" />
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="NotifyMatchEnded">
+      <soap12:operation soapAction="http://tempuri.org/IRoomService/NotifyMatchEnded" style="document" />
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="NotifyPlayerAway">
+      <soap12:operation soapAction="http://tempuri.org/IRoomService/NotifyPlayerAway" style="document" />
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="NotifyMatchCancelled">
+      <soap12:operation soapAction="http://tempuri.org/IRoomService/NotifyMatchCancelled" style="document" />
       <wsdl:output>
         <soap12:body use="literal" />
       </wsdl:output>

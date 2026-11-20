@@ -16,5 +16,18 @@ namespace SushiGo.Services.Contracts
 
         [OperationContract(IsOneWay = true, IsInitiating = false, IsTerminating = true)]
         void LeaveRoom();
+
+        [OperationContract(IsInitiating = false)]
+        [FaultContract(typeof(ServiceFault))]
+        StartMatchStatus StartMatch(MatchSettings settings);
+
+        [OperationContract(IsOneWay = true, IsInitiating = false)]
+        void ReportMatchScreenReady();
+
+        [OperationContract(IsOneWay = true, IsInitiating = false)]
+        void SelectCard(string cardRoot);
+
+        [OperationContract(IsOneWay = true, IsInitiating = false)]
+        void ClearSelection();
     }
 }

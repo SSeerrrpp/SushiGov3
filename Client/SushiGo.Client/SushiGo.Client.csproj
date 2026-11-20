@@ -196,6 +196,9 @@
       <Generator>PublicResXFileCodeGenerator</Generator>
       <LastGenOutput>Strings.Designer.cs</LastGenOutput>
     </EmbeddedResource>
+    <None Include="Connected Services\SushiGoServer\Arrays.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Connected Services\SushiGoServer\service.wsdl" />
     <None Include="Connected Services\SushiGoServer\service.xsd">
       <SubType>Designer</SubType>

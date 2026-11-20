@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.ServiceModel;
+using System.Threading;
 using SushiGo.Logic;
 using SushiGo.Services.Contracts;
 
@@ -27,6 +28,7 @@ namespace SushiGo.Services
 
             roomPlayer = player;
             RoomCallbackRegistry.Register(player.ProfileId, GetCallerCallback());
+            WatchRoomConnection();
 
             // TODO: Replace the console output with Serilog (standard 11).
             Console.WriteLine("{0} created room {1}", player.Username, lobby.Code);
@@ -62,6 +64,7 @@ namespace SushiGo.Services
 
             roomPlayer = player;
             RoomCallbackRegistry.Register(player.ProfileId, GetCallerCallback());
+            WatchRoomConnection();
 
             // TODO: Replace the console output with Serilog (standard 11).
             Console.WriteLine("{0} joined room {1}", player.Username, normalizedCode);
@@ -79,20 +82,75 @@ namespace SushiGo.Services
             };
         }
 
-        // TODO: Catch and log every exception, because a one-way operation cannot return a fault (standard 15.5).
         public void LeaveRoom()
         {
-            if (roomPlayer == null)
+            try
+            {
+                LeaveCurrentRoom();
+            }
+            catch (Exception)
+            {
+                // TODO: Log this error with log4net (Phase A4).
+            }
+        }
+
+        public StartMatchStatus StartMatch(MatchSettings settings)
+        {
+            // TODO: Start the match when Match and MatchRegistry exist (Phase B, rules 1.1 to 1.3).
+            throw new NotImplementedException();
+        }
+
+        public void ReportMatchScreenReady()
+        {
+            // TODO: Mark the caller's match screen as ready (Phase B, rule 1.3).
+        }
+
+        public void SelectCard(string cardRoot)
+        {
+            // TODO: Select the card in the caller's hand and notify the others (Phase B, rule 4.2).
+        }
+
+        public void ClearSelection()
+        {
+            // TODO: Clear the caller's selection and notify the others (Phase B, rule 4.2).
+        }
+
+        private void WatchRoomConnection()
+        {
+            IContextChannel channel = OperationContext.Current.Channel;
+            channel.Faulted += RoomChannel_Closed;
+            channel.Closed += RoomChannel_Closed;
+        }
+
+        private void RoomChannel_Closed(object sender, EventArgs e)
+        {
+            LeaveRoom();
+        }
+
+        private void LeaveCurrentRoom()
+        {
+            LoggedInPlayer leavingPlayer = Interlocked.Exchange(ref roomPlayer, null);
+
+            if (leavingPlayer == null)
             {
                 return;
             }
 
-            string leavingUsername = roomPlayer.Username;
             List<LoggedInPlayer> remainingPlayers = LobbyRegistry.LeaveLobby(
-                roomPlayer.ProfileId,
+                leavingPlayer.ProfileId,
                 out bool isLobbyClosed);
-            RoomCallbackRegistry.Remove(roomPlayer.ProfileId);
+            RoomCallbackRegistry.Remove(leavingPlayer.ProfileId);
+            NotifyRoomOfDeparture(remainingPlayers, leavingPlayer.Username, isLobbyClosed);
 
+            // TODO: Replace the console output with Serilog (standard 11).
+            Console.WriteLine("{0} left their room", leavingPlayer.Username);
+        }
+
+        private static void NotifyRoomOfDeparture(
+            List<LoggedInPlayer> remainingPlayers,
+            string leavingUsername,
+            bool isLobbyClosed)
+        {
             if (isLobbyClosed)
             {
                 RoomCallbackRegistry.Notify(remainingPlayers, callback => callback.NotifyRoomClosed());
@@ -101,11 +159,6 @@ namespace SushiGo.Services
             {
                 RoomCallbackRegistry.Notify(remainingPlayers, callback => callback.NotifyPlayerLeft(leavingUsername));
             }
-
-            // TODO: Replace the console output with Serilog (standard 11).
-            Console.WriteLine("{0} left their room", leavingUsername);
-
-            roomPlayer = null;
         }
 
         private static LoggedInPlayer GetSessionPlayer(Guid sessionToken)

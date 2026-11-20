@@ -40,7 +40,7 @@ Last updated: 20/11/2026, after the avatars, AccountView redesign, Leslie's emai
 - Database: SQL Server Express `localhost\SQLEXPRESS`, Windows Authentication, database `sushi_go_db` (collation `Latin1_General_CI_AS`). New PC: `Server\dbScripts\create_tables.sql`, then `insert_test_users.sql`. Test users `test1`–`test4` (emails `testN@example.com`, already verified) share one password that Serp knows; the script holds only its BCrypt hash. After a schema change: section 8.7.
 - Email: `Server\SushiGo.Host\MailSettings.config` holds the Gmail sender address and app password. It is git-ignored; each PC gets a copy privately from Leslie. `App.config` reads it with `<appSettings file="MailSettings.config">` and holds `MailHost`/`MailPort`. Without the file the Host build fails (the project copies it to the output) and no verification email is sent. Never commit it, quote it or log it.
 - WCF:
-  - base address `net.tcp://localhost:8090/SushiGoService`, binding `SushiGoTcpBinding` with `<security mode="None"/>`;
+  - base address `net.tcp://localhost:8090/SushiGoService`, binding `SushiGoTcpBinding` with `<security mode="None"/>`; the RoomService endpoint uses `SushiGoRoomBinding` instead (same security, plus `receiveTimeout="infinite"` and `<reliableSession enabled="true" inactivityTimeout="00:00:30" />`), and the client's `NetTcpBinding_IRoomService` must keep the same two settings or the connection is refused;
   - endpoints `AccountService`, `RoomService` (duplex), `ProfileService`, `FriendshipService`, `mex`;
   - `includeExceptionDetailInFaults="false"` in the Host `App.config` (standard 15.5); keep it false.
 - Client service reference: namespace `SushiGo.Client.SushiGoServer`. Run Update Service Reference with the server running after every contract change. **Every update re-adds `<identity>` blocks and may change security in the client `App.config`**: delete the `<identity>` blocks and keep `<security mode="None">` on every binding. Then save all, rebuild the whole client and grep for type names that changed.
@@ -68,7 +68,9 @@ Sushi-Gov3/                         git root: README.md, .gitignore (ignores Mai
 │  │  │                             LogInResult/Status, RegistrationStatus, VerificationStatus, PlayerAccount, Friend,
 │  │  │                             ProfileStats, PlayerProfile, PlayerProfileResult/Status, UpdateAvatarStatus,
 │  │  │                             UpdateFavoriteColorStatus, SearchPlayersResult/Status, FoundPlayer,
-│  │  │                             CreateRoomResult/Status, JoinRoomResult/Status, RoomPlayer, ServiceFault, ServiceErrorCode
+│  │  │                             CreateRoomResult/Status, JoinRoomResult/Status, RoomPlayer, ServiceFault, ServiceErrorCode;
+│  │  │                             match: StartMatchStatus, MatchSettings, MatchSetup, TurnState, RevealedCard, RoundResult,
+│  │  │                             PlayerRoundScore, MatchResult, PlayerMatchResult
 │  │  ├─ Notifications/             IEmailSender, SmtpEmailSender
 │  │  └─ Settings/                  EmailSettings
 │  ├─ SushiGo.Logic/                GameRules, RegistrationRules, RegistrationValidator, ProfileRules, ProfileValidator,
@@ -99,15 +101,15 @@ Sushi-Gov3/                         git root: README.md, .gitignore (ignores Mai
       └─ Connected Services/        SushiGoServer (generated; service2.xsd not in the csproj until the next update)
 ```
 
-Service operations (14 request-response, 1 one-way):
+Service operations (15 request-response, 4 one-way):
 
 | Contract | Operations |
 |---|---|
 | IAccountService | `LogIn(identifier, password)`, `Register(username, email, password)`, `GetAccount(token)`, `LogOut(token)`, `VerifyAccount(identifier, code)`, `ResendVerificationCode(identifier)` → `bool` |
 | IFriendshipService | `GetFriends(token)`, `SearchPlayers(token, username)` |
 | IProfileService | `GetStatistics(token)`, `UpdateFavoriteColor(token, favoriteColor)`, `UpdateAvatar(token, avatarId)`, `GetPlayerProfile(token, username)` |
-| IRoomService (duplex) | `CreateRoom(token)`, `JoinRoom(token, roomCode)` (initiating); `LeaveRoom()` (one-way, terminating) |
-| IRoomServiceCallback | `NotifyPlayerJoined(RoomPlayer)`, `NotifyPlayerLeft(username)`, `NotifyRoomClosed()` (all one-way) |
+| IRoomService (duplex) | `CreateRoom(token)`, `JoinRoom(token, roomCode)` (initiating); `LeaveRoom()` (one-way, terminating); `StartMatch(MatchSettings)` → `StartMatchStatus`, one-way `ReportMatchScreenReady()`, `SelectCard(cardRoot)`, `ClearSelection()` (match, stubs on the server) |
+| IRoomServiceCallback | `NotifyPlayerJoined(RoomPlayer)`, `NotifyPlayerLeft(username)`, `NotifyRoomClosed()`; match: `NotifyMatchStarting(MatchSetup)`, `NotifyTurnStarted(TurnState)`, `NotifyPlayerReadyChanged(username, isReady)`, `NotifyCardsRevealed(List<RevealedCard>)`, `NotifyRoundScored(RoundResult)`, `NotifyMatchEnded(MatchResult)`, `NotifyPlayerAway(username)`, `NotifyMatchCancelled()` (all one-way) |
 
 Every request-response operation declares `[FaultContract(typeof(ServiceFault))]`. Only `UpdateFavoriteColor`, `SearchPlayers`, `UpdateAvatar` and `GetPlayerProfile` are in the Revision 7 shape (15.5 boundary + private `Try<Operation>`).
 
@@ -158,9 +160,10 @@ Every request-response operation declares `[FaultContract(typeof(ServiceFault))]
 **Lobby, server**
 - `LobbyRegistry` (Logic): static `Dictionary<string, Lobby>` guarded by `lock (lobbiesLock)`. `TryCreateLobby`, `JoinLobby` → `JoinLobbyStatus`, `LeaveLobby` (host leaving closes the lobby).
 - `SushiGoService.Room.cs` keeps the caller in `roomPlayer`, registers its callback in `RoomCallbackRegistry`, notifies the others after a join or leave. `RoomPlayer` carries username, favorite color and avatar.
+- Disconnects (B1, 20/11/2026): after a successful create or join, `WatchRoomConnection` subscribes to the session channel's `Faulted` and `Closed`; both run `LeaveRoom`, whose work is in `LeaveCurrentRoom`. It takes the player with `Interlocked.Exchange(ref roomPlayer, null)`, so a normal leave plus the `Closed` that follows it run the leave logic once. The room binding's keep-alives fault a silent client after about 30 seconds; `receiveTimeout="infinite"` keeps idle players connected.
 
 **Lobby, client**
-- `RoomConnectionStore` keeps one `RoomServiceClient` and its `RoomServiceCallback` open while in a room; `RoomServiceCallback` turns callbacks into C# events; `RoomView` subscribes and shows `PlayerSlotView`s. Callbacks arrive on the UI thread because the client is created in a UI handler (14.4).
+- `RoomConnectionStore` keeps one `RoomServiceClient` and its `RoomServiceCallback` open while in a room; `RoomServiceCallback` turns callbacks into C# events; `RoomView` subscribes and shows `PlayerSlotView`s. `RoomConnectionStore.Leave()` (used by RoomView's Cancel/Exit and by `MainWindow_Closing`) calls `LeaveRoom` and closes the client. When the client's channel faults (server gone), it raises `ConnectionLost`; RoomView switches to the UI thread with `Dispatcher.Invoke`, shows `ServerConnectionErrorMessage` and returns to the main menu. Callbacks arrive on the UI thread because the client is created in a UI handler (14.4).
 
 **Designer safety**
 - Embedded views run their constructor and `Loaded` inside the Visual Studio designer. Anything that calls the server checks `DesignerProperties.GetIsInDesignMode(this)` first, and anything that reads `SessionStore` must accept null (ProfileSidePanel does both).
@@ -195,7 +198,7 @@ Phase A makes the code match Revision 7. Tick items here when done.
 - [ ] **A10. Client cleanup (14.1, 14.2, 6.10).**
   - Delete the orphans `Views/RegisterMenu.xaml(.cs)` and `ServiceAccess/Session.cs` (not in the csproj).
   - Rename `ProfileSidePanel` → `ProfileSidePanelView` (file, class, csproj, MainMenuView usage, handler `…View_Loaded`). Agree with Leslie.
-  - `xmlns:p` → `xmlns:resources` in LogInMenuView, RegisterMenuView, MainWindow (and ProfileStatsView until it is deleted).
+  - `xmlns:p` → `xmlns:resources` in LogInMenuView, RegisterMenuView and VerifyAccountView (Leslie's), and ProfileStatsView until it is deleted. MainWindow was done with B1.
   - Delete the stale key `PlayButton` (`PlayButtonText` already exists and is used).
   - `Resources.resx` holds only Visual Studio's sample comment (`Name1`, `Color1`, `Bitmap1`, `Icon1` are inside that comment, not keys); delete it and `Resources.Designer.cs` if nothing uses them, and remove the same sample comment from both Strings files.
   - Delete `ProfileStatsView` and its keys (`GamesPlayedTitleText`, `GamesWonTitleText`, `TotalPointsTitleText`, `HighestScoreTitleText`, `StatNotFoundText`); tell Leslie.
@@ -208,11 +211,11 @@ Phase A makes the code match Revision 7. Tick items here when done.
 ### Phase B — the match
 
 Estimated 9–14 sessions (19/11/2026). Order:
-1. **Rules decision with Leslie** (PROJECT_NOTES section 9, "Match phases"). Claude recommended the real Sushi Go rules: full hands passed after each simultaneous pick (2 players 10 cards, 3: 9, 4: 8), maximum 3 rounds (104 cards are enough), Nigiri/Wasabi, Tempura, Sashimi, Dumpling and Maki scored at the end of each round and Pudding at the end, everything but Pudding discarded each round, select freely until Ready or the timer ends (timeout plays a random card), disconnected players auto-play, Pudding breaks ties, no Pudding penalty with 2 players, split points rounded down.
-2. **B1 disconnects:** the server subscribes to the caller's channel `Faulted`/`Closed` in Create/Join and runs the leave logic (Warn log); the client calls `LeaveRoom` and closes the duplex client when `MainWindow` closes. Needed before matches, or a vanished player blocks every turn.
+1. [x] **Rules decided** 20/11/2026: PROJECT_NOTES section 7.3 (numbered; cite them as "rule 4.3"). Clicking a card makes the player Ready; clicking it again makes them Unready (rule 4.2). Follow-up: `GameRules.MaxRoundsPerMatch` 5 → 3. The eleven `<Root>CardDescription` texts were rewritten for these rules on 20/11/2026.
+2. [ ] **B1 disconnects:** client half committed in `5b942b7`; the server half (`SushiGoService.Room.cs`, Host `App.config` room binding) was still uncommitted when the match contract was written. Written 20/11/2026 (section 5, "Lobby"); tick after Serp's checkpoint (guest closes window, host closes window, guest killed in Task Manager, Wi-Fi off on a second PC, more than 10 idle minutes in a room, server stopped). Rule 8 of PROJECT_NOTES 7.3 (away players in a match) builds on it.
 3. **Logic:** `Match`, `MatchRegistry` (static, locked, 15.6), dealing and passing hands; `CardType` in Domain.
 4. **Scoring** as pure functions per card type, with unit tests (creates SushiGo.Server.Tests, A8).
-5. **Service:** host Start Match, `SelectCard`/`Ready`, server-side turn timer, callbacks (match started, hand received, player ready, cards revealed, round scored, match ended) on the existing room duplex contract.
+5. **Service:** the contract was written 20/11/2026 (section 3 table; design: settings travel with `StartMatch`, cards are identified by root name, hands are sent per player in `TurnState`, other hand sizes are not sent because all hands have the same size). The four server operations are stubs with TODOs (`StartMatch` throws `NotImplementedException`); the client's `RoomServiceCallback` raises one C# event per callback (lists arrive as arrays). Still to do: the real operations and the server-side turn timer.
 6. **Client `MatchView`** (Leslie): hand, played cards per player, scoreboard, countdown; uses `CardResources`.
 7. **End of match:** results screen; save `Room`, `Player`, `ProfileStats` in one `TransactionScope` (13.2).
 8. **Two-PC testing.** Later: game settings, kick, chat, friend requests and invitations, password change.
@@ -229,7 +232,7 @@ The inventory and plan were given in the chat on 19/11; Serp has not approved th
 
 ## 7. Known problems
 
-- **Disconnects:** closing the window or a crash leaves the player in the lobby, and the others never get `NotifyPlayerLeft` (Phase B step 2).
+- **Login sessions of crashed clients:** B1 removes a vanished player from their room, but their login token stays in `SessionRegistry` until the server restarts. Harmless for now; handle it with A6.
 - **Uncommitted on 20/11/2026 (morning):** A2, A3, PlaytestView removal, `restore_database.sql` (`is_verified`), and Serp's XAML edits in LogInMenuView, RegisterMenuView, ProfileSidePanel. Serp must build both solutions, run Update Service Reference once (adds `service2.xsd` to the project), and commit.
 - **Email verification not reviewed against Revision 7:** `VerifyAccount`/`ResendVerificationCode` have no 15.5 boundary; `ResendVerificationCode` returns `bool` (10.1 prefers a status enum); `SushiGoService.Verification.cs` has a double blank line after the usings; `Register` deletes expired unverified accounts (check it deletes their `VerificationCode` and `Profile` rows in order inside one transaction, PROJECT_NOTES section 5). Verification codes are in a database table, which reverses a recorded decision (PROJECT_NOTES section 9).
 - **Search wildcard not verified:** `_` is valid in usernames and is a wildcard in SQL `LIKE`. If searching `t_st` returns `test` players, EF6 is not escaping it in `FindPlayers`.
@@ -299,4 +302,7 @@ Revision 7 is final. Before proposing a change to the standard, check whether th
 - 17–18/11/2026: coding standard Revision 7 written section by section with Serp in the Google Doc. No code changed. Both notes files and README.md rewritten for Revision 7.
 - 19/11/2026 (morning): favorite color and player search in the Revision 7 shape; Entity Framework added to SushiGo.Services; committed as `201a8aa`. Reviewed the match-phase draft.
 - 19/11/2026 (day): UI polish pass started: inventory of every view and a plan (Phase C) given, not approved. Then, at Serp's request: designer guard in ProfileSidePanel; edge-anchored MainMenuView layout; favorite color in `LogInResult`/`SessionStore`; AccountView border only; review list of client inconsistencies; avatars (25 files cut from `profile_pictures.png`, `avatar_id`, `ProfilePicture` removed, `UpdateAvatar`, `GetPlayerProfile`, `FindAccountSummary` profile-ID bug fixed); database rebuild scripts and README section; AccountView redesign with `AccountSettingsView`; visitor mode from search results. Committed as `642de0f` and `5bff80d`. Leslie pushed email verification (`058caed`, `3327097`, `dc59eed`); `restore_database.sql` updated so restored accounts stay verified; `MailSettings.config` placed on Serp's PC.
+- 20/11/2026: match contract written (2 contract interfaces changed, 9 data contracts added, server stubs, client callback events); not built yet.
+- 20/11/2026: card descriptions rewritten for the 7.3 rules (both languages); B1 written (server channel watching, room binding with keep-alives, client `Leave`/`ConnectionLost`, `MainWindow_Closing`), not built yet.
+- 20/11/2026: match rules written as PROJECT_NOTES 7.3 and approved by Serp (rule 4.2 changed: clicking a card means Ready); section 7.2 table corrected; "Card rules" and "Match phases" pending decisions closed.
 - 20/11/2026: ProfileSidePanel avatar sizing explained (Image without fixed size inside a padded Border). PlaytestView removed; A3 (Domain to `Server\`, card classes to Logic, enums to Domain) and A2 (client renamed to `SushiGo.Client`) done on disk, not yet built or committed. Notes updated.

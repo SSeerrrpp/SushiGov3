@@ -1,6 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" xmlns:ser="http://schemas.microsoft.com/2003/10/Serialization/" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" xmlns:xs="http://www.w3.org/2001/XMLSchema">
   <xs:import namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+  <xs:import namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
   <xs:complexType name="LogInResult">
     <xs:sequence>
       <xs:element minOccurs="0" name="AvatarId" type="xs:unsignedByte" />
@@ -119,6 +120,100 @@
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="JoinRoomStatus" nillable="true" type="tns:JoinRoomStatus" />
+  <xs:complexType name="MatchSettings">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="TotalRounds" type="xs:int" />
+      <xs:element minOccurs="0" name="TurnTimeSeconds" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="MatchSettings" nillable="true" type="tns:MatchSettings" />
+  <xs:simpleType name="StartMatchStatus">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Success" />
+      <xs:enumeration value="NotHost" />
+      <xs:enumeration value="NotEnoughPlayers" />
+      <xs:enumeration value="InvalidSettings" />
+      <xs:enumeration value="MatchInProgress" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="StartMatchStatus" nillable="true" type="tns:StartMatchStatus" />
+  <xs:complexType name="MatchSetup">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Players" nillable="true" type="tns:ArrayOfRoomPlayer" />
+      <xs:element minOccurs="0" name="TotalRounds" type="xs:int" />
+      <xs:element minOccurs="0" name="TurnTimeSeconds" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="MatchSetup" nillable="true" type="tns:MatchSetup" />
+  <xs:complexType name="TurnState">
+    <xs:sequence>
+      <xs:element xmlns:q1="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="Hand" nillable="true" type="q1:ArrayOfstring" />
+      <xs:element minOccurs="0" name="IsLastCard" type="xs:boolean" />
+      <xs:element minOccurs="0" name="RoundNumber" type="xs:int" />
+      <xs:element minOccurs="0" name="SecondsLeft" type="xs:int" />
+      <xs:element minOccurs="0" name="TurnNumber" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="TurnState" nillable="true" type="tns:TurnState" />
+  <xs:complexType name="ArrayOfRevealedCard">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="RevealedCard" nillable="true" type="tns:RevealedCard" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfRevealedCard" nillable="true" type="tns:ArrayOfRevealedCard" />
+  <xs:complexType name="RevealedCard">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CardRoot" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Username" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="RevealedCard" nillable="true" type="tns:RevealedCard" />
+  <xs:complexType name="RoundResult">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="RoundNumber" type="xs:int" />
+      <xs:element minOccurs="0" name="Scores" nillable="true" type="tns:ArrayOfPlayerRoundScore" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="RoundResult" nillable="true" type="tns:RoundResult" />
+  <xs:complexType name="ArrayOfPlayerRoundScore">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="PlayerRoundScore" nillable="true" type="tns:PlayerRoundScore" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfPlayerRoundScore" nillable="true" type="tns:ArrayOfPlayerRoundScore" />
+  <xs:complexType name="PlayerRoundScore">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="PuddingCount" type="xs:int" />
+      <xs:element minOccurs="0" name="RoundPoints" type="xs:int" />
+      <xs:element minOccurs="0" name="TotalPoints" type="xs:int" />
+      <xs:element minOccurs="0" name="Username" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PlayerRoundScore" nillable="true" type="tns:PlayerRoundScore" />
+  <xs:complexType name="MatchResult">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Players" nillable="true" type="tns:ArrayOfPlayerMatchResult" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="MatchResult" nillable="true" type="tns:MatchResult" />
+  <xs:complexType name="ArrayOfPlayerMatchResult">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="PlayerMatchResult" nillable="true" type="tns:PlayerMatchResult" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfPlayerMatchResult" nillable="true" type="tns:ArrayOfPlayerMatchResult" />
+  <xs:complexType name="PlayerMatchResult">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="IsWinner" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Placement" type="xs:int" />
+      <xs:element minOccurs="0" name="PuddingCount" type="xs:int" />
+      <xs:element minOccurs="0" name="PuddingPoints" type="xs:int" />
+      <xs:element xmlns:q2="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="RoundPoints" nillable="true" type="q2:ArrayOfint" />
+      <xs:element minOccurs="0" name="TotalPoints" type="xs:int" />
+      <xs:element minOccurs="0" name="Username" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PlayerMatchResult" nillable="true" type="tns:PlayerMatchResult" />
   <xs:simpleType name="UpdateFavoriteColorStatus">
     <xs:restriction base="xs:string">
       <xs:enumeration value="Success" />

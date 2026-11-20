@@ -67,6 +67,15 @@
     <Compile Include="Contracts\IRoomService.cs" />
     <Compile Include="Contracts\IRoomServiceCallback.cs" />
     <Compile Include="Contracts\JoinRoomResult.cs" />
+    <Compile Include="Contracts\MatchResult.cs" />
+    <Compile Include="Contracts\MatchSettings.cs" />
+    <Compile Include="Contracts\MatchSetup.cs" />
+    <Compile Include="Contracts\PlayerMatchResult.cs" />
+    <Compile Include="Contracts\PlayerRoundScore.cs" />
+    <Compile Include="Contracts\RevealedCard.cs" />
+    <Compile Include="Contracts\RoundResult.cs" />
+    <Compile Include="Contracts\StartMatchStatus.cs" />
+    <Compile Include="Contracts\TurnState.cs" />
     <Compile Include="Contracts\JoinRoomStatus.cs" />
     <Compile Include="Contracts\ProfileStats.cs" />
     <Compile Include="Contracts\RegistrationStatus.cs" />

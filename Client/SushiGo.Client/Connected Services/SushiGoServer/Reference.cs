@@ -686,6 +686,674 @@ namespace SushiGo.Client.SushiGoServer {
         AlreadyInRoom = 3,
     }
     
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="MatchSettings", Namespace="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts")]
+    [System.SerializableAttribute()]
+    public partial class MatchSettings : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int TotalRoundsField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int TurnTimeSecondsField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int TotalRounds {
+            get {
+                return this.TotalRoundsField;
+            }
+            set {
+                if ((this.TotalRoundsField.Equals(value) != true)) {
+                    this.TotalRoundsField = value;
+                    this.RaisePropertyChanged("TotalRounds");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int TurnTimeSeconds {
+            get {
+                return this.TurnTimeSecondsField;
+            }
+            set {
+                if ((this.TurnTimeSecondsField.Equals(value) != true)) {
+                    this.TurnTimeSecondsField = value;
+                    this.RaisePropertyChanged("TurnTimeSeconds");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="StartMatchStatus", Namespace="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts")]
+    public enum StartMatchStatus : int {
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Success = 0,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        NotHost = 1,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        NotEnoughPlayers = 2,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        InvalidSettings = 3,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        MatchInProgress = 4,
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="MatchSetup", Namespace="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts")]
+    [System.SerializableAttribute()]
+    public partial class MatchSetup : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private SushiGo.Client.SushiGoServer.RoomPlayer[] PlayersField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int TotalRoundsField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int TurnTimeSecondsField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public SushiGo.Client.SushiGoServer.RoomPlayer[] Players {
+            get {
+                return this.PlayersField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.PlayersField, value) != true)) {
+                    this.PlayersField = value;
+                    this.RaisePropertyChanged("Players");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int TotalRounds {
+            get {
+                return this.TotalRoundsField;
+            }
+            set {
+                if ((this.TotalRoundsField.Equals(value) != true)) {
+                    this.TotalRoundsField = value;
+                    this.RaisePropertyChanged("TotalRounds");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int TurnTimeSeconds {
+            get {
+                return this.TurnTimeSecondsField;
+            }
+            set {
+                if ((this.TurnTimeSecondsField.Equals(value) != true)) {
+                    this.TurnTimeSecondsField = value;
+                    this.RaisePropertyChanged("TurnTimeSeconds");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="TurnState", Namespace="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts")]
+    [System.SerializableAttribute()]
+    public partial class TurnState : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string[] HandField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsLastCardField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int RoundNumberField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int SecondsLeftField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int TurnNumberField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string[] Hand {
+            get {
+                return this.HandField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.HandField, value) != true)) {
+                    this.HandField = value;
+                    this.RaisePropertyChanged("Hand");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsLastCard {
+            get {
+                return this.IsLastCardField;
+            }
+            set {
+                if ((this.IsLastCardField.Equals(value) != true)) {
+                    this.IsLastCardField = value;
+                    this.RaisePropertyChanged("IsLastCard");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int RoundNumber {
+            get {
+                return this.RoundNumberField;
+            }
+            set {
+                if ((this.RoundNumberField.Equals(value) != true)) {
+                    this.RoundNumberField = value;
+                    this.RaisePropertyChanged("RoundNumber");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int SecondsLeft {
+            get {
+                return this.SecondsLeftField;
+            }
+            set {
+                if ((this.SecondsLeftField.Equals(value) != true)) {
+                    this.SecondsLeftField = value;
+                    this.RaisePropertyChanged("SecondsLeft");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int TurnNumber {
+            get {
+                return this.TurnNumberField;
+            }
+            set {
+                if ((this.TurnNumberField.Equals(value) != true)) {
+                    this.TurnNumberField = value;
+                    this.RaisePropertyChanged("TurnNumber");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="RevealedCard", Namespace="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts")]
+    [System.SerializableAttribute()]
+    public partial class RevealedCard : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string CardRootField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string UsernameField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string CardRoot {
+            get {
+                return this.CardRootField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CardRootField, value) != true)) {
+                    this.CardRootField = value;
+                    this.RaisePropertyChanged("CardRoot");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Username {
+            get {
+                return this.UsernameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.UsernameField, value) != true)) {
+                    this.UsernameField = value;
+                    this.RaisePropertyChanged("Username");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="RoundResult", Namespace="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts")]
+    [System.SerializableAttribute()]
+    public partial class RoundResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int RoundNumberField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private SushiGo.Client.SushiGoServer.PlayerRoundScore[] ScoresField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int RoundNumber {
+            get {
+                return this.RoundNumberField;
+            }
+            set {
+                if ((this.RoundNumberField.Equals(value) != true)) {
+                    this.RoundNumberField = value;
+                    this.RaisePropertyChanged("RoundNumber");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public SushiGo.Client.SushiGoServer.PlayerRoundScore[] Scores {
+            get {
+                return this.ScoresField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ScoresField, value) != true)) {
+                    this.ScoresField = value;
+                    this.RaisePropertyChanged("Scores");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PlayerRoundScore", Namespace="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts")]
+    [System.SerializableAttribute()]
+    public partial class PlayerRoundScore : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int PuddingCountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int RoundPointsField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int TotalPointsField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string UsernameField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int PuddingCount {
+            get {
+                return this.PuddingCountField;
+            }
+            set {
+                if ((this.PuddingCountField.Equals(value) != true)) {
+                    this.PuddingCountField = value;
+                    this.RaisePropertyChanged("PuddingCount");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int RoundPoints {
+            get {
+                return this.RoundPointsField;
+            }
+            set {
+                if ((this.RoundPointsField.Equals(value) != true)) {
+                    this.RoundPointsField = value;
+                    this.RaisePropertyChanged("RoundPoints");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int TotalPoints {
+            get {
+                return this.TotalPointsField;
+            }
+            set {
+                if ((this.TotalPointsField.Equals(value) != true)) {
+                    this.TotalPointsField = value;
+                    this.RaisePropertyChanged("TotalPoints");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Username {
+            get {
+                return this.UsernameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.UsernameField, value) != true)) {
+                    this.UsernameField = value;
+                    this.RaisePropertyChanged("Username");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="MatchResult", Namespace="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts")]
+    [System.SerializableAttribute()]
+    public partial class MatchResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private SushiGo.Client.SushiGoServer.PlayerMatchResult[] PlayersField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public SushiGo.Client.SushiGoServer.PlayerMatchResult[] Players {
+            get {
+                return this.PlayersField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.PlayersField, value) != true)) {
+                    this.PlayersField = value;
+                    this.RaisePropertyChanged("Players");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PlayerMatchResult", Namespace="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts")]
+    [System.SerializableAttribute()]
+    public partial class PlayerMatchResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsWinnerField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int PlacementField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int PuddingCountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int PuddingPointsField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int[] RoundPointsField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int TotalPointsField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string UsernameField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsWinner {
+            get {
+                return this.IsWinnerField;
+            }
+            set {
+                if ((this.IsWinnerField.Equals(value) != true)) {
+                    this.IsWinnerField = value;
+                    this.RaisePropertyChanged("IsWinner");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int Placement {
+            get {
+                return this.PlacementField;
+            }
+            set {
+                if ((this.PlacementField.Equals(value) != true)) {
+                    this.PlacementField = value;
+                    this.RaisePropertyChanged("Placement");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int PuddingCount {
+            get {
+                return this.PuddingCountField;
+            }
+            set {
+                if ((this.PuddingCountField.Equals(value) != true)) {
+                    this.PuddingCountField = value;
+                    this.RaisePropertyChanged("PuddingCount");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int PuddingPoints {
+            get {
+                return this.PuddingPointsField;
+            }
+            set {
+                if ((this.PuddingPointsField.Equals(value) != true)) {
+                    this.PuddingPointsField = value;
+                    this.RaisePropertyChanged("PuddingPoints");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int[] RoundPoints {
+            get {
+                return this.RoundPointsField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.RoundPointsField, value) != true)) {
+                    this.RoundPointsField = value;
+                    this.RaisePropertyChanged("RoundPoints");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int TotalPoints {
+            get {
+                return this.TotalPointsField;
+            }
+            set {
+                if ((this.TotalPointsField.Equals(value) != true)) {
+                    this.TotalPointsField = value;
+                    this.RaisePropertyChanged("TotalPoints");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Username {
+            get {
+                return this.UsernameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.UsernameField, value) != true)) {
+                    this.UsernameField = value;
+                    this.RaisePropertyChanged("Username");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="UpdateFavoriteColorStatus", Namespace="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts")]
     public enum UpdateFavoriteColorStatus : int {
@@ -1245,6 +1913,31 @@ namespace SushiGo.Client.SushiGoServer {
         
         [System.ServiceModel.OperationContractAttribute(IsOneWay=true, IsTerminating=true, IsInitiating=false, Action="http://tempuri.org/IRoomService/LeaveRoom")]
         System.Threading.Tasks.Task LeaveRoomAsync();
+        
+        [System.ServiceModel.OperationContractAttribute(IsInitiating=false, Action="http://tempuri.org/IRoomService/StartMatch", ReplyAction="http://tempuri.org/IRoomService/StartMatchResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(SushiGo.Client.SushiGoServer.ServiceFault), Action="http://tempuri.org/IRoomService/StartMatchServiceFaultFault", Name="ServiceFault", Namespace="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts")]
+        SushiGo.Client.SushiGoServer.StartMatchStatus StartMatch(SushiGo.Client.SushiGoServer.MatchSettings settings);
+        
+        [System.ServiceModel.OperationContractAttribute(IsInitiating=false, Action="http://tempuri.org/IRoomService/StartMatch", ReplyAction="http://tempuri.org/IRoomService/StartMatchResponse")]
+        System.Threading.Tasks.Task<SushiGo.Client.SushiGoServer.StartMatchStatus> StartMatchAsync(SushiGo.Client.SushiGoServer.MatchSettings settings);
+        
+        [System.ServiceModel.OperationContractAttribute(IsOneWay=true, IsInitiating=false, Action="http://tempuri.org/IRoomService/ReportMatchScreenReady")]
+        void ReportMatchScreenReady();
+        
+        [System.ServiceModel.OperationContractAttribute(IsOneWay=true, IsInitiating=false, Action="http://tempuri.org/IRoomService/ReportMatchScreenReady")]
+        System.Threading.Tasks.Task ReportMatchScreenReadyAsync();
+        
+        [System.ServiceModel.OperationContractAttribute(IsOneWay=true, IsInitiating=false, Action="http://tempuri.org/IRoomService/SelectCard")]
+        void SelectCard(string cardRoot);
+        
+        [System.ServiceModel.OperationContractAttribute(IsOneWay=true, IsInitiating=false, Action="http://tempuri.org/IRoomService/SelectCard")]
+        System.Threading.Tasks.Task SelectCardAsync(string cardRoot);
+        
+        [System.ServiceModel.OperationContractAttribute(IsOneWay=true, IsInitiating=false, Action="http://tempuri.org/IRoomService/ClearSelection")]
+        void ClearSelection();
+        
+        [System.ServiceModel.OperationContractAttribute(IsOneWay=true, IsInitiating=false, Action="http://tempuri.org/IRoomService/ClearSelection")]
+        System.Threading.Tasks.Task ClearSelectionAsync();
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -1258,6 +1951,30 @@ namespace SushiGo.Client.SushiGoServer {
         
         [System.ServiceModel.OperationContractAttribute(IsOneWay=true, Action="http://tempuri.org/IRoomService/NotifyRoomClosed")]
         void NotifyRoomClosed();
+        
+        [System.ServiceModel.OperationContractAttribute(IsOneWay=true, Action="http://tempuri.org/IRoomService/NotifyMatchStarting")]
+        void NotifyMatchStarting(SushiGo.Client.SushiGoServer.MatchSetup setup);
+        
+        [System.ServiceModel.OperationContractAttribute(IsOneWay=true, Action="http://tempuri.org/IRoomService/NotifyTurnStarted")]
+        void NotifyTurnStarted(SushiGo.Client.SushiGoServer.TurnState turn);
+        
+        [System.ServiceModel.OperationContractAttribute(IsOneWay=true, Action="http://tempuri.org/IRoomService/NotifyPlayerReadyChanged")]
+        void NotifyPlayerReadyChanged(string username, bool isReady);
+        
+        [System.ServiceModel.OperationContractAttribute(IsOneWay=true, Action="http://tempuri.org/IRoomService/NotifyCardsRevealed")]
+        void NotifyCardsRevealed(SushiGo.Client.SushiGoServer.RevealedCard[] cards);
+        
+        [System.ServiceModel.OperationContractAttribute(IsOneWay=true, Action="http://tempuri.org/IRoomService/NotifyRoundScored")]
+        void NotifyRoundScored(SushiGo.Client.SushiGoServer.RoundResult result);
+        
+        [System.ServiceModel.OperationContractAttribute(IsOneWay=true, Action="http://tempuri.org/IRoomService/NotifyMatchEnded")]
+        void NotifyMatchEnded(SushiGo.Client.SushiGoServer.MatchResult result);
+        
+        [System.ServiceModel.OperationContractAttribute(IsOneWay=true, Action="http://tempuri.org/IRoomService/NotifyPlayerAway")]
+        void NotifyPlayerAway(string username);
+        
+        [System.ServiceModel.OperationContractAttribute(IsOneWay=true, Action="http://tempuri.org/IRoomService/NotifyMatchCancelled")]
+        void NotifyMatchCancelled();
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -1310,6 +2027,38 @@ namespace SushiGo.Client.SushiGoServer {
         
         public System.Threading.Tasks.Task LeaveRoomAsync() {
             return base.Channel.LeaveRoomAsync();
+        }
+        
+        public SushiGo.Client.SushiGoServer.StartMatchStatus StartMatch(SushiGo.Client.SushiGoServer.MatchSettings settings) {
+            return base.Channel.StartMatch(settings);
+        }
+        
+        public System.Threading.Tasks.Task<SushiGo.Client.SushiGoServer.StartMatchStatus> StartMatchAsync(SushiGo.Client.SushiGoServer.MatchSettings settings) {
+            return base.Channel.StartMatchAsync(settings);
+        }
+        
+        public void ReportMatchScreenReady() {
+            base.Channel.ReportMatchScreenReady();
+        }
+        
+        public System.Threading.Tasks.Task ReportMatchScreenReadyAsync() {
+            return base.Channel.ReportMatchScreenReadyAsync();
+        }
+        
+        public void SelectCard(string cardRoot) {
+            base.Channel.SelectCard(cardRoot);
+        }
+        
+        public System.Threading.Tasks.Task SelectCardAsync(string cardRoot) {
+            return base.Channel.SelectCardAsync(cardRoot);
+        }
+        
+        public void ClearSelection() {
+            base.Channel.ClearSelection();
+        }
+        
+        public System.Threading.Tasks.Task ClearSelectionAsync() {
+            return base.Channel.ClearSelectionAsync();
         }
     }
     
