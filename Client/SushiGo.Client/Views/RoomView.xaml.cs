@@ -54,7 +54,7 @@ namespace SushiGo.Client.Views
         private void CancelButton_Click(object sender, RoutedEventArgs e)
         {
             LeaveRoom();
-            ViewNavigator.NavigateTo(new MainMenuView());
+            ViewNavigator.Show(new MainMenuView());
         }
 
         private void CopyRoomCodeButton_Click(object sender, RoutedEventArgs e)
@@ -159,14 +159,14 @@ namespace SushiGo.Client.Views
             UnsubscribeFromRoomEvents();
             RoomConnectionStore.Close();
             MessageBox.Show(Strings.RoomClosedMessage);
-            ViewNavigator.NavigateTo(new MainMenuView());
+            ViewNavigator.Show(new MainMenuView());
         }
 
         private void OnMatchStarting(MatchSetup setup)
         {
             HideCopiedPopup();
             UnsubscribeFromRoomEvents();
-            ViewNavigator.NavigateTo(new MatchView(setup));
+            ViewNavigator.Show(new MatchView(setup));
         }
 
         private void OnConnectionLost(object sender, EventArgs e)
@@ -180,7 +180,7 @@ namespace SushiGo.Client.Views
             UnsubscribeFromRoomEvents();
             RoomConnectionStore.Close();
             MessageBox.Show(Strings.ServerConnectionErrorMessage);
-            ViewNavigator.NavigateTo(new MainMenuView());
+            ViewNavigator.Show(new MainMenuView());
         }
 
         private void OnCopiedPopupTimerTick(object sender, EventArgs e)

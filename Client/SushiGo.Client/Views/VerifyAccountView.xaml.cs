@@ -22,13 +22,13 @@ namespace SushiGo.Client.Views
 
         private void BackButton_Click(object sender, RoutedEventArgs e)
         {
-            ViewNavigator.NavigateTo(new LogInMenuView());
+            ViewNavigator.Show(new LogInMenuView());
         }
 
         private void ChangeLanguageButton_Click(object sender, RoutedEventArgs e)
         {
             LanguageManager.ToggleLanguage();
-            ViewNavigator.NavigateTo(new VerifyAccountView(identifier));
+            ViewNavigator.Show(new VerifyAccountView(identifier));
         }
 
         private async void VerifyButton_Click(object sender, RoutedEventArgs e)
@@ -117,7 +117,7 @@ namespace SushiGo.Client.Views
             if (status == VerificationStatus.Success)
             {
                 MessageBox.Show(Strings.AccountVerifiedMessage);
-                ViewNavigator.NavigateTo(new LogInMenuView());
+                ViewNavigator.Show(new LogInMenuView());
             }
             else
             {

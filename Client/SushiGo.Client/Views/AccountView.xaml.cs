@@ -43,7 +43,7 @@ namespace SushiGo.Client.Views
 
         private void BackButton_Click(object sender, RoutedEventArgs e)
         {
-            ViewNavigator.NavigateTo(new MainMenuView());
+            ViewNavigator.Show(new MainMenuView());
         }
 
         private async void LogOutButton_Click(object sender, RoutedEventArgs e)
@@ -154,7 +154,7 @@ namespace SushiGo.Client.Views
             if (result.Status == PlayerProfileStatus.PlayerNotFound)
             {
                 MessageBox.Show(Strings.PlayerNotFoundMessage);
-                ViewNavigator.NavigateTo(new MainMenuView());
+                ViewNavigator.Show(new MainMenuView());
                 return;
             }
 
@@ -194,7 +194,7 @@ namespace SushiGo.Client.Views
             }
 
             SessionStore.Clear();
-            ViewNavigator.NavigateTo(new LogInMenuView());
+            ViewNavigator.Show(new LogInMenuView());
         }
 
         private void ShowAccountSettingsOverlay()

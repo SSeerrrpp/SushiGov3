@@ -26,7 +26,7 @@ namespace SushiGo.Client.Views
 
         private void BackButton_Click(object sender, RoutedEventArgs e)
         {
-            ViewNavigator.NavigateTo(new MainMenuView());
+            ViewNavigator.Show(new MainMenuView());
         }
 
         private async Task LoadStatisticsAsync()

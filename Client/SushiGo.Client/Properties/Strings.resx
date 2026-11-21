@@ -120,6 +120,15 @@
   <data name="ChangeLanguageButtonText" xml:space="preserve">
     <value>Change Language</value>
   </data>
+  <data name="IdentifierLabel" xml:space="preserve">
+    <value>Username / Email</value>
+  </data>
+  <data name="LanguageCodeText" xml:space="preserve">
+    <value>EN</value>
+  </data>
+  <data name="LanguageFlagPath" xml:space="preserve">
+    <value>pack://application:,,,/Resources/Images/Icons/flag_uk.png</value>
+  </data>
   <data name="LogInButtonText" xml:space="preserve">
     <value>Log In</value>
   </data>

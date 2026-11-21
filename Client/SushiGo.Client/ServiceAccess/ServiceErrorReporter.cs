@@ -12,7 +12,7 @@ namespace SushiGo.Client.ServiceAccess
             if (errorCode == ServiceErrorCode.SessionExpired)
             {
                 MessageBox.Show(Strings.SessionExpiredMessage);
-                ViewNavigator.NavigateTo(new LogInMenuView());
+                ViewNavigator.Show(new LogInMenuView());
             }
             else
             {

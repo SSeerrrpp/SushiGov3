@@ -327,7 +327,7 @@ Each line is settled. Reopen one only by agreement of both team members.
 - Logic and DataAccess never log; the place that handles an exception logs it once (standard 10.6, 11.4). Passwords, hashes, tokens, codes, emails and connection strings are never logged (standard 11.5).
 
 **Client**
-- One `MainWindow`; every screen and embedded control is a `…View` UserControl switched through `ViewNavigator.NavigateTo` (standard 14.1). Dialogs that ask for input are overlays; `MessageBox` only for single-OK messages.
+- One `MainWindow`; every screen and embedded control is a `…View` UserControl switched through `ViewNavigator.Show` (standard 14.1). Dialogs that ask for input are overlays; `MessageBox` only for single-OK messages.
 - All player text comes from `Strings.resx` / `Strings.es.resx` with the same keys in both; views use `xmlns:resources` (standard 14.2).
 - The client has a test project, SushiGo.Client.Tests, as the professor suggested; its tests are optional (standard 12).
 - `StatisticsView` is the statistics screen (opened from the side panel); `ProfileStatsView` is unused and is deleted (19/11/2026).

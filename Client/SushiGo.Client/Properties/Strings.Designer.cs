@@ -566,6 +566,33 @@ namespace SushiGo.Client.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Username / Email.
+        /// </summary>
+        public static string IdentifierLabel {
+            get {
+                return ResourceManager.GetString("IdentifierLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to EN.
+        /// </summary>
+        public static string LanguageCodeText {
+            get {
+                return ResourceManager.GetString("LanguageCodeText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to pack://application:,,,/Resources/Images/Icons/flag_uk.png.
+        /// </summary>
+        public static string LanguageFlagPath {
+            get {
+                return ResourceManager.GetString("LanguageFlagPath", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Log In.
         /// </summary>
         public static string LogInButtonText {

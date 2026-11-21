@@ -7,7 +7,7 @@
              xmlns:views="clr-namespace:SushiGo.Client.Views"
              mc:Ignorable="d"
              d:DesignHeight="720" d:DesignWidth="1280"
-             Background="#FFF6E9"
+             Background="{StaticResource PageBackgroundBrush}"
              Loaded="AccountView_Loaded">
 
     <UserControl.Resources>
@@ -76,7 +76,7 @@
         <Canvas Width="1920" Height="1080"
                 TextElement.FontFamily="/Fonts/#Protest Strike"
                 TextElement.FontSize="30"
-                TextElement.Foreground="#1C1C1C">
+                TextElement.Foreground="{StaticResource DarkBrush}">
 
             <Button x:Name="BackButton"
                     Canvas.Left="40" Canvas.Top="40"
@@ -95,8 +95,8 @@
 
             <Grid Canvas.Left="260" Canvas.Top="240" Width="320" Height="320">
                 <Border CornerRadius="32"
-                        Background="#F1EAD8"
-                        BorderBrush="#ADA79C"
+                        Background="{StaticResource CardBrush}"
+                        BorderBrush="{StaticResource DividerBrush}"
                         BorderThickness="3">
                     <Image x:Name="AvatarImage" Width="270" Height="270" Stretch="Uniform" />
                 </Border>

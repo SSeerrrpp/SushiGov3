@@ -36,12 +36,12 @@ namespace SushiGo.Client.Views
 
         private void StatisticsButton_Click(object sender, RoutedEventArgs e)
         {
-            ViewNavigator.NavigateTo(new StatisticsView());
+            ViewNavigator.Show(new StatisticsView());
         }
 
         private void EditProfileButton_Click(object sender, RoutedEventArgs e)
         {
-            ViewNavigator.NavigateTo(new AccountView());
+            ViewNavigator.Show(new AccountView());
         }
 
         private async void SearchInput_KeyDown(object sender, KeyEventArgs e)
@@ -73,7 +73,7 @@ namespace SushiGo.Client.Views
         {
             if (sender is Button resultButton && resultButton.DataContext is FoundPlayer player)
             {
-                ViewNavigator.NavigateTo(new AccountView(player.Username));
+                ViewNavigator.Show(new AccountView(player.Username));
             }
         }
 

@@ -6,14 +6,14 @@
              xmlns:resources="clr-namespace:SushiGo.Client.Properties"
              mc:Ignorable="d"
              d:DesignHeight="720" d:DesignWidth="1280"
-             Background="#FFF6E9"
+             Background="{StaticResource PageBackgroundBrush}"
              Loaded="UserControl_Loaded">
 
     <UserControl.Resources>
 
         <Style x:Key="MatchTextStyle" TargetType="TextBlock">
             <Setter Property="FontFamily" Value="/Fonts/#Protest Strike" />
-            <Setter Property="Foreground" Value="#1C1C1C" />
+            <Setter Property="Foreground" Value="{StaticResource DarkBrush}" />
         </Style>
 
         <Style x:Key="HandCardButtonStyle" TargetType="Button">
@@ -39,7 +39,7 @@
     </UserControl.Resources>
 
     <Viewbox Stretch="Uniform">
-        <Grid Width="1920" Height="1080" Background="#FFF6E9">
+        <Grid Width="1920" Height="1080" Background="{StaticResource PageBackgroundBrush}">
 
             <TextBlock x:Name="RoundText"
                        HorizontalAlignment="Left" VerticalAlignment="Top"
@@ -51,14 +51,14 @@
                        HorizontalAlignment="Center" VerticalAlignment="Top"
                        Margin="0,50,0,0"
                        FontSize="40"
-                       Foreground="#BD4136"
+                       Foreground="{StaticResource BrandRedBrush}"
                        Style="{StaticResource MatchTextStyle}" />
 
             <TextBlock x:Name="CountdownText"
                        HorizontalAlignment="Right" VerticalAlignment="Top"
                        Margin="0,20,60,0"
                        FontSize="96"
-                       Foreground="#BD4136"
+                       Foreground="{StaticResource BrandRedBrush}"
                        Style="{StaticResource MatchTextStyle}" />
 
             <ItemsControl x:Name="SeatsItemsControl"
@@ -68,14 +68,14 @@
                     <DataTemplate>
                         <Border Margin="0,0,0,12" Padding="16,8"
                                 CornerRadius="16"
-                                Background="#F1EAD8">
+                                Background="{StaticResource CardBrush}">
                             <StackPanel>
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock FontSize="36"
                                                Style="{StaticResource MatchTextStyle}"
                                                Text="{Binding Username}" />
                                     <TextBlock Margin="24,0,0,0" FontSize="32"
-                                               Foreground="#5A72C4"
+                                               Foreground="{StaticResource PrimaryButtonBrush}"
                                                Style="{StaticResource MatchTextStyle}"
                                                Text="{Binding StatusText}" />
                                     <TextBlock Margin="24,0,0,0" FontSize="28"
@@ -152,7 +152,7 @@
                         </Button>
                         <DataTemplate.Triggers>
                             <DataTrigger Binding="{Binding IsSelected}" Value="True">
-                                <Setter TargetName="CardFrame" Property="BorderBrush" Value="#EBA85C" />
+                                <Setter TargetName="CardFrame" Property="BorderBrush" Value="{StaticResource SecondaryButtonBrush}" />
                             </DataTrigger>
                         </DataTemplate.Triggers>
                     </DataTemplate>
@@ -165,11 +165,11 @@
                 <Border HorizontalAlignment="Center" VerticalAlignment="Center"
                         Width="1200" Padding="48"
                         CornerRadius="24"
-                        Background="#FFF6E9">
+                        Background="{StaticResource PageBackgroundBrush}">
                     <StackPanel>
                         <TextBlock HorizontalAlignment="Center"
                                    FontSize="80"
-                                   Foreground="#BD4136"
+                                   Foreground="{StaticResource BrandRedBrush}"
                                    Style="{StaticResource MatchTextStyle}"
                                    Text="{x:Static resources:Strings.ResultsTitleText}" />
                         <ItemsControl x:Name="ResultsItemsControl" Margin="0,24,0,0">
@@ -185,8 +185,8 @@
                         <Button x:Name="BackToMenuButton"
                                 HorizontalAlignment="Center"
                                 Margin="0,32,0,0" Width="420" Height="90"
-                                Background="#5A72C4"
-                                Foreground="#FFF6E9"
+                                Background="{StaticResource PrimaryButtonBrush}"
+                                Foreground="{StaticResource LightTextBrush}"
                                 FontFamily="/Fonts/#Protest Strike"
                                 FontSize="44"
                                 Content="{x:Static resources:Strings.BackToMenuButtonText}"

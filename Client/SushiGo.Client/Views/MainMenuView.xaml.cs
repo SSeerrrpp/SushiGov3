@@ -21,7 +21,7 @@ namespace SushiGo.Client.Views
         private void ChangeLanguageButton_Click(object sender, RoutedEventArgs e)
         {
             LanguageManager.ToggleLanguage();
-            ViewNavigator.NavigateTo(new MainMenuView());
+            ViewNavigator.Show(new MainMenuView());
         }
 
         private async void CreateRoomButton_Click(object sender, RoutedEventArgs e)
@@ -79,7 +79,7 @@ namespace SushiGo.Client.Views
         {
             if (result.Status == CreateRoomStatus.Success)
             {
-                ViewNavigator.NavigateTo(new RoomView(result.RoomCode, result.Players, isHost: true));
+                ViewNavigator.Show(new RoomView(result.RoomCode, result.Players, isHost: true));
             }
             else
             {
@@ -120,7 +120,7 @@ namespace SushiGo.Client.Views
             {
                 case JoinRoomStatus.Success:
                     RoomView roomView = new RoomView(roomCode.ToUpperInvariant(), result.Players, isHost: false);
-                    ViewNavigator.NavigateTo(roomView);
+                    ViewNavigator.Show(roomView);
                     return;
                 case JoinRoomStatus.RoomFull:
                     MessageBox.Show(Strings.RoomFullMessage);

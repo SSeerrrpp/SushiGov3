@@ -7,13 +7,13 @@
              xmlns:views="clr-namespace:SushiGo.Client.Views"
              mc:Ignorable="d"
              d:DesignHeight="720" d:DesignWidth="1280"
-             Background="#FFF6E9">
+             Background="{StaticResource PageBackgroundBrush}">
 
     <UserControl.Resources>
 
         <Style x:Key="FlatButtonStyle" TargetType="Button">
             <Setter Property="FontFamily" Value="/Fonts/#Protest Strike" />
-            <Setter Property="Foreground" Value="#FFF6E9" />
+            <Setter Property="Foreground" Value="{StaticResource LightTextBrush}" />
             <Setter Property="Cursor" Value="Hand" />
             <Setter Property="Template">
                 <Setter.Value>
@@ -34,13 +34,13 @@
     </UserControl.Resources>
 
     <Viewbox Stretch="Uniform">
-        <Grid Width="1920" Height="1080" Background="#FFF6E9">
+        <Grid Width="1920" Height="1080" Background="{StaticResource PageBackgroundBrush}">
 
             <Button x:Name="CancelButton"
                     HorizontalAlignment="Left" VerticalAlignment="Top"
                     Margin="0,60,0,0" Width="345" Height="115"
                     Style="{StaticResource FlatButtonStyle}"
-                    Background="#BD4136"
+                    Background="{StaticResource BrandRedBrush}"
                     FontSize="64"
                     Content="{x:Static resources:Strings.CancelButtonText}"
                     Click="CancelButton_Click" />
@@ -51,7 +51,7 @@
                        TextTrimming="CharacterEllipsis"
                        FontFamily="/Fonts/#Protest Strike"
                        FontSize="100"
-                       Foreground="#BD4136" />
+                       Foreground="{StaticResource BrandRedBrush}" />
 
             <Border HorizontalAlignment="Center" VerticalAlignment="Top"
                     Margin="0,225,0,0" Width="860" Height="155"
@@ -62,12 +62,12 @@
                                VerticalAlignment="Center"
                                FontFamily="/Fonts/#Protest Strike"
                                FontSize="120"
-                               Foreground="#1C1C1C" />
+                               Foreground="{StaticResource DarkBrush}" />
                     <Button x:Name="CopyRoomCodeButton"
                             VerticalAlignment="Center"
                             Margin="40,0,0,0" Width="150" Height="64"
                             Style="{StaticResource FlatButtonStyle}"
-                            Background="#1C1C1C"
+                            Background="{StaticResource DarkBrush}"
                             FontSize="36"
                             Content="{x:Static resources:Strings.CopyButtonText}"
                             Click="CopyRoomCodeButton_Click" />
@@ -80,10 +80,10 @@
                    VerticalOffset="-6"
                    AllowsTransparency="True"
                    PopupAnimation="Fade">
-                <Border Background="#1C1C1C" CornerRadius="6" Padding="10,4">
+                <Border Background="{StaticResource DarkBrush}" CornerRadius="6" Padding="10,4">
                     <TextBlock Text="{x:Static resources:Strings.CopiedToolTip}"
                                FontSize="16"
-                               Foreground="#FFF6E9" />
+                               Foreground="{StaticResource LightTextBrush}" />
                 </Border>
             </Popup>
 
@@ -102,14 +102,14 @@
                 <Button x:Name="StartGameButton"
                         Width="510" Height="105"
                         Style="{StaticResource FlatButtonStyle}"
-                        Background="#5A72C4"
+                        Background="{StaticResource PrimaryButtonBrush}"
                         FontSize="64"
                         Content="{x:Static resources:Strings.StartGameButtonText}"
                         Click="StartGameButton_Click" />
                 <Button Width="470" Height="60"
                         Margin="0,24,0,0"
                         Style="{StaticResource FlatButtonStyle}"
-                        Background="#EBA85C"
+                        Background="{StaticResource SecondaryButtonBrush}"
                         FontSize="36"
                         Content="{x:Static resources:Strings.GameSettingsButtonText}" />
             </StackPanel>
@@ -120,7 +120,7 @@
                        Visibility="Collapsed"
                        FontFamily="/Fonts/#Protest Strike"
                        FontSize="56"
-                       Foreground="#1C1C1C"
+                       Foreground="{StaticResource DarkBrush}"
                        Text="{x:Static resources:Strings.WaitingForHostText}" />
 
         </Grid>

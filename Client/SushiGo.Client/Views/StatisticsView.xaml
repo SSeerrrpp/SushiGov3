@@ -6,7 +6,7 @@
              xmlns:resources="clr-namespace:SushiGo.Client.Properties"
              mc:Ignorable="d" 
              d:DesignHeight="720" d:DesignWidth="1280"
-             Background="#F8EFD9"
+             Background="{StaticResource PageBackgroundBrush}"
              Loaded="StatisticsView_Loaded">
 
     <Viewbox Stretch="Uniform">
@@ -18,7 +18,7 @@
                     Canvas.Left="0" Canvas.Top="73" Width="414" Height="116"
                     HorizontalAlignment="Left"
                     Style="{StaticResource FlatButtonStyle}"
-                    Background="#EBA85C"
+                    Background="{StaticResource SecondaryButtonBrush}"
                     Padding="45,0,0,0"
                     FontSize="65"
                     Click="BackButton_Click" VerticalAlignment="Center">

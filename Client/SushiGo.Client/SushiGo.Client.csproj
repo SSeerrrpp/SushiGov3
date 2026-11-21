@@ -108,6 +108,10 @@
       <DependentUpon>VerifyAccountView.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\ViewNavigator.cs" />
+    <Page Include="Resources\Colors.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="Resources\Icons.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -243,6 +247,8 @@
     <None Include="Connected Services\SushiGoServer\SushiGo.Client.SushiGoServer.RegistrationStatus.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <Resource Include="Fonts\IBMPlexSans-Bold.ttf" />
+    <Resource Include="Fonts\IBMPlexSans-Regular.ttf" />
     <Resource Include="Fonts\ProtestStrike-Regular.ttf" />
     <None Include="Connected Services\SushiGoServer\SushiGo.Client.SushiGoServer.SearchPlayersResult.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
@@ -292,6 +298,9 @@
     <Resource Include="Resources\Images\Icons\PencilIcon.png" />
     <Resource Include="Resources\Images\Icons\SearchIcon.png" />
     <Resource Include="Resources\Images\Icons\StatisticsIcon.png" />
+    <Resource Include="Resources\Images\Icons\icon.png" />
+    <Resource Include="Resources\Images\Icons\flag_mx.png" />
+    <Resource Include="Resources\Images\Icons\flag_uk.png" />
   </ItemGroup>
   <ItemGroup>
     <Resource Include="Resources\Images\Icons\BackArrowIcon.png" />

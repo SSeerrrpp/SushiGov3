@@ -9,7 +9,7 @@ namespace SushiGo.Client.Views
         public MainWindow()
         {
             InitializeComponent();
-            ViewNavigator.NavigateTo(new LogInMenuView());
+            ViewNavigator.Show(new LogInMenuView());
         }
 
         private void MainWindow_Closing(object sender, CancelEventArgs e)

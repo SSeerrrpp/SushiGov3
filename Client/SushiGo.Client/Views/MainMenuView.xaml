@@ -7,7 +7,7 @@
              xmlns:views="clr-namespace:SushiGo.Client.Views"
              mc:Ignorable="d"
              d:DesignHeight="720" d:DesignWidth="1280"
-             Background="#FFF6E9">
+             Background="{StaticResource PageBackgroundBrush}">
 
     <UserControl.Resources>
 
@@ -25,8 +25,8 @@
 
         <Style x:Key="JoinRoomInputStyle" TargetType="TextBox">
             <Setter Property="Background" Value="#859BE2" />
-            <Setter Property="Foreground" Value="#FFF6E9" />
-            <Setter Property="CaretBrush" Value="#FFF6E9" />
+            <Setter Property="Foreground" Value="{StaticResource LightTextBrush}" />
+            <Setter Property="CaretBrush" Value="{StaticResource LightTextBrush}" />
             <Setter Property="BorderThickness" Value="0" />
             <Setter Property="FontFamily" Value="/Fonts/#Protest Strike" />
             <Setter Property="FontSize" Value="70" />
@@ -57,20 +57,20 @@
                  VerticalAlignment="Center">
             <Canvas Width="1209" Height="1080">
 
-                <Border Canvas.Left="0" Canvas.Top="101" Width="1209" Height="292" Background="#BD4136" />
+                <Border Canvas.Left="0" Canvas.Top="101" Width="1209" Height="292" Background="{StaticResource BrandRedBrush}" />
                 <TextBlock Canvas.Left="56" Canvas.Top="140" Width="1008" Height="240"
                            Text="{x:Static resources:Strings.SushiGoTitle}"
                            FontFamily="/Fonts/#Protest Strike"
                            FontSize="200"
                            LineHeight="240"
                            LineStackingStrategy="BlockLineHeight"
-                           Foreground="#FFF6E9"
+                           Foreground="{StaticResource LightTextBrush}"
                            TextWrapping="NoWrap" />
 
                 <Grid x:Name="PlayPanel" Canvas.Left="0" Canvas.Top="469" Width="922" Height="227">
                     <Button x:Name="PlayButton"
                             Style="{StaticResource FlatButtonStyle}"
-                            Background="#5A72C4"
+                            Background="{StaticResource PrimaryButtonBrush}"
                             Padding="56,0,0,0"
                             FontSize="140"
                             Content="{x:Static resources:Strings.PlayButtonText}" />
@@ -84,7 +84,7 @@
                         <Button x:Name="CreateRoomButton"
                                 Grid.Row="0"
                                 Style="{StaticResource FlatButtonStyle}"
-                                Background="#5A72C4"
+                                Background="{StaticResource PrimaryButtonBrush}"
                                 HorizontalContentAlignment="Center"
                                 FontSize="70"
                                 Content="{x:Static resources:Strings.CreateRoomButtonText}"
@@ -102,7 +102,7 @@
                                        IsHitTestVisible="False"
                                        FontFamily="/Fonts/#Protest Strike"
                                        FontSize="70"
-                                       Foreground="#FFF6E9"
+                                       Foreground="{StaticResource LightTextBrush}"
                                        Opacity="0.7"
                                        Style="{StaticResource JoinRoomPlaceholderStyle}"
                                        Text="{x:Static resources:Strings.JoinRoomPlaceholder}" />
@@ -113,7 +113,7 @@
                 <Button x:Name="ChangeLanguageButton"
                         Canvas.Left="0" Canvas.Top="733" Width="592" Height="116"
                         Style="{StaticResource FlatButtonStyle}"
-                        Background="#EBA85C"
+                        Background="{StaticResource SecondaryButtonBrush}"
                         Padding="57,0,0,0"
                         FontSize="70"
                         Content="{x:Static resources:Strings.ChangeLanguageButtonText}"
@@ -122,7 +122,7 @@
                 <Button x:Name="ExitButton"
                         Canvas.Left="0" Canvas.Top="875" Width="270" Height="84"
                         Style="{StaticResource FlatButtonStyle}"
-                        Background="#BD4136"
+                        Background="{StaticResource BrandRedBrush}"
                         Padding="62,0,0,0"
                         FontSize="40"
                         Content="{x:Static resources:Strings.ExitButtonText}"

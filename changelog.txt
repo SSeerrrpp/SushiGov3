@@ -1,0 +1,100 @@
+SUSHI GO - CHANGELOG
+Newest entries first.
+
+==================================================
+2026-11-21
+==================================================
+
+MainWindow (Client/Views/MainWindow.xaml)
+
+* Window size changed from 800x450 to 1280x720 (Width x Height)
+* Added MinWidth (1000) and MinHeight (600)
+* Added WindowStartupLocation (CenterScreen)
+* Added Icon (Resources/Images/Icons/icon.png)
+
+SushiGo.Client.csproj
+
+* Registered icon.png as a Resource
+
+ViewNavigator (Client/Views/ViewNavigator.cs)
+
+* Renamed method NavigateTo to Show
+* Removed the title assignment (WindowTitle is the same in both languages and is already set in MainWindow.xaml)
+* Updated every caller in the Client (views and ServiceErrorReporter)
+* Updated the reference in readMe/PROJECT_NOTES.md
+
+LogInMenuView (Client/Views/LogInMenuView.xaml)
+
+* Moved the Sushi-Go! title and the language button inside the box, at the top
+* Box is now centered horizontally and vertically (removed the top margins)
+* Removed the box's fixed Height and MinHeight so it grows with its content
+* Box Width changed from 328 to 400 so the title fits
+* Wrapped the title in a Viewbox (DownOnly) so it shrinks instead of being cut off
+
+Resources/Colors.xaml (new)
+
+* Created a central dictionary for the color palette
+* BrandRedBrush #BD4136 (banner, titles, last-option buttons such as Exit and Log out)
+* PageBackgroundBrush #F8EFD9 (replaces #FFF6E9)
+* DarkBrush #1C1C1C (button backgrounds and specific borders)
+* PrimaryButtonBrush #5A72C4 (main buttons such as Play)
+* SecondaryButtonBrush #EBA85C (secondary buttons such as Settings)
+* DividerBrush #A89F88 (adjusted from #ADA79C for the new background)
+* SidePanelBrush #E3DAC5 and CardBrush #F1EAD8 (moved from ProfileSidePanel, values unchanged)
+
+App.xaml
+
+* Merged Colors.xaml before Icons.xaml
+
+SushiGo.Client.csproj
+
+* Registered Colors.xaml as a Page
+
+Color literals (App.xaml and every view in Client/Views)
+
+* Replaced 70 hex literals with brushes from Colors.xaml ({StaticResource ...})
+* #9B2424 now uses BrandRedBrush (#BD4136), so only one red remains
+* #FFF6E9 backgrounds now use PageBackgroundBrush (#F8EFD9)
+* Added LightTextBrush #FFF6E9 to Colors.xaml for cream text and caret colors
+* Removed the local SidePanelBrush, CardBrush and DividerBrush from ProfileSidePanel
+* Colors outside the palette (overlays, grays, green) are still literals
+
+LogInMenuView language button (Client/Views/LogInMenuView.xaml)
+
+* Button now shows bold EN or ES (current language) with its flag to the right
+* Added a tooltip with the old text (Change Language)
+* Added LanguageCodeText and LanguageFlagPath to Strings.resx (EN, flag_uk) and Strings.es.resx (ES, flag_mx)
+* Added both properties to Strings.Designer.cs by hand
+* Registered flag_mx.png and flag_uk.png as Resources in SushiGo.Client.csproj
+
+LogInMenuView buttons (Client/Views/LogInMenuView.xaml)
+
+* Rebuilt LogInButton and RegisterButton from scratch (names, content and click handlers unchanged)
+* LogInButton: PrimaryButtonBrush, bold, square corners
+* RegisterButton: SecondaryButtonBrush, regular weight, square corners
+* Removed their old FontFamily (Inter), FontSize, Width, Height and Margin; they now use the app defaults
+
+App.xaml
+
+* Added SquareButtonStyle (default button style with CornerRadius 0)
+
+App.xaml hover effect
+
+* Default button style: added a trigger so IsMouseOver sets Opacity to 0.85
+* SquareButtonStyle inherits it through BasedOn, so no extra trigger was needed
+
+Default font (IBM Plex Sans)
+
+* Added IBMPlexSans-Regular.ttf and IBMPlexSans-Bold.ttf to Client/Fonts
+* Registered both fonts as Resources in SushiGo.Client.csproj
+* MainWindow: FontFamily set to IBM Plex Sans, so every control inherits it
+* RegisterMenuView and VerifyAccountView still set Segoe UI on some elements (not changed)
+
+LogInMenuView fixes (Client/Views/LogInMenuView.xaml and .xaml.cs)
+
+* LogInButton: added IsDefault so Enter logs in
+* Username box gets focus when the view loads (new LogInMenuView_Loaded handler)
+* StatusLabel: added text wrapping (ContentTemplate with a wrapping TextBlock), code unchanged
+* Login label now reads Username / Email (Usuario / Correo electronico in Spanish)
+* Added IdentifierLabel to Strings.resx, Strings.es.resx and Strings.Designer.cs (UsernameLabel stays for Register)
+* Renamed UsernameInput to IdentifierInput in LogInMenuView (xaml and code-behind)

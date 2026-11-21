@@ -17,15 +17,20 @@ namespace SushiGo.Client.Views
             InitializeComponent();
         }
 
+        private void LogInMenuView_Loaded(object sender, RoutedEventArgs e)
+        {
+            IdentifierInput.Focus();
+        }
+
         private void ChangeLanguageButton_Click(object sender, RoutedEventArgs e)
         {
             LanguageManager.ToggleLanguage();
-            ViewNavigator.NavigateTo(new LogInMenuView());
+            ViewNavigator.Show(new LogInMenuView());
         }
 
         private async void LogInButton_Click(object sender, RoutedEventArgs e)
         {
-            string identifier = UsernameInput.Text.Trim();
+            string identifier = IdentifierInput.Text.Trim();
             string password = PasswordInput.Password;
 
             if (string.IsNullOrEmpty(identifier) || string.IsNullOrEmpty(password))
@@ -74,14 +79,14 @@ namespace SushiGo.Client.Views
             {
                 case LogInStatus.Success:
                     SessionStore.Start(result.SessionToken, result.Username, result.FavoriteColor, result.AvatarId);
-                    ViewNavigator.NavigateTo(new MainMenuView());
+                    ViewNavigator.Show(new MainMenuView());
                     break;
                 case LogInStatus.AccountDeactivated:
                     StatusLabel.Content = Strings.AccountDeactivatedMessage;
                     break;
                 case LogInStatus.AccountNotVerified:
                     MessageBox.Show(Strings.AccountNotVerifiedMessage);
-                    ViewNavigator.NavigateTo(new VerifyAccountView(identifier));
+                    ViewNavigator.Show(new VerifyAccountView(identifier));
                     break;
                 default:
                     StatusLabel.Content = Strings.InvalidCredentialsMessage;
@@ -91,7 +96,7 @@ namespace SushiGo.Client.Views
 
         private void RegisterButton_Click(object sender, RoutedEventArgs e)
         {
-            ViewNavigator.NavigateTo(new RegisterMenuView());
+            ViewNavigator.Show(new RegisterMenuView());
         }
     }
 }

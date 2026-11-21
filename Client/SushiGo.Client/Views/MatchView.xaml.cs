@@ -162,7 +162,7 @@ namespace SushiGo.Client.Views
             UnsubscribeFromMatchEvents();
             RoomConnectionStore.Close();
             MessageBox.Show(Strings.ServerConnectionErrorMessage);
-            ViewNavigator.NavigateTo(new MainMenuView());
+            ViewNavigator.Show(new MainMenuView());
         }
 
         private void OnCountdownTimerTick(object sender, EventArgs e)
@@ -205,7 +205,7 @@ namespace SushiGo.Client.Views
             countdownTimer.Stop();
             UnsubscribeFromMatchEvents();
             RoomConnectionStore.Leave();
-            ViewNavigator.NavigateTo(new MainMenuView());
+            ViewNavigator.Show(new MainMenuView());
         }
 
         private static async Task SendToMatchAsync(Func<RoomServiceClient, Task> send)

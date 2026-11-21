@@ -21,7 +21,7 @@
             <Setter Property="Height" Value="84" />
             <Setter Property="Margin" Value="0,0,0,20" />
             <Setter Property="FontSize" Value="34" />
-            <Setter Property="Background" Value="#5A72C4" />
+            <Setter Property="Background" Value="{StaticResource PrimaryButtonBrush}" />
             <Setter Property="HorizontalContentAlignment" Value="Center" />
             <Style.Triggers>
                 <Trigger Property="IsEnabled" Value="False">
@@ -48,7 +48,7 @@
             <Setter Property="MinHeight" Value="30" />
             <Setter Property="TextWrapping" Value="Wrap" />
             <Setter Property="FontSize" Value="22" />
-            <Setter Property="Foreground" Value="#BD4136" />
+            <Setter Property="Foreground" Value="{StaticResource BrandRedBrush}" />
         </Style>
 
         <Style x:Key="FavoriteColorPlaceholderStyle" TargetType="TextBlock">
@@ -76,11 +76,11 @@
                         </Border>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="OptionFrame" Property="Background" Value="#F1EAD8" />
+                                <Setter TargetName="OptionFrame" Property="Background" Value="{StaticResource CardBrush}" />
                             </Trigger>
                             <Trigger Property="IsSelected" Value="True">
-                                <Setter TargetName="OptionFrame" Property="BorderBrush" Value="#BD4136" />
-                                <Setter TargetName="OptionFrame" Property="Background" Value="#F1EAD8" />
+                                <Setter TargetName="OptionFrame" Property="BorderBrush" Value="{StaticResource BrandRedBrush}" />
+                                <Setter TargetName="OptionFrame" Property="Background" Value="{StaticResource CardBrush}" />
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -120,7 +120,7 @@
                 <StackPanel Margin="0,12,0,0" Orientation="Horizontal" HorizontalAlignment="Right">
                     <Button x:Name="CloseSettingsButton"
                             Style="{StaticResource OverlayButtonStyle}"
-                            Background="#ADA79C"
+                            Background="{StaticResource DividerBrush}"
                             Content="{x:Static resources:Strings.CloseButtonText}"
                             Click="CloseSettingsButton_Click" />
                 </StackPanel>
@@ -155,12 +155,12 @@
                 <StackPanel Margin="0,16,0,0" Orientation="Horizontal" HorizontalAlignment="Right">
                     <Button x:Name="CancelAvatarButton"
                             Style="{StaticResource OverlayButtonStyle}"
-                            Background="#ADA79C"
+                            Background="{StaticResource DividerBrush}"
                             Content="{x:Static resources:Strings.CancelButtonText}"
                             Click="CancelAvatarButton_Click" />
                     <Button x:Name="SaveAvatarButton"
                             Style="{StaticResource OverlayButtonStyle}"
-                            Background="#BD4136"
+                            Background="{StaticResource BrandRedBrush}"
                             Content="{x:Static resources:Strings.SaveButtonText}"
                             Click="SaveAvatarButton_Click" />
                 </StackPanel>
@@ -181,8 +181,8 @@
                     </Grid.ColumnDefinitions>
 
                     <Border Height="64" CornerRadius="12"
-                            Background="#F1EAD8"
-                            BorderBrush="#ADA79C" BorderThickness="2">
+                            Background="{StaticResource CardBrush}"
+                            BorderBrush="{StaticResource DividerBrush}" BorderThickness="2">
                         <Grid>
                             <TextBox x:Name="FavoriteColorInput"
                                      Margin="18,0"
@@ -206,7 +206,7 @@
                             Grid.Column="1"
                             Width="120" Height="64" Margin="20,0,0,0"
                             CornerRadius="12"
-                            BorderBrush="#ADA79C" BorderThickness="2"
+                            BorderBrush="{StaticResource DividerBrush}" BorderThickness="2"
                             Background="Transparent" />
                 </Grid>
 
@@ -215,12 +215,12 @@
                 <StackPanel Margin="0,24,0,0" Orientation="Horizontal" HorizontalAlignment="Right">
                     <Button x:Name="CancelColorButton"
                             Style="{StaticResource OverlayButtonStyle}"
-                            Background="#ADA79C"
+                            Background="{StaticResource DividerBrush}"
                             Content="{x:Static resources:Strings.CancelButtonText}"
                             Click="CancelColorButton_Click" />
                     <Button x:Name="SaveColorButton"
                             Style="{StaticResource OverlayButtonStyle}"
-                            Background="#BD4136"
+                            Background="{StaticResource BrandRedBrush}"
                             Content="{x:Static resources:Strings.SaveButtonText}"
                             Click="SaveColorButton_Click" />
                 </StackPanel>

@@ -33,6 +33,6 @@
                    HorizontalAlignment="Center"
                    TextTrimming="CharacterEllipsis"
                    FontSize="30"
-                   Foreground="#1C1C1C" />
+                   Foreground="{StaticResource DarkBrush}" />
     </StackPanel>
 </UserControl>

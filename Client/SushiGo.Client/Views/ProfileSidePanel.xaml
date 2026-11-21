@@ -9,9 +9,6 @@
              Loaded="ProfileSidePanel_Loaded"
              d:DesignHeight="1080" d:DesignWidth="590">
     <UserControl.Resources>
-        <SolidColorBrush x:Key="SidePanelBrush" Color="#E3DAC5" />
-        <SolidColorBrush x:Key="CardBrush" Color="#F1EAD8" />
-        <SolidColorBrush x:Key="DividerBrush" Color="#ADA79C" />
         <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
         <views:AvatarIdToImageConverter x:Key="AvatarIdToImageConverter" />
 
@@ -51,7 +48,7 @@
         <StackPanel Grid.Row="0" Margin="0,80,0,16" HorizontalAlignment="Center">
             <Border x:Name="ProfileBorder" Width="300" Height="300" CornerRadius="32"
                     Background="{StaticResource CardBrush}"
-                    BorderBrush="#BD4136" BorderThickness="5">
+                    BorderBrush="{StaticResource BrandRedBrush}" BorderThickness="5">
                     <Image x:Name="AvatarImage" Stretch="Uniform" />
             </Border>
             <Border Padding="32,4" CornerRadius="16" Margin="0,16,0,0">
@@ -184,14 +181,14 @@
                        TextWrapping="Wrap"
                        FontFamily="/Fonts/#Protest Strike"
                        FontSize="20"
-                       Foreground="#BD4136" />
+                       Foreground="{StaticResource BrandRedBrush}" />
 
                     <TextBlock x:Name="SearchMessage"
                        VerticalAlignment="Top"
                        TextWrapping="Wrap"
                        FontFamily="/Fonts/#Protest Strike"
                        FontSize="20"
-                       Foreground="#BD4136"
+                       Foreground="{StaticResource BrandRedBrush}"
                        Visibility="Collapsed" />
                 </Grid>
 
