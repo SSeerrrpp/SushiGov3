@@ -18,7 +18,7 @@ namespace SushiGo.Services
 
             AccountCredentials credentials = accountDao.FindCredentials(identifier.Trim());
 
-            if (credentials == null || !PasswordHasher.PasswordMatches(password, credentials.PasswordHash))
+            if (credentials == null || !PasswordHasher.IsPasswordMatch(password, credentials.PasswordHash))
             {
                 return new LogInResult { Status = LogInStatus.InvalidCredentials };
             }

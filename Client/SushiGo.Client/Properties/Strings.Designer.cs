@@ -586,9 +586,9 @@ namespace SushiGo.Client.Properties {
         /// <summary>
         ///   Looks up a localized string similar to pack://application:,,,/Resources/Images/Icons/flag_uk.png.
         /// </summary>
-        public static string LanguageFlagPath {
+        public static string LanguageFlagImagePath {
             get {
-                return ResourceManager.GetString("LanguageFlagPath", resourceCulture);
+                return ResourceManager.GetString("LanguageFlagImagePath", resourceCulture);
             }
         }
         
@@ -602,11 +602,11 @@ namespace SushiGo.Client.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Log In.
+        ///   Looks up a localized string similar to Log in to your account.
         /// </summary>
-        public static string LogInTitleText {
+        public static string LogInSubtitleText {
             get {
-                return ResourceManager.GetString("LogInTitleText", resourceCulture);
+                return ResourceManager.GetString("LogInSubtitleText", resourceCulture);
             }
         }
         
@@ -836,11 +836,11 @@ namespace SushiGo.Client.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Register.
+        ///   Looks up a localized string similar to Create your account.
         /// </summary>
-        public static string RegisterTitleText {
+        public static string RegisterSubtitleText {
             get {
-                return ResourceManager.GetString("RegisterTitleText", resourceCulture);
+                return ResourceManager.GetString("RegisterSubtitleText", resourceCulture);
             }
         }
         
@@ -1243,9 +1243,9 @@ namespace SushiGo.Client.Properties {
         /// <summary>
         ///   Looks up a localized string similar to Verify your account.
         /// </summary>
-        public static string VerifyAccountTitleText {
+        public static string VerifyAccountSubtitleText {
             get {
-                return ResourceManager.GetString("VerifyAccountTitleText", resourceCulture);
+                return ResourceManager.GetString("VerifyAccountSubtitleText", resourceCulture);
             }
         }
         

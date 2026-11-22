@@ -110,14 +110,14 @@
                     </Grid>
                 </Grid>
 
-                <Button x:Name="ChangeLanguageButton"
+                <Button x:Name="LanguageButton"
                         Canvas.Left="0" Canvas.Top="733" Width="592" Height="116"
                         Style="{StaticResource FlatButtonStyle}"
                         Background="{StaticResource SecondaryButtonBrush}"
                         Padding="57,0,0,0"
                         FontSize="70"
                         Content="{x:Static resources:Strings.ChangeLanguageButtonText}"
-                        Click="ChangeLanguageButton_Click" />
+                        Click="LanguageButton_Click" />
 
                 <Button x:Name="ExitButton"
                         Canvas.Left="0" Canvas.Top="875" Width="270" Height="84"

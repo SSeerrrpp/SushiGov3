@@ -18,12 +18,17 @@ namespace SushiGo.Client.Views
             InitializeComponent();
         }
 
+        private void RegisterMenuView_Loaded(object sender, RoutedEventArgs e)
+        {
+            UsernameInput.Focus();
+        }
+
         private void BackButton_Click(object sender, RoutedEventArgs e)
         {
             ViewNavigator.Show(new LogInMenuView());
         }
 
-        private void ChangeLanguageButton_Click(object sender, RoutedEventArgs e)
+        private void LanguageButton_Click(object sender, RoutedEventArgs e)
         {
             LanguageManager.ToggleLanguage();
             ViewNavigator.Show(new RegisterMenuView());

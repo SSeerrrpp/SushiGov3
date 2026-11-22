@@ -347,7 +347,7 @@ Each line is settled. Reopen one only by agreement of both team members.
 - `UpdateFavoriteColor` belongs to `IProfileService` (profile customization) and `SearchPlayers` to `IFriendshipService` (it feeds friend requests). Their rules live in `SushiGo.Logic.ProfileRules`: minimum search length 3 (copied in ProfileSidePanel) and at most 6 results; the maximum length is `RegistrationRules.MaxUsernameLength`.
 - `UpdateAvatar` and `GetPlayerProfile` belong to `IProfileService`. Avatar numbers are 1 to `ProfileRules.AvatarCount` (25), checked by the client, the server and the database CHECK.
 - Player search matches any part of the username, is case-insensitive through the database collation, and excludes the caller and deactivated accounts.
-- A method that only passes its work to a library, such as `PasswordHasher.PasswordMatches`, needs no unit test.
+- A method that only passes its work to a library, such as `PasswordHasher.IsPasswordMatch`, needs no unit test.
 
 **Scope**
 - Chat is not stored: messages, including system messages such as a player being kicked, travel through WCF callbacks and live only while the room exists.

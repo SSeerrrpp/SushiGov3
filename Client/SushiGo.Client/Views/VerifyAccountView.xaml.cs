@@ -20,12 +20,17 @@ namespace SushiGo.Client.Views
             this.identifier = identifier;
         }
 
+        private void VerifyAccountView_Loaded(object sender, RoutedEventArgs e)
+        {
+            CodeInput.Focus();
+        }
+
         private void BackButton_Click(object sender, RoutedEventArgs e)
         {
             ViewNavigator.Show(new LogInMenuView());
         }
 
-        private void ChangeLanguageButton_Click(object sender, RoutedEventArgs e)
+        private void LanguageButton_Click(object sender, RoutedEventArgs e)
         {
             LanguageManager.ToggleLanguage();
             ViewNavigator.Show(new VerifyAccountView(identifier));

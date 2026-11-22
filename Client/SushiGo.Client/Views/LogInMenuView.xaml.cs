@@ -17,12 +17,7 @@ namespace SushiGo.Client.Views
             InitializeComponent();
         }
 
-        private void LogInMenuView_Loaded(object sender, RoutedEventArgs e)
-        {
-            IdentifierInput.Focus();
-        }
-
-        private void ChangeLanguageButton_Click(object sender, RoutedEventArgs e)
+        private void LanguageButton_Click(object sender, RoutedEventArgs e)
         {
             LanguageManager.ToggleLanguage();
             ViewNavigator.Show(new LogInMenuView());
@@ -35,11 +30,11 @@ namespace SushiGo.Client.Views
 
             if (string.IsNullOrEmpty(identifier) || string.IsNullOrEmpty(password))
             {
-                StatusLabel.Content = Strings.EmptyFieldsMessage;
+                StatusMessage.Content = Strings.EmptyFieldsMessage;
             }
             else
             {
-                StatusLabel.Content = string.Empty;
+                StatusMessage.Content = string.Empty;
                 LogInButton.IsEnabled = false;
                 await LogInAsync(identifier, password);
                 LogInButton.IsEnabled = true;
@@ -57,15 +52,15 @@ namespace SushiGo.Client.Views
             }
             catch (FaultException<ServiceFault>)
             {
-                StatusLabel.Content = Strings.ServerConnectionErrorMessage;
+                StatusMessage.Content = Strings.ServerConnectionErrorMessage;
             }
             catch (CommunicationException)
             {
-                StatusLabel.Content = Strings.ServerConnectionErrorMessage;
+                StatusMessage.Content = Strings.ServerConnectionErrorMessage;
             }
             catch (TimeoutException)
             {
-                StatusLabel.Content = Strings.ServerConnectionErrorMessage;
+                StatusMessage.Content = Strings.ServerConnectionErrorMessage;
             }
             finally
             {
@@ -82,14 +77,14 @@ namespace SushiGo.Client.Views
                     ViewNavigator.Show(new MainMenuView());
                     break;
                 case LogInStatus.AccountDeactivated:
-                    StatusLabel.Content = Strings.AccountDeactivatedMessage;
+                    StatusMessage.Content = Strings.AccountDeactivatedMessage;
                     break;
                 case LogInStatus.AccountNotVerified:
                     MessageBox.Show(Strings.AccountNotVerifiedMessage);
                     ViewNavigator.Show(new VerifyAccountView(identifier));
                     break;
                 default:
-                    StatusLabel.Content = Strings.InvalidCredentialsMessage;
+                    StatusMessage.Content = Strings.InvalidCredentialsMessage;
                     break;
             }
         }
@@ -97,6 +92,10 @@ namespace SushiGo.Client.Views
         private void RegisterButton_Click(object sender, RoutedEventArgs e)
         {
             ViewNavigator.Show(new RegisterMenuView());
+        }
+        private void LogInMenuView_Loaded(object sender, RoutedEventArgs e)
+        {
+            IdentifierInput.Focus();
         }
     }
 }

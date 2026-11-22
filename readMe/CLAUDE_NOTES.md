@@ -141,7 +141,7 @@ Every request-response operation declares `[FaultContract(typeof(ServiceFault))]
 ## 5. How the existing features work
 
 **Session**
-- `LogIn` checks the credentials (`AccountDao.FindCredentials`, `PasswordHasher.PasswordMatches`), refuses deactivated and unverified accounts, and returns a token from `SessionRegistry.Register(LoggedInPlayer)` plus username, favorite color and avatar. `LoggedInPlayer(profileId, username, favoriteColor, avatarId)`.
+- `LogIn` checks the credentials (`AccountDao.FindCredentials`, `PasswordHasher.IsPasswordMatch`), refuses deactivated and unverified accounts, and returns a token from `SessionRegistry.Register(LoggedInPlayer)` plus username, favorite color and avatar. `LoggedInPlayer(profileId, username, favoriteColor, avatarId)`.
 - Client: `SessionStore.Start(token, username, favoriteColor, avatarId)`; `UpdateFavoriteColor` and `UpdateAvatarId` keep it in step after a save; `Clear()` on logout. Views read the color and avatar from it in their constructors (every navigation creates a new view).
 - An unknown token throws the `SessionExpired` fault and `ServiceErrorReporter` sends the client back to login.
 

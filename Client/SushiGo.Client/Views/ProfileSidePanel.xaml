@@ -56,7 +56,7 @@
                HorizontalAlignment="Center"
                FontFamily="/Fonts/#Protest Strike"
                FontSize="35"
-               Foreground="#000000" />
+               Foreground="{StaticResource DarkBrush}" />
             </Border>
         </StackPanel>
 
@@ -121,7 +121,7 @@
                                                         TextTrimming="CharacterEllipsis"
                                                         FontFamily="/Fonts/#Protest Strike"
                                                         FontSize="22"
-                                                        Foreground="#000000"
+                                                        Foreground="{StaticResource DarkBrush}"
                                                         Text="{Binding Username}" />
                                             </Grid>
                                         </Border>
@@ -154,7 +154,7 @@
                                                             TextTrimming="CharacterEllipsis"
                                                             FontFamily="/Fonts/#Protest Strike"
                                                             FontSize="22"
-                                                            Foreground="#000000"
+                                                            Foreground="{StaticResource DarkBrush}"
                                                             Text="{Binding Username}" />
                                                     <Border Grid.Column="2" Margin="12,0,0,0" Padding="14,4"
                                                             VerticalAlignment="Center"
@@ -164,7 +164,7 @@
                                                                 Converter={StaticResource BooleanToVisibilityConverter}}">
                                                         <TextBlock FontFamily="/Fonts/#Protest Strike"
                                                                 FontSize="18"
-                                                                Foreground="#000000"
+                                                                Foreground="{StaticResource DarkBrush}"
                                                                 Text="{x:Static resources:Strings.FriendTagText}" />
                                                     </Border>
                                                 </Grid>

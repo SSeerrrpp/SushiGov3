@@ -126,7 +126,7 @@
   <data name="LanguageCodeText" xml:space="preserve">
     <value>EN</value>
   </data>
-  <data name="LanguageFlagPath" xml:space="preserve">
+  <data name="LanguageFlagImagePath" xml:space="preserve">
     <value>pack://application:,,,/Resources/Images/Icons/flag_uk.png</value>
   </data>
   <data name="LogInButtonText" xml:space="preserve">
@@ -228,8 +228,8 @@
   <data name="TotalPointsTitleText" xml:space="preserve">
     <value>Total Points</value>
   </data>
-  <data name="LogInTitleText" xml:space="preserve">
-    <value>Log In</value>
+  <data name="LogInSubtitleText" xml:space="preserve">
+    <value>Log in to your account</value>
   </data>
   <data name="SushiGoTitle" xml:space="preserve">
     <value>SUSHI GO!</value>
@@ -267,8 +267,8 @@
   <data name="RoomNotFoundMessage" xml:space="preserve">
     <value>No room was found with that code.</value>
   </data>
-  <data name="RegisterTitleText" xml:space="preserve">
-    <value>Register</value>
+  <data name="RegisterSubtitleText" xml:space="preserve">
+    <value>Create your account</value>
   </data>
   <data name="JoinRoomButtonText" xml:space="preserve">
     <value>Join Room</value>
@@ -442,7 +442,7 @@
   <data name="PlayerNotFoundMessage" xml:space="preserve">
     <value>This player could not be found.</value>
   </data>
-  <data name="VerifyAccountTitleText" xml:space="preserve">
+  <data name="VerifyAccountSubtitleText" xml:space="preserve">
     <value>Verify your account</value>
   </data>
   <data name="VerificationInstructionsText" xml:space="preserve">

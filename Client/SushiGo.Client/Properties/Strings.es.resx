@@ -126,7 +126,7 @@
   <data name="LanguageCodeText" xml:space="preserve">
     <value>ES</value>
   </data>
-  <data name="LanguageFlagPath" xml:space="preserve">
+  <data name="LanguageFlagImagePath" xml:space="preserve">
     <value>pack://application:,,,/Resources/Images/Icons/flag_mx.png</value>
   </data>
   <data name="LogInButtonText" xml:space="preserve">
@@ -228,8 +228,8 @@
   <data name="TotalPointsTitleText" xml:space="preserve">
     <value>Puntos totales</value>
   </data>
-  <data name="LogInTitleText" xml:space="preserve">
-    <value>Iniciar sesión</value>
+  <data name="LogInSubtitleText" xml:space="preserve">
+    <value>Inicia sesión en tu cuenta</value>
   </data>
   <data name="SushiGoTitle" xml:space="preserve">
     <value>SUSHI GO!</value>
@@ -267,8 +267,8 @@
   <data name="RoomNotFoundMessage" xml:space="preserve">
     <value>No se encontró una sala con ese código.</value>
   </data>
-  <data name="RegisterTitleText" xml:space="preserve">
-    <value>Registrarse</value>
+  <data name="RegisterSubtitleText" xml:space="preserve">
+    <value>Crea tu cuenta</value>
   </data>
   <data name="JoinRoomButtonText" xml:space="preserve">
     <value>Unirse a sala</value>
@@ -442,7 +442,7 @@
   <data name="PlayerNotFoundMessage" xml:space="preserve">
     <value>No se encontró a este jugador.</value>
   </data>
-  <data name="VerifyAccountTitleText" xml:space="preserve">
+  <data name="VerifyAccountSubtitleText" xml:space="preserve">
     <value>Verifica tu cuenta</value>
   </data>
   <data name="VerificationInstructionsText" xml:space="preserve">

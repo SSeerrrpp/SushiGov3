@@ -1,0 +1,24 @@
+
+RegisterMenuView focus and default button
+
+* Added Loaded handler RegisterMenuView_Loaded that focuses UsernameInput
+* CreateAccountButton: added IsDefault="True" so Enter creates the account
+
+Black literals replaced with DarkBrush
+
+* #1E1E1E (field labels) in LogInMenuView and RegisterMenuView now use DarkBrush
+* #000000 in ProfileSidePanel now uses DarkBrush
+* Semi-transparent blacks (#66000000, #99000000, #B3000000) left as they are, since DarkBrush is fully opaque
+
+Language button tooltip removed
+
+* Removed the ToolTip from LanguageButton in LogInMenuView and RegisterMenuView
+* Removed ChangeLanguageToolTip from Strings.resx, Strings.es.resx and Strings.Designer.cs
+
+StatusMessage text alignment
+
+* LogInMenuView and RegisterMenuView: added TextAlignment="Center" to the wrapping TextBlock in StatusMessage, so wrapped lines are centered
+
+StatusMessage centering fix
+
+* LogInMenuView and RegisterMenuView: added HorizontalContentAlignment="Center" to the StatusMessage label (Label aligns its content to the left by default)

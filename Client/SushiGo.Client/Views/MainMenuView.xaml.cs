@@ -18,7 +18,7 @@ namespace SushiGo.Client.Views
             InitializeComponent();
         }
 
-        private void ChangeLanguageButton_Click(object sender, RoutedEventArgs e)
+        private void LanguageButton_Click(object sender, RoutedEventArgs e)
         {
             LanguageManager.ToggleLanguage();
             ViewNavigator.Show(new MainMenuView());

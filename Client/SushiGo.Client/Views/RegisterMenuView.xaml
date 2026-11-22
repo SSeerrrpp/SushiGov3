@@ -3,130 +3,151 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-             xmlns:p="clr-namespace:SushiGo.Client.Properties"
+             xmlns:resources="clr-namespace:SushiGo.Client.Properties"
              mc:Ignorable="d"
+             Loaded="RegisterMenuView_Loaded"
              d:DesignHeight="720" d:DesignWidth="1280">
 
     <ScrollViewer VerticalScrollBarVisibility="Auto">
         <Grid Background="{StaticResource PageBackgroundBrush}">
 
-            <TextBlock
-             HorizontalAlignment="Center"
-             VerticalAlignment="Top"
-             FontFamily="/Fonts/#Protest Strike"
-             FontSize="64"
-             Foreground="{StaticResource BrandRedBrush}"
-             Text="Sushi-Go!" 
-             Margin="0,24,0,0"/>
+            <Border
+                Width="400"
+                Padding="40"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Background="White"
+                BorderBrush="#E0D4C0"
+                BorderThickness="1"
+                CornerRadius="16">
 
-            <Button x:Name="ChangeLanguageButton"
-                    Content="{x:Static p:Strings.ChangeLanguageButtonText}"
-                    HorizontalAlignment="Center"
-                    Width="180"
-                    Height="25"
-                    Background="{StaticResource BrandRedBrush}"
-                    VerticalAlignment="Top"
-                    Click="ChangeLanguageButton_Click" 
-                    Margin="0,106,0,0"/>
-        
-            <Button x:Name="BackButton" 
-                    Content="{x:Static p:Strings.BackButtonText}" 
-                    HorizontalAlignment="Left" 
-                    Margin="10,20,0,0" 
-                    VerticalAlignment="Top" 
-                    Width="100" 
-                    Height="30" 
-                    Background="{StaticResource BrandRedBrush}"
-                    Click="BackButton_Click"/>
+                <StackPanel>
 
-            <Border 
-                    Width="330"
-                    HorizontalAlignment="Center"
-                    VerticalAlignment="Top"
-                    Background="White"
-                    BorderBrush="#E0D4C0"
-                    BorderThickness="1"
-                    CornerRadius="16" MinHeight="274" Margin="0,150,0,0">
+                    <Viewbox
+                        StretchDirection="DownOnly"
+                        Margin="0,0,0,4">
+                        <TextBlock
+                            FontFamily="/Fonts/#Protest Strike"
+                            FontSize="64"
+                            Foreground="{StaticResource BrandRedBrush}"
+                            Text="Sushi-Go!"/>
+                    </Viewbox>
 
-                <StackPanel Margin="40,10,40,20" HorizontalAlignment="Center">
-                
-                    <TextBlock  Text="{x:Static p:Strings.UsernameLabel}" 
-                                HorizontalAlignment="Left" 
-                                Margin="9,5,0,0" 
-                                TextWrapping="Wrap"
-                                FontFamily="Segoe UI"
-                                VerticalAlignment="Top"/>
+                    <TextBlock
+                        Text="{x:Static resources:Strings.RegisterSubtitleText}"
+                        FontSize="20"
+                        Foreground="{StaticResource DarkBrush}"
+                        HorizontalAlignment="Center"
+                        TextAlignment="Center"
+                        TextWrapping="Wrap"
+                        Margin="0,0,0,16"/>
 
-                    <TextBox x:Name="UsernameInput" 
-                                HorizontalAlignment="Center" 
-                                Margin="0,5,0,0" 
-                                TextWrapping="Wrap" 
-                                VerticalAlignment="Top" 
-                                Width="232"/>
+                    <Button x:Name="LanguageButton"
+                        Width="80"
+                        Height="32"
+                        Background="{StaticResource BrandRedBrush}"
+                        Margin="0,0,0,24"
+                        Click="LanguageButton_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock
+                                Text="{x:Static resources:Strings.LanguageCodeText}"
+                                FontWeight="Bold"
+                                VerticalAlignment="Center"
+                                Margin="0,0,8,0"/>
+                            <Image
+                                Source="{Binding Source={x:Static resources:Strings.LanguageFlagImagePath}, Mode=OneTime}"
+                                Height="16"
+                                VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
 
-                    <TextBlock  Text="{x:Static p:Strings.EmailLabel}"
-                                HorizontalAlignment="Left" 
-                                Margin="9,5,0,0" 
-                                TextWrapping="Wrap"  
-                                FontFamily="Segoe UI"
-                                VerticalAlignment="Top"/>
+                    <TextBlock
+                        Text="{x:Static resources:Strings.UsernameLabel}"
+                        Foreground="{StaticResource DarkBrush}"
+                        Margin="0,0,0,4"/>
 
-                    <TextBox x:Name="EmailInput" 
-                                HorizontalAlignment="Center" 
-                                Margin="0,5,0,0" 
-                                TextWrapping="Wrap" 
-                                VerticalAlignment="Top" 
-                                Width="232"/>
-                
-                    <TextBlock Text="{x:Static p:Strings.PasswordLabel}"
-                                HorizontalAlignment="Left" 
-                                Margin="9,5,0,0" 
-                                TextWrapping="Wrap"  
-                                FontFamily="Segoe UI"
-                                VerticalAlignment="Top"/>
+                    <TextBox x:Name="UsernameInput"
+                        Height="25"
+                        FontSize="13"
+                        Margin="0,0,0,10"
+                        BorderBrush="#D6D6D6"
+                        BorderThickness="1"
+                        Background="White"/>
 
-                    <PasswordBox x:Name="PasswordInput" 
-                                HorizontalAlignment="Center" 
-                                    Margin="0,5,0,0" 
-                                    VerticalAlignment="Top" 
-                                    Width="232"/>
+                    <TextBlock
+                        Text="{x:Static resources:Strings.EmailLabel}"
+                        Foreground="{StaticResource DarkBrush}"
+                        Margin="0,0,0,4"/>
 
-                    <TextBlock  Text="{x:Static p:Strings.ConfirmPasswordLabel}"
-                                HorizontalAlignment="Left" 
-                                Margin="9,5,0,0" 
-                                TextWrapping="Wrap"  
-                                FontFamily="Segoe UI"
-                                VerticalAlignment="Top"/>
+                    <TextBox x:Name="EmailInput"
+                        Height="25"
+                        FontSize="13"
+                        Margin="0,0,0,10"
+                        BorderBrush="#D6D6D6"
+                        BorderThickness="1"
+                        Background="White"/>
 
-                    <PasswordBox x:Name="ConfirmPasswordInput" 
-                                    HorizontalAlignment="Center" 
-                                    Margin="0,5,0,0" 
-                                    VerticalAlignment="Top" 
-                                    Width="232"/>
-                
-                    <Button x:Name="CreateAccountButton" 
-                            Content="{x:Static p:Strings.CreateAccountButtonText}" 
-                            Width="232" 
-                            Height="30" 
-                            Margin="0,10,0,0" 
-                            VerticalAlignment="Bottom"
-                            FontFamily="Segoe UI"
-                            Click="CreateAccountButton_Click"/>
+                    <TextBlock
+                        Text="{x:Static resources:Strings.PasswordLabel}"
+                        Foreground="{StaticResource DarkBrush}"
+                        Margin="0,0,0,4"/>
+
+                    <PasswordBox x:Name="PasswordInput"
+                        Height="25"
+                        FontSize="13"
+                        Margin="0,0,0,10"
+                        BorderBrush="#D6D6D6"
+                        BorderThickness="1"
+                        Background="White"/>
+
+                    <TextBlock
+                        Text="{x:Static resources:Strings.ConfirmPasswordLabel}"
+                        Foreground="{StaticResource DarkBrush}"
+                        Margin="0,0,0,4"/>
+
+                    <PasswordBox x:Name="ConfirmPasswordInput"
+                        Height="25"
+                        FontSize="13"
+                        Margin="0,0,0,10"
+                        BorderBrush="#D6D6D6"
+                        BorderThickness="1"
+                        Background="White"/>
+
+                    <Button x:Name="CreateAccountButton"
+                        Style="{StaticResource SquareButtonStyle}"
+                        Content="{x:Static resources:Strings.CreateAccountButtonText}"
+                        Background="{StaticResource PrimaryButtonBrush}"
+                        FontWeight="Bold"
+                        Click="CreateAccountButton_Click"
+                        IsDefault="True"
+                        Height="35"
+                        Width="200"
+                        FontSize="16"
+                        Margin="0,30,0,5"/>
+
+                    <Button x:Name="BackButton"
+                        Style="{StaticResource SquareButtonStyle}"
+                        Content="{x:Static resources:Strings.BackButtonText}"
+                        Background="{StaticResource BrandRedBrush}"
+                        Click="BackButton_Click"
+                        Height="25"
+                        Width="200"/>
 
                     <Label x:Name="StatusMessage"
-                            Content=""
-                            HorizontalAlignment="Center"
-                            Margin="0,10,0,0"
-                            VerticalAlignment="Top"
-                            Width="232">
+                        Content=""
+                        HorizontalAlignment="Center"
+                        HorizontalContentAlignment="Center"
+                        Margin="0,10,0,0"
+                        Width="300">
                         <Label.ContentTemplate>
                             <DataTemplate>
-                                <TextBlock Text="{Binding}" TextWrapping="Wrap"/>
+                                <TextBlock Text="{Binding}" TextWrapping="Wrap" TextAlignment="Center"/>
                             </DataTemplate>
                         </Label.ContentTemplate>
                     </Label>
+
                 </StackPanel>
             </Border>
-         </Grid>
+        </Grid>
     </ScrollViewer>
 </UserControl>

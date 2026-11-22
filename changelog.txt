@@ -98,3 +98,73 @@ LogInMenuView fixes (Client/Views/LogInMenuView.xaml and .xaml.cs)
 * Login label now reads Username / Email (Usuario / Correo electronico in Spanish)
 * Added IdentifierLabel to Strings.resx, Strings.es.resx and Strings.Designer.cs (UsernameLabel stays for Register)
 * Renamed UsernameInput to IdentifierInput in LogInMenuView (xaml and code-behind)
+
+Naming fixes (coding standard sections 6.11 and 14.2)
+
+* Renamed resource key LanguageFlagPath to LanguageFlagImagePath (both .resx, Strings.Designer.cs, LogInMenuView)
+* LogInMenuView: renamed StatusLabel to StatusMessage (xaml and code-behind)
+* Added ChangeLanguageToolTip to both .resx and Strings.Designer.cs; the language button tooltip uses it
+
+Coding standard (readMe/Coding_Standard.docx, Revision 7)
+
+* ViewNavigator.NavigateTo replaced with ViewNavigator.Show in section 14.1 (rule and example) and checklist B.7
+* Version history not changed
+
+LogInMenuView (Client/Views/LogInMenuView.xaml)
+
+* Strings prefix renamed from p to resources, as section 14.2 requires
+
+Language button rename (LogInMenuView, MainMenuView, RegisterMenuView, VerifyAccountView)
+
+* Renamed x:Name ChangeLanguageButton to LanguageButton in the four views
+* Renamed the handler ChangeLanguageButton_Click to LanguageButton_Click in the four code-behind files
+* Resource keys ChangeLanguageButtonText and ChangeLanguageToolTip keep their names
+
+RegisterMenuView (Client/Views/RegisterMenuView.xaml)
+
+* Rebuilt with the same layout as LogInMenuView: one centered card holding the Sushi-Go! title, the language button, the fields and the buttons
+* Language button is now the EN/ES flag button inside the card
+* CreateAccountButton: blue (PrimaryButtonBrush), bold, square, same size as the Log in button
+* BackButton moved from the top-left corner to below CreateAccountButton, red (BrandRedBrush), square, same size as the Register button
+* Field labels and inputs use the same styling as LogInMenuView; Segoe UI overrides removed
+* Strings prefix renamed from p to resources (section 14.2)
+* Names and code-behind unchanged
+
+PasswordHasher rename (server)
+
+* Renamed PasswordHasher.PasswordMatches to IsPasswordMatch, so the bool method reads as a question (section 8)
+* Updated the only call, in SushiGoService.Account.cs (LogIn)
+
+Unused client session class
+
+* Deleted Client/ServiceAccess/Session.cs (not in the .csproj, never referenced; SessionStore is the one in use)
+
+Database script
+
+* Added Server/dbScripts/delete_user.sql: deletes one user by username (default Serpo) from Account, Profile and every table that references them
+
+VerifyAccountView (Client/Views/VerifyAccountView.xaml)
+
+* Rebuilt with the same layout as LogInMenuView and RegisterMenuView: one centered card with the Sushi-Go! title, subtitle, EN/ES flag language button, fields and buttons
+* VerifyButton: blue (PrimaryButtonBrush), bold, square, IsDefault
+* ResendCodeButton: orange (SecondaryButtonBrush), square
+* BackButton moved from the top-left corner to below ResendCodeButton, red, square
+* CodeInput styled like the other inputs, code text centered
+* Instructions and label use DarkBrush; Segoe UI overrides removed
+* StatusMessage text centered
+* Added Loaded handler VerifyAccountView_Loaded that focuses CodeInput
+* Strings prefix renamed from p to resources (section 14.2)
+
+Subtitles (LogInMenuView, RegisterMenuView, VerifyAccountView)
+
+* Added a subtitle under the Sushi-Go! title: "Log in to your account", "Create your account", "Verify your account"
+* Resource keys renamed: LogInTitleText to LogInSubtitleText, RegisterTitleText to RegisterSubtitleText, VerifyAccountTitleText to VerifyAccountSubtitleText (both .resx and Strings.Designer.cs); LogInTitleText and RegisterTitleText were unused before
+* Spanish: "Inicia sesión en tu cuenta", "Crea tu cuenta", "Verifica tu cuenta"
+
+Subtitle size
+
+* LogInMenuView, RegisterMenuView and VerifyAccountView: subtitle FontSize 16 to 24
+
+Subtitle size
+
+* LogInMenuView, RegisterMenuView and VerifyAccountView: subtitle FontSize 24 to 20
