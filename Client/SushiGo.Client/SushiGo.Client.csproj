@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
   <PropertyGroup>
@@ -74,19 +74,28 @@
     <Compile Include="ServiceAccess\ServiceClientCloser.cs" />
     <Compile Include="ServiceAccess\ServiceErrorReporter.cs" />
     <Compile Include="ServiceAccess\SessionStore.cs" />
-    <Compile Include="Views\AccountSettingsView.xaml.cs">
+    <Compile Include="Views\AccountSettings\AccountSettingsMenuView.xaml.cs">
+      <DependentUpon>AccountSettingsMenuView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\AccountSettings\AvatarPickerView.xaml.cs">
+      <DependentUpon>AvatarPickerView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\AccountSettings\FavoriteColorView.xaml.cs">
+      <DependentUpon>FavoriteColorView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\AccountSettings\AccountSettingsView.xaml.cs">
       <DependentUpon>AccountSettingsView.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\AccountView.xaml.cs">
+    <Compile Include="Views\MainMenu\AccountView.xaml.cs">
       <DependentUpon>AccountView.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\MainMenuView.xaml.cs">
+    <Compile Include="Views\MainMenu\MainMenuView.xaml.cs">
       <DependentUpon>MainMenuView.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\PlayerSlotView.xaml.cs">
       <DependentUpon>PlayerSlotView.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\ProfileSidePanel.xaml.cs">
+    <Compile Include="Views\MainMenu\ProfileSidePanel.xaml.cs">
       <DependentUpon>ProfileSidePanel.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\HandCard.cs" />
@@ -95,16 +104,16 @@
     <Compile Include="Views\MatchView.xaml.cs">
       <DependentUpon>MatchView.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\RoomView.xaml.cs">
+    <Compile Include="Views\MainMenu\RoomView.xaml.cs">
       <DependentUpon>RoomView.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\StatisticsView.xaml.cs">
+    <Compile Include="Views\MainMenu\StatisticsView.xaml.cs">
       <DependentUpon>StatisticsView.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\AvatarIdToImageConverter.cs" />
     <Compile Include="Views\AvatarResources.cs" />
     <Compile Include="Views\CardResources.cs" />
-    <Compile Include="Views\VerifyAccountView.xaml.cs">
+    <Compile Include="Views\Authentication\VerifyAccountView.xaml.cs">
       <DependentUpon>VerifyAccountView.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\ViewNavigator.cs" />
@@ -116,11 +125,27 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Views\AccountSettingsView.xaml">
+    <Page Include="Resources\AccountSettingsStyles.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Views\AccountView.xaml">
+    <Page Include="Views\AccountSettings\AccountSettingsMenuView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\AccountSettings\AvatarPickerView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\AccountSettings\FavoriteColorView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\AccountSettings\AccountSettingsView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\MainMenu\AccountView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -128,7 +153,7 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Views\ProfileSidePanel.xaml">
+    <Page Include="Views\MainMenu\ProfileSidePanel.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -136,26 +161,19 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Views\RoomView.xaml">
+    <Page Include="Views\MainMenu\RoomView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Compile Include="Views\ProfileStatsView.xaml.cs">
-      <DependentUpon>ProfileStatsView.xaml</DependentUpon>
-    </Compile>
-    <Page Include="Views\ProfileStatsView.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="Views\MainMenuView.xaml">
+    <Page Include="Views\MainMenu\MainMenuView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Compile Include="Localization\LanguageManager.cs" />
-    <Compile Include="Views\LogInMenuView.xaml.cs">
+    <Compile Include="Views\Authentication\LogInMenuView.xaml.cs">
       <DependentUpon>LogInMenuView.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\RegisterMenuView.xaml.cs">
+    <Compile Include="Views\Authentication\RegisterMenuView.xaml.cs">
       <DependentUpon>RegisterMenuView.xaml</DependentUpon>
     </Compile>
     <Page Include="Views\MainWindow.xaml">
@@ -170,19 +188,19 @@
       <DependentUpon>MainWindow.xaml</DependentUpon>
       <SubType>Code</SubType>
     </Compile>
-    <Page Include="Views\LogInMenuView.xaml">
+    <Page Include="Views\Authentication\LogInMenuView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Views\RegisterMenuView.xaml">
+    <Page Include="Views\Authentication\RegisterMenuView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Views\StatisticsView.xaml">
+    <Page Include="Views\MainMenu\StatisticsView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Views\VerifyAccountView.xaml">
+    <Page Include="Views\Authentication\VerifyAccountView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

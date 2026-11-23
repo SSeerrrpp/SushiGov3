@@ -50,15 +50,20 @@
                 <Setter Property="Template">
                     <Setter.Value>
                         <ControlTemplate TargetType="Button">
-                            <Border Background="{TemplateBinding Background}">
+                            <Grid>
+                                <Border Background="{TemplateBinding Background}" />
+                                <Border x:Name="HoverOverlay"
+                                        Background="White"
+                                        Opacity="0"
+                                        IsHitTestVisible="False" />
                                 <ContentPresenter
-                        Margin="{TemplateBinding Padding}"
-                        HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                        VerticalAlignment="Center" />
-                            </Border>
+                                    Margin="{TemplateBinding Padding}"
+                                    HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                    VerticalAlignment="Center" />
+                            </Grid>
                             <ControlTemplate.Triggers>
                                 <Trigger Property="IsMouseOver" Value="True">
-                                    <Setter Property="Opacity" Value="0.85" />
+                                    <Setter TargetName="HoverOverlay" Property="Opacity" Value="0.15" />
                                 </Trigger>
                             </ControlTemplate.Triggers>
                         </ControlTemplate>

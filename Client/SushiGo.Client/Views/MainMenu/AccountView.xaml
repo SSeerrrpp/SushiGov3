@@ -1,10 +1,10 @@
-﻿<UserControl x:Class="SushiGo.Client.Views.AccountView"
+﻿<UserControl x:Class="SushiGo.Client.Views.MainMenu.AccountView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:resources="clr-namespace:SushiGo.Client.Properties"
-             xmlns:views="clr-namespace:SushiGo.Client.Views"
+             xmlns:settings="clr-namespace:SushiGo.Client.Views.AccountSettings"
              mc:Ignorable="d"
              d:DesignHeight="720" d:DesignWidth="1280"
              Background="{StaticResource PageBackgroundBrush}"
@@ -72,20 +72,33 @@
         </Style>
     </UserControl.Resources>
 
+    <Grid>
+        <Viewbox Stretch="Uniform"
+                 HorizontalAlignment="Left"
+                 VerticalAlignment="Center">
+            <Canvas Width="1920" Height="1080"
+                    TextElement.FontFamily="/Fonts/#Protest Strike"
+                    TextElement.FontSize="30"
+                    TextElement.Foreground="{StaticResource DarkBrush}">
+
+                <Button x:Name="BackButton"
+                        Canvas.Left="0" Canvas.Top="40"
+                        Width="260" Height="80"
+                        Style="{StaticResource SquareButtonStyle}"
+                        Background="{StaticResource BrandRedBrush}"
+                        Foreground="White"
+                        FontSize="40"
+                        Content="{x:Static resources:Strings.ReturnButtonText}"
+                        IsCancel="True"
+                        Click="BackButton_Click" />
+            </Canvas>
+        </Viewbox>
+
     <Viewbox Stretch="Uniform">
         <Canvas Width="1920" Height="1080"
                 TextElement.FontFamily="/Fonts/#Protest Strike"
                 TextElement.FontSize="30"
                 TextElement.Foreground="{StaticResource DarkBrush}">
-
-            <Button x:Name="BackButton"
-                    Canvas.Left="40" Canvas.Top="40"
-                    Style="{StaticResource IconButtonStyle}"
-                    IsCancel="True"
-                    ToolTip="{x:Static resources:Strings.BackButtonText}"
-                    Click="BackButton_Click">
-                <Image Source="{StaticResource BackArrowIcon}" Stretch="Uniform" />
-            </Button>
 
             <Border x:Name="AccountCard"
                     Canvas.Left="160" Canvas.Top="160" Width="1600" Height="760"
@@ -115,12 +128,22 @@
                 <TextBlock x:Name="UsernameText" FontSize="110" />
             </Viewbox>
 
-            <TextBlock x:Name="EmailText"
-                       Canvas.Left="666" Canvas.Top="430" Width="1000"
-                       FontSize="32"
-                       TextTrimming="CharacterEllipsis" />
+            <StackPanel Canvas.Left="666" Canvas.Top="430" Orientation="Horizontal">
+                <TextBlock x:Name="EmailText"
+                           MaxWidth="700"
+                           FontSize="32"
+                           TextTrimming="CharacterEllipsis"
+                           VerticalAlignment="Center" />
 
-            <Grid Canvas.Left="160" Canvas.Top="640" Width="1600">
+                <TextBlock x:Name="EmailPrivacyText"
+                           Margin="16,0,0,0"
+                           FontSize="28"
+                           Opacity="0.5"
+                           Text="{x:Static resources:Strings.OwnEmailPrivacyText}"
+                           VerticalAlignment="Center" />
+            </StackPanel>
+
+            <Grid Canvas.Left="230" Canvas.Top="600" Width="1490">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="*" />
@@ -154,18 +177,20 @@
             </Grid>
 
             <Button x:Name="LogOutButton"
-                    Canvas.Left="1808" Canvas.Top="968"
-                    Style="{StaticResource IconButtonStyle}"
-                    ToolTip="{x:Static resources:Strings.LogOutToolTip}"
-                    Click="LogOutButton_Click">
-                <Image Source="{StaticResource LogOutIcon}" Stretch="Uniform" />
-            </Button>
+                    Canvas.Right="200" Canvas.Top="815"
+                    Width="200" Height="70"
+                    Style="{StaticResource SquareButtonStyle}"
+                    Background="{StaticResource BrandRedBrush}"
+                    Foreground="White"
+                    FontSize="32"
+                    Content="{x:Static resources:Strings.LogOutButtonText}"
+                    Click="LogOutButton_Click" />
 
             <Grid x:Name="AccountSettingsOverlay"
                   Width="1920" Height="1080"
                   Background="#99000000"
                   Visibility="Collapsed">
-                <views:AccountSettingsView x:Name="AccountSettingsView"
+                <settings:AccountSettingsView x:Name="AccountSettingsView"
                                            Width="820"
                                            HorizontalAlignment="Center"
                                            VerticalAlignment="Center"
@@ -176,4 +201,5 @@
 
         </Canvas>
     </Viewbox>
+    </Grid>
 </UserControl>

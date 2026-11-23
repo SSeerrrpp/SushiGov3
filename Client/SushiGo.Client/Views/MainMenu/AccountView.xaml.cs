@@ -7,8 +7,9 @@ using System.Windows.Media;
 using SushiGo.Client.Properties;
 using SushiGo.Client.ServiceAccess;
 using SushiGo.Client.SushiGoServer;
+using SushiGo.Client.Views.Authentication;
 
-namespace SushiGo.Client.Views
+namespace SushiGo.Client.Views.MainMenu
 {
     public partial class AccountView : UserControl
     {
@@ -76,6 +77,7 @@ namespace SushiGo.Client.Views
         {
             Visibility ownerVisibility = isOwner ? Visibility.Visible : Visibility.Collapsed;
             EmailText.Visibility = ownerVisibility;
+            EmailPrivacyText.Visibility = ownerVisibility;
             EditProfileButton.Visibility = ownerVisibility;
             LogOutButton.Visibility = ownerVisibility;
         }
@@ -110,7 +112,7 @@ namespace SushiGo.Client.Views
         private void ShowAccount(PlayerAccount account)
         {
             UsernameText.Text = account.Username;
-            EmailText.Text = string.Format(Strings.OwnEmailText, account.Email);
+            EmailText.Text = account.Email;
             AccountCard.BorderBrush = CreateBrush(account.FavoriteColor);
             AvatarImage.Source = AvatarResources.GetAvatar(account.AvatarId);
             ShowStatistics(account.Statistics);

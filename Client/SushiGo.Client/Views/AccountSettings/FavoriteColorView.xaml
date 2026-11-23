@@ -1,0 +1,90 @@
+﻿<UserControl x:Class="SushiGo.Client.Views.AccountSettings.FavoriteColorView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:resources="clr-namespace:SushiGo.Client.Properties"
+             mc:Ignorable="d"
+             d:DesignHeight="380" d:DesignWidth="620"
+             d:Background="White"
+             d:FontFamily="/Fonts/#Protest Strike"
+             d:FontSize="30"
+             d:Foreground="{StaticResource DarkBrush}">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Resources/AccountSettingsStyles.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <Style x:Key="FavoriteColorPlaceholderStyle" TargetType="TextBlock">
+                <Setter Property="Visibility" Value="Collapsed" />
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding Text, ElementName=FavoriteColorInput}" Value="">
+                        <Setter Property="Visibility" Value="Visible" />
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <StackPanel>
+        <TextBlock Style="{StaticResource SettingsTitleStyle}"
+                   Text="{x:Static resources:Strings.FavoriteColorTitleText}" />
+
+        <TextBlock Margin="0,0,0,8"
+                   FontSize="26"
+                   Text="{x:Static resources:Strings.FavoriteColorLabel}" />
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <Border Height="64" CornerRadius="12"
+                    Background="{StaticResource CardBrush}"
+                    BorderBrush="{StaticResource DividerBrush}" BorderThickness="2">
+                <Grid>
+                    <TextBox x:Name="FavoriteColorInput"
+                             Margin="18,0"
+                             BorderThickness="0"
+                             Background="Transparent"
+                             VerticalContentAlignment="Center"
+                             FontSize="30"
+                             MaxLength="7"
+                             TextChanged="FavoriteColorInput_TextChanged" />
+                    <TextBlock Margin="18,0"
+                               VerticalAlignment="Center"
+                               IsHitTestVisible="False"
+                               FontSize="30"
+                               Foreground="#66000000"
+                               Style="{StaticResource FavoriteColorPlaceholderStyle}"
+                               Text="{x:Static resources:Strings.FavoriteColorPlaceholder}" />
+                </Grid>
+            </Border>
+
+            <Border x:Name="FavoriteColorPreviewBar"
+                    Grid.Column="1"
+                    Width="120" Height="64" Margin="20,0,0,0"
+                    CornerRadius="12"
+                    BorderBrush="{StaticResource DividerBrush}" BorderThickness="2"
+                    Background="Transparent" />
+        </Grid>
+
+        <TextBlock x:Name="FavoriteColorMessage" Style="{StaticResource SettingsMessageStyle}" />
+
+        <StackPanel Margin="0,24,0,0" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button x:Name="CancelColorButton"
+                    Style="{StaticResource OverlayButtonStyle}"
+                    Background="{StaticResource DividerBrush}"
+                    Content="{x:Static resources:Strings.CancelButtonText}"
+                    Click="CancelColorButton_Click" />
+            <Button x:Name="SaveColorButton"
+                    Style="{StaticResource OverlayButtonStyle}"
+                    Background="{StaticResource BrandRedBrush}"
+                    Content="{x:Static resources:Strings.SaveButtonText}"
+                    Click="SaveColorButton_Click" />
+        </StackPanel>
+    </StackPanel>
+</UserControl>

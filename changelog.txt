@@ -168,3 +168,65 @@ Subtitle size
 Subtitle size
 
 * LogInMenuView, RegisterMenuView and VerifyAccountView: subtitle FontSize 24 to 20
+
+MainMenuView hover bug (App.xaml, FlatButtonStyle)
+
+* Fixed the Play button showing through the Create Room button on hover: FlatButtonStyle faded the whole button (Opacity 0.85), so the button underneath was visible at 15%
+* The hover effect now lightens the button with an opaque white overlay (15%) inside the template, so nothing behind it shows through; the text is no longer faded
+
+Join room placeholder text
+
+* JoinRoomPlaceholder now reads "Enter room code" / "Ingresa código de sala" (Strings.resx, Strings.es.resx, Strings.Designer.cs comment)
+* JoinRoomButtonText keeps "Join Room" / "Unirse a sala" (not used by any view)
+
+Main menu title text
+
+* SushiGoTitle now reads "Sushi-Go!" in both languages (was "SUSHI GO!"): Strings.resx, Strings.es.resx, Strings.Designer.cs comment
+
+Main menu title and exit button text
+
+* SushiGoTitle now reads "SUSHI-GO!" in both languages
+* New key ExitGameButtonText ("Exit game" / "Salir del juego") in both .resx and Strings.Designer.cs, used by ExitButton in MainMenuView
+* ExitButtonText ("Close" / "Cerrar") kept as it is: RoomView still uses it for the leave-room button
+* ExitButton width 270 to 420 so the longer text fits
+
+MainMenuView language button
+
+* LanguageButton now shows the EN/ES code and the flag (same strings as the other views) instead of the "Change Language" text
+* FontSize 70 to 50, flag height 50, 24 px gap between the code and the flag; button size and position unchanged
+
+MainMenuView language button text
+
+* LanguageButton shows the ChangeLanguageButtonText string again ("Change Language" / "Cambiar idioma") next to the flag, instead of the EN/ES code
+
+MainMenuView language button flag
+
+* The flag is now pinned to the right side of LanguageButton (Grid with a text column and a flag column, Padding 57,0,57,0, HorizontalContentAlignment Stretch), so it no longer moves with the text length
+* Flag height 50 to 80
+
+ProfileSidePanel edit profile and statistics buttons
+
+* Centered the two buttons under the username: the content area is offset 40 px to the right (Margin 40,0,0,0), so the button row now has Margin 0,0,40,0 to cancel it; the distance between the buttons is unchanged
+* Hover is now darker: new style ProfileIconButtonStyle (the card is the button template and turns CardHoverBrush on hover); the inner Border and the FlatButtonStyle/Transparent settings were removed
+* Added CardHoverBrush (#D8CEB5) to Colors.xaml
+
+ProfileSidePanel designer view (ProfileSidePanel.xaml and .xaml.cs)
+
+* Design-time only (d: attributes, ignored at runtime): both hover panels visible, avatar image, "Username" text, three sample friends and two sample search results (one marked as friend)
+* Added xmlns:server and two sample arrays in the resources (DesignFriends, DesignPlayers) used only by d:ItemsSource
+* Constructor: the code that reads SessionStore (username, avatar, favorite color) is skipped in design mode, otherwise it overwrote the sample values with empty ones
+* Runtime behavior unchanged
+
+ProfileSidePanel left offset
+
+* Removed Margin="40,0,0,0" from the inner panel (buttons, friends list and search bar) so its left and right padding are both 36 px, centered in the 590 px panel
+* Removed the Margin="0,0,40,0" workaround from the two buttons, which is no longer needed
+* The friends list and the search bar are now 40 px wider and line up with the buttons and the username
+
+ProfileSidePanel search bar position
+
+* Inner panel Padding 36,5 to 36,5,36,96: the bottom padding is now 96, so the search bar sits 91 px higher than with the 5 px bottom padding (top padding kept as you set it)
+
+ProfileSidePanel search bar position
+
+* Inner panel bottom padding 96 to 76 (search bar 20 px lower)

@@ -10,7 +10,7 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
 
-namespace SushiGo.Client.Views
+namespace SushiGo.Client.Views.MainMenu
 {
     public partial class ProfileSidePanel : UserControl
     {
@@ -19,9 +19,13 @@ namespace SushiGo.Client.Views
         public ProfileSidePanel()
         {
             InitializeComponent();
-            UsernameText.Text = SessionStore.Username;
-            AvatarImage.Source = AvatarResources.GetAvatar(SessionStore.AvatarId);
-            ShowFavoriteColor();
+
+            if (!DesignerProperties.GetIsInDesignMode(this))
+            {
+                UsernameText.Text = SessionStore.Username;
+                AvatarImage.Source = AvatarResources.GetAvatar(SessionStore.AvatarId);
+                ShowFavoriteColor();
+            }
         }
 
         private async void ProfileSidePanel_Loaded(object sender, RoutedEventArgs e)

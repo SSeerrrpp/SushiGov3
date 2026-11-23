@@ -133,6 +133,15 @@ namespace SushiGo.Client.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Return.
+        /// </summary>
+        public static string ReturnButtonText {
+            get {
+                return ResourceManager.GetString("ReturnButtonText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Back to menu.
         /// </summary>
         public static string BackToMenuButtonText {
@@ -368,6 +377,15 @@ namespace SushiGo.Client.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Exit game.
+        /// </summary>
+        public static string ExitGameButtonText {
+            get {
+                return ResourceManager.GetString("ExitGameButtonText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Color code.
         /// </summary>
         public static string FavoriteColorLabel {
@@ -530,7 +548,7 @@ namespace SushiGo.Client.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Join Room.
+        ///   Looks up a localized string similar to Enter room code.
         /// </summary>
         public static string JoinRoomPlaceholder {
             get {
@@ -607,6 +625,15 @@ namespace SushiGo.Client.Properties {
         public static string LogInSubtitleText {
             get {
                 return ResourceManager.GetString("LogInSubtitleText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Log out.
+        /// </summary>
+        public static string LogOutButtonText {
+            get {
+                return ResourceManager.GetString("LogOutButtonText", resourceCulture);
             }
         }
         
@@ -746,11 +773,11 @@ namespace SushiGo.Client.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to {0} (only you can see this).
+        ///   Looks up a localized string similar to (only you can see this).
         /// </summary>
-        public static string OwnEmailText {
+        public static string OwnEmailPrivacyText {
             get {
-                return ResourceManager.GetString("OwnEmailText", resourceCulture);
+                return ResourceManager.GetString("OwnEmailPrivacyText", resourceCulture);
             }
         }
         
@@ -1142,7 +1169,7 @@ namespace SushiGo.Client.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to SUSHI GO!.
+        ///   Looks up a localized string similar to SUSHI-GO!.
         /// </summary>
         public static string SushiGoTitle {
             get {

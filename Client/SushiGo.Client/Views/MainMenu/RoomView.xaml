@@ -1,4 +1,4 @@
-﻿<UserControl x:Class="SushiGo.Client.Views.RoomView"
+﻿<UserControl x:Class="SushiGo.Client.Views.MainMenu.RoomView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
@@ -33,17 +33,9 @@
 
     </UserControl.Resources>
 
+    <Grid>
     <Viewbox Stretch="Uniform">
         <Grid Width="1920" Height="1080" Background="{StaticResource PageBackgroundBrush}">
-
-            <Button x:Name="CancelButton"
-                    HorizontalAlignment="Left" VerticalAlignment="Top"
-                    Margin="0,60,0,0" Width="345" Height="115"
-                    Style="{StaticResource FlatButtonStyle}"
-                    Background="{StaticResource BrandRedBrush}"
-                    FontSize="64"
-                    Content="{x:Static resources:Strings.CancelButtonText}"
-                    Click="CancelButton_Click" />
 
             <TextBlock x:Name="RoomTitleText"
                        HorizontalAlignment="Center" VerticalAlignment="Top"
@@ -125,4 +117,25 @@
 
         </Grid>
     </Viewbox>
+
+        <Viewbox Stretch="Uniform"
+                 HorizontalAlignment="Left"
+                 VerticalAlignment="Center">
+            <Canvas Width="1920" Height="1080"
+                    TextElement.FontFamily="/Fonts/#Protest Strike"
+                    TextElement.FontSize="30"
+                    TextElement.Foreground="{StaticResource DarkBrush}">
+
+                <Button x:Name="CancelButton"
+                        Canvas.Left="0" Canvas.Top="40"
+                        Width="260" Height="80"
+                        Style="{StaticResource SquareButtonStyle}"
+                        Background="{StaticResource BrandRedBrush}"
+                        Foreground="White"
+                        FontSize="40"
+                        Content="{x:Static resources:Strings.CancelButtonText}"
+                        Click="CancelButton_Click" />
+            </Canvas>
+        </Viewbox>
+    </Grid>
 </UserControl>

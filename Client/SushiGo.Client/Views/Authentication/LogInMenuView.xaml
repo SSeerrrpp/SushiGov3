@@ -1,11 +1,11 @@
-﻿<UserControl x:Class="SushiGo.Client.Views.VerifyAccountView"
+﻿<UserControl x:Class="SushiGo.Client.Views.Authentication.LogInMenuView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:resources="clr-namespace:SushiGo.Client.Properties"
              mc:Ignorable="d"
-             Loaded="VerifyAccountView_Loaded"
+             Loaded="LogInMenuView_Loaded"
              d:DesignHeight="720" d:DesignWidth="1280">
 
     <ScrollViewer VerticalScrollBarVisibility="Auto">
@@ -34,7 +34,7 @@
                     </Viewbox>
 
                     <TextBlock
-                        Text="{x:Static resources:Strings.VerifyAccountSubtitleText}"
+                        Text="{x:Static resources:Strings.LogInSubtitleText}"
                         FontSize="20"
                         Foreground="{StaticResource DarkBrush}"
                         HorizontalAlignment="Center"
@@ -62,53 +62,47 @@
                     </Button>
 
                     <TextBlock
-                        Text="{x:Static resources:Strings.VerificationInstructionsText}"
-                        Foreground="{StaticResource DarkBrush}"
-                        TextAlignment="Center"
-                        TextWrapping="Wrap"
-                        Margin="0,0,0,16"/>
-
-                    <TextBlock
-                        Text="{x:Static resources:Strings.VerificationCodeLabel}"
+                        Text="{x:Static resources:Strings.IdentifierLabel}"
                         Foreground="{StaticResource DarkBrush}"
                         Margin="0,0,0,4"/>
 
-                    <TextBox x:Name="CodeInput"
-                        MaxLength="6"
+                    <TextBox x:Name="IdentifierInput"
                         Height="25"
                         FontSize="13"
-                        HorizontalContentAlignment="Center"
                         Margin="0,0,0,10"
                         BorderBrush="#D6D6D6"
                         BorderThickness="1"
                         Background="White"/>
 
-                    <Button x:Name="VerifyButton"
+                    <TextBlock Text="{x:Static resources:Strings.PasswordLabel}"
+                        Foreground="{StaticResource DarkBrush}"
+                        Margin="0,0,0,4"/>
+
+                    <PasswordBox x:Name="PasswordInput"
+                        Height="25"
+                        FontSize="13"
+                        Margin="0,0,0,10"
+                        BorderBrush="#D6D6D6"
+                        BorderThickness="1"
+                        Background="White"/>
+
+                    <Button x:Name="LogInButton"
                         Style="{StaticResource SquareButtonStyle}"
-                        Content="{x:Static resources:Strings.VerifyButtonText}"
+                        Content="{x:Static resources:Strings.LogInButtonText}"
                         Background="{StaticResource PrimaryButtonBrush}"
                         FontWeight="Bold"
-                        Click="VerifyButton_Click"
+                        Click="LogInButton_Click"
                         IsDefault="True"
                         Height="35"
                         Width="200"
                         FontSize="16"
                         Margin="0,30,0,5"/>
 
-                    <Button x:Name="ResendCodeButton"
+                    <Button x:Name="RegisterButton"
                         Style="{StaticResource SquareButtonStyle}"
-                        Content="{x:Static resources:Strings.ResendCodeButtonText}"
+                        Content="{x:Static resources:Strings.RegisterButtonText}"
                         Background="{StaticResource SecondaryButtonBrush}"
-                        Click="ResendCodeButton_Click"
-                        Height="25"
-                        Width="200"
-                        Margin="0,0,0,5"/>
-
-                    <Button x:Name="BackButton"
-                        Style="{StaticResource SquareButtonStyle}"
-                        Content="{x:Static resources:Strings.BackButtonText}"
-                        Background="{StaticResource BrandRedBrush}"
-                        Click="BackButton_Click"
+                        Click="RegisterButton_Click"
                         Height="25"
                         Width="200"/>
 

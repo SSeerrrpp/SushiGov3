@@ -7,8 +7,9 @@ using SushiGo.Client.Localization;
 using SushiGo.Client.Properties;
 using SushiGo.Client.ServiceAccess;
 using SushiGo.Client.SushiGoServer;
+using SushiGo.Client.Views.MainMenu;
 
-namespace SushiGo.Client.Views
+namespace SushiGo.Client.Views.Authentication
 {
     public partial class LogInMenuView : UserControl
     {

@@ -168,6 +168,9 @@
   <data name="BackButtonText" xml:space="preserve">
     <value>Back</value>
   </data>
+  <data name="ReturnButtonText" xml:space="preserve">
+    <value>Return</value>
+  </data>
   <data name="PasswordsDoNotMatchMessage" xml:space="preserve">
     <value>The passwords do not match.</value>
   </data>
@@ -232,7 +235,7 @@
     <value>Log in to your account</value>
   </data>
   <data name="SushiGoTitle" xml:space="preserve">
-    <value>SUSHI GO!</value>
+    <value>SUSHI-GO!</value>
   </data>
   <data name="PlayButtonText" xml:space="preserve">
     <value>Play</value>
@@ -243,8 +246,11 @@
   <data name="ExitButtonText" xml:space="preserve">
     <value>Close</value>
   </data>
+  <data name="ExitGameButtonText" xml:space="preserve">
+    <value>Exit game</value>
+  </data>
   <data name="JoinRoomPlaceholder" xml:space="preserve">
-    <value>Join Room</value>
+    <value>Enter room code</value>
   </data>
   <data name="AlreadyInRoomMessage" xml:space="preserve">
     <value>You are already in a room.</value>
@@ -388,6 +394,9 @@
   <data name="ChangeColorButtonText" xml:space="preserve">
     <value>Change color</value>
   </data>
+  <data name="LogOutButtonText" xml:space="preserve">
+    <value>Log out</value>
+  </data>
   <data name="LogOutToolTip" xml:space="preserve">
     <value>Log Out</value>
   </data>
@@ -436,8 +445,8 @@
   <data name="InvalidAvatarMessage" xml:space="preserve">
     <value>Choose one of the avatars shown.</value>
   </data>
-  <data name="OwnEmailText" xml:space="preserve">
-    <value>{0} (only you can see this)</value>
+  <data name="OwnEmailPrivacyText" xml:space="preserve">
+    <value>(only you can see this)</value>
   </data>
   <data name="PlayerNotFoundMessage" xml:space="preserve">
     <value>This player could not be found.</value>

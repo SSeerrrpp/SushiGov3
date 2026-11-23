@@ -10,7 +10,7 @@ using SushiGo.Client.Properties;
 using SushiGo.Client.ServiceAccess;
 using SushiGo.Client.SushiGoServer;
 
-namespace SushiGo.Client.Views
+namespace SushiGo.Client.Views.MainMenu
 {
     public partial class RoomView : UserControl
     {

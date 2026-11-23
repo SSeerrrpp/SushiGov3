@@ -1,0 +1,34 @@
+﻿<UserControl x:Class="SushiGo.Client.Views.AccountSettings.AccountSettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:views="clr-namespace:SushiGo.Client.Views.AccountSettings"
+             mc:Ignorable="d"
+             d:DesignHeight="960" d:DesignWidth="820">
+
+    <Border Padding="100,40"
+            Background="White"
+            BorderBrush="#E0D4C0"
+            BorderThickness="1"
+            CornerRadius="16"
+            TextElement.FontFamily="/Fonts/#Protest Strike"
+            TextElement.FontSize="30">
+        <Grid>
+            <views:AccountSettingsMenuView x:Name="SettingsMenuView"
+                                           AvatarRequested="SettingsMenuView_AvatarRequested"
+                                           FavoriteColorRequested="SettingsMenuView_FavoriteColorRequested"
+                                           CloseRequested="SettingsMenuView_CloseRequested" />
+
+            <views:AvatarPickerView x:Name="AvatarPickerView"
+                                    Visibility="Collapsed"
+                                    AvatarSaved="AvatarPickerView_AvatarSaved"
+                                    Cancelled="SettingsPanel_Cancelled" />
+
+            <views:FavoriteColorView x:Name="FavoriteColorView"
+                                     Visibility="Collapsed"
+                                     FavoriteColorSaved="FavoriteColorView_FavoriteColorSaved"
+                                     Cancelled="SettingsPanel_Cancelled" />
+        </Grid>
+    </Border>
+</UserControl>

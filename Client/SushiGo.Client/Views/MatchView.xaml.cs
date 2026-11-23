@@ -8,6 +8,7 @@ using System.Windows.Threading;
 using SushiGo.Client.Properties;
 using SushiGo.Client.ServiceAccess;
 using SushiGo.Client.SushiGoServer;
+using SushiGo.Client.Views.MainMenu;
 
 namespace SushiGo.Client.Views
 {
