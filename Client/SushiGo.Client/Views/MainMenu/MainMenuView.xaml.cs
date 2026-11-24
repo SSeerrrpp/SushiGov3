@@ -1,15 +1,16 @@
-﻿using log4net;
-using SushiGo.Client.Localization;
-using SushiGo.Client.Properties;
-using SushiGo.Client.ServiceAccess;
-using SushiGo.Client.SushiGoServer;
-using SushiGo.Client.Views.AccountSettings;
-using System;
+﻿using System;
 using System.ServiceModel;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using log4net;
+using SushiGo.Client.Localization;
+using SushiGo.Client.Navigation;
+using SushiGo.Client.Properties;
+using SushiGo.Client.ServiceAccess;
+using SushiGo.Client.SushiGoServer;
+using SushiGo.Client.Views.Room;
 
 namespace SushiGo.Client.Views.MainMenu
 {

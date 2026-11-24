@@ -1,13 +1,9 @@
-﻿using log4net;
-using SushiGo.Client.Properties;
-using SushiGo.Client.ServiceAccess;
-using SushiGo.Client.SushiGoServer;
-using SushiGo.Client.Views.AccountSettings;
-using System;
+﻿using System;
 using System.ServiceModel;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
+using log4net;
 using SushiGo.Client.Assets;
 using SushiGo.Client.Navigation;
 using SushiGo.Client.Properties;

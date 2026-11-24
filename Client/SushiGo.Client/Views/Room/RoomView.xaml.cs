@@ -76,7 +76,7 @@ namespace SushiGo.Client.Views.Room
             }
             catch (COMException ex)
             {
-                logger.Warn($"Could not copy room code {roomCode} to the clipboard", ex)
+                logger.Warn($"Could not copy room code {roomCode} to the clipboard", ex);
             }
         }
 
