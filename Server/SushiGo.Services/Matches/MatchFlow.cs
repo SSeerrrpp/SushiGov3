@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
+using log4net;
 using SushiGo.Logic;
 using SushiGo.Services.Contracts;
 
@@ -9,6 +10,8 @@ namespace SushiGo.Services.Matches
 {
     public class MatchFlow
     {
+        private static readonly ILog logger = LogManager.GetLogger(typeof(MatchFlow));
+
         private const int MillisecondsPerSecond = 1000;
 
         private readonly object flowLock = new object();
@@ -118,9 +121,9 @@ namespace SushiGo.Services.Matches
                     }
                 }
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-                // TODO: Log this error with log4net (Phase A4).
+                logger.Error("Unexpected error in the match timer", ex);
             }
         }
 

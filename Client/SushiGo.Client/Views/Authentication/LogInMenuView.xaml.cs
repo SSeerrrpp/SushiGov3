@@ -1,19 +1,23 @@
-﻿using System;
-using System.ServiceModel;
-using System.Threading.Tasks;
-using System.Windows;
-using System.Windows.Controls;
+﻿using log4net;
 using SushiGo.Client.Localization;
 using SushiGo.Client.Navigation;
 using SushiGo.Client.Properties;
 using SushiGo.Client.ServiceAccess;
 using SushiGo.Client.SushiGoServer;
+using SushiGo.Client.Views.AccountSettings;
 using SushiGo.Client.Views.MainMenu;
+using System;
+using System.ServiceModel;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
 
 namespace SushiGo.Client.Views.Authentication
 {
     public partial class LogInMenuView : UserControl
     {
+        private static readonly ILog logger = LogManager.GetLogger(typeof(LogInMenuView));
+
         public LogInMenuView()
         {
             InitializeComponent();
@@ -52,16 +56,19 @@ namespace SushiGo.Client.Views.Authentication
                 LogInResult result = await client.LogInAsync(identifier, password);
                 ShowLogInResult(result, identifier);
             }
-            catch (FaultException<ServiceFault>)
+            catch (FaultException<ServiceFault> fault)
             {
+                logger.Error("Could not log in", fault);
                 StatusMessage.Content = Strings.ServerConnectionErrorMessage;
             }
-            catch (CommunicationException)
+            catch (CommunicationException ex)
             {
+                logger.Error("Could not log in", ex);
                 StatusMessage.Content = Strings.ServerConnectionErrorMessage;
             }
-            catch (TimeoutException)
+            catch (TimeoutException ex)
             {
+                logger.Error("Could not log in", ex);
                 StatusMessage.Content = Strings.ServerConnectionErrorMessage;
             }
             finally

@@ -1,4 +1,10 @@
-﻿using System;
+﻿using log4net;
+using SushiGo.Client.Localization;
+using SushiGo.Client.Properties;
+using SushiGo.Client.ServiceAccess;
+using SushiGo.Client.SushiGoServer;
+using SushiGo.Client.Views.AccountSettings;
+using System;
 using System.Linq;
 using System.ServiceModel;
 using System.Threading.Tasks;
@@ -14,6 +20,8 @@ namespace SushiGo.Client.Views.Authentication
 {
     public partial class RegisterMenuView : UserControl
     {
+        private static readonly ILog logger = LogManager.GetLogger(typeof(RegisterMenuView));
+
         public RegisterMenuView()
         {
             InitializeComponent();
@@ -73,16 +81,19 @@ namespace SushiGo.Client.Views.Authentication
                 RegistrationStatus status = await client.RegisterAsync(username, email, password);
                 ShowRegistrationResult(status, email);
             }
-            catch (FaultException<ServiceFault>)
+            catch (FaultException<ServiceFault> fault)
             {
+                logger.Error("Could not register a new account", fault);
                 StatusMessage.Content = Strings.ServerConnectionErrorMessage;
             }
-            catch (CommunicationException)
+            catch (CommunicationException ex)
             {
+                logger.Error("Could not register a new account", ex);
                 StatusMessage.Content = Strings.ServerConnectionErrorMessage;
             }
-            catch (TimeoutException)
+            catch (TimeoutException ex)
             {
+                logger.Error("Could not register a new account", ex);
                 StatusMessage.Content = Strings.ServerConnectionErrorMessage;
             }
             finally

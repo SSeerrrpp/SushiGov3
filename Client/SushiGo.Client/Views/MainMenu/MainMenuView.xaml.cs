@@ -1,20 +1,22 @@
-﻿using System;
+﻿using log4net;
+using SushiGo.Client.Localization;
+using SushiGo.Client.Properties;
+using SushiGo.Client.ServiceAccess;
+using SushiGo.Client.SushiGoServer;
+using SushiGo.Client.Views.AccountSettings;
+using System;
 using System.ServiceModel;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
-using SushiGo.Client.Localization;
-using SushiGo.Client.Navigation;
-using SushiGo.Client.Properties;
-using SushiGo.Client.ServiceAccess;
-using SushiGo.Client.SushiGoServer;
-using SushiGo.Client.Views.Room;
 
 namespace SushiGo.Client.Views.MainMenu
 {
     public partial class MainMenuView : UserControl
     {
+        private static readonly ILog logger = LogManager.GetLogger(typeof(MainMenuView));
+
         public MainMenuView()
         {
             InitializeComponent();
@@ -62,16 +64,19 @@ namespace SushiGo.Client.Views.MainMenu
             }
             catch (FaultException<ServiceFault> fault)
             {
+                logger.Error("Could not create a room", fault);
                 RoomConnectionStore.Close();
                 ServiceErrorReporter.Report(fault.Detail.ErrorCode);
             }
-            catch (CommunicationException)
+            catch (CommunicationException ex)
             {
+                logger.Error("Could not create a room", ex);
                 RoomConnectionStore.Close();
                 MessageBox.Show(Strings.ServerConnectionErrorMessage);
             }
-            catch (TimeoutException)
+            catch (TimeoutException ex)
             {
+                logger.Error("Could not create a room", ex);
                 RoomConnectionStore.Close();
                 MessageBox.Show(Strings.ServerConnectionErrorMessage);
             }
@@ -101,16 +106,19 @@ namespace SushiGo.Client.Views.MainMenu
             }
             catch (FaultException<ServiceFault> fault)
             {
+                logger.Error($"Could not join room {roomCode}", fault);
                 RoomConnectionStore.Close();
                 ServiceErrorReporter.Report(fault.Detail.ErrorCode);
             }
-            catch (CommunicationException)
+            catch (CommunicationException ex)
             {
+                logger.Error($"Could not join room {roomCode}", ex);
                 RoomConnectionStore.Close();
                 MessageBox.Show(Strings.ServerConnectionErrorMessage);
             }
-            catch (TimeoutException)
+            catch (TimeoutException ex)
             {
+                logger.Error($"Could not join room {roomCode}", ex);
                 RoomConnectionStore.Close();
                 MessageBox.Show(Strings.ServerConnectionErrorMessage);
             }

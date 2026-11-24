@@ -1,8 +1,10 @@
-﻿using SushiGo.Client.Assets;
+﻿using log4net;
+using SushiGo.Client.Assets;
 using SushiGo.Client.Navigation;
 using SushiGo.Client.Properties;
 using SushiGo.Client.ServiceAccess;
 using SushiGo.Client.SushiGoServer;
+using SushiGo.Client.Views.AccountSettings;
 using System;
 using System.ComponentModel;
 using System.ServiceModel;
@@ -16,6 +18,8 @@ namespace SushiGo.Client.Views.MainMenu
 {
     public partial class ProfileSidePanel : UserControl
     {
+        private static readonly ILog logger = LogManager.GetLogger(typeof(ProfileSidePanel));
+
         private const int MinSearchQueryLength = 3;
 
         public ProfileSidePanel()
@@ -103,14 +107,17 @@ namespace SushiGo.Client.Views.MainMenu
             }
             catch (FaultException<ServiceFault> fault)
             {
+                logger.Error("Could not load the friends list", fault);
                 ServiceErrorReporter.Report(fault.Detail.ErrorCode);
             }
-            catch (CommunicationException)
+            catch (CommunicationException ex)
             {
+                logger.Error("Could not load the friends list", ex);
                 FriendsMessage.Text = Strings.ServerConnectionErrorMessage;
             }
-            catch (TimeoutException)
+            catch (TimeoutException ex)
             {
+                logger.Error("Could not load the friends list", ex);
                 FriendsMessage.Text = Strings.ServerConnectionErrorMessage;
             }
             finally
@@ -149,12 +156,12 @@ namespace SushiGo.Client.Views.MainMenu
             }
             catch (FaultException<ServiceFault> fault)
             {
-                // TODO: Log this error with log4net (Phase A4).
+                logger.Error("Could not search players", fault);
                 ServiceErrorReporter.Report(fault.Detail.ErrorCode);
             }
             catch (Exception ex) when (ex is CommunicationException || ex is TimeoutException)
             {
-                // TODO: Log this error with log4net (Phase A4).
+                logger.Error("Could not search players", ex);
                 ShowSearchResults(null, Strings.ServerConnectionErrorMessage);
             }
             finally

@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Threading;
+using log4net;
 using SushiGo.Client.Navigation;
 using SushiGo.Client.Properties;
 using SushiGo.Client.ServiceAccess;
@@ -17,6 +18,8 @@ namespace SushiGo.Client.Views.Room
 {
     public partial class RoomView : UserControl
     {
+        private static readonly ILog logger = LogManager.GetLogger(typeof(RoomView));
+
         private const int HostSlotIndex = 0;
 
         private const int CopiedPopupMilliseconds = 1500;
@@ -71,9 +74,9 @@ namespace SushiGo.Client.Views.Room
                 Clipboard.SetText(roomCode);
                 ShowCopiedPopup();
             }
-            catch (COMException)
+            catch (COMException ex)
             {
-                // TODO: Log that the room code could not be copied to the clipboard (standard 11).
+                logger.Warn($"Could not copy room code {roomCode} to the clipboard", ex)
             }
         }
 
@@ -277,10 +280,12 @@ namespace SushiGo.Client.Views.Room
             }
             catch (FaultException<ServiceFault> fault)
             {
+                logger.Error($"Could not start the match in room {roomCode}", fault);
                 ServiceErrorReporter.Report(fault.Detail.ErrorCode);
             }
             catch (Exception ex) when (ex is CommunicationException || ex is TimeoutException)
             {
+                logger.Error($"Could not start the match in room {roomCode}", ex);
                 MessageBox.Show(Strings.ServerConnectionErrorMessage);
             }
         }

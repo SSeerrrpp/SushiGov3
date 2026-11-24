@@ -39,6 +39,8 @@ namespace SushiGo.Services
                 credentials.FavoriteColor,
                 credentials.AvatarId);
 
+            logger.Info($"Profile {credentials.ProfileId} logged in");
+
             return new LogInResult
             {
                 Status = LogInStatus.Success,

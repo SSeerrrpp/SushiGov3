@@ -4,6 +4,7 @@ using System.ServiceModel;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
+using log4net;
 using SushiGo.Client.Properties;
 using SushiGo.Client.ServiceAccess;
 using SushiGo.Client.SushiGoServer;
@@ -12,6 +13,8 @@ namespace SushiGo.Client.Views.AccountSettings
 {
     public partial class AvatarPickerView : UserControl
     {
+        private static readonly ILog logger = LogManager.GetLogger(typeof(AvatarPickerView));
+
         private const byte FirstAvatarId = 1;
 
         private const byte AvatarCount = 25;
@@ -77,12 +80,12 @@ namespace SushiGo.Client.Views.AccountSettings
             }
             catch (FaultException<ServiceFault> fault)
             {
-                // TODO: Log this error with log4net (Phase A4).
+                logger.Error($"Could not update the avatar to {avatarId}", fault);
                 ServiceErrorReporter.Report(fault.Detail.ErrorCode);
             }
             catch (Exception ex) when (ex is CommunicationException || ex is TimeoutException)
             {
-                // TODO: Log this error with log4net (Phase A4).
+                logger.Error($"Could not update the avatar to {avatarId}", ex);
                 AvatarMessage.Text = Strings.ServerConnectionErrorMessage;
             }
             finally

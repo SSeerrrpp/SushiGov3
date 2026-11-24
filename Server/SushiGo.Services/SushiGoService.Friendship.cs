@@ -37,14 +37,14 @@ namespace SushiGo.Services
             {
                 throw;
             }
-            catch (EntityException)
+            catch (EntityException ex)
             {
-                // TODO: Log this error with log4net (Phase A4).
+                logger.Error("Database unavailable while searching players", ex);
                 throw FaultFactory.Create(ServiceErrorCode.DatabaseUnavailable);
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-                // TODO: Log this error with log4net (Phase A4).
+                logger.Error("Unexpected error while searching players", ex);
                 throw FaultFactory.Create(ServiceErrorCode.Unexpected);
             }
         }
