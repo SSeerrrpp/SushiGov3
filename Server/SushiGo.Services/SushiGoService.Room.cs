@@ -1,11 +1,12 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.ServiceModel;
-using System.Threading;
-using SushiGo.Logic;
+﻿using SushiGo.Logic;
 using SushiGo.Services.Contracts;
 using SushiGo.Services.Matches;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Security.Cryptography;
+using System.ServiceModel;
+using System.Threading;
 
 namespace SushiGo.Services
 {
@@ -31,8 +32,7 @@ namespace SushiGo.Services
             RoomCallbackRegistry.Register(player.ProfileId, GetCallerCallback());
             WatchRoomConnection();
 
-            // TODO: Replace the console output with Serilog (standard 11).
-            Console.WriteLine("{0} created room {1}", player.Username, lobby.Code);
+            logger.Info($"Profile {player.ProfileId} created room {lobby.Code}");
 
             return new CreateRoomResult
             {
@@ -67,8 +67,7 @@ namespace SushiGo.Services
             RoomCallbackRegistry.Register(player.ProfileId, GetCallerCallback());
             WatchRoomConnection();
 
-            // TODO: Replace the console output with Serilog (standard 11).
-            Console.WriteLine("{0} joined room {1}", player.Username, normalizedCode);
+            logger.Info($"Profile {player.ProfileId} joined room {normalizedCode}");
 
             RoomPlayer joinedPlayer = RoomContractMapper.ToRoomPlayer(player);
 
@@ -89,9 +88,9 @@ namespace SushiGo.Services
             {
                 LeaveCurrentRoom();
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-                // TODO: Log this error with log4net (Phase A4).
+                logger.Error("Could not remove a player from their room", ex);
             }
         }
 
@@ -105,9 +104,9 @@ namespace SushiGo.Services
             {
                 throw;
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-                // TODO: Log this error with log4net (Phase A4).
+                logger.Error("Unexpected error while starting a match", ex);
                 throw FaultFactory.Create(ServiceErrorCode.Unexpected);
             }
         }
@@ -118,9 +117,9 @@ namespace SushiGo.Services
             {
                 TryRunOnCurrentMatch((flow, profileId) => flow.ReportScreenReady(profileId));
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-                // TODO: Log this error with log4net (Phase A4).
+                logger.Error("Could not report a match screen as ready", ex);
             }
         }
 
@@ -130,9 +129,9 @@ namespace SushiGo.Services
             {
                 TryRunOnCurrentMatch((flow, profileId) => flow.SelectCard(profileId, cardRoot));
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-                // TODO: Log this error with log4net (Phase A4).
+                logger.Error($"Could not select card {cardRoot}", ex);
             }
         }
 
@@ -142,9 +141,9 @@ namespace SushiGo.Services
             {
                 TryRunOnCurrentMatch((flow, profileId) => flow.ClearSelection(profileId));
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-                // TODO: Log this error with log4net (Phase A4).
+                logger.Error("Could not clear a card selection", ex);
             }
         }
 
@@ -224,8 +223,7 @@ namespace SushiGo.Services
 
             NotifyRoomOfDeparture(remainingPlayers, leavingPlayer.Username, isLobbyClosed);
 
-            // TODO: Replace the console output with Serilog (standard 11).
-            Console.WriteLine("{0} left their room", leavingPlayer.Username);
+            logger.Info($"Profile {leavingPlayer.ProfileId} left their room");
         }
 
         private static void NotifyRoomOfDeparture(

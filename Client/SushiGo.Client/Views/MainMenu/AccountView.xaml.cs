@@ -1,18 +1,22 @@
-﻿using System;
+﻿using log4net;
+using SushiGo.Client.Properties;
+using SushiGo.Client.ServiceAccess;
+using SushiGo.Client.SushiGoServer;
+using SushiGo.Client.Views.AccountSettings;
+using SushiGo.Client.Views.Authentication;
+using System;
 using System.ServiceModel;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
-using SushiGo.Client.Properties;
-using SushiGo.Client.ServiceAccess;
-using SushiGo.Client.SushiGoServer;
-using SushiGo.Client.Views.Authentication;
 
 namespace SushiGo.Client.Views.MainMenu
 {
     public partial class AccountView : UserControl
     {
+        private static readonly ILog logger = LogManager.GetLogger(typeof(AccountView));
+
         private readonly string username;
 
         private readonly bool isOwner;
@@ -93,14 +97,17 @@ namespace SushiGo.Client.Views.MainMenu
             }
             catch (FaultException<ServiceFault> fault)
             {
+                logger.Error("Could not load the account", fault);
                 ServiceErrorReporter.Report(fault.Detail.ErrorCode);
             }
-            catch (CommunicationException)
+            catch (CommunicationException ex)
             {
+                logger.Error("Could not load the account", ex);
                 MessageBox.Show(Strings.ServerConnectionErrorMessage);
             }
-            catch (TimeoutException)
+            catch (TimeoutException ex)
             {
+                logger.Error("Could not load the account", ex);
                 MessageBox.Show(Strings.ServerConnectionErrorMessage);
             }
             finally
@@ -137,12 +144,12 @@ namespace SushiGo.Client.Views.MainMenu
             }
             catch (FaultException<ServiceFault> fault)
             {
-                // TODO: Log this error with log4net (Phase A4).
+                logger.Error("Could not load a player profile", fault);
                 ServiceErrorReporter.Report(fault.Detail.ErrorCode);
             }
             catch (Exception ex) when (ex is CommunicationException || ex is TimeoutException)
             {
-                // TODO: Log this error with log4net (Phase A4).
+                logger.Error("Could not load a player profile", ex);
                 MessageBox.Show(Strings.ServerConnectionErrorMessage);
             }
             finally
@@ -182,12 +189,14 @@ namespace SushiGo.Client.Views.MainMenu
             {
                 await client.LogOutAsync(SessionStore.SessionToken);
             }
-            catch (CommunicationException)
+            catch (CommunicationException ex)
             {
+                logger.Error("Could not log out", ex);
                 MessageBox.Show(Strings.ServerConnectionErrorMessage);
             }
-            catch (TimeoutException)
+            catch (TimeoutException ex)
             {
+                logger.Error("Could not log out", ex);
                 MessageBox.Show(Strings.ServerConnectionErrorMessage);
             }
             finally

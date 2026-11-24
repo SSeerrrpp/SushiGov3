@@ -1,17 +1,21 @@
-﻿using System;
+﻿using log4net;
+using SushiGo.Client.Properties;
+using SushiGo.Client.ServiceAccess;
+using SushiGo.Client.SushiGoServer;
+using SushiGo.Client.Views.AccountSettings;
+using System;
 using System.ServiceModel;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using SushiGo.Client.Properties;
-using SushiGo.Client.ServiceAccess;
-using SushiGo.Client.SushiGoServer;
 
 namespace SushiGo.Client.Views.MainMenu
 {
 
     public partial class StatisticsView : UserControl
     {
+        private static readonly ILog logger = LogManager.GetLogger(typeof(StatisticsView));
+
         public StatisticsView()
         {
             InitializeComponent();
@@ -40,14 +44,17 @@ namespace SushiGo.Client.Views.MainMenu
             }
             catch (FaultException<ServiceFault> fault)
             {
+                logger.Error("Could not load the statistics", fault);
                 ServiceErrorReporter.Report(fault.Detail.ErrorCode);
             }
-            catch (CommunicationException)
+            catch (CommunicationException ex)
             {
+                logger.Error("Could not load the statistics", ex);
                 MessageBox.Show(Strings.ServerConnectionErrorMessage);
             }
-            catch (TimeoutException)
+            catch (TimeoutException ex)
             {
+                logger.Error("Could not load the statistics", ex);
                 MessageBox.Show(Strings.ServerConnectionErrorMessage);
             }
             finally

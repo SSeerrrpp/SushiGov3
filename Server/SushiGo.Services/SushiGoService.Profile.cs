@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Data.Entity.Core;
 using System.ServiceModel;
+using log4net;
 using SushiGo.DataAccess;
 using SushiGo.Logic;
 using SushiGo.Services.Contracts;
@@ -9,6 +10,7 @@ namespace SushiGo.Services
 {
     public partial class SushiGoService : IProfileService
     {
+        private static readonly ILog logger = LogManager.GetLogger(typeof(SushiGoService));
         private readonly ProfileStatsDao profileStatsDao = new ProfileStatsDao();
         private readonly ProfileDao profileDao = new ProfileDao();
 
@@ -29,14 +31,14 @@ namespace SushiGo.Services
             {
                 throw;
             }
-            catch (EntityException)
+            catch (EntityException ex)
             {
-                // TODO: Log this error with log4net (Phase A4).
+                logger.Error("Database unavailable while updating a favorite color", ex);
                 throw FaultFactory.Create(ServiceErrorCode.DatabaseUnavailable);
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-                // TODO: Log this error with log4net (Phase A4).
+                logger.Error("Unexpected error while updating a favorite color", ex);
                 throw FaultFactory.Create(ServiceErrorCode.Unexpected);
             }
         }
@@ -51,14 +53,14 @@ namespace SushiGo.Services
             {
                 throw;
             }
-            catch (EntityException)
+            catch (EntityException ex)
             {
-                // TODO: Log this error with log4net (Phase A4).
+                logger.Error($"Database unavailable while updating avatar {avatarId}", ex);
                 throw FaultFactory.Create(ServiceErrorCode.DatabaseUnavailable);
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-                // TODO: Log this error with log4net (Phase A4).
+                logger.Error($"Unexpected error while updating avatar {avatarId}", ex);
                 throw FaultFactory.Create(ServiceErrorCode.Unexpected);
             }
         }
@@ -73,14 +75,14 @@ namespace SushiGo.Services
             {
                 throw;
             }
-            catch (EntityException)
+            catch (EntityException ex)
             {
-                // TODO: Log this error with log4net (Phase A4).
+                logger.Error("Database unavailable while loading a player profile", ex);
                 throw FaultFactory.Create(ServiceErrorCode.DatabaseUnavailable);
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-                // TODO: Log this error with log4net (Phase A4).
+                logger.Error("Unexpected error while loading a player profile", ex);
                 throw FaultFactory.Create(ServiceErrorCode.Unexpected);
             }
         }

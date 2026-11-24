@@ -1,17 +1,21 @@
-﻿using System;
-using System.ServiceModel;
-using System.Threading.Tasks;
-using System.Windows;
-using System.Windows.Controls;
+﻿using log4net;
 using SushiGo.Client.Localization;
 using SushiGo.Client.Properties;
 using SushiGo.Client.ServiceAccess;
 using SushiGo.Client.SushiGoServer;
+using SushiGo.Client.Views.AccountSettings;
+using System;
+using System.ServiceModel;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
 
 namespace SushiGo.Client.Views.Authentication
 {
     public partial class VerifyAccountView : UserControl
     {
+        private static readonly ILog logger = LogManager.GetLogger(typeof(VerifyAccountView));
+
         private readonly string identifier;
 
         public VerifyAccountView(string identifier)
@@ -70,16 +74,19 @@ namespace SushiGo.Client.Views.Authentication
                 VerificationStatus status = await client.VerifyAccountAsync(identifier, code);
                 ShowVerificationResult(status);
             }
-            catch (FaultException<ServiceFault>)
+            catch (FaultException<ServiceFault> fault)
             {
+                logger.Error("Could not verify the account", fault);
                 StatusMessage.Content = Strings.ServerConnectionErrorMessage;
             }
-            catch (CommunicationException)
+            catch (CommunicationException ex)
             {
+                logger.Error("Could not verify the account", ex);
                 StatusMessage.Content = Strings.ServerConnectionErrorMessage;
             }
-            catch (TimeoutException)
+            catch (TimeoutException ex)
             {
+                logger.Error("Could not verify the account", ex);
                 StatusMessage.Content = Strings.ServerConnectionErrorMessage;
             }
             finally
@@ -99,16 +106,19 @@ namespace SushiGo.Client.Views.Authentication
                     ? Strings.CodeResentMessage
                     : Strings.VerificationEmailFailedMessage;
             }
-            catch (FaultException<ServiceFault>)
+            catch (FaultException<ServiceFault> fault)
             {
+                logger.Error("Could not resend the verification code", fault);
                 StatusMessage.Content = Strings.ServerConnectionErrorMessage;
             }
-            catch (CommunicationException)
+            catch (CommunicationException ex)
             {
+                logger.Error("Could not resend the verification code", ex);
                 StatusMessage.Content = Strings.ServerConnectionErrorMessage;
             }
-            catch (TimeoutException)
+            catch (TimeoutException ex)
             {
+                logger.Error("Could not resend the verification code", ex);
                 StatusMessage.Content = Strings.ServerConnectionErrorMessage;
             }
             finally

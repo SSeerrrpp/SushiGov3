@@ -105,15 +105,15 @@ namespace SushiGo.Services
             }
             catch (SmtpException ex)
             {
-                Console.WriteLine("Could not send the verification code: {0}", ex.Message);
+                logger.Error($"Could not send a verification code to account {accountId}", ex);
             }
             catch (InvalidOperationException ex)
             {
-                Console.WriteLine("Email settings are incomplete: {0}", ex.Message);
+                logger.Error("Email settings are incomplete", ex);
             }
             catch (FormatException ex)
             {
-                Console.WriteLine("Invalid email address: {0}", ex.Message);
+                logger.Error($"Account {accountId} has an invalid email address", ex);
             }
 
             return isCodeSent;

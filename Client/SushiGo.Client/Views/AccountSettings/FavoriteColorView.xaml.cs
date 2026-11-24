@@ -5,6 +5,7 @@ using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
+using log4net;
 using SushiGo.Client.Properties;
 using SushiGo.Client.ServiceAccess;
 using SushiGo.Client.SushiGoServer;
@@ -13,6 +14,8 @@ namespace SushiGo.Client.Views.AccountSettings
 {
     public partial class FavoriteColorView : UserControl
     {
+        private static readonly ILog logger = LogManager.GetLogger(typeof(FavoriteColorView));
+
         private const string FavoriteColorPattern = @"^#[0-9A-Fa-f]{6}$";
 
         public FavoriteColorView()
@@ -100,12 +103,12 @@ namespace SushiGo.Client.Views.AccountSettings
             }
             catch (FaultException<ServiceFault> fault)
             {
-                // TODO: Log this error with log4net (Phase A4).
+                logger.Error("Could not update the favorite color", fault);
                 ServiceErrorReporter.Report(fault.Detail.ErrorCode);
             }
             catch (Exception ex) when (ex is CommunicationException || ex is TimeoutException)
             {
-                // TODO: Log this error with log4net (Phase A4).
+                logger.Error("Could not update the favorite color", ex);
                 FavoriteColorMessage.Text = Strings.ServerConnectionErrorMessage;
             }
             finally
