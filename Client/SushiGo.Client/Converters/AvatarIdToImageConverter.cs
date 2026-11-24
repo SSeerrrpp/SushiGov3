@@ -1,8 +1,9 @@
 ﻿using System;
 using System.Globalization;
 using System.Windows.Data;
+using SushiGo.Client.Assets;
 
-namespace SushiGo.Client.Views
+namespace SushiGo.Client.Converters
 {
     public class AvatarIdToImageConverter : IValueConverter
     {

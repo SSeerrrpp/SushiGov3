@@ -1,7 +1,7 @@
 ﻿using System.Windows;
+using SushiGo.Client.Navigation;
 using SushiGo.Client.Properties;
 using SushiGo.Client.SushiGoServer;
-using SushiGo.Client.Views;
 using SushiGo.Client.Views.Authentication;
 
 namespace SushiGo.Client.ServiceAccess

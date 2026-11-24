@@ -12,7 +12,7 @@
             BorderBrush="#E0D4C0"
             BorderThickness="1"
             CornerRadius="16"
-            TextElement.FontFamily="/Fonts/#Protest Strike"
+            TextElement.FontFamily="{StaticResource ProtestStrikeFontFamily}"
             TextElement.FontSize="30">
         <Grid>
             <views:AccountSettingsMenuView x:Name="SettingsMenuView"

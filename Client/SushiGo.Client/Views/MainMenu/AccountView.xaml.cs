@@ -4,6 +4,8 @@ using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
+using SushiGo.Client.Assets;
+using SushiGo.Client.Navigation;
 using SushiGo.Client.Properties;
 using SushiGo.Client.ServiceAccess;
 using SushiGo.Client.SushiGoServer;

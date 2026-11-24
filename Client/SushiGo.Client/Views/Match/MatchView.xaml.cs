@@ -5,12 +5,13 @@ using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Threading;
+using SushiGo.Client.Navigation;
 using SushiGo.Client.Properties;
 using SushiGo.Client.ServiceAccess;
 using SushiGo.Client.SushiGoServer;
 using SushiGo.Client.Views.MainMenu;
 
-namespace SushiGo.Client.Views
+namespace SushiGo.Client.Views.Match
 {
     public partial class MatchView : UserControl
     {

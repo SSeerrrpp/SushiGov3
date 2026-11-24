@@ -77,7 +77,7 @@
                  HorizontalAlignment="Left"
                  VerticalAlignment="Center">
             <Canvas Width="1920" Height="1080"
-                    TextElement.FontFamily="/Fonts/#Protest Strike"
+                    TextElement.FontFamily="{StaticResource ProtestStrikeFontFamily}"
                     TextElement.FontSize="30"
                     TextElement.Foreground="{StaticResource DarkBrush}">
 
@@ -85,6 +85,7 @@
                         Canvas.Left="0" Canvas.Top="40"
                         Width="260" Height="80"
                         Style="{StaticResource SquareButtonStyle}"
+                        Cursor="Hand"
                         Background="{StaticResource BrandRedBrush}"
                         Foreground="White"
                         FontSize="40"
@@ -96,7 +97,7 @@
 
     <Viewbox Stretch="Uniform">
         <Canvas Width="1920" Height="1080"
-                TextElement.FontFamily="/Fonts/#Protest Strike"
+                TextElement.FontFamily="{StaticResource ProtestStrikeFontFamily}"
                 TextElement.FontSize="30"
                 TextElement.Foreground="{StaticResource DarkBrush}">
 
@@ -180,6 +181,7 @@
                     Canvas.Right="200" Canvas.Top="815"
                     Width="200" Height="70"
                     Style="{StaticResource SquareButtonStyle}"
+                    Cursor="Hand"
                     Background="{StaticResource BrandRedBrush}"
                     Foreground="White"
                     FontSize="32"

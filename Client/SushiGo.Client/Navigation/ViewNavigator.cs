@@ -1,7 +1,8 @@
 ﻿using System.Windows;
 using System.Windows.Controls;
+using SushiGo.Client.Views;
 
-namespace SushiGo.Client.Views
+namespace SushiGo.Client.Navigation
 {
     public static class ViewNavigator
     {

@@ -2,7 +2,7 @@
 using System.Globalization;
 using System.Windows.Media.Imaging;
 
-namespace SushiGo.Client.Views
+namespace SushiGo.Client.Assets
 {
     public static class AvatarResources
     {

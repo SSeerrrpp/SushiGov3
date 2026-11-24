@@ -1,6 +1,6 @@
 ﻿using System.Windows.Media.Imaging;
 
-namespace SushiGo.Client.Views
+namespace SushiGo.Client.Views.Match
 {
     public class HandCard
     {

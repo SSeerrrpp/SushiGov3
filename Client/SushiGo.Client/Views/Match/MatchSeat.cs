@@ -2,7 +2,7 @@
 using System.Windows.Media.Imaging;
 using SushiGo.Client.Properties;
 
-namespace SushiGo.Client.Views
+namespace SushiGo.Client.Views.Match
 {
     public class MatchSeat
     {

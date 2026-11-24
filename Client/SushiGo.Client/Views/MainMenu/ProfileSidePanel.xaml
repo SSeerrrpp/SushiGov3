@@ -4,14 +4,14 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:resources="clr-namespace:SushiGo.Client.Properties"
-             xmlns:views="clr-namespace:SushiGo.Client.Views"
+             xmlns:converters="clr-namespace:SushiGo.Client.Converters"
              xmlns:server="clr-namespace:SushiGo.Client.SushiGoServer"
              mc:Ignorable="d"
              Loaded="ProfileSidePanel_Loaded"
              d:DesignHeight="1080" d:DesignWidth="590">
     <UserControl.Resources>
         <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
-        <views:AvatarIdToImageConverter x:Key="AvatarIdToImageConverter" />
+        <converters:AvatarIdToImageConverter x:Key="AvatarIdToImageConverter" />
 
         <x:Array x:Key="DesignFriends" Type="server:Friend">
             <server:Friend Username="Sakura" AvatarId="3" FavoriteColor="#BD4136" />
@@ -92,7 +92,7 @@
                 <TextBlock x:Name="UsernameText"
                d:Text="Username"
                HorizontalAlignment="Center"
-               FontFamily="/Fonts/#Protest Strike"
+               FontFamily="{StaticResource ProtestStrikeFontFamily}"
                FontSize="35"
                Foreground="{StaticResource DarkBrush}" />
             </Border>
@@ -147,7 +147,7 @@
                                                         Margin="18,0,0,0"
                                                         VerticalAlignment="Center"
                                                         TextTrimming="CharacterEllipsis"
-                                                        FontFamily="/Fonts/#Protest Strike"
+                                                        FontFamily="{StaticResource ProtestStrikeFontFamily}"
                                                         FontSize="22"
                                                         Foreground="{StaticResource DarkBrush}"
                                                         Text="{Binding Username}" />
@@ -182,7 +182,7 @@
                                                             Margin="18,0,0,0"
                                                             VerticalAlignment="Center"
                                                             TextTrimming="CharacterEllipsis"
-                                                            FontFamily="/Fonts/#Protest Strike"
+                                                            FontFamily="{StaticResource ProtestStrikeFontFamily}"
                                                             FontSize="22"
                                                             Foreground="{StaticResource DarkBrush}"
                                                             Text="{Binding Username}" />
@@ -192,7 +192,7 @@
                                                             Background="#51D86E"
                                                             Visibility="{Binding IsFriend,
                                                                 Converter={StaticResource BooleanToVisibilityConverter}}">
-                                                        <TextBlock FontFamily="/Fonts/#Protest Strike"
+                                                        <TextBlock FontFamily="{StaticResource ProtestStrikeFontFamily}"
                                                                 FontSize="18"
                                                                 Foreground="{StaticResource DarkBrush}"
                                                                 Text="{x:Static resources:Strings.FriendTagText}" />
@@ -209,14 +209,14 @@
                     <TextBlock x:Name="FriendsMessage"
                        VerticalAlignment="Top"
                        TextWrapping="Wrap"
-                       FontFamily="/Fonts/#Protest Strike"
+                       FontFamily="{StaticResource ProtestStrikeFontFamily}"
                        FontSize="20"
                        Foreground="{StaticResource BrandRedBrush}" />
 
                     <TextBlock x:Name="SearchMessage"
                        VerticalAlignment="Top"
                        TextWrapping="Wrap"
-                       FontFamily="/Fonts/#Protest Strike"
+                       FontFamily="{StaticResource ProtestStrikeFontFamily}"
                        FontSize="20"
                        Foreground="{StaticResource BrandRedBrush}"
                        Visibility="Collapsed" />
@@ -232,14 +232,14 @@
                              BorderThickness="0"
                              Background="Transparent"
                              VerticalContentAlignment="Center"
-                             FontFamily="/Fonts/#Protest Strike"
+                             FontFamily="{StaticResource ProtestStrikeFontFamily}"
                              FontSize="20"
                              KeyDown="SearchInput_KeyDown"
                              TextChanged="SearchInput_TextChanged" />
                         <TextBlock Margin="22,0,60,0"
                             VerticalAlignment="Center"
                             IsHitTestVisible="False"
-                            FontFamily="/Fonts/#Protest Strike"
+                            FontFamily="{StaticResource ProtestStrikeFontFamily}"
                             FontSize="20"
                             Foreground="#66000000"
                             Style="{StaticResource SearchPlaceholderStyle}"

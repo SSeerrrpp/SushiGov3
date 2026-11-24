@@ -28,7 +28,7 @@
             <Setter Property="Foreground" Value="{StaticResource LightTextBrush}" />
             <Setter Property="CaretBrush" Value="{StaticResource LightTextBrush}" />
             <Setter Property="BorderThickness" Value="0" />
-            <Setter Property="FontFamily" Value="/Fonts/#Protest Strike" />
+            <Setter Property="FontFamily" Value="{StaticResource ProtestStrikeFontFamily}" />
             <Setter Property="FontSize" Value="70" />
             <Setter Property="HorizontalContentAlignment" Value="Center" />
             <Setter Property="VerticalContentAlignment" Value="Center" />
@@ -60,7 +60,7 @@
                 <Border Canvas.Left="0" Canvas.Top="101" Width="1209" Height="292" Background="{StaticResource BrandRedBrush}" />
                 <TextBlock Canvas.Left="56" Canvas.Top="140" Width="1008" Height="240"
                            Text="{x:Static resources:Strings.SushiGoTitle}"
-                           FontFamily="/Fonts/#Protest Strike"
+                           FontFamily="{StaticResource ProtestStrikeFontFamily}"
                            FontSize="200"
                            LineHeight="240"
                            LineStackingStrategy="BlockLineHeight"
@@ -100,7 +100,7 @@
                             <TextBlock HorizontalAlignment="Center"
                                        VerticalAlignment="Center"
                                        IsHitTestVisible="False"
-                                       FontFamily="/Fonts/#Protest Strike"
+                                       FontFamily="{StaticResource ProtestStrikeFontFamily}"
                                        FontSize="60"
                                        Foreground="{StaticResource LightTextBrush}"
                                        Opacity="0.7"

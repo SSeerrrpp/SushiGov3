@@ -4,22 +4,22 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:resources="clr-namespace:SushiGo.Client.Properties"
-             xmlns:views="clr-namespace:SushiGo.Client.Views"
+             xmlns:converters="clr-namespace:SushiGo.Client.Converters"
              xmlns:system="clr-namespace:System;assembly=mscorlib"
              mc:Ignorable="d"
              d:DesignHeight="880" d:DesignWidth="620"
              d:Background="White"
-             d:FontFamily="/Fonts/#Protest Strike"
+             d:FontFamily="{StaticResource ProtestStrikeFontFamily}"
              d:FontSize="30"
              d:Foreground="{StaticResource DarkBrush}">
 
     <UserControl.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
-                <ResourceDictionary Source="/Resources/AccountSettingsStyles.xaml" />
+                <ResourceDictionary Source="/Resources/SettingsPanelStyles.xaml" />
             </ResourceDictionary.MergedDictionaries>
 
-            <views:AvatarIdToImageConverter x:Key="AvatarIdToImageConverter" />
+            <converters:AvatarIdToImageConverter x:Key="AvatarIdToImageConverter" />
 
             <x:Array x:Key="DesignAvatarIds" Type="{x:Type system:Byte}">
                 <system:Byte>1</system:Byte>

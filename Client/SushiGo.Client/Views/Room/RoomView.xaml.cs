@@ -6,11 +6,14 @@ using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Threading;
+using SushiGo.Client.Navigation;
 using SushiGo.Client.Properties;
 using SushiGo.Client.ServiceAccess;
 using SushiGo.Client.SushiGoServer;
+using SushiGo.Client.Views.MainMenu;
+using SushiGo.Client.Views.Match;
 
-namespace SushiGo.Client.Views.MainMenu
+namespace SushiGo.Client.Views.Room
 {
     public partial class RoomView : UserControl
     {
@@ -38,6 +41,10 @@ namespace SushiGo.Client.Views.MainMenu
         private readonly PlayerSlotView[] playerSlots;
 
         private readonly DispatcherTimer copiedPopupTimer;
+
+        private int selectedRounds = DefaultRoundsPerMatch;
+
+        private int selectedTurnTimeSeconds = DefaultTurnTimeSeconds;
 
         public RoomView(string roomCode, IEnumerable<RoomPlayer> roomPlayers, bool isHost)
         {
@@ -75,6 +82,46 @@ namespace SushiGo.Client.Views.MainMenu
             StartGameButton.IsEnabled = false;
             await StartMatchAsync();
             StartGameButton.IsEnabled = true;
+        }
+
+        private void GameSettingsButton_Click(object sender, RoutedEventArgs e)
+        {
+            ShowRoomSettingsOverlay();
+        }
+
+        private void RoomSettingsView_Saved(object sender, EventArgs e)
+        {
+            selectedRounds = RoomSettingsView.SelectedRounds;
+            selectedTurnTimeSeconds = RoomSettingsView.SelectedTurnTimeSeconds;
+            HideRoomSettingsOverlay();
+        }
+
+        private void RoomSettingsView_Cancelled(object sender, EventArgs e)
+        {
+            HideRoomSettingsOverlay();
+        }
+
+        private void ShowRoomSettingsOverlay()
+        {
+            SetRoomControlsEnabled(false);
+            RoomSettingsOverlay.Visibility = Visibility.Visible;
+            RoomSettingsView.Activate(selectedRounds, selectedTurnTimeSeconds);
+        }
+
+        private void HideRoomSettingsOverlay()
+        {
+            RoomSettingsView.Deactivate();
+            RoomSettingsOverlay.Visibility = Visibility.Collapsed;
+            SetRoomControlsEnabled(true);
+            GameSettingsButton.Focus();
+        }
+
+        private void SetRoomControlsEnabled(bool isEnabled)
+        {
+            CancelButton.IsEnabled = isEnabled;
+            CopyRoomCodeButton.IsEnabled = isEnabled;
+            StartGameButton.IsEnabled = isEnabled;
+            GameSettingsButton.IsEnabled = isEnabled;
         }
 
         private DispatcherTimer CreateCopiedPopupTimer()
@@ -219,8 +266,8 @@ namespace SushiGo.Client.Views.MainMenu
 
             MatchSettings settings = new MatchSettings
             {
-                TotalRounds = DefaultRoundsPerMatch,
-                TurnTimeSeconds = DefaultTurnTimeSeconds
+                TotalRounds = selectedRounds,
+                TurnTimeSeconds = selectedTurnTimeSeconds
             };
 
             try

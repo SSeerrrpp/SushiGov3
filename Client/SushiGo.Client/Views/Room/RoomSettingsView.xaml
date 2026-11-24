@@ -1,0 +1,138 @@
+﻿<UserControl x:Class="SushiGo.Client.Views.Room.RoomSettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:resources="clr-namespace:SushiGo.Client.Properties"
+             mc:Ignorable="d"
+             d:DesignHeight="560" d:DesignWidth="820">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Resources/SettingsPanelStyles.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <Style x:Key="SliderTrackButtonStyle" TargetType="RepeatButton">
+                <Setter Property="Focusable" Value="False" />
+                <Setter Property="IsTabStop" Value="False" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="RepeatButton">
+                            <Border Height="12"
+                                    CornerRadius="6"
+                                    Background="{TemplateBinding Background}" />
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style x:Key="SettingSliderStyle" TargetType="Slider">
+                <Setter Property="Height" Value="44" />
+                <Setter Property="IsSnapToTickEnabled" Value="True" />
+                <Setter Property="IsMoveToPointEnabled" Value="True" />
+                <Setter Property="Cursor" Value="Hand" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Slider">
+                            <Track x:Name="PART_Track" VerticalAlignment="Center">
+                                <Track.DecreaseRepeatButton>
+                                    <RepeatButton Style="{StaticResource SliderTrackButtonStyle}"
+                                                  Background="{StaticResource PrimaryButtonBrush}"
+                                                  Command="Slider.DecreaseLarge" />
+                                </Track.DecreaseRepeatButton>
+                                <Track.IncreaseRepeatButton>
+                                    <RepeatButton Style="{StaticResource SliderTrackButtonStyle}"
+                                                  Background="{StaticResource CardBrush}"
+                                                  Command="Slider.IncreaseLarge" />
+                                </Track.IncreaseRepeatButton>
+                                <Track.Thumb>
+                                    <Thumb>
+                                        <Thumb.Template>
+                                            <ControlTemplate TargetType="Thumb">
+                                                <Ellipse Width="40" Height="40"
+                                                         Fill="White"
+                                                         Stroke="{StaticResource PrimaryButtonBrush}"
+                                                         StrokeThickness="6" />
+                                            </ControlTemplate>
+                                        </Thumb.Template>
+                                    </Thumb>
+                                </Track.Thumb>
+                            </Track>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style x:Key="SettingLabelStyle" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="30" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+            </Style>
+
+            <Style x:Key="SettingValueStyle" TargetType="TextBlock">
+                <Setter Property="Grid.Column" Value="1" />
+                <Setter Property="FontSize" Value="30" />
+                <Setter Property="HorizontalAlignment" Value="Right" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="Foreground" Value="{StaticResource PrimaryButtonBrush}" />
+            </Style>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <Border Padding="100,40"
+            Background="White"
+            BorderBrush="#E0D4C0"
+            BorderThickness="1"
+            CornerRadius="16"
+            TextElement.FontFamily="{StaticResource ProtestStrikeFontFamily}"
+            TextElement.FontSize="30"
+            TextElement.Foreground="{StaticResource DarkBrush}">
+        <StackPanel>
+            <TextBlock Style="{StaticResource SettingsTitleStyle}"
+                       Text="{x:Static resources:Strings.GameSettingsButtonText}" />
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Style="{StaticResource SettingLabelStyle}"
+                           Text="{x:Static resources:Strings.RoundsLabel}" />
+                <TextBlock x:Name="RoundsValueText" Style="{StaticResource SettingValueStyle}" />
+            </Grid>
+
+            <Slider x:Name="RoundsSlider"
+                    Margin="0,8,0,32"
+                    Style="{StaticResource SettingSliderStyle}"
+                    ValueChanged="RoundsSlider_ValueChanged" />
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Style="{StaticResource SettingLabelStyle}"
+                           Text="{x:Static resources:Strings.TurnTimerLabel}" />
+                <TextBlock x:Name="TurnTimeValueText" Style="{StaticResource SettingValueStyle}" />
+            </Grid>
+
+            <Slider x:Name="TurnTimeSlider"
+                    Margin="0,8,0,0"
+                    Style="{StaticResource SettingSliderStyle}"
+                    ValueChanged="TurnTimeSlider_ValueChanged" />
+
+            <StackPanel Margin="0,40,0,0" Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button x:Name="CancelSettingsButton"
+                        Style="{StaticResource OverlayButtonStyle}"
+                        Background="{StaticResource BrandRedBrush}"
+                        Content="{x:Static resources:Strings.CancelButtonText}"
+                        Click="CancelSettingsButton_Click" />
+                <Button x:Name="SaveSettingsButton"
+                        Style="{StaticResource OverlayButtonStyle}"
+                        Background="{StaticResource PrimaryButtonBrush}"
+                        Content="{x:Static resources:Strings.SaveButtonText}"
+                        Click="SaveSettingsButton_Click" />
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</UserControl>

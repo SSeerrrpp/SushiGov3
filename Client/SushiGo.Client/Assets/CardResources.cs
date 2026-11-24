@@ -2,13 +2,13 @@
 using System.Windows.Media.Imaging;
 using SushiGo.Client.Properties;
 
-namespace SushiGo.Client.Views
+namespace SushiGo.Client.Assets
 {
     public static class CardResources
     {
         private const string NameKeySuffix = "CardName";
         private const string DescriptionKeySuffix = "CardDescription";
-        private const string ArtworkFolderUri = "pack://application:,,,/Resources/Images/Artwork/";
+        private const string ArtworkFolderUri = "pack://application:,,,/Resources/Images/CardArtwork/";
         private const string ArtworkExtension = ".jpeg";
         private const int ArtworkDecodeWidth = 400;
 

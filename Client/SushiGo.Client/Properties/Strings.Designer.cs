@@ -1016,6 +1016,33 @@ namespace SushiGo.Client.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Rounds.
+        /// </summary>
+        public static string RoundsLabel {
+            get {
+                return ResourceManager.GetString("RoundsLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} s.
+        /// </summary>
+        public static string SecondsValueText {
+            get {
+                return ResourceManager.GetString("SecondsValueText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Turn timer.
+        /// </summary>
+        public static string TurnTimerLabel {
+            get {
+                return ResourceManager.GetString("TurnTimerLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Save.
         /// </summary>
         public static string SaveButtonText {

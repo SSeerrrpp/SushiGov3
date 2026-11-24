@@ -1,9 +1,10 @@
 ﻿using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
+using SushiGo.Client.Assets;
 using SushiGo.Client.SushiGoServer;
 
-namespace SushiGo.Client.Views
+namespace SushiGo.Client.Views.Room
 {
     public partial class PlayerSlotView : UserControl
     {

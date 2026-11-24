@@ -424,6 +424,15 @@
   <data name="NoPlayersFoundMessage" xml:space="preserve">
     <value>No se encontraron jugadores</value>
   </data>
+  <data name="RoundsLabel" xml:space="preserve">
+    <value>Rondas</value>
+  </data>
+  <data name="TurnTimerLabel" xml:space="preserve">
+    <value>Tiempo por turno</value>
+  </data>
+  <data name="SecondsValueText" xml:space="preserve">
+    <value>{0} s</value>
+  </data>
   <data name="SaveButtonText" xml:space="preserve">
     <value>Guardar</value>
   </data>

@@ -4,7 +4,7 @@
         xmlns:resources="clr-namespace:SushiGo.Client.Properties"
         Title="{x:Static resources:Strings.WindowTitle}"
         Icon="/Resources/Images/Icons/icon.png"
-        FontFamily="/Fonts/#IBM Plex Sans"
+        FontFamily="{StaticResource IbmPlexSansFontFamily}"
         Height="720" Width="1280"
         MinHeight="600" MinWidth="1000"
         WindowStartupLocation="CenterScreen"

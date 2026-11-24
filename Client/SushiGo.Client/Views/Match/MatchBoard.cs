@@ -1,10 +1,11 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
 using System.Windows.Media.Imaging;
+using SushiGo.Client.Assets;
 using SushiGo.Client.Properties;
 using SushiGo.Client.SushiGoServer;
 
-namespace SushiGo.Client.Views
+namespace SushiGo.Client.Views.Match
 {
     public class MatchBoard
     {

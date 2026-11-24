@@ -92,31 +92,34 @@
     <Compile Include="Views\MainMenu\MainMenuView.xaml.cs">
       <DependentUpon>MainMenuView.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\PlayerSlotView.xaml.cs">
+    <Compile Include="Views\Room\PlayerSlotView.xaml.cs">
       <DependentUpon>PlayerSlotView.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\MainMenu\ProfileSidePanel.xaml.cs">
       <DependentUpon>ProfileSidePanel.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\HandCard.cs" />
-    <Compile Include="Views\MatchBoard.cs" />
-    <Compile Include="Views\MatchSeat.cs" />
-    <Compile Include="Views\MatchView.xaml.cs">
+    <Compile Include="Views\Match\HandCard.cs" />
+    <Compile Include="Views\Match\MatchBoard.cs" />
+    <Compile Include="Views\Match\MatchSeat.cs" />
+    <Compile Include="Views\Match\MatchView.xaml.cs">
       <DependentUpon>MatchView.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\MainMenu\RoomView.xaml.cs">
+    <Compile Include="Views\Room\RoomSettingsView.xaml.cs">
+      <DependentUpon>RoomSettingsView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Room\RoomView.xaml.cs">
       <DependentUpon>RoomView.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\MainMenu\StatisticsView.xaml.cs">
       <DependentUpon>StatisticsView.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\AvatarIdToImageConverter.cs" />
-    <Compile Include="Views\AvatarResources.cs" />
-    <Compile Include="Views\CardResources.cs" />
+    <Compile Include="Converters\AvatarIdToImageConverter.cs" />
+    <Compile Include="Assets\AvatarResources.cs" />
+    <Compile Include="Assets\CardResources.cs" />
     <Compile Include="Views\Authentication\VerifyAccountView.xaml.cs">
       <DependentUpon>VerifyAccountView.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\ViewNavigator.cs" />
+    <Compile Include="Navigation\ViewNavigator.cs" />
     <Page Include="Resources\Colors.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -125,7 +128,11 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Resources\AccountSettingsStyles.xaml">
+    <Page Include="Resources\Fonts.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Resources\SettingsPanelStyles.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -149,7 +156,7 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Views\PlayerSlotView.xaml">
+    <Page Include="Views\Room\PlayerSlotView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -157,11 +164,15 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Views\MatchView.xaml">
+    <Page Include="Views\Match\MatchView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Views\MainMenu\RoomView.xaml">
+    <Page Include="Views\Room\RoomSettingsView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\Room\RoomView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -265,9 +276,9 @@
     <None Include="Connected Services\SushiGoServer\SushiGo.Client.SushiGoServer.RegistrationStatus.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <Resource Include="Fonts\IBMPlexSans-Bold.ttf" />
-    <Resource Include="Fonts\IBMPlexSans-Regular.ttf" />
-    <Resource Include="Fonts\ProtestStrike-Regular.ttf" />
+    <Resource Include="Resources\Fonts\IBMPlexSans-Bold.ttf" />
+    <Resource Include="Resources\Fonts\IBMPlexSans-Regular.ttf" />
+    <Resource Include="Resources\Fonts\ProtestStrike-Regular.ttf" />
     <None Include="Connected Services\SushiGoServer\SushiGo.Client.SushiGoServer.SearchPlayersResult.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -327,18 +338,18 @@
     <Resource Include="Resources\Images\Icons\LogOutIcon.png" />
   </ItemGroup>
   <ItemGroup>
-    <Resource Include="Resources\Images\Artwork\Chopsticks.jpeg" />
-    <Resource Include="Resources\Images\Artwork\Dumpling.jpeg" />
-    <Resource Include="Resources\Images\Artwork\EggNigiri.jpeg" />
-    <Resource Include="Resources\Images\Artwork\MakiRoll1.jpeg" />
-    <Resource Include="Resources\Images\Artwork\MakiRoll2.jpeg" />
-    <Resource Include="Resources\Images\Artwork\MakiRoll3.jpeg" />
-    <Resource Include="Resources\Images\Artwork\Pudding.jpeg" />
-    <Resource Include="Resources\Images\Artwork\SalmonNigiri.jpeg" />
-    <Resource Include="Resources\Images\Artwork\Sashimi.jpeg" />
-    <Resource Include="Resources\Images\Artwork\SquidNigiri.jpeg" />
-    <Resource Include="Resources\Images\Artwork\Tempura.jpeg" />
-    <Resource Include="Resources\Images\Artwork\Wasabi.jpeg" />
+    <Resource Include="Resources\Images\CardArtwork\Chopsticks.jpeg" />
+    <Resource Include="Resources\Images\CardArtwork\Dumpling.jpeg" />
+    <Resource Include="Resources\Images\CardArtwork\EggNigiri.jpeg" />
+    <Resource Include="Resources\Images\CardArtwork\MakiRoll1.jpeg" />
+    <Resource Include="Resources\Images\CardArtwork\MakiRoll2.jpeg" />
+    <Resource Include="Resources\Images\CardArtwork\MakiRoll3.jpeg" />
+    <Resource Include="Resources\Images\CardArtwork\Pudding.jpeg" />
+    <Resource Include="Resources\Images\CardArtwork\SalmonNigiri.jpeg" />
+    <Resource Include="Resources\Images\CardArtwork\Sashimi.jpeg" />
+    <Resource Include="Resources\Images\CardArtwork\SquidNigiri.jpeg" />
+    <Resource Include="Resources\Images\CardArtwork\Tempura.jpeg" />
+    <Resource Include="Resources\Images\CardArtwork\Wasabi.jpeg" />
     <Resource Include="Resources\Images\Avatars\Avatar01.png" />
     <Resource Include="Resources\Images\Avatars\Avatar02.png" />
     <Resource Include="Resources\Images\Avatars\Avatar03.png" />

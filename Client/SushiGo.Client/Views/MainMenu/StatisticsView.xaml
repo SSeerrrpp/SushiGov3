@@ -11,7 +11,7 @@
 
     <Viewbox Stretch="Uniform">
         <Canvas Width="1920" Height="1080" 
-                TextElement.FontFamily="/Fonts/#Protest Strike"
+                TextElement.FontFamily="{StaticResource ProtestStrikeFontFamily}"
                 TextElement.FontSize="60">
 
             <Button x:Name="BackButton"
