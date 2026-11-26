@@ -1,8 +1,8 @@
 ﻿using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
-using SushiGo.Client.Assets;
 using SushiGo.Client.SushiGoServer;
+using SushiGo.Client.Views.Shared;
 
 namespace SushiGo.Client.Views.Room
 {

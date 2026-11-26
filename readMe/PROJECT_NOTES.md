@@ -99,7 +99,7 @@ The status of each requirement is in CLAUDE_NOTES.md.
 - **Localization:** card names and descriptions are resolved on the client through `Card.text_key`; card images through `Card.image_key`.
 - **Booleans:** `BIT NOT NULL DEFAULT 0`, mapped to `bool`.
 - **Status enums:** every TINYINT status maps to a C# `enum` declared `: byte` with explicit values (standard 6.8). Values are never reordered or renumbered; new values go at the end. Enums shared by Logic, DataAccess and Contracts live in SushiGo.Domain and are marked `[DataContract]` / `[EnumMember]` when they cross WCF.
-- **Verification codes** (as built by Leslie, 19/11/2026; this replaced the earlier in-memory design, see section 9): registration creates the account with `is_verified = 0` and stores a 6-digit code in `VerificationCode` (one row per account and purpose, 15 minutes, 5 failed attempts). Login refuses unverified accounts. Unverified accounts older than 24 hours are deleted at the next registration.
+- **Verification codes** (as built by Leslie, 19/11/2026; this replaced the earlier in-memory design, see section 9): registration creates the account with `is_verified = 0` and stores a 6-digit code in `VerificationCode` (one row per account, 15 minutes, 5 failed attempts). Login refuses unverified accounts. Unverified accounts older than 24 hours are deleted at the next registration.
 - **Avatars:** the images live on the client (`Resources/Images/Avatars/Avatar01–25.png`); the database stores only the number (`Profile.avatar_id`, 1–25).
 
 ## 6. Database schema
@@ -119,12 +119,10 @@ Account
 VerificationCode
   id               INT IDENTITY        PK
   account_id       INT                 NOT NULL  FK → Account(id)
-  purpose          TINYINT             NOT NULL
   code             CHAR(6)             NOT NULL
   expires_at       DATETIME2           NOT NULL
   failed_attempts  INT                 NOT NULL  DEFAULT 0
-  UNIQUE (account_id, purpose)
-  CHECK (purpose IN (1, 2))
+  UNIQUE (account_id)
 
 Profile
   id               INT IDENTITY        PK
@@ -195,7 +193,7 @@ Player
 ### Relationships
 
 - Account 1:1 Profile
-- Account 1:N VerificationCode (at most one per purpose)
+- Account 1:N VerificationCode (at most one per account)
 - Profile 1:1 ProfileStats
 - Profile N:N Profile through Friendship
 - Profile 1:N Room, as host
@@ -209,10 +207,9 @@ Player
 | `Friendship.status` | `FriendshipStatus` | 0 Pending · 1 Accepted · 2 Declined |
 | `Room.status` | `RoomStatus` | 0 Waiting · 1 InProgress · 2 Finished · 3 Cancelled |
 | `Card.type` | `CardType` | One value per card behavior; values not decided yet |
-| `VerificationCode.purpose` | `VerificationPurpose` | 1 AccountVerification · 2 PasswordChange |
 
 - `RoomStatus` is shared by the lobbies in memory and the match records. A database row is created as InProgress when the match starts and ends as Finished or Cancelled; Waiting exists only in memory.
-- `RoomStatus` and `FriendshipStatus` are in SushiGo.Domain (20/11/2026); `CardType` goes there when its values are decided. `VerificationPurpose` stays in `SushiGo.DataAccess.Entities` because only DataAccess and the service class use it (standard 4.1, 6.8).
+- `RoomStatus` and `FriendshipStatus` are in SushiGo.Domain (20/11/2026); `CardType` goes there when its values are decided.
 
 ## 7. Game rules
 
@@ -318,7 +315,8 @@ Each line is settled. Reopen one only by agreement of both team members.
 - Multi-step writes use `TransactionScope`, never `BeginTransaction`, so integration tests can roll back (standard 13.2).
 - `Account.is_banned` was removed: bans are not in the requirements and there is no admin role.
 - A room holds at most 4 players.
-- The session (`LoggedInPlayer` on the server, `SessionStore` on the client) keeps the favorite color and avatar from login; saving either updates both, so rooms show the new values without logging in again.
+- The session (`Player` on the server, `SessionStore` on the client) keeps the favorite color and avatar from login; saving either updates both, so rooms show the new values without logging in again.
+- The server class for a connected player is `Player` (it was `LoggedInPlayer`): the session, the lobby and the match all use it, and `MatchPlayer`, `RoomPlayer` and `ListedPlayer` share its root name (6.3). Only `FavoriteColor` and `AvatarId` have setters
 - Another player's profile comes from `GetPlayerProfile` (`IProfileService`), which never sends the email: the server decides what a visitor sees (standard 15.4).
 - Email settings (Gmail sender and app password) live in `SushiGo.Host\MailSettings.config`, which is git-ignored and shared privately.
 
@@ -335,17 +333,22 @@ Each line is settled. Reopen one only by agreement of both team members.
 - `AccountView` follows Serp's sketch (19/11/2026): avatar, username, email "(only you can see this)", statistics in the order Games played, Wins, Highscore, Total score, and the favorite color as the card's border only. It has two modes: owner (own account; email, edit pencil and Log Out visible) and visitor (another player's profile; none of those). Visitor mode will host Add/Remove Friend.
 - Profile editing is in `AccountSettingsView`, an overlay opened by a pencil that fades in over the avatar: Change avatar (5×5 picker, select then Save), Change color (free `#RRGGBB`), Change password (shown disabled until it is built).
 - The side panel shows the favorite color as the border of the avatar frame; the username has no colored badge (Serp, 19/11/2026). The favorite color also shows on AccountView, lobby slots and search results.
-- Avatars: 25 images cut from `profile_pictures.png` (numbered row by row), shown in the side panel, AccountView, Statistics, the friends list and the lobby slots (inside a circle of the player's color, replacing the silhouette). Not in search results.
+- Avatars: 25 images cut from `profile_pictures.png` (numbered row by row), shown in the side panel, AccountView, Statistics, the friends list, the search results and the lobby slots (inside a circle of the player's color, replacing the silhouette).
 - MainMenuView anchors the menu to the left edge and the side panel to the right edge when the window is resized (one Viewbox per edge).
-- Player search runs on Enter in the side panel's search box; results replace the friends list until the box is cleared or Esc is pressed. Each result shows username, favorite color and whether the player is already a friend, without avatars. Clicking a result opens that player's AccountView in visitor mode. Sending friend requests is a later feature.
+- Below the profile buttons, the side panel has two tabs, Friends (selected by default) and Requests. Each tab reloads its list from the server when clicked: `GetFriends` returns accepted friends, and `GetFriendRequests` returns the pending requests other players sent to this player, from active accounts. Accepting and declining requests is a later feature.
+- Player search runs on Enter in the side panel's search box; results replace the selected tab's list until the box is cleared, Esc is pressed or a tab is clicked. The friends list and the results use one row template (avatar on a circle of the player's favorite color, then the username), and clicking a row opens that player's AccountView in visitor mode. Search results are not marked as friends; when friend requests exist, the relationship will be added as a status, not a boolean. Sending friend requests is a later feature.
 - In the side panel, `SearchInput` is made read-only during the search call instead of disabled (standard 14.4), because the panel stays open only while something inside it has keyboard focus or the mouse is over it.
 
 **Data and naming**
 - Data contracts have no Dto suffix, at the professor's request: they are named after the data they carry (`LogInResult`, `RoomPlayer`). When a data contract shares its name with an entity or a DAO model, the Services file that uses both gives the entity or model a using alias that adds its kind (`ProfileStatsEntity`).
 - New profiles start with favorite color `#2A9D8F` and avatar 1, set by `AccountDao.CreateAccount`; registration asks for neither.
 - The favorite color is free `#RRGGBB` input, not a palette. Client and server check only the format, the same as the database CHECK (`ProfileRules.FavoriteColorPattern`, with a copy in AccountView); it is saved in upper case. Changing it also updates the player's session, so the next room shows it without logging in again.
-- `UpdateFavoriteColor` belongs to `IProfileService` (profile customization) and `SearchPlayers` to `IFriendshipService` (it feeds friend requests). Their rules live in `SushiGo.Logic.ProfileRules`: minimum search length 3 (copied in ProfileSidePanel) and at most 6 results; the maximum length is `RegistrationRules.MaxUsernameLength`.
+- `UpdateFavoriteColor` belongs to `IProfileService` (profile customization) and `SearchPlayers` to `IFriendshipService` (it feeds friend requests). A search is checked with `AccountValidator.IsValidUsername` (3 to 30 characters, same pattern as registration; the 3 is copied in ProfileSidePanelView) and returns at most `AccountRules.MaxSearchResults` (6). `ProfileRules` only holds the favorite color and avatar rules.
+- `RegistrationRules` and `RegistrationValidator` were renamed `AccountRules` and `AccountValidator`, because login, search and profile lookup use the username rules too. `IsValidSearchQuery` was deleted because it repeated `IsValidUsername`.
+- `SushiGo.Server.Tests\Logic\Accounts` tests `AccountValidator`, `ProfileValidator`, `VerificationCodeGenerator` and `SessionRegistry` (section 12: every Logic method with behavior has a test). `PasswordHasher` has none because it only calls BCrypt.
 - `UpdateAvatar` and `GetPlayerProfile` belong to `IProfileService`. Avatar numbers are 1 to `ProfileRules.AvatarCount` (25), checked by the client, the server and the database CHECK.
+- Operations whose only expected outcome is the data itself return it directly, without a `…Result`/`…Status` pair (professor's review, 25/11/2026; standard 10.1 asks for a status only for expected outcomes): `SearchPlayers` returns `List<ListedPlayer>` (an invalid query returns an empty list; the client checks the same length and pattern first and shows `InvalidSearchMessage`), and `GetPlayerProfile` returns `PlayerProfile`, or null when the username is not valid or no active player has it. `SearchPlayersResult`, `SearchPlayersStatus`, `PlayerProfileResult` and `PlayerProfileStatus` were deleted.
+- Server and client classes are grouped in folders by feature (25/11/2026; standard 4.1, 6.9, 14.1 and 15.6 updated): `SushiGo.Logic` has `Accounts\` (sessions and the registration, profile and verification rules), `Cards\`, `Lobbies\` and `Matches\` (matches and scoring), with `GameRules` at its root; `SushiGo.DataAccess\Models\` holds the classes the DAOs take or return; `SushiGo.Services` has `Rooms\` (`RoomCallbackRegistry`, `RoomContractMapper`) next to `Matches\`, and registries of WCF callbacks live there because Logic cannot use WCF (15.6); `VerificationCode` has no `purpose` column or `VerificationPurpose` enum, because the account's `is_verified` flag already says what its single code is for: a verified account has no code (it is deleted when the account verifies) and verifying a verified account never reads one, so a future password change can reuse the same table (professor's review preparation, 25/11/2026; the database must be rebuilt, see README); `SushiGoService.Verification.cs` was merged into `SushiGoService.Account.cs`, because its operations belong to `IAccountService` (7.7); `Contracts\` stays flat, because the data contracts have no explicit `Namespace` and moving them would change the WCF wire names. The test project mirrors Logic (`Logic\Lobbies\`, `Logic\Matches\`). On the client, `Assets\`, `Converters\` and `Navigation\` and `ServiceErrorReporter` (which shows messages and navigates, so it is UI code) moved to `Views\Shared\`; `ProfileSidePanel` was renamed `ProfileSidePanelView` (14.1) and moved with `AccountView` and `StatisticsView` to `Views\Profile\`; `Client\changelog.txt` moved to `readMe\`. `GetFriends` and `SearchPlayers` both return the same `ListedPlayer` contract (username, favorite color, avatar ID), so friends and search results are displayed identically; `FriendSummary`, `FoundPlayerSummary`, `Friend`, `FoundPlayer` and the `IsFriend` flag were deleted (25/11/2026). In DataAccess, one `PlayerSummary` (profile ID, username, favorite color, avatar ID) is returned by `FindFriends`, `FindPlayers` and `FindPlayerProfile`; it replaced `ListedPlayerSummary` and `PlayerProfileSummary`. The profile ID stays on the server: `ListedPlayer` and `PlayerProfile` do not carry it, and the service uses it only to read statistics. `AccountSummary` stays separate because it holds the email. Standard 6.3 allows this: when one model feeds several data contracts, each contract keeps the root in its name (`PlayerSummary` feeds `ListedPlayer` and `PlayerProfile`).
 - Player search matches any part of the username, is case-insensitive through the database collation, and excludes the caller and deactivated accounts.
 - A method that only passes its work to a library, such as `PasswordHasher.IsPasswordMatch`, needs no unit test.
 
@@ -361,4 +364,4 @@ Each line is settled. Reopen one only by agreement of both team members.
 - **Card catalog in the database:** the `CardType` values (one per card behavior), `base_value` of each card, and the script that fills the `Card` table. `CardType` goes in SushiGo.Domain (standard 4.1 names it); the rest of the Domain move is done.
 - **Verification codes in the database:** the recorded design kept codes only in server memory and created accounts only after confirmation. Leslie built it with `Account.is_verified` and a `VerificationCode` table instead (19/11/2026), which survives a server restart and is ready for password change. Both team members should confirm this design so section 5 is final.
 - **Entity Framework in SushiGo.Services:** standard 15.5 catches `EntityException`, which only exists in EntityFramework.dll, so Services now installs Entity Framework 6.5.2 (19/11/2026). Standard 4.1 does not list it in the Services row. Either both team members agree to add it to 4.1, or the gap is accepted.
-- **Session color, avatar and standard 15.6:** changing the favorite color or the avatar writes `LoggedInPlayer` without a lock while `LobbyRegistry` can read it. Decide whether to move the change into a `SessionRegistry` method under a lock.
+- **Session color, avatar and standard 15.6:** changing the favorite color or the avatar writes `Player` without a lock while `LobbyRegistry` can read it. Decide whether to move the change into a `SessionRegistry` method under a lock.

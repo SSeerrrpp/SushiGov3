@@ -6,11 +6,11 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using log4net;
 using SushiGo.Client.Localization;
-using SushiGo.Client.Navigation;
 using SushiGo.Client.Properties;
 using SushiGo.Client.ServiceAccess;
 using SushiGo.Client.SushiGoServer;
 using SushiGo.Client.Views.Room;
+using SushiGo.Client.Views.Shared;
 
 namespace SushiGo.Client.Views.MainMenu
 {

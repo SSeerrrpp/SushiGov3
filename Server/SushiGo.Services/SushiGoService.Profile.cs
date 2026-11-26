@@ -3,7 +3,8 @@ using System.Data.Entity.Core;
 using System.ServiceModel;
 using log4net;
 using SushiGo.DataAccess;
-using SushiGo.Logic;
+using SushiGo.DataAccess.Models;
+using SushiGo.Logic.Accounts;
 using SushiGo.Services.Contracts;
 
 namespace SushiGo.Services
@@ -16,7 +17,7 @@ namespace SushiGo.Services
 
         public ProfileStats GetStatistics(Guid sessionToken)
         {
-            LoggedInPlayer player = GetSessionPlayer(sessionToken);
+            Player player = GetSessionPlayer(sessionToken);
 
             return FindStatistics(player.ProfileId);
         }
@@ -65,7 +66,7 @@ namespace SushiGo.Services
             }
         }
 
-        public PlayerProfileResult GetPlayerProfile(Guid sessionToken, string username)
+        public PlayerProfile GetPlayerProfile(Guid sessionToken, string username)
         {
             try
             {
@@ -107,7 +108,7 @@ namespace SushiGo.Services
 
         private UpdateFavoriteColorStatus TryUpdateFavoriteColor(Guid sessionToken, string favoriteColor)
         {
-            LoggedInPlayer player = GetSessionPlayer(sessionToken);
+            Player player = GetSessionPlayer(sessionToken);
             string trimmedColor = favoriteColor?.Trim();
 
             if (!ProfileValidator.IsValidFavoriteColor(trimmedColor))
@@ -124,7 +125,7 @@ namespace SushiGo.Services
 
         private UpdateAvatarStatus TryUpdateAvatar(Guid sessionToken, byte avatarId)
         {
-            LoggedInPlayer player = GetSessionPlayer(sessionToken);
+            Player player = GetSessionPlayer(sessionToken);
 
             if (!ProfileValidator.IsValidAvatarId(avatarId))
             {
@@ -137,29 +138,25 @@ namespace SushiGo.Services
             return UpdateAvatarStatus.Success;
         }
 
-        private PlayerProfileResult TryGetPlayerProfile(Guid sessionToken, string username)
+        private PlayerProfile TryGetPlayerProfile(Guid sessionToken, string username)
         {
             GetSessionPlayer(sessionToken);
             string trimmedUsername = username?.Trim();
-            PlayerProfileSummary summary = string.IsNullOrEmpty(trimmedUsername)
-                ? null
-                : profileDao.FindPlayerProfile(trimmedUsername);
+            PlayerSummary summary = AccountValidator.IsValidUsername(trimmedUsername)
+                ? profileDao.FindPlayerProfile(trimmedUsername)
+                : null;
 
             if (summary == null)
             {
-                return new PlayerProfileResult { Status = PlayerProfileStatus.PlayerNotFound };
+                return null;
             }
 
-            return new PlayerProfileResult
+            return new PlayerProfile
             {
-                Status = PlayerProfileStatus.Success,
-                Profile = new PlayerProfile
-                {
-                    Username = summary.Username,
-                    FavoriteColor = summary.FavoriteColor,
-                    AvatarId = summary.AvatarId,
-                    Statistics = FindStatistics(summary.ProfileId)
-                }
+                Username = summary.Username,
+                FavoriteColor = summary.FavoriteColor,
+                AvatarId = summary.AvatarId,
+                Statistics = FindStatistics(summary.ProfileId)
             };
         }
     }

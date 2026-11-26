@@ -4,7 +4,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:resources="clr-namespace:SushiGo.Client.Properties"
-             xmlns:converters="clr-namespace:SushiGo.Client.Converters"
+             xmlns:converters="clr-namespace:SushiGo.Client.Views.Shared"
              xmlns:system="clr-namespace:System;assembly=mscorlib"
              mc:Ignorable="d"
              d:DesignHeight="880" d:DesignWidth="620"

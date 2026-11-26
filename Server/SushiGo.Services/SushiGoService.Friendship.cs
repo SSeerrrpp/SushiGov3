@@ -4,7 +4,8 @@ using System.Data.Entity.Core;
 using System.Linq;
 using System.ServiceModel;
 using SushiGo.DataAccess;
-using SushiGo.Logic;
+using SushiGo.DataAccess.Models;
+using SushiGo.Logic.Accounts;
 using SushiGo.Services.Contracts;
 
 namespace SushiGo.Services
@@ -13,21 +14,45 @@ namespace SushiGo.Services
     {
         private readonly FriendshipDao friendshipDao = new FriendshipDao();
 
-        public List<Friend> GetFriends(Guid sessionToken)
+        public List<ListedPlayer> GetFriends(Guid sessionToken)
         {
-            LoggedInPlayer player = GetSessionPlayer(sessionToken);
-            List<FriendSummary> summaries = friendshipDao.FindFriends(player.ProfileId);
+            Player player = GetSessionPlayer(sessionToken);
+            List<PlayerSummary> summaries = friendshipDao.FindFriends(player.ProfileId);
 
-                return summaries
-                .Select(summary => new Friend
-                {
-                    Username = summary.Username,
-                    FavoriteColor = summary.FavoriteColor,
-                    AvatarId = summary.AvatarId
-                }).ToList();
+            return ToListedPlayers(summaries);
         }
 
-        public SearchPlayersResult SearchPlayers(Guid sessionToken, string username)
+        public List<ListedPlayer> GetFriendRequests(Guid sessionToken)
+        {
+            try
+            {
+                return TryGetFriendRequests(sessionToken);
+            }
+            catch (FaultException<ServiceFault>)
+            {
+                throw;
+            }
+            catch (EntityException ex)
+            {
+                logger.Error("Database unavailable while loading friend requests", ex);
+                throw FaultFactory.Create(ServiceErrorCode.DatabaseUnavailable);
+            }
+            catch (Exception ex)
+            {
+                logger.Error("Unexpected error while loading friend requests", ex);
+                throw FaultFactory.Create(ServiceErrorCode.Unexpected);
+            }
+        }
+
+        private List<ListedPlayer> TryGetFriendRequests(Guid sessionToken)
+        {
+            Player player = GetSessionPlayer(sessionToken);
+            List<PlayerSummary> summaries = friendshipDao.FindFriendRequests(player.ProfileId);
+
+            return ToListedPlayers(summaries);
+        }
+
+        public List<ListedPlayer> SearchPlayers(Guid sessionToken, string username)
         {
             try
             {
@@ -49,40 +74,32 @@ namespace SushiGo.Services
             }
         }
 
-        private SearchPlayersResult TrySearchPlayers(Guid sessionToken, string username)
+        private List<ListedPlayer> TrySearchPlayers(Guid sessionToken, string username)
         {
-            LoggedInPlayer player = GetSessionPlayer(sessionToken);
+            Player player = GetSessionPlayer(sessionToken);
             string trimmedUsername = username?.Trim();
 
-            if (!ProfileValidator.IsValidSearchQuery(trimmedUsername))
+            if (!AccountValidator.IsValidUsername(trimmedUsername))
             {
-                return new SearchPlayersResult
-                {
-                    Status = SearchPlayersStatus.InvalidQuery,
-                    Players = new List<FoundPlayer>()
-                };
+                return new List<ListedPlayer>();
             }
 
-            List<FoundPlayerSummary> summaries = friendshipDao.FindPlayers(
+            List<PlayerSummary> summaries = friendshipDao.FindPlayers(
                 player.ProfileId,
                 trimmedUsername,
-                ProfileRules.MaxSearchResults);
+                AccountRules.MaxSearchResults);
 
-            return new SearchPlayersResult
-            {
-                Status = SearchPlayersStatus.Success,
-                Players = ToFoundPlayers(summaries)
-            };
+            return ToListedPlayers(summaries);
         }
 
-        private static List<FoundPlayer> ToFoundPlayers(List<FoundPlayerSummary> summaries)
+        private static List<ListedPlayer> ToListedPlayers(List<PlayerSummary> summaries)
         {
             return summaries
-                .Select(summary => new FoundPlayer
+                .Select(summary => new ListedPlayer
                 {
                     Username = summary.Username,
                     FavoriteColor = summary.FavoriteColor,
-                    IsFriend = summary.IsFriend
+                    AvatarId = summary.AvatarId
                 })
                 .ToList();
         }

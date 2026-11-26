@@ -4,7 +4,11 @@ using System.Linq;
 using System.Threading;
 using log4net;
 using SushiGo.Logic;
+using SushiGo.Logic.Accounts;
+using SushiGo.Logic.Lobbies;
+using SushiGo.Logic.Matches;
 using SushiGo.Services.Contracts;
+using SushiGo.Services.Rooms;
 
 namespace SushiGo.Services.Matches
 {
@@ -157,11 +161,11 @@ namespace SushiGo.Services.Matches
 
         private void BeginMatch()
         {
-            List<LoggedInPlayer> missingPlayers = match.SeatedPlayers
+            List<Player> missingPlayers = match.SeatedPlayers
                 .Where(player => !readyScreens.Contains(player.ProfileId))
                 .ToList();
 
-            foreach (LoggedInPlayer player in missingPlayers)
+            foreach (Player player in missingPlayers)
             {
                 match.TryMarkAway(player.ProfileId);
                 Notify(callback => callback.NotifyPlayerAway(player.Username));
@@ -188,7 +192,7 @@ namespace SushiGo.Services.Matches
             int seconds = isLastCard ? GameRules.LastCardDelaySeconds : match.TurnTimeSeconds;
             phase = isLastCard ? MatchPhase.LastCardPause : MatchPhase.PlayingTurn;
 
-            foreach (LoggedInPlayer player in match.SeatedPlayers)
+            foreach (Player player in match.SeatedPlayers)
             {
                 TurnState turn = MatchContractMapper.ToTurnState(match, player.ProfileId, seconds);
                 RoomCallbackRegistry.Notify(new[] { player }, callback => callback.NotifyTurnStarted(turn));

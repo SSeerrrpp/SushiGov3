@@ -8,6 +8,7 @@ using log4net;
 using SushiGo.Client.Properties;
 using SushiGo.Client.ServiceAccess;
 using SushiGo.Client.SushiGoServer;
+using SushiGo.Client.Views.Shared;
 
 namespace SushiGo.Client.Views.AccountSettings
 {

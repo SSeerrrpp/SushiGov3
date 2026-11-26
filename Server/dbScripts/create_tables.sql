@@ -38,14 +38,12 @@ CREATE TABLE VerificationCode
 (
     id              INT IDENTITY(1,1)   NOT NULL,
     account_id      INT                 NOT NULL,
-    purpose         TINYINT             NOT NULL,
     code            CHAR(6)             NOT NULL,
     expires_at      DATETIME2           NOT NULL,
     failed_attempts INT                 NOT NULL CONSTRAINT DF_VerificationCode_FailedAttempts DEFAULT 0,
     CONSTRAINT PK_VerificationCode PRIMARY KEY (id),
-    CONSTRAINT UQ_VerificationCode_AccountPurpose UNIQUE (account_id, purpose),
-    CONSTRAINT FK_VerificationCode_Account FOREIGN KEY (account_id) REFERENCES Account (id),
-    CONSTRAINT CK_VerificationCode_Purpose CHECK (purpose IN (1, 2))
+    CONSTRAINT UQ_VerificationCode_Account UNIQUE (account_id),
+    CONSTRAINT FK_VerificationCode_Account FOREIGN KEY (account_id) REFERENCES Account (id)
 );
 GO
 

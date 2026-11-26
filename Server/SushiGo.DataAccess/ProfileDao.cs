@@ -1,5 +1,6 @@
 ﻿using System.Linq;
 using SushiGo.DataAccess.Entities;
+using SushiGo.DataAccess.Models;
 
 namespace SushiGo.DataAccess
 {
@@ -25,13 +26,13 @@ namespace SushiGo.DataAccess
             }
         }
 
-        public PlayerProfileSummary FindPlayerProfile(string username)
+        public PlayerSummary FindPlayerProfile(string username)
         {
             using (SushiGoContext context = new SushiGoContext())
             {
                 return context.Profiles
                     .Where(profile => profile.Username == username && !profile.Account.IsDeactivated)
-                    .Select(profile => new PlayerProfileSummary
+                    .Select(profile => new PlayerSummary
                     {
                         ProfileId = profile.ProfileId,
                         Username = profile.Username,

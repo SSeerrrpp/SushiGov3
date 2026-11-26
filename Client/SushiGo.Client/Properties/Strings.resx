@@ -412,9 +412,6 @@
   <data name="FavoriteColorTitleText" xml:space="preserve">
     <value>Choose your favorite color</value>
   </data>
-  <data name="FriendTagText" xml:space="preserve">
-    <value>Friend</value>
-  </data>
   <data name="InvalidColorMessage" xml:space="preserve">
     <value>Write # followed by 6 hexadecimal digits, for example #2A9D8F</value>
   </data>
@@ -552,5 +549,14 @@
   </data>
   <data name="WinnerResultLineText" xml:space="preserve">
     <value>{0}. {1}: {2} points (rounds {3}; Pudding {4}) - Winner</value>
+  </data>
+  <data name="FriendsTabText" xml:space="preserve">
+    <value>Friends</value>
+  </data>
+  <data name="NoFriendRequestsMessage" xml:space="preserve">
+    <value>You don't have friend requests</value>
+  </data>
+  <data name="RequestsTabText" xml:space="preserve">
+    <value>Requests</value>
   </data>
 </root>

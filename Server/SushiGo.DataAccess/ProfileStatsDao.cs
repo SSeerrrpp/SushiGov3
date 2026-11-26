@@ -1,4 +1,5 @@
 ﻿using System.Linq;
+using SushiGo.DataAccess.Models;
 
 namespace SushiGo.DataAccess
 {

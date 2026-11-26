@@ -60,8 +60,7 @@
   <ItemGroup>
     <Compile Include="Contracts\CreateRoomResult.cs" />
     <Compile Include="Contracts\CreateRoomStatus.cs" />
-    <Compile Include="Contracts\Friend.cs" />
-    <Compile Include="Contracts\FoundPlayer.cs" />
+    <Compile Include="Contracts\ListedPlayer.cs" />
     <Compile Include="Contracts\IFriendshipService.cs" />
     <Compile Include="Contracts\RoomPlayer.cs" />
     <Compile Include="Contracts\PlayerAccount.cs" />
@@ -83,22 +82,18 @@
     <Compile Include="Contracts\JoinRoomStatus.cs" />
     <Compile Include="Contracts\ProfileStats.cs" />
     <Compile Include="Contracts\RegistrationStatus.cs" />
-    <Compile Include="Contracts\SearchPlayersResult.cs" />
-    <Compile Include="Contracts\SearchPlayersStatus.cs" />
     <Compile Include="Contracts\ServiceErrorCode.cs" />
     <Compile Include="Contracts\UpdateFavoriteColorStatus.cs" />
     <Compile Include="Contracts\UpdateAvatarStatus.cs" />
     <Compile Include="Contracts\PlayerProfile.cs" />
-    <Compile Include="Contracts\PlayerProfileResult.cs" />
-    <Compile Include="Contracts\PlayerProfileStatus.cs" />
     <Compile Include="Notifications\IEmailSender.cs" />
     <Compile Include="Notifications\SmtpEmailSender.cs" />
     <Compile Include="Matches\MatchContractMapper.cs" />
     <Compile Include="Matches\MatchFlow.cs" />
     <Compile Include="Matches\MatchFlowRegistry.cs" />
     <Compile Include="Matches\MatchPhase.cs" />
-    <Compile Include="RoomCallbackRegistry.cs" />
-    <Compile Include="RoomContractMapper.cs" />
+    <Compile Include="Rooms\RoomCallbackRegistry.cs" />
+    <Compile Include="Rooms\RoomContractMapper.cs" />
     <Compile Include="Contracts\ServiceFault.cs" />
     <Compile Include="Settings\EmailSettings.cs" />
     <Compile Include="SushiGoService.Account.cs" />
@@ -109,7 +104,6 @@
     <Compile Include="SushiGoService.Friendship.cs" />
     <Compile Include="SushiGoService.Profile.cs" />
     <Compile Include="SushiGoService.Room.cs" />
-    <Compile Include="SushiGoService.Verification.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\SushiGo.DataAccess\SushiGo.DataAccess.csproj">

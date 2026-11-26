@@ -74,9 +74,9 @@ Sushi-Gov3/                         git root: README.md, .gitignore (ignores Mai
 │  │  │                             PlayerRoundScore, MatchResult, PlayerMatchResult
 │  │  ├─ Notifications/             IEmailSender, SmtpEmailSender
 │  │  └─ Settings/                  EmailSettings
-│  ├─ SushiGo.Logic/                GameRules, RegistrationRules, RegistrationValidator, ProfileRules, ProfileValidator,
+│  ├─ SushiGo.Logic/                GameRules, AccountRules, AccountValidator, ProfileRules, ProfileValidator,
 │  │                                VerificationRules, VerificationCodeGenerator, PasswordHasher, SessionRegistry,
-│  │                                LoggedInPlayer, RoomCodeGenerator, Lobby, LobbyRegistry, JoinLobbyStatus,
+│  │                                Player, RoomCodeGenerator, Lobby, LobbyRegistry, JoinLobbyStatus,
 │  │                                Deck, CardCatalog (FindByRoot), CardDefinition (Root, Type, Value, DefaultQuantity),
 │  │                                ScoringRules, MatchScoring (FindPlacements), Match, MatchPlayer (internal),
 │  │                                MatchRegistry, PlayedCard, RoundScore, MatchStanding
@@ -141,7 +141,7 @@ Every request-response operation declares `[FaultContract(typeof(ServiceFault))]
 ## 5. How the existing features work
 
 **Session**
-- `LogIn` checks the credentials (`AccountDao.FindCredentials`, `PasswordHasher.IsPasswordMatch`), refuses deactivated and unverified accounts, and returns a token from `SessionRegistry.Register(LoggedInPlayer)` plus username, favorite color and avatar. `LoggedInPlayer(profileId, username, favoriteColor, avatarId)`.
+- `LogIn` checks the credentials (`AccountDao.FindCredentials`, `PasswordHasher.IsPasswordMatch`), refuses deactivated and unverified accounts, and returns a token from `SessionRegistry.Register(Player)` plus username, favorite color and avatar. `Player(profileId, username, favoriteColor, avatarId)`.
 - Client: `SessionStore.Start(token, username, favoriteColor, avatarId)`; `UpdateFavoriteColor` and `UpdateAvatarId` keep it in step after a save; `Clear()` on logout. Views read the color and avatar from it in their constructors (every navigation creates a new view).
 - An unknown token throws the `SessionExpired` fault and `ServiceErrorReporter` sends the client back to login.
 
@@ -194,7 +194,7 @@ Phase A makes the code match Revision 7. Tick items here when done.
 - [ ] **A7. `.editorconfig` (Appendix A).** Copy Appendix A to the repo root, run Code Cleanup on both solutions, fix what it reports, check 120-character lines (7.1).
 - [ ] **A8. SushiGo.Server.Tests (12).** Project created 20/11/2026 with MSTest.TestFramework/TestAdapter 4.5.3 ("3.8+" in the standard; v4 supports .NET Framework 4.6.2+). Installing it once added MSTest to every server project by mistake (Manage Packages for Solution with all projects ticked); only the test project may reference it. Still to do from this item: App.config with the connection string and the DataAccess/Services folders when integration tests start.
   - "Unit Test Project (.NET Framework)" 4.8; MSTest.TestFramework and MSTest.TestAdapter 3.8+, EntityFramework; `System.Transactions`; App.config with the Host's connection string; folders `Logic\`, `DataAccess\`, `Services\`.
-  - Required unit tests: `RegistrationValidator`, `ProfileValidator` (including `IsValidAvatarId`: 1 and 25 true, 0 and 26 false), `Lobby`, `LobbyRegistry` (clean the static registry, 12.6), `SessionRegistry`, `Deck`, `VerificationCodeGenerator`, and the match scoring when it exists.
+  - Required unit tests: `AccountValidator`, `ProfileValidator` (including `IsValidAvatarId`: 1 and 25 true, 0 and 26 false), `Lobby`, `LobbyRegistry` (clean the static registry, 12.6), `SessionRegistry`, `Deck`, `VerificationCodeGenerator`, and the match scoring when it exists.
   - `ProfileValidator` cases with `[DataRow]` (12.5): `IsValidFavoriteColor`: `#2A9D8F`, `#2a9d8f` true; `2A9D8F`, `#2A9D8`, `#2A9D8F0`, `#GGGGGG`, null false. `IsValidSearchQuery`: `tes`, 30 characters true; `te`, 31 characters, `te st`, `te-st`, null false.
   - Names `<Method>_<Scenario>_<ExpectedResult>`, Arrange/Act/Assert separated by blank lines. SushiGo.Client.Tests appears in 4.1; create it (it may stay small).
 - [x] **A9. Database collation (13.3).** Done 19/11/2026: `CREATE DATABASE sushi_go_db COLLATE Latin1_General_CI_AS;`.
@@ -239,7 +239,7 @@ The inventory and plan were given in the chat on 19/11; Serp has not approved th
 - **Uncommitted on 20/11/2026 (morning):** A2, A3, PlaytestView removal, `restore_database.sql` (`is_verified`), and Serp's XAML edits in LogInMenuView, RegisterMenuView, ProfileSidePanel. Serp must build both solutions, run Update Service Reference once (adds `service2.xsd` to the project), and commit.
 - **Email verification not reviewed against Revision 7:** `VerifyAccount`/`ResendVerificationCode` have no 15.5 boundary; `ResendVerificationCode` returns `bool` (10.1 prefers a status enum); `SushiGoService.Verification.cs` has a double blank line after the usings; `Register` deletes expired unverified accounts (check it deletes their `VerificationCode` and `Profile` rows in order inside one transaction, PROJECT_NOTES section 5). Verification codes are in a database table, which reverses a recorded decision (PROJECT_NOTES section 9).
 - **Search wildcard not verified:** `_` is valid in usernames and is a wildcard in SQL `LIKE`. If searching `t_st` returns `test` players, EF6 is not escaping it in `FindPlayers`.
-- **Shared state (15.6):** `TryUpdateFavoriteColor` and `TryUpdateAvatar` write `LoggedInPlayer` without a lock while `LobbyRegistry` reads it. Proposed fix (not approved): a `SessionRegistry` method that makes the change under a lock.
+- **Shared state (15.6):** `TryUpdateFavoriteColor` and `TryUpdateAvatar` write `Player` without a lock while `LobbyRegistry` reads it. Proposed fix (not approved): a `SessionRegistry` method that makes the change under a lock.
 - **Entity Framework in SushiGo.Services** (for `EntityException`) is not in the 4.1 Services row (PROJECT_NOTES section 9).
 - **Mixed shapes:** files with Revision 7 methods next to older ones (A6). Open question for Serp: when editing an existing file, touch only the new lines or clean the whole file.
 - **Visual Studio and .sql files:** with the scripts open, "Build + IntelliSense" lists false errors (`sushi_go_backup` does not exist, objects already exist, invalid column names). Run scripts in SSMS; close the tabs or use "Build Only".
@@ -272,7 +272,7 @@ The inventory and plan were given in the chat on 19/11; Serp has not approved th
 - Lines are at most 120 characters (7.1); check before writing.
 - No comments except TODO/FIXME (9), in C# and XAML; no `var` (7.6); explicit access modifiers (7.5); Allman braces on every block (7.2).
 - Member order (7.7): constants, static fields, instance fields, constructors, properties, events, methods; in a view, event handlers first, then the private methods in the order they are called.
-- Names with a game meaning are constants in `GameRules`, `RegistrationRules`, `ProfileRules` or `VerificationRules` (6.7); the client declares its own copies of rules it checks (AccountSettingsView and AvatarResources copy `FirstAvatarId`/`AvatarCount`).
+- Names with a game meaning are constants in `GameRules`, `AccountRules`, `ProfileRules` or `VerificationRules` (6.7); the client declares its own copies of rules it checks (AccountSettingsView and AvatarResources copy `FirstAvatarId`/`AvatarCount`).
 - Expected outcomes are status enums, not exceptions (10.1); `catch (Exception)` only in service operations (10.6).
 - Only Dao classes create `SushiGoContext`, one per method in a `using` (13.1, 13.2).
 - Player text only from the resource files; `string.Format` for values; interpolation only in logs (14.2, 11.2). Number formatting for file names uses `InvariantCulture`.

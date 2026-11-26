@@ -1,16 +1,16 @@
-﻿using SushiGo.DataAccess.Entities;
-using System.Linq;
+﻿using System.Linq;
+using SushiGo.DataAccess.Entities;
 
 namespace SushiGo.DataAccess
 {
     public class VerificationCodeDao
     {
-        public VerificationCode FindCode(int accountId, VerificationPurpose purpose)
+        public VerificationCode FindCode(int accountId)
         {
             using (SushiGoContext context = new SushiGoContext())
             {
                 return context.VerificationCodes
-                    .FirstOrDefault(code => code.AccountId == accountId && code.Purpose == purpose);
+                    .FirstOrDefault(code => code.AccountId == accountId);
             }
         }
 
@@ -19,7 +19,7 @@ namespace SushiGo.DataAccess
             using (SushiGoContext context = new SushiGoContext())
             {
                 VerificationCode storedCode = context.VerificationCodes
-                    .FirstOrDefault(code => code.AccountId == newCode.AccountId && code.Purpose == newCode.Purpose);
+                    .FirstOrDefault(code => code.AccountId == newCode.AccountId);
                 if (storedCode == null)
                 {
                     context.VerificationCodes.Add(newCode);

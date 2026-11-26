@@ -14,9 +14,6 @@ namespace SushiGo.DataAccess.Entities
         [Column("account_id")]
         public int AccountId { get; set; }
 
-        [Column("purpose")]
-        public VerificationPurpose Purpose { get; set; }
-
         [Column("code")]
         public string Code { get; set; }
 

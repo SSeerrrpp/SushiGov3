@@ -1381,67 +1381,6 @@ namespace SushiGo.Client.SushiGoServer {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="PlayerProfileResult", Namespace="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts")]
-    [System.SerializableAttribute()]
-    public partial class PlayerProfileResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
-        
-        [System.NonSerializedAttribute()]
-        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private SushiGo.Client.SushiGoServer.PlayerProfile ProfileField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private SushiGo.Client.SushiGoServer.PlayerProfileStatus StatusField;
-        
-        [global::System.ComponentModel.BrowsableAttribute(false)]
-        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
-            get {
-                return this.extensionDataField;
-            }
-            set {
-                this.extensionDataField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public SushiGo.Client.SushiGoServer.PlayerProfile Profile {
-            get {
-                return this.ProfileField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.ProfileField, value) != true)) {
-                    this.ProfileField = value;
-                    this.RaisePropertyChanged("Profile");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public SushiGo.Client.SushiGoServer.PlayerProfileStatus Status {
-            get {
-                return this.StatusField;
-            }
-            set {
-                if ((this.StatusField.Equals(value) != true)) {
-                    this.StatusField = value;
-                    this.RaisePropertyChanged("Status");
-                }
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="PlayerProfile", Namespace="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts")]
     [System.SerializableAttribute()]
     public partial class PlayerProfile : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
@@ -1533,22 +1472,11 @@ namespace SushiGo.Client.SushiGoServer {
         }
     }
     
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="PlayerProfileStatus", Namespace="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts")]
-    public enum PlayerProfileStatus : int {
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        Success = 0,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        PlayerNotFound = 1,
-    }
-    
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="Friend", Namespace="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="ListedPlayer", Namespace="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts")]
     [System.SerializableAttribute()]
-    public partial class Friend : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+    public partial class ListedPlayer : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -1619,155 +1547,6 @@ namespace SushiGo.Client.SushiGoServer {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
             }
         }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="SearchPlayersResult", Namespace="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts")]
-    [System.SerializableAttribute()]
-    public partial class SearchPlayersResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
-        
-        [System.NonSerializedAttribute()]
-        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private SushiGo.Client.SushiGoServer.FoundPlayer[] PlayersField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private SushiGo.Client.SushiGoServer.SearchPlayersStatus StatusField;
-        
-        [global::System.ComponentModel.BrowsableAttribute(false)]
-        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
-            get {
-                return this.extensionDataField;
-            }
-            set {
-                this.extensionDataField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public SushiGo.Client.SushiGoServer.FoundPlayer[] Players {
-            get {
-                return this.PlayersField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.PlayersField, value) != true)) {
-                    this.PlayersField = value;
-                    this.RaisePropertyChanged("Players");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public SushiGo.Client.SushiGoServer.SearchPlayersStatus Status {
-            get {
-                return this.StatusField;
-            }
-            set {
-                if ((this.StatusField.Equals(value) != true)) {
-                    this.StatusField = value;
-                    this.RaisePropertyChanged("Status");
-                }
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="FoundPlayer", Namespace="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts")]
-    [System.SerializableAttribute()]
-    public partial class FoundPlayer : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
-        
-        [System.NonSerializedAttribute()]
-        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string FavoriteColorField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private bool IsFriendField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string UsernameField;
-        
-        [global::System.ComponentModel.BrowsableAttribute(false)]
-        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
-            get {
-                return this.extensionDataField;
-            }
-            set {
-                this.extensionDataField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string FavoriteColor {
-            get {
-                return this.FavoriteColorField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.FavoriteColorField, value) != true)) {
-                    this.FavoriteColorField = value;
-                    this.RaisePropertyChanged("FavoriteColor");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public bool IsFriend {
-            get {
-                return this.IsFriendField;
-            }
-            set {
-                if ((this.IsFriendField.Equals(value) != true)) {
-                    this.IsFriendField = value;
-                    this.RaisePropertyChanged("IsFriend");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string Username {
-            get {
-                return this.UsernameField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.UsernameField, value) != true)) {
-                    this.UsernameField = value;
-                    this.RaisePropertyChanged("Username");
-                }
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="SearchPlayersStatus", Namespace="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts")]
-    public enum SearchPlayersStatus : int {
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        Success = 0,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        InvalidQuery = 1,
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -2092,10 +1871,10 @@ namespace SushiGo.Client.SushiGoServer {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IProfileService/GetPlayerProfile", ReplyAction="http://tempuri.org/IProfileService/GetPlayerProfileResponse")]
         [System.ServiceModel.FaultContractAttribute(typeof(SushiGo.Client.SushiGoServer.ServiceFault), Action="http://tempuri.org/IProfileService/GetPlayerProfileServiceFaultFault", Name="ServiceFault", Namespace="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts")]
-        SushiGo.Client.SushiGoServer.PlayerProfileResult GetPlayerProfile(System.Guid sessionToken, string username);
+        SushiGo.Client.SushiGoServer.PlayerProfile GetPlayerProfile(System.Guid sessionToken, string username);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IProfileService/GetPlayerProfile", ReplyAction="http://tempuri.org/IProfileService/GetPlayerProfileResponse")]
-        System.Threading.Tasks.Task<SushiGo.Client.SushiGoServer.PlayerProfileResult> GetPlayerProfileAsync(System.Guid sessionToken, string username);
+        System.Threading.Tasks.Task<SushiGo.Client.SushiGoServer.PlayerProfile> GetPlayerProfileAsync(System.Guid sessionToken, string username);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -2149,11 +1928,11 @@ namespace SushiGo.Client.SushiGoServer {
             return base.Channel.UpdateAvatarAsync(sessionToken, avatarId);
         }
         
-        public SushiGo.Client.SushiGoServer.PlayerProfileResult GetPlayerProfile(System.Guid sessionToken, string username) {
+        public SushiGo.Client.SushiGoServer.PlayerProfile GetPlayerProfile(System.Guid sessionToken, string username) {
             return base.Channel.GetPlayerProfile(sessionToken, username);
         }
         
-        public System.Threading.Tasks.Task<SushiGo.Client.SushiGoServer.PlayerProfileResult> GetPlayerProfileAsync(System.Guid sessionToken, string username) {
+        public System.Threading.Tasks.Task<SushiGo.Client.SushiGoServer.PlayerProfile> GetPlayerProfileAsync(System.Guid sessionToken, string username) {
             return base.Channel.GetPlayerProfileAsync(sessionToken, username);
         }
     }
@@ -2164,17 +1943,24 @@ namespace SushiGo.Client.SushiGoServer {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IFriendshipService/GetFriends", ReplyAction="http://tempuri.org/IFriendshipService/GetFriendsResponse")]
         [System.ServiceModel.FaultContractAttribute(typeof(SushiGo.Client.SushiGoServer.ServiceFault), Action="http://tempuri.org/IFriendshipService/GetFriendsServiceFaultFault", Name="ServiceFault", Namespace="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts")]
-        SushiGo.Client.SushiGoServer.Friend[] GetFriends(System.Guid sessionToken);
+        SushiGo.Client.SushiGoServer.ListedPlayer[] GetFriends(System.Guid sessionToken);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IFriendshipService/GetFriends", ReplyAction="http://tempuri.org/IFriendshipService/GetFriendsResponse")]
-        System.Threading.Tasks.Task<SushiGo.Client.SushiGoServer.Friend[]> GetFriendsAsync(System.Guid sessionToken);
+        System.Threading.Tasks.Task<SushiGo.Client.SushiGoServer.ListedPlayer[]> GetFriendsAsync(System.Guid sessionToken);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IFriendshipService/GetFriendRequests", ReplyAction="http://tempuri.org/IFriendshipService/GetFriendRequestsResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(SushiGo.Client.SushiGoServer.ServiceFault), Action="http://tempuri.org/IFriendshipService/GetFriendRequestsServiceFaultFault", Name="ServiceFault", Namespace="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts")]
+        SushiGo.Client.SushiGoServer.ListedPlayer[] GetFriendRequests(System.Guid sessionToken);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IFriendshipService/GetFriendRequests", ReplyAction="http://tempuri.org/IFriendshipService/GetFriendRequestsResponse")]
+        System.Threading.Tasks.Task<SushiGo.Client.SushiGoServer.ListedPlayer[]> GetFriendRequestsAsync(System.Guid sessionToken);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IFriendshipService/SearchPlayers", ReplyAction="http://tempuri.org/IFriendshipService/SearchPlayersResponse")]
         [System.ServiceModel.FaultContractAttribute(typeof(SushiGo.Client.SushiGoServer.ServiceFault), Action="http://tempuri.org/IFriendshipService/SearchPlayersServiceFaultFault", Name="ServiceFault", Namespace="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts")]
-        SushiGo.Client.SushiGoServer.SearchPlayersResult SearchPlayers(System.Guid sessionToken, string username);
+        SushiGo.Client.SushiGoServer.ListedPlayer[] SearchPlayers(System.Guid sessionToken, string username);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IFriendshipService/SearchPlayers", ReplyAction="http://tempuri.org/IFriendshipService/SearchPlayersResponse")]
-        System.Threading.Tasks.Task<SushiGo.Client.SushiGoServer.SearchPlayersResult> SearchPlayersAsync(System.Guid sessionToken, string username);
+        System.Threading.Tasks.Task<SushiGo.Client.SushiGoServer.ListedPlayer[]> SearchPlayersAsync(System.Guid sessionToken, string username);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -2204,19 +1990,27 @@ namespace SushiGo.Client.SushiGoServer {
                 base(binding, remoteAddress) {
         }
         
-        public SushiGo.Client.SushiGoServer.Friend[] GetFriends(System.Guid sessionToken) {
+        public SushiGo.Client.SushiGoServer.ListedPlayer[] GetFriends(System.Guid sessionToken) {
             return base.Channel.GetFriends(sessionToken);
         }
         
-        public System.Threading.Tasks.Task<SushiGo.Client.SushiGoServer.Friend[]> GetFriendsAsync(System.Guid sessionToken) {
+        public System.Threading.Tasks.Task<SushiGo.Client.SushiGoServer.ListedPlayer[]> GetFriendsAsync(System.Guid sessionToken) {
             return base.Channel.GetFriendsAsync(sessionToken);
         }
         
-        public SushiGo.Client.SushiGoServer.SearchPlayersResult SearchPlayers(System.Guid sessionToken, string username) {
+        public SushiGo.Client.SushiGoServer.ListedPlayer[] GetFriendRequests(System.Guid sessionToken) {
+            return base.Channel.GetFriendRequests(sessionToken);
+        }
+        
+        public System.Threading.Tasks.Task<SushiGo.Client.SushiGoServer.ListedPlayer[]> GetFriendRequestsAsync(System.Guid sessionToken) {
+            return base.Channel.GetFriendRequestsAsync(sessionToken);
+        }
+        
+        public SushiGo.Client.SushiGoServer.ListedPlayer[] SearchPlayers(System.Guid sessionToken, string username) {
             return base.Channel.SearchPlayers(sessionToken, username);
         }
         
-        public System.Threading.Tasks.Task<SushiGo.Client.SushiGoServer.SearchPlayersResult> SearchPlayersAsync(System.Guid sessionToken, string username) {
+        public System.Threading.Tasks.Task<SushiGo.Client.SushiGoServer.ListedPlayer[]> SearchPlayersAsync(System.Guid sessionToken, string username) {
             return base.Channel.SearchPlayersAsync(sessionToken, username);
         }
     }

@@ -4,7 +4,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:resources="clr-namespace:SushiGo.Client.Properties"
-             xmlns:views="clr-namespace:SushiGo.Client.Views.MainMenu"
+             xmlns:profile="clr-namespace:SushiGo.Client.Views.Profile"
              mc:Ignorable="d"
              d:DesignHeight="720" d:DesignWidth="1280"
              Background="{StaticResource PageBackgroundBrush}">
@@ -149,7 +149,7 @@
         <Viewbox Grid.Column="1"
                  Stretch="Uniform"
                  HorizontalAlignment="Right">
-            <views:ProfileSidePanel Width="590" Height="1080" />
+            <profile:ProfileSidePanelView Width="590" Height="1080" />
         </Viewbox>
     </Grid>
 </UserControl>

@@ -111,12 +111,16 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Logic\LobbyRegistryTests.cs" />
-    <Compile Include="Logic\MatchOptionsTests.cs" />
-    <Compile Include="Logic\MatchRegistryTests.cs" />
-    <Compile Include="Logic\MatchScoringTests.cs" />
-    <Compile Include="Logic\MatchTests.cs" />
-    <Compile Include="Logic\TestMatches.cs" />
+    <Compile Include="Logic\Accounts\AccountValidatorTests.cs" />
+    <Compile Include="Logic\Accounts\ProfileValidatorTests.cs" />
+    <Compile Include="Logic\Accounts\SessionRegistryTests.cs" />
+    <Compile Include="Logic\Accounts\VerificationCodeGeneratorTests.cs" />
+    <Compile Include="Logic\Lobbies\LobbyRegistryTests.cs" />
+    <Compile Include="Logic\Matches\MatchOptionsTests.cs" />
+    <Compile Include="Logic\Matches\MatchRegistryTests.cs" />
+    <Compile Include="Logic\Matches\MatchScoringTests.cs" />
+    <Compile Include="Logic\Matches\MatchTests.cs" />
+    <Compile Include="Logic\Matches\TestMatches.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>

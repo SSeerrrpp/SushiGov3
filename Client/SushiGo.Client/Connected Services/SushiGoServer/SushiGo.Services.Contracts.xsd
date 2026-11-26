@@ -229,13 +229,6 @@
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="UpdateAvatarStatus" nillable="true" type="tns:UpdateAvatarStatus" />
-  <xs:complexType name="PlayerProfileResult">
-    <xs:sequence>
-      <xs:element minOccurs="0" name="Profile" nillable="true" type="tns:PlayerProfile" />
-      <xs:element minOccurs="0" name="Status" type="tns:PlayerProfileStatus" />
-    </xs:sequence>
-  </xs:complexType>
-  <xs:element name="PlayerProfileResult" nillable="true" type="tns:PlayerProfileResult" />
   <xs:complexType name="PlayerProfile">
     <xs:sequence>
       <xs:element minOccurs="0" name="AvatarId" type="xs:unsignedByte" />
@@ -245,53 +238,18 @@
     </xs:sequence>
   </xs:complexType>
   <xs:element name="PlayerProfile" nillable="true" type="tns:PlayerProfile" />
-  <xs:simpleType name="PlayerProfileStatus">
-    <xs:restriction base="xs:string">
-      <xs:enumeration value="Success" />
-      <xs:enumeration value="PlayerNotFound" />
-    </xs:restriction>
-  </xs:simpleType>
-  <xs:element name="PlayerProfileStatus" nillable="true" type="tns:PlayerProfileStatus" />
-  <xs:complexType name="ArrayOfFriend">
+  <xs:complexType name="ArrayOfListedPlayer">
     <xs:sequence>
-      <xs:element minOccurs="0" maxOccurs="unbounded" name="Friend" nillable="true" type="tns:Friend" />
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="ListedPlayer" nillable="true" type="tns:ListedPlayer" />
     </xs:sequence>
   </xs:complexType>
-  <xs:element name="ArrayOfFriend" nillable="true" type="tns:ArrayOfFriend" />
-  <xs:complexType name="Friend">
+  <xs:element name="ArrayOfListedPlayer" nillable="true" type="tns:ArrayOfListedPlayer" />
+  <xs:complexType name="ListedPlayer">
     <xs:sequence>
       <xs:element minOccurs="0" name="AvatarId" type="xs:unsignedByte" />
       <xs:element minOccurs="0" name="FavoriteColor" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="Username" nillable="true" type="xs:string" />
     </xs:sequence>
   </xs:complexType>
-  <xs:element name="Friend" nillable="true" type="tns:Friend" />
-  <xs:complexType name="SearchPlayersResult">
-    <xs:sequence>
-      <xs:element minOccurs="0" name="Players" nillable="true" type="tns:ArrayOfFoundPlayer" />
-      <xs:element minOccurs="0" name="Status" type="tns:SearchPlayersStatus" />
-    </xs:sequence>
-  </xs:complexType>
-  <xs:element name="SearchPlayersResult" nillable="true" type="tns:SearchPlayersResult" />
-  <xs:complexType name="ArrayOfFoundPlayer">
-    <xs:sequence>
-      <xs:element minOccurs="0" maxOccurs="unbounded" name="FoundPlayer" nillable="true" type="tns:FoundPlayer" />
-    </xs:sequence>
-  </xs:complexType>
-  <xs:element name="ArrayOfFoundPlayer" nillable="true" type="tns:ArrayOfFoundPlayer" />
-  <xs:complexType name="FoundPlayer">
-    <xs:sequence>
-      <xs:element minOccurs="0" name="FavoriteColor" nillable="true" type="xs:string" />
-      <xs:element minOccurs="0" name="IsFriend" type="xs:boolean" />
-      <xs:element minOccurs="0" name="Username" nillable="true" type="xs:string" />
-    </xs:sequence>
-  </xs:complexType>
-  <xs:element name="FoundPlayer" nillable="true" type="tns:FoundPlayer" />
-  <xs:simpleType name="SearchPlayersStatus">
-    <xs:restriction base="xs:string">
-      <xs:enumeration value="Success" />
-      <xs:enumeration value="InvalidQuery" />
-    </xs:restriction>
-  </xs:simpleType>
-  <xs:element name="SearchPlayersStatus" nillable="true" type="tns:SearchPlayersStatus" />
+  <xs:element name="ListedPlayer" nillable="true" type="tns:ListedPlayer" />
 </xs:schema>

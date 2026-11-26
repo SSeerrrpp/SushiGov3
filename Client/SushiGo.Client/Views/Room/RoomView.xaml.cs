@@ -7,12 +7,12 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Threading;
 using log4net;
-using SushiGo.Client.Navigation;
 using SushiGo.Client.Properties;
 using SushiGo.Client.ServiceAccess;
 using SushiGo.Client.SushiGoServer;
 using SushiGo.Client.Views.MainMenu;
 using SushiGo.Client.Views.Match;
+using SushiGo.Client.Views.Shared;
 
 namespace SushiGo.Client.Views.Room
 {

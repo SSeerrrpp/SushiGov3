@@ -1,8 +1,8 @@
 ﻿using System.ComponentModel;
 using System.Windows;
-using SushiGo.Client.Navigation;
 using SushiGo.Client.ServiceAccess;
 using SushiGo.Client.Views.Authentication;
+using SushiGo.Client.Views.Shared;
 
 namespace SushiGo.Client.Views
 {

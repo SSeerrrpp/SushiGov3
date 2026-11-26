@@ -413,11 +413,11 @@ namespace SushiGo.Client.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Friend.
+        ///   Looks up a localized string similar to Friends.
         /// </summary>
-        public static string FriendTagText {
+        public static string FriendsTabText {
             get {
-                return ResourceManager.GetString("FriendTagText", resourceCulture);
+                return ResourceManager.GetString("FriendsTabText", resourceCulture);
             }
         }
         
@@ -728,6 +728,15 @@ namespace SushiGo.Client.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to You don&apos;t have friend requests.
+        /// </summary>
+        public static string NoFriendRequestsMessage {
+            get {
+                return ResourceManager.GetString("NoFriendRequestsMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to You don&apos;t have friends yet.
         /// </summary>
         public static string NoFriendsMessage {
@@ -868,6 +877,15 @@ namespace SushiGo.Client.Properties {
         public static string RegisterSubtitleText {
             get {
                 return ResourceManager.GetString("RegisterSubtitleText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Requests.
+        /// </summary>
+        public static string RequestsTabText {
+            get {
+                return ResourceManager.GetString("RequestsTabText", resourceCulture);
             }
         }
         

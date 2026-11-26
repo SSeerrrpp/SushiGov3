@@ -1,0 +1,81 @@
+Client build fixed after the merge
+
+* Seven client files had lost or duplicated using lines (AccountView, MainMenuView, RegisterMenuView, StatisticsView, LogInMenuView, VerifyAccountView, ProfileSidePanel). Their using blocks were rewritten: System namespaces first, alphabetical, no duplicates, no unused ones
+* The log4net errors were only a missing package restore: Restore NuGet Packages, then Rebuild
+
+Search and profile operations return the data directly
+
+* SearchPlayers now returns List<FoundPlayer> (empty when nothing matches or the query is invalid) and GetPlayerProfile returns PlayerProfile (null when the player does not exist), because the status of those operations only said "found" or "not found"
+* Deleted SearchPlayersResult, SearchPlayersStatus, PlayerProfileResult and PlayerProfileStatus
+* The server checks the username with the same rules as registration before it reads the database
+* ProfileSidePanel checks the search text before calling the server (3 to 30 characters, letters, digits and underscore) and shows InvalidSearchMessage otherwise
+* AccountView shows PlayerNotFoundMessage and returns to the main menu when the profile does not exist
+
+Classes grouped in folders by feature
+
+* SushiGo.Logic: Accounts (Player, SessionRegistry, PasswordHasher, the registration, profile and verification rules and generator), Cards (CardCatalog, CardDefinition, Deck), Lobbies (Lobby, LobbyRegistry, JoinLobbyStatus, StartLobbyMatchStatus, RoomCodeGenerator) and Matches (Match, MatchPlayer, MatchRegistry, MatchOptions, MatchStanding, PlayedCard, RoundScore, MatchScoring, ScoringRules). GameRules stays at the root
+* SushiGo.DataAccess: new Models folder for the classes the DAOs take or return
+* SushiGo.Services: new Rooms folder (RoomCallbackRegistry, RoomContractMapper) next to Matches. Contracts stays flat, because moving the data contracts would change their WCF names
+* SushiGo.Server.Tests: the Logic tests mirror the new folders (Logic\Lobbies and Logic\Matches)
+* Client: new Views\Shared (ViewNavigator, AvatarResources, CardResources, AvatarIdToImageConverter, ServiceErrorReporter) replaces the Assets, Converters and Navigation folders. ServiceErrorReporter left ServiceAccess because it shows messages and navigates
+* ProfileSidePanel renamed ProfileSidePanelView and moved with AccountView and StatisticsView to Views\Profile
+* Unused using lines removed in FriendshipDao
+
+SushiGoService.Verification.cs merged into SushiGoService.Account.cs
+
+* VerifyAccount and ResendVerificationCode belong to IAccountService, and the standard asks for one partial file per contract
+
+Verification codes no longer have a purpose
+
+* Deleted VerificationPurpose and the purpose column of VerificationCode. A verified account has no code (it is deleted when the account verifies), so the account itself says what its single code is for
+* VerificationCode is now unique by account_id. FindCode and SaveCode take only the account
+* The database must be rebuilt (README, "Rebuilding the database after a schema change") or altered with the ALTER TABLE statements given in the chat
+
+Friends and search results use one class and one row
+
+* ListedPlayerSummary (DataAccess, later merged into PlayerSummary) replaces FriendSummary and FoundPlayerSummary, and ListedPlayer (contract) replaces Friend and FoundPlayer. All have username, favorite color and avatar ID
+* IsFriend and the "Friend" tag were removed. FriendTagText was deleted from both resx files and from Strings.Designer.cs
+* ProfileSidePanelView has one ListedPlayerTemplate (avatar on a circle of the favorite color, then the username) used by the friends list and by the search results. Friend rows now open the player's profile like search results do
+* After this change the client needs Update Service Reference (and the usual identity cleanup in its App.config)
+
+One server model for a player's public data
+
+* PlayerSummary (profile ID, username, favorite color, avatar ID) replaces ListedPlayerSummary and PlayerProfileSummary. FindFriends, FindPlayers and FindPlayerProfile all return it
+* The profile ID never reaches the client: the ListedPlayer and PlayerProfile contracts do not have it, and GetPlayerProfile uses it only to read the statistics
+* AccountSummary stays separate because it holds the email
+* No contract changed, so the client needs no Update Service Reference for this step
+
+Friends and Requests tabs in the side panel
+
+* New server operation GetFriendRequests (IFriendshipService): the pending requests other players sent to you, from active accounts, as ListedPlayer rows. It has the usual fault boundary
+* FriendshipDao.FindFriendRequests added. The Select shared by FindFriends, FindFriendRequests and FindPlayers is now one expression, playerSummaryProjection
+* ProfileSidePanelView: two tabs below the edit and statistics buttons (Friends, selected by default, and Requests). Clicking a tab clears the search and reloads that tab's list. Requests use the same row template as friends
+* The friends and requests lists share one FetchPlayersAsync method for the service call and its errors, and one ShowOnly method decides which list and message are visible
+* New strings FriendsTabText, RequestsTabText and NoFriendRequestsMessage in English and Spanish
+* The client needs Update Service Reference (and the usual identity cleanup in its App.config)
+
+Coding standard and notes updated
+
+* Section 4.1: the tree shows the new folders
+* Section 6.9: folders group classes by feature and are named in the plural or after the feature
+* Section 7.7: the using example imports SushiGo.DataAccess.Models
+* Section 14.1: views live in the Views subfolder of their area; the side panel example is ProfileSidePanelView
+* Section 15.6: registries of WCF callbacks live in the Services folder of their feature, because Logic cannot use WCF
+* Section 6.3: when one model feeds several data contracts, each contract keeps the root name (PlayerSummary feeds ListedPlayer and PlayerProfile)
+* Examples in sections 6.3, 7.6, 7.7, 13.2, 15.4 and 15.5 use PlayerSummary and ListedPlayer instead of the deleted FriendSummary and Friend
+* PROJECT_NOTES.md records each of these decisions. changelog.txt moved from Client to readMe
+
+LoggedInPlayer renamed Player
+
+* The class is used by the session, the lobby and the match, so a name about logging in only fit SessionRegistry. Player is now the root name of MatchPlayer, RoomPlayer and ListedPlayer (6.3)
+* ProfileId and Username are get-only because they never change after login. FavoriteColor and AvatarId keep their setters because UpdateFavoriteColor and UpdateAvatar write them
+
+Accounts rules renamed, cleaned and tested
+
+* RegistrationRules and RegistrationValidator renamed AccountRules and AccountValidator, because login, search and profile lookup use them too
+* Deleted ProfileValidator.IsValidSearchQuery and ProfileRules.MinSearchQueryLength: they repeated IsValidUsername and MinUsernameLength. SearchPlayers now calls AccountValidator.IsValidUsername. MaxSearchResults moved to AccountRules
+* New constant AccountRules.MinEmailLength replaces the literal 1 in IsValidEmail
+* VerificationCodeGenerator: the private static field is camelCase (unbiasedByteLimit) as the naming table asks, and 256 is the constant ByteValueCount
+* ProfileRules groups its constants like the other rule classes
+* New tests in SushiGo.Server.Tests\Logic\Accounts: AccountValidatorTests, ProfileValidatorTests, VerificationCodeGeneratorTests and SessionRegistryTests
+* Coding standard: examples use Player, AccountRules and AccountValidator, and section 12 names PasswordHasher.IsPasswordMatch like the code

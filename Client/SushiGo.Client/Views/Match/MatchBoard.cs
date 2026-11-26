@@ -1,9 +1,9 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
 using System.Windows.Media.Imaging;
-using SushiGo.Client.Assets;
 using SushiGo.Client.Properties;
 using SushiGo.Client.SushiGoServer;
+using SushiGo.Client.Views.Shared;
 
 namespace SushiGo.Client.Views.Match
 {

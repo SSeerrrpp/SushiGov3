@@ -225,6 +225,15 @@
   <wsdl:message name="IFriendshipService_GetFriends_ServiceFaultFault_FaultMessage">
     <wsdl:part xmlns:q14="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q14:ServiceFault" />
   </wsdl:message>
+  <wsdl:message name="IFriendshipService_GetFriendRequests_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetFriendRequests" />
+  </wsdl:message>
+  <wsdl:message name="IFriendshipService_GetFriendRequests_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetFriendRequestsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IFriendshipService_GetFriendRequests_ServiceFaultFault_FaultMessage">
+    <wsdl:part xmlns:q15="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q15:ServiceFault" />
+  </wsdl:message>
   <wsdl:message name="IFriendshipService_SearchPlayers_InputMessage">
     <wsdl:part name="parameters" element="tns:SearchPlayers" />
   </wsdl:message>
@@ -232,7 +241,7 @@
     <wsdl:part name="parameters" element="tns:SearchPlayersResponse" />
   </wsdl:message>
   <wsdl:message name="IFriendshipService_SearchPlayers_ServiceFaultFault_FaultMessage">
-    <wsdl:part xmlns:q15="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q15:ServiceFault" />
+    <wsdl:part xmlns:q16="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q16:ServiceFault" />
   </wsdl:message>
   <wsdl:portType name="IAccountService">
     <wsdl:operation name="LogIn">
@@ -355,6 +364,11 @@
       <wsdl:input wsaw:Action="http://tempuri.org/IFriendshipService/GetFriends" message="tns:IFriendshipService_GetFriends_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IFriendshipService/GetFriendsResponse" message="tns:IFriendshipService_GetFriends_OutputMessage" />
       <wsdl:fault wsaw:Action="http://tempuri.org/IFriendshipService/GetFriendsServiceFaultFault" name="ServiceFaultFault" message="tns:IFriendshipService_GetFriends_ServiceFaultFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetFriendRequests">
+      <wsdl:input wsaw:Action="http://tempuri.org/IFriendshipService/GetFriendRequests" message="tns:IFriendshipService_GetFriendRequests_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IFriendshipService/GetFriendRequestsResponse" message="tns:IFriendshipService_GetFriendRequests_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IFriendshipService/GetFriendRequestsServiceFaultFault" name="ServiceFaultFault" message="tns:IFriendshipService_GetFriendRequests_ServiceFaultFault_FaultMessage" />
     </wsdl:operation>
     <wsdl:operation name="SearchPlayers">
       <wsdl:input wsaw:Action="http://tempuri.org/IFriendshipService/SearchPlayers" message="tns:IFriendshipService_SearchPlayers_InputMessage" />
@@ -629,6 +643,18 @@
     <soap12:binding transport="http://schemas.microsoft.com/soap/tcp" />
     <wsdl:operation name="GetFriends">
       <soap12:operation soapAction="http://tempuri.org/IFriendshipService/GetFriends" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ServiceFaultFault">
+        <soap12:fault use="literal" name="ServiceFaultFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetFriendRequests">
+      <soap12:operation soapAction="http://tempuri.org/IFriendshipService/GetFriendRequests" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>

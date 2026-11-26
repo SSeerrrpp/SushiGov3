@@ -77,7 +77,7 @@
     <Compile Include="ServiceAccess\RoomConnectionStore.cs" />
     <Compile Include="ServiceAccess\RoomServiceCallback.cs" />
     <Compile Include="ServiceAccess\ServiceClientCloser.cs" />
-    <Compile Include="ServiceAccess\ServiceErrorReporter.cs" />
+    <Compile Include="Views\Shared\ServiceErrorReporter.cs" />
     <Compile Include="ServiceAccess\SessionStore.cs" />
     <Compile Include="Views\AccountSettings\AccountSettingsMenuView.xaml.cs">
       <DependentUpon>AccountSettingsMenuView.xaml</DependentUpon>
@@ -91,7 +91,7 @@
     <Compile Include="Views\AccountSettings\AccountSettingsView.xaml.cs">
       <DependentUpon>AccountSettingsView.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\MainMenu\AccountView.xaml.cs">
+    <Compile Include="Views\Profile\AccountView.xaml.cs">
       <DependentUpon>AccountView.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\MainMenu\MainMenuView.xaml.cs">
@@ -100,8 +100,8 @@
     <Compile Include="Views\Room\PlayerSlotView.xaml.cs">
       <DependentUpon>PlayerSlotView.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\MainMenu\ProfileSidePanel.xaml.cs">
-      <DependentUpon>ProfileSidePanel.xaml</DependentUpon>
+    <Compile Include="Views\Profile\ProfileSidePanelView.xaml.cs">
+      <DependentUpon>ProfileSidePanelView.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\Match\HandCard.cs" />
     <Compile Include="Views\Match\MatchBoard.cs" />
@@ -115,16 +115,16 @@
     <Compile Include="Views\Room\RoomView.xaml.cs">
       <DependentUpon>RoomView.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\MainMenu\StatisticsView.xaml.cs">
+    <Compile Include="Views\Profile\StatisticsView.xaml.cs">
       <DependentUpon>StatisticsView.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Converters\AvatarIdToImageConverter.cs" />
-    <Compile Include="Assets\AvatarResources.cs" />
-    <Compile Include="Assets\CardResources.cs" />
+    <Compile Include="Views\Shared\AvatarIdToImageConverter.cs" />
+    <Compile Include="Views\Shared\AvatarResources.cs" />
+    <Compile Include="Views\Shared\CardResources.cs" />
     <Compile Include="Views\Authentication\VerifyAccountView.xaml.cs">
       <DependentUpon>VerifyAccountView.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Navigation\ViewNavigator.cs" />
+    <Compile Include="Views\Shared\ViewNavigator.cs" />
     <Page Include="Resources\Colors.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -157,7 +157,7 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Views\MainMenu\AccountView.xaml">
+    <Page Include="Views\Profile\AccountView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -165,7 +165,7 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Views\MainMenu\ProfileSidePanel.xaml">
+    <Page Include="Views\Profile\ProfileSidePanelView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -212,7 +212,7 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Views\MainMenu\StatisticsView.xaml">
+    <Page Include="Views\Profile\StatisticsView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

@@ -1,7 +1,8 @@
-﻿using SushiGo.DataAccess.Entities;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using SushiGo.DataAccess.Entities;
+using SushiGo.DataAccess.Models;
 
 namespace SushiGo.DataAccess
 {

@@ -1,23 +1,27 @@
-﻿using SushiGo.Logic;
-using SushiGo.Services.Contracts;
-using SushiGo.Services.Matches;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Security.Cryptography;
 using System.ServiceModel;
 using System.Threading;
+using SushiGo.Logic;
+using SushiGo.Logic.Accounts;
+using SushiGo.Logic.Lobbies;
+using SushiGo.Logic.Matches;
+using SushiGo.Services.Contracts;
+using SushiGo.Services.Matches;
+using SushiGo.Services.Rooms;
 
 namespace SushiGo.Services
 {
     public partial class SushiGoService : IRoomService
     {
-        private LoggedInPlayer roomPlayer;
+        private Player roomPlayer;
 
         // TODO: Add the try/catch fault boundary and TryCreateRoom with Serilog logging (standard 15.5).
         public CreateRoomResult CreateRoom(Guid sessionToken)
         {
-            LoggedInPlayer player = GetSessionPlayer(sessionToken);
+            Player player = GetSessionPlayer(sessionToken);
 
             if (!LobbyRegistry.TryCreateLobby(player, out Lobby lobby))
             {
@@ -45,7 +49,7 @@ namespace SushiGo.Services
         // TODO: Add the try/catch fault boundary and TryJoinRoom with Serilog logging (standard 15.5).
         public JoinRoomResult JoinRoom(Guid sessionToken, string roomCode)
         {
-            LoggedInPlayer player = GetSessionPlayer(sessionToken);
+            Player player = GetSessionPlayer(sessionToken);
 
             if (!IsValidRoomCode(roomCode))
             {
@@ -56,7 +60,7 @@ namespace SushiGo.Services
             JoinLobbyStatus joinStatus = LobbyRegistry.JoinLobby(
                 player,
                 normalizedCode,
-                out List<LoggedInPlayer> lobbyPlayers);
+                out List<Player> lobbyPlayers);
 
             if (joinStatus != JoinLobbyStatus.Success)
             {
@@ -149,7 +153,7 @@ namespace SushiGo.Services
 
         private StartMatchStatus TryStartMatch(MatchSettings settings)
         {
-            LoggedInPlayer host = roomPlayer;
+            Player host = roomPlayer;
 
             if (host == null)
             {
@@ -182,7 +186,7 @@ namespace SushiGo.Services
 
         private void TryRunOnCurrentMatch(Action<MatchFlow, int> action)
         {
-            LoggedInPlayer player = roomPlayer;
+            Player player = roomPlayer;
 
             if (player != null && MatchFlowRegistry.TryFindByPlayer(player.ProfileId, out MatchFlow flow))
             {
@@ -204,14 +208,14 @@ namespace SushiGo.Services
 
         private void LeaveCurrentRoom()
         {
-            LoggedInPlayer leavingPlayer = Interlocked.Exchange(ref roomPlayer, null);
+            Player leavingPlayer = Interlocked.Exchange(ref roomPlayer, null);
 
             if (leavingPlayer == null)
             {
                 return;
             }
 
-            List<LoggedInPlayer> remainingPlayers = LobbyRegistry.LeaveLobby(
+            List<Player> remainingPlayers = LobbyRegistry.LeaveLobby(
                 leavingPlayer.ProfileId,
                 out bool isLobbyClosed);
             RoomCallbackRegistry.Remove(leavingPlayer.ProfileId);
@@ -227,7 +231,7 @@ namespace SushiGo.Services
         }
 
         private static void NotifyRoomOfDeparture(
-            List<LoggedInPlayer> remainingPlayers,
+            List<Player> remainingPlayers,
             string leavingUsername,
             bool isLobbyClosed)
         {
@@ -241,9 +245,9 @@ namespace SushiGo.Services
             }
         }
 
-        private static LoggedInPlayer GetSessionPlayer(Guid sessionToken)
+        private static Player GetSessionPlayer(Guid sessionToken)
         {
-            if (!SessionRegistry.TryGetPlayer(sessionToken, out LoggedInPlayer player))
+            if (!SessionRegistry.TryGetPlayer(sessionToken, out Player player))
             {
                 throw FaultFactory.Create(ServiceErrorCode.SessionExpired);
             }
