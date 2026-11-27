@@ -710,6 +710,24 @@ namespace SushiGo.Client.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Invite friends.
+        /// </summary>
+        public static string InviteFriendsTitleText {
+            get {
+                return ResourceManager.GetString("InviteFriendsTitleText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Invite to game.
+        /// </summary>
+        public static string InviteToGameButtonText {
+            get {
+                return ResourceManager.GetString("InviteToGameButtonText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Log out.
         /// </summary>
         public static string LogOutButtonText {

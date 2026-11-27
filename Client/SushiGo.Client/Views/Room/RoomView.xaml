@@ -82,10 +82,14 @@
             <StackPanel HorizontalAlignment="Center" VerticalAlignment="Top"
                         Margin="0,440,0,0"
                         Orientation="Horizontal">
-                <room:PlayerSlotView x:Name="PlayerOneSlotView" Margin="20,0" />
-                <room:PlayerSlotView x:Name="PlayerTwoSlotView" Margin="20,0" />
-                <room:PlayerSlotView x:Name="PlayerThreeSlotView" Margin="20,0" />
-                <room:PlayerSlotView x:Name="PlayerFourSlotView" Margin="20,0" />
+                <room:PlayerSlotView x:Name="PlayerOneSlotView" Margin="20,0"
+                                     InviteRequested="PlayerSlotView_InviteRequested" />
+                <room:PlayerSlotView x:Name="PlayerTwoSlotView" Margin="20,0"
+                                     InviteRequested="PlayerSlotView_InviteRequested" />
+                <room:PlayerSlotView x:Name="PlayerThreeSlotView" Margin="20,0"
+                                     InviteRequested="PlayerSlotView_InviteRequested" />
+                <room:PlayerSlotView x:Name="PlayerFourSlotView" Margin="20,0"
+                                     InviteRequested="PlayerSlotView_InviteRequested" />
             </StackPanel>
 
             <StackPanel x:Name="HostControlsPanel"
@@ -151,6 +155,20 @@
                                            VerticalAlignment="Center"
                                            Saved="RoomSettingsView_Saved"
                                            Cancelled="RoomSettingsView_Cancelled" />
+                </Grid>
+            </Viewbox>
+        </Grid>
+
+        <Grid x:Name="InviteFriendsOverlay"
+              Background="#99000000"
+              Visibility="Collapsed">
+            <Viewbox Stretch="Uniform">
+                <Grid Width="1920" Height="1080">
+                    <room:InviteFriendsView x:Name="InviteFriendsView"
+                                            Width="820"
+                                            HorizontalAlignment="Center"
+                                            VerticalAlignment="Center"
+                                            Closed="InviteFriendsView_Closed" />
                 </Grid>
             </Viewbox>
         </Grid>

@@ -5,7 +5,6 @@ using System.ServiceModel;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Threading;
 using log4net;
 using SushiGo.Client.Properties;
 using SushiGo.Client.ServiceAccess;
@@ -43,7 +42,7 @@ namespace SushiGo.Client.Views.Room
 
         private readonly PlayerSlotView[] playerSlots;
 
-        private readonly DispatcherTimer copiedPopupTimer;
+        private readonly TimedPopup copiedPopup;
 
         private int selectedRounds = DefaultRoundsPerMatch;
 
@@ -55,7 +54,7 @@ namespace SushiGo.Client.Views.Room
             this.roomCode = roomCode;
             players = new List<RoomPlayer>(roomPlayers);
             playerSlots = new[] { PlayerOneSlotView, PlayerTwoSlotView, PlayerThreeSlotView, PlayerFourSlotView };
-            copiedPopupTimer = CreateCopiedPopupTimer();
+            copiedPopup = new TimedPopup(CopiedPopup, TimeSpan.FromMilliseconds(CopiedPopupMilliseconds));
             ShowRoom(isHost);
             ShowPlayers();
             SubscribeToRoomEvents();
@@ -72,7 +71,7 @@ namespace SushiGo.Client.Views.Room
             try
             {
                 Clipboard.SetText(roomCode);
-                ShowCopiedPopup();
+                copiedPopup.Show();
             }
             catch (COMException ex)
             {
@@ -104,19 +103,41 @@ namespace SushiGo.Client.Views.Room
             HideRoomSettingsOverlay();
         }
 
+        private async void PlayerSlotView_InviteRequested(object sender, EventArgs e)
+        {
+            ShowOverlay(InviteFriendsOverlay);
+            await InviteFriendsView.ActivateAsync();
+        }
+
+        private void InviteFriendsView_Closed(object sender, EventArgs e)
+        {
+            InviteFriendsView.Deactivate();
+            HideOverlay(InviteFriendsOverlay);
+        }
+
         private void ShowRoomSettingsOverlay()
         {
-            SetRoomControlsEnabled(false);
-            RoomSettingsOverlay.Visibility = Visibility.Visible;
+            ShowOverlay(RoomSettingsOverlay);
             RoomSettingsView.Activate(selectedRounds, selectedTurnTimeSeconds);
         }
 
         private void HideRoomSettingsOverlay()
         {
             RoomSettingsView.Deactivate();
-            RoomSettingsOverlay.Visibility = Visibility.Collapsed;
-            SetRoomControlsEnabled(true);
+            HideOverlay(RoomSettingsOverlay);
             GameSettingsButton.Focus();
+        }
+
+        private void ShowOverlay(UIElement overlay)
+        {
+            SetRoomControlsEnabled(false);
+            overlay.Visibility = Visibility.Visible;
+        }
+
+        private void HideOverlay(UIElement overlay)
+        {
+            overlay.Visibility = Visibility.Collapsed;
+            SetRoomControlsEnabled(true);
         }
 
         private void SetRoomControlsEnabled(bool isEnabled)
@@ -125,16 +146,6 @@ namespace SushiGo.Client.Views.Room
             CopyRoomCodeButton.IsEnabled = isEnabled;
             StartGameButton.IsEnabled = isEnabled;
             GameSettingsButton.IsEnabled = isEnabled;
-        }
-
-        private DispatcherTimer CreateCopiedPopupTimer()
-        {
-            DispatcherTimer timer = new DispatcherTimer
-            {
-                Interval = TimeSpan.FromMilliseconds(CopiedPopupMilliseconds)
-            };
-            timer.Tick += OnCopiedPopupTimerTick;
-            return timer;
         }
 
         private void ShowRoom(bool isHost)
@@ -205,7 +216,7 @@ namespace SushiGo.Client.Views.Room
 
         private void OnRoomClosed()
         {
-            HideCopiedPopup();
+            copiedPopup.Hide();
             UnsubscribeFromRoomEvents();
             RoomConnectionStore.Close();
             MessageBox.Show(Strings.RoomClosedMessage);
@@ -214,7 +225,7 @@ namespace SushiGo.Client.Views.Room
 
         private void OnMatchStarting(MatchSetup setup)
         {
-            HideCopiedPopup();
+            copiedPopup.Hide();
             UnsubscribeFromRoomEvents();
             ViewNavigator.Show(new MatchView(setup));
         }
@@ -226,34 +237,16 @@ namespace SushiGo.Client.Views.Room
 
         private void ShowConnectionLost()
         {
-            HideCopiedPopup();
+            copiedPopup.Hide();
             UnsubscribeFromRoomEvents();
             RoomConnectionStore.Close();
             MessageBox.Show(Strings.ServerConnectionErrorMessage);
             ViewNavigator.Show(new MainMenuView());
         }
 
-        private void OnCopiedPopupTimerTick(object sender, EventArgs e)
-        {
-            HideCopiedPopup();
-        }
-
-        private void ShowCopiedPopup()
-        {
-            copiedPopupTimer.Stop();
-            CopiedPopup.IsOpen = true;
-            copiedPopupTimer.Start();
-        }
-
-        private void HideCopiedPopup()
-        {
-            copiedPopupTimer.Stop();
-            CopiedPopup.IsOpen = false;
-        }
-
         private void LeaveRoom()
         {
-            HideCopiedPopup();
+            copiedPopup.Hide();
             UnsubscribeFromRoomEvents();
             RoomConnectionStore.Leave();
         }

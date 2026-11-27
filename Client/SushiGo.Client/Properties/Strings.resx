@@ -586,4 +586,10 @@
   <data name="TooManyRegistrationsMessage" xml:space="preserve">
     <value>You're registering too many accounts! Try again later!</value>
   </data>
+  <data name="InviteFriendsTitleText" xml:space="preserve">
+    <value>Invite friends</value>
+  </data>
+  <data name="InviteToGameButtonText" xml:space="preserve">
+    <value>Invite to game</value>
+  </data>
 </root>

@@ -4,14 +4,12 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:resources="clr-namespace:SushiGo.Client.Properties"
-             xmlns:converters="clr-namespace:SushiGo.Client.Views.Shared"
+             xmlns:shared="clr-namespace:SushiGo.Client.Views.Shared"
              xmlns:server="clr-namespace:SushiGo.Client.SushiGoServer"
              mc:Ignorable="d"
              Loaded="ProfileSidePanelView_Loaded"
              d:DesignHeight="1080" d:DesignWidth="590">
     <UserControl.Resources>
-        <converters:AvatarIdToImageConverter x:Key="AvatarIdToImageConverter" />
-
         <x:Array x:Key="DesignPlayers" Type="server:ListedPlayer">
             <server:ListedPlayer Username="Sakura" AvatarId="3" FavoriteColor="#BD4136" />
             <server:ListedPlayer Username="Hiroshi" AvatarId="7" FavoriteColor="#5A72C4" />
@@ -27,25 +25,7 @@
                     Click="ListedPlayerButton_Click">
                 <Border Padding="12" CornerRadius="18"
                         Background="{StaticResource CardBrush}">
-                    <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto" />
-                            <ColumnDefinition Width="*" />
-                        </Grid.ColumnDefinitions>
-                        <Grid Width="64" Height="64">
-                            <Ellipse Fill="{Binding FavoriteColor}" />
-                            <Image Width="56" Height="56"
-                                   Source="{Binding AvatarId, Converter={StaticResource AvatarIdToImageConverter}}" />
-                        </Grid>
-                        <TextBlock Grid.Column="1"
-                                   Margin="18,0,0,0"
-                                   VerticalAlignment="Center"
-                                   TextTrimming="CharacterEllipsis"
-                                   FontFamily="{StaticResource ProtestStrikeFontFamily}"
-                                   FontSize="22"
-                                   Foreground="{StaticResource DarkBrush}"
-                                   Text="{Binding Username}" />
-                    </Grid>
+                    <shared:ListedPlayerView />
                 </Border>
             </Button>
         </DataTemplate>

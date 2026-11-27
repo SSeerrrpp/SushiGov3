@@ -100,6 +100,9 @@
     <Compile Include="Views\MainMenu\MainMenuView.xaml.cs">
       <DependentUpon>MainMenuView.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Views\Room\InviteFriendsView.xaml.cs">
+      <DependentUpon>InviteFriendsView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Views\Room\PlayerSlotView.xaml.cs">
       <DependentUpon>PlayerSlotView.xaml</DependentUpon>
     </Compile>
@@ -124,6 +127,10 @@
     <Compile Include="Views\Shared\AvatarIdToImageConverter.cs" />
     <Compile Include="Views\Shared\AvatarResources.cs" />
     <Compile Include="Views\Shared\CardResources.cs" />
+    <Compile Include="Views\Shared\ListedPlayerView.xaml.cs">
+      <DependentUpon>ListedPlayerView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Shared\TimedPopup.cs" />
     <Compile Include="Views\Authentication\VerifyAccountView.xaml.cs">
       <DependentUpon>VerifyAccountView.xaml</DependentUpon>
     </Compile>
@@ -165,6 +172,14 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="Views\Profile\FriendshipActionsView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\Room\InviteFriendsView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\Shared\ListedPlayerView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

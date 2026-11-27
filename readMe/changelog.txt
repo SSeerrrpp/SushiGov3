@@ -141,3 +141,16 @@ Registration limit per IP address
 * New CallerAddress class in SushiGo.Services reads the caller IP for the log-in lockout and the registration limit
 * RegisterMenuView shows TooManyRegistrationsMessage: "You're registering too many accounts! Try again later!" and its Spanish translation
 * The client needs Update Service Reference (and the usual identity cleanup in its App.config)
+
+Invite friends screen in the room (no invitations sent yet)
+
+* Empty player slots in RoomView show a + instead of three dots and work as a button
+* Clicking an empty slot opens the new InviteFriendsView over the room, the same size as the game settings panel. It lists your friends with a blue "Invite to game" button (no action yet), shows NoFriendsMessage when the list is empty and closes with Close or Esc
+* New shared ListedPlayerView (avatar on a circle of the favorite color and the username). The side panel rows and the invite list both use it
+* The copied room code popup timer moved to the new Views\Shared\TimedPopup. RoomView shares one ShowOverlay and HideOverlay pair for both overlays, and its code-behind is back under 300 lines (it had 302)
+* New strings in English and Spanish: InviteFriendsTitleText and InviteToGameButtonText
+* No server or contract change
+
+Empty player slot fixed
+
+* The empty slot button in PlayerSlotView now sets Width and Height to 210. Without them it took the 100 x 25 size of the default Button style in App.xaml, so it was drawn as a small oval instead of the full circle with a + in the middle

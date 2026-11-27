@@ -1,4 +1,5 @@
-﻿using System.Windows;
+﻿using System;
+using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using SushiGo.Client.SushiGoServer;
@@ -13,13 +14,15 @@ namespace SushiGo.Client.Views.Room
             InitializeComponent();
         }
 
+        public event EventHandler InviteRequested;
+
         public void ShowPlayer(RoomPlayer player, bool isHost)
         {
             ColorEllipse.Fill = CreateBrush(player.FavoriteColor);
             AvatarImage.Source = AvatarResources.GetAvatar(player.AvatarId);
             UsernameText.Text = player.Username;
             UsernameText.FontWeight = isHost ? FontWeights.Bold : FontWeights.Normal;
-            EmptyPanel.Visibility = Visibility.Collapsed;
+            InviteButton.Visibility = Visibility.Collapsed;
             PlayerPanel.Visibility = Visibility.Visible;
         }
 
@@ -27,7 +30,12 @@ namespace SushiGo.Client.Views.Room
         {
             UsernameText.Text = string.Empty;
             PlayerPanel.Visibility = Visibility.Collapsed;
-            EmptyPanel.Visibility = Visibility.Visible;
+            InviteButton.Visibility = Visibility.Visible;
+        }
+
+        private void InviteButton_Click(object sender, RoutedEventArgs e)
+        {
+            InviteRequested?.Invoke(this, EventArgs.Empty);
         }
 
         private static Brush CreateBrush(string hexColor)

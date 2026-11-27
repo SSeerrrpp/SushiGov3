@@ -12,14 +12,25 @@
                 <EllipseGeometry Center="105,105" RadiusX="105" RadiusY="105" />
             </Grid.Clip>
 
-            <Grid x:Name="EmptyPanel">
-                <Ellipse Fill="#D9D9D9" />
-                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
-                    <Ellipse Width="26" Height="26" Margin="8,0" Fill="#8C8C8C" />
-                    <Ellipse Width="26" Height="26" Margin="8,0" Fill="#8C8C8C" />
-                    <Ellipse Width="26" Height="26" Margin="8,0" Fill="#8C8C8C" />
-                </StackPanel>
-            </Grid>
+            <Button x:Name="InviteButton"
+                    Width="210" Height="210"
+                    Cursor="Hand"
+                    Click="InviteButton_Click">
+                <Button.Template>
+                    <ControlTemplate TargetType="Button">
+                        <Grid>
+                            <Ellipse x:Name="SlotEllipse" Fill="#D9D9D9" />
+                            <Rectangle Width="90" Height="16" RadiusX="8" RadiusY="8" Fill="#8C8C8C" />
+                            <Rectangle Width="16" Height="90" RadiusX="8" RadiusY="8" Fill="#8C8C8C" />
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="SlotEllipse" Property="Fill" Value="#C9C9C9" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Button.Template>
+            </Button>
 
             <Grid x:Name="PlayerPanel" Visibility="Collapsed">
                 <Ellipse x:Name="ColorEllipse" />

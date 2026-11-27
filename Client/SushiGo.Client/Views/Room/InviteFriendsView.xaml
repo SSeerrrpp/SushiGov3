@@ -1,0 +1,82 @@
+﻿<UserControl x:Class="SushiGo.Client.Views.Room.InviteFriendsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:resources="clr-namespace:SushiGo.Client.Properties"
+             xmlns:server="clr-namespace:SushiGo.Client.SushiGoServer"
+             xmlns:shared="clr-namespace:SushiGo.Client.Views.Shared"
+             mc:Ignorable="d"
+             d:DesignHeight="720" d:DesignWidth="820">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Resources/SettingsPanelStyles.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <x:Array x:Key="DesignFriends" Type="server:ListedPlayer">
+                <server:ListedPlayer Username="Sakura" AvatarId="3" FavoriteColor="#BD4136" />
+                <server:ListedPlayer Username="Hiroshi" AvatarId="7" FavoriteColor="#5A72C4" />
+                <server:ListedPlayer Username="Mei" AvatarId="12" FavoriteColor="#EBA85C" />
+            </x:Array>
+
+            <DataTemplate x:Key="InvitableFriendTemplate" DataType="server:ListedPlayer">
+                <Border Margin="0,0,0,12" Padding="12" CornerRadius="18"
+                        Background="{StaticResource CardBrush}">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <shared:ListedPlayerView />
+                        <Button Grid.Column="1"
+                                Width="200" Height="48"
+                                Margin="12,0,0,0"
+                                Style="{StaticResource FlatButtonStyle}"
+                                Background="{StaticResource PrimaryButtonBrush}"
+                                HorizontalContentAlignment="Center"
+                                FontSize="22"
+                                Content="{x:Static resources:Strings.InviteToGameButtonText}" />
+                    </Grid>
+                </Border>
+            </DataTemplate>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <Border Padding="100,40"
+            Background="White"
+            BorderBrush="#E0D4C0"
+            BorderThickness="1"
+            CornerRadius="16"
+            TextElement.FontFamily="{StaticResource ProtestStrikeFontFamily}"
+            TextElement.FontSize="30"
+            TextElement.Foreground="{StaticResource DarkBrush}">
+        <StackPanel>
+            <TextBlock Style="{StaticResource SettingsTitleStyle}"
+                       Text="{x:Static resources:Strings.InviteFriendsTitleText}" />
+
+            <Grid Height="440">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <ItemsControl x:Name="FriendsItemsControl"
+                                  ItemTemplate="{StaticResource InvitableFriendTemplate}"
+                                  d:ItemsSource="{StaticResource DesignFriends}" />
+                </ScrollViewer>
+                <TextBlock x:Name="FriendsMessage"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"
+                           TextWrapping="Wrap"
+                           TextAlignment="Center"
+                           FontSize="26" />
+            </Grid>
+
+            <StackPanel Margin="0,32,0,0" Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button x:Name="CloseButton"
+                        Style="{StaticResource OverlayButtonStyle}"
+                        Background="{StaticResource BrandRedBrush}"
+                        Content="{x:Static resources:Strings.CloseButtonText}"
+                        Click="CloseButton_Click" />
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</UserControl>
