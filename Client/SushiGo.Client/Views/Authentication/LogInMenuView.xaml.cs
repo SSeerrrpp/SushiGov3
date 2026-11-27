@@ -91,6 +91,9 @@ namespace SushiGo.Client.Views.Authentication
                     MessageBox.Show(Strings.AccountNotVerifiedMessage);
                     ViewNavigator.Show(new VerifyAccountView(identifier));
                     break;
+                case LogInStatus.TooManyAttempts:
+                    StatusMessage.Content = Strings.TooManyLogInAttemptsMessage;
+                    break;
                 default:
                     StatusMessage.Content = Strings.InvalidCredentialsMessage;
                     break;

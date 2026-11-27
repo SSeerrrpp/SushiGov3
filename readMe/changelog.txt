@@ -86,3 +86,49 @@ Card class renamed
 * CardCatalog.FindByRoot renamed FindByKey. The tests, Deck, Match, MatchPlayer, MatchScoring and PlayedCard use the new names
 * Contract: SelectCard(cardRoot) is SelectCard(cardKey) and RevealedCard.CardRoot is RevealedCard.CardKey. The client needs Update Service Reference (and the usual identity cleanup in its App.config)
 * Client: HandCard.Key, MatchBoard, MatchView and CardResources use key instead of root
+
+Friendship entity matches its table
+
+* Friendship.ReceivedAt renamed RespondedAt and mapped to the responded_at column. The old mapping pointed to received_at, which does not exist, so loading a whole Friendship row would have failed with "Invalid column name"
+* No database change: create_tables.sql already has responded_at
+
+Add, accept, decline and remove friends from a profile
+
+* AccountView of another player shows friendship buttons where the owner sees Log out: Add friend, Request sent (disabled), Accept request with Decline next to it, or Remove friend (asks for confirmation first). The buttons live in the new FriendshipActionsView
+* New operations in IFriendshipService: SendFriendRequest, RemoveFriend and DeclineFriendRequest, with SendFriendRequestStatus, RemoveFriendStatus and DeclineFriendRequestStatus, and the usual fault boundary
+* PlayerProfile has a new FriendshipStatus member (PlayerFriendshipStatus: None, RequestSent, RequestReceived, Friends, seen from the player who asks)
+* Sending a request to a player who already sent you one accepts it. Declining a request or removing a friend deletes the row, so either player can send a new request later. Two requests at the same moment are answered with the row that won instead of an error
+* FriendshipStatus.Declined deleted, because nothing writes it any more
+* FriendshipDao: FindFriendship, CreateRequest, AcceptRequest and DeleteFriendship. GetPlayerProfile now hides unverified accounts, like the search
+* New strings in English and Spanish: AddFriendButtonText, AcceptFriendRequestButtonText, DeclineFriendRequestButtonText, FriendRequestSentText, RemoveFriendButtonText, RemoveFriendConfirmationMessage
+* The client needs Update Service Reference (and the usual identity cleanup in its App.config). No database change
+
+Friendship button colors
+
+* Add friend and Accept request use the primary blue (PrimaryButtonBrush), Request sent uses the new gray InactiveButtonBrush in Colors.xaml, and Remove friend and Decline stay red
+
+Log-in lockout after repeated wrong passwords
+
+* New LogInAttemptRegistry in SushiGo.Logic\Accounts: after 5 wrong passwords within 15 minutes, the account cannot log in for 15 minutes. A correct password clears the count. The count is per account, so typing the username or the email counts the same
+* New constants in AccountRules: MaxFailedLogInAttempts, FailedLogInWindowMinutes and LogInLockMinutes
+* LogIn checks the lock before BCrypt and returns the new LogInStatus.TooManyAttempts. LogIn now has the standard fault boundary and is split into TryLogIn, CheckLogIn and StartSession
+* LogInMenuView shows the new TooManyLogInAttemptsMessage (English and Spanish)
+* New tests in LogInAttemptRegistryTests
+* The client needs Update Service Reference (and the usual identity cleanup in its App.config). No database change
+
+Log-in lockout per IP address
+
+* LogInAttemptRegistry counts wrong passwords per account and caller IP address, so a lock only blocks the PC that made the failed attempts. Another player can no longer lock someone out
+* SushiGoService.Account reads the caller IP from the connection (RemoteEndpointMessageProperty) in the new GetCallerIpAddress, with "unknown" when it is missing
+* New test IsLocked_LockedFromOtherIpAddress_ReturnsFalse; the other tests pass an IP address
+* No contract change, so the client needs nothing new
+
+Verification code protection
+
+* A new verification code can be asked for only 60 seconds after the last one (VerificationRules.ResendCooldownSeconds), per account. This stops inbox flooding and slows guessing to 5 tries per minute. No database change: the send time is ExpiresAt minus the code lifetime
+* ResendVerificationCode returns the new ResendVerificationCodeStatus (Sent, TooSoon, EmailFailed) instead of bool. Unknown and verified accounts still get Sent, so the answer does not reveal them
+* Each guess takes an attempt in one SQL statement (VerificationCodeDao.TryAddAttempt replaces AddFailedAttempt), so guesses sent at the same moment cannot go past the limit of 5
+* The code check, the resend and the email moved from SushiGoService.Account.cs to the new SushiGo.Services\Accounts\AccountVerifier, which keeps the service file under 300 lines
+* VerifyAccount and ResendVerificationCode now have the standard fault boundary
+* VerifyAccountView shows the new ResendTooSoonMessage (English and Spanish)
+* The client needs Update Service Reference (and the usual identity cleanup in its App.config)

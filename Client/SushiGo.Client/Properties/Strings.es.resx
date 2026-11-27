@@ -559,4 +559,28 @@
   <data name="RequestsTabText" xml:space="preserve">
     <value>Solicitudes</value>
   </data>
+  <data name="AcceptFriendRequestButtonText" xml:space="preserve">
+    <value>Aceptar solicitud</value>
+  </data>
+  <data name="AddFriendButtonText" xml:space="preserve">
+    <value>Agregar amigo</value>
+  </data>
+  <data name="DeclineFriendRequestButtonText" xml:space="preserve">
+    <value>Rechazar</value>
+  </data>
+  <data name="FriendRequestSentText" xml:space="preserve">
+    <value>Solicitud enviada</value>
+  </data>
+  <data name="RemoveFriendButtonText" xml:space="preserve">
+    <value>Eliminar amigo</value>
+  </data>
+  <data name="RemoveFriendConfirmationMessage" xml:space="preserve">
+    <value>¿Eliminar a {0} de tus amigos?</value>
+  </data>
+  <data name="TooManyLogInAttemptsMessage" xml:space="preserve">
+    <value>Demasiados intentos fallidos. Inténtalo de nuevo en unos minutos.</value>
+  </data>
+  <data name="ResendTooSoonMessage" xml:space="preserve">
+    <value>Espera un momento antes de pedir un código nuevo.</value>
+  </data>
 </root>

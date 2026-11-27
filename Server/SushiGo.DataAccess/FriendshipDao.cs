@@ -65,5 +65,54 @@ namespace SushiGo.DataAccess
                     .ToList();
             }
         }
+
+        public Friendship FindFriendship(int profileId, int otherProfileId)
+        {
+            using (SushiGoContext context = new SushiGoContext())
+            {
+                return context.Friendships.FirstOrDefault(friendship =>
+                    (friendship.RequesterId == profileId && friendship.ReceiverId == otherProfileId)
+                    || (friendship.RequesterId == otherProfileId && friendship.ReceiverId == profileId));
+            }
+        }
+
+        public void CreateRequest(int requesterId, int receiverId)
+        {
+            using (SushiGoContext context = new SushiGoContext())
+            {
+                context.Friendships.Add(new Friendship
+                {
+                    RequesterId = requesterId,
+                    ReceiverId = receiverId,
+                    Status = FriendshipStatus.Pending
+                });
+                context.SaveChanges();
+            }
+        }
+
+        public void AcceptRequest(int friendshipId)
+        {
+            using (SushiGoContext context = new SushiGoContext())
+            {
+                Friendship friendship = context.Friendships.Find(friendshipId);
+                friendship.Status = FriendshipStatus.Accepted;
+                friendship.RespondedAt = DateTime.UtcNow;
+                context.SaveChanges();
+            }
+        }
+
+        public void DeleteFriendship(int friendshipId)
+        {
+            using (SushiGoContext context = new SushiGoContext())
+            {
+                Friendship friendship = context.Friendships.Find(friendshipId);
+
+                if (friendship != null)
+                {
+                    context.Friendships.Remove(friendship);
+                    context.SaveChanges();
+                }
+            }
+        }
     }
 }

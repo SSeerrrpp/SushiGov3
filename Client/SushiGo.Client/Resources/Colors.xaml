@@ -7,6 +7,7 @@
     <SolidColorBrush x:Key="DarkBrush" Color="#1C1C1C" />
     <SolidColorBrush x:Key="PrimaryButtonBrush" Color="#5A72C4" />
     <SolidColorBrush x:Key="SecondaryButtonBrush" Color="#EBA85C" />
+    <SolidColorBrush x:Key="InactiveButtonBrush" Color="#9A9A9A" />
     <SolidColorBrush x:Key="DividerBrush" Color="#A89F88" />
     <SolidColorBrush x:Key="SidePanelBrush" Color="#E3DAC5" />
     <SolidColorBrush x:Key="CardBrush" Color="#F1EAD8" />

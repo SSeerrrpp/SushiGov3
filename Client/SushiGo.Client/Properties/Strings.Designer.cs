@@ -61,6 +61,15 @@ namespace SushiGo.Client.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Accept request.
+        /// </summary>
+        public static string AcceptFriendRequestButtonText {
+            get {
+                return ResourceManager.GetString("AcceptFriendRequestButtonText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Account created. We sent a verification code to your email..
         /// </summary>
         public static string AccountCreatedMessage {
@@ -106,6 +115,15 @@ namespace SushiGo.Client.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Add friend.
+        /// </summary>
+        public static string AddFriendButtonText {
+            get {
+                return ResourceManager.GetString("AddFriendButtonText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to You are already in a room..
         /// </summary>
         public static string AlreadyInRoomMessage {
@@ -129,6 +147,42 @@ namespace SushiGo.Client.Properties {
         public static string BackButtonText {
             get {
                 return ResourceManager.GetString("BackButtonText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Decline.
+        /// </summary>
+        public static string DeclineFriendRequestButtonText {
+            get {
+                return ResourceManager.GetString("DeclineFriendRequestButtonText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Request sent.
+        /// </summary>
+        public static string FriendRequestSentText {
+            get {
+                return ResourceManager.GetString("FriendRequestSentText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Remove friend.
+        /// </summary>
+        public static string RemoveFriendButtonText {
+            get {
+                return ResourceManager.GetString("RemoveFriendButtonText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Remove {0} from your friends?.
+        /// </summary>
+        public static string RemoveFriendConfirmationMessage {
+            get {
+                return ResourceManager.GetString("RemoveFriendConfirmationMessage", resourceCulture);
             }
         }
         
@@ -625,6 +679,24 @@ namespace SushiGo.Client.Properties {
         public static string LogInSubtitleText {
             get {
                 return ResourceManager.GetString("LogInSubtitleText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Too many failed attempts. Try again in a few minutes.
+        /// </summary>
+        public static string TooManyLogInAttemptsMessage {
+            get {
+                return ResourceManager.GetString("TooManyLogInAttemptsMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Please wait a moment before asking for a new code.
+        /// </summary>
+        public static string ResendTooSoonMessage {
+            get {
+                return ResourceManager.GetString("ResendTooSoonMessage", resourceCulture);
             }
         }
         

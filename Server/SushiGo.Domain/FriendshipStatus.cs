@@ -9,9 +9,6 @@ namespace SushiGo.Domain
         Pending = 0,
 
         [EnumMember]
-        Accepted = 1,
-
-        [EnumMember]
-        Declined = 2
+        Accepted = 1
     }
 }

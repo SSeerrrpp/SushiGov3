@@ -58,6 +58,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Accounts\AccountVerifier.cs" />
     <Compile Include="Contracts\CreateRoomResult.cs" />
     <Compile Include="Contracts\CreateRoomStatus.cs" />
     <Compile Include="Contracts\ListedPlayer.cs" />
@@ -65,6 +66,7 @@
     <Compile Include="Contracts\RoomPlayer.cs" />
     <Compile Include="Contracts\PlayerAccount.cs" />
     <Compile Include="Contracts\VerificationStatus.cs" />
+    <Compile Include="Contracts\ResendVerificationCodeStatus.cs" />
     <Compile Include="FaultFactory.cs" />
     <Compile Include="Contracts\IProfileService.cs" />
     <Compile Include="Contracts\IRoomService.cs" />
@@ -86,6 +88,10 @@
     <Compile Include="Contracts\UpdateFavoriteColorStatus.cs" />
     <Compile Include="Contracts\UpdateAvatarStatus.cs" />
     <Compile Include="Contracts\PlayerProfile.cs" />
+    <Compile Include="Contracts\PlayerFriendshipStatus.cs" />
+    <Compile Include="Contracts\SendFriendRequestStatus.cs" />
+    <Compile Include="Contracts\RemoveFriendStatus.cs" />
+    <Compile Include="Contracts\DeclineFriendRequestStatus.cs" />
     <Compile Include="Notifications\IEmailSender.cs" />
     <Compile Include="Notifications\SmtpEmailSender.cs" />
     <Compile Include="Matches\MatchContractMapper.cs" />

@@ -18,6 +18,7 @@
       <xs:enumeration value="InvalidCredentials" />
       <xs:enumeration value="AccountDeactivated" />
       <xs:enumeration value="AccountNotVerified" />
+      <xs:enumeration value="TooManyAttempts" />
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="LogInStatus" nillable="true" type="tns:LogInStatus" />
@@ -75,6 +76,14 @@
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="VerificationStatus" nillable="true" type="tns:VerificationStatus" />
+  <xs:simpleType name="ResendVerificationCodeStatus">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Sent" />
+      <xs:enumeration value="TooSoon" />
+      <xs:enumeration value="EmailFailed" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="ResendVerificationCodeStatus" nillable="true" type="tns:ResendVerificationCodeStatus" />
   <xs:complexType name="CreateRoomResult">
     <xs:sequence>
       <xs:element minOccurs="0" name="Players" nillable="true" type="tns:ArrayOfRoomPlayer" />
@@ -164,7 +173,7 @@
   <xs:element name="ArrayOfRevealedCard" nillable="true" type="tns:ArrayOfRevealedCard" />
   <xs:complexType name="RevealedCard">
     <xs:sequence>
-      <xs:element minOccurs="0" name="CardRoot" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CardKey" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="Username" nillable="true" type="xs:string" />
     </xs:sequence>
   </xs:complexType>
@@ -233,11 +242,21 @@
     <xs:sequence>
       <xs:element minOccurs="0" name="AvatarId" type="xs:unsignedByte" />
       <xs:element minOccurs="0" name="FavoriteColor" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="FriendshipStatus" type="tns:PlayerFriendshipStatus" />
       <xs:element minOccurs="0" name="Statistics" nillable="true" type="tns:ProfileStats" />
       <xs:element minOccurs="0" name="Username" nillable="true" type="xs:string" />
     </xs:sequence>
   </xs:complexType>
   <xs:element name="PlayerProfile" nillable="true" type="tns:PlayerProfile" />
+  <xs:simpleType name="PlayerFriendshipStatus">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="None" />
+      <xs:enumeration value="RequestSent" />
+      <xs:enumeration value="RequestReceived" />
+      <xs:enumeration value="Friends" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="PlayerFriendshipStatus" nillable="true" type="tns:PlayerFriendshipStatus" />
   <xs:complexType name="ArrayOfListedPlayer">
     <xs:sequence>
       <xs:element minOccurs="0" maxOccurs="unbounded" name="ListedPlayer" nillable="true" type="tns:ListedPlayer" />
@@ -252,4 +271,28 @@
     </xs:sequence>
   </xs:complexType>
   <xs:element name="ListedPlayer" nillable="true" type="tns:ListedPlayer" />
+  <xs:simpleType name="SendFriendRequestStatus">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Sent" />
+      <xs:enumeration value="Accepted" />
+      <xs:enumeration value="AlreadySent" />
+      <xs:enumeration value="AlreadyFriends" />
+      <xs:enumeration value="PlayerNotFound" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="SendFriendRequestStatus" nillable="true" type="tns:SendFriendRequestStatus" />
+  <xs:simpleType name="RemoveFriendStatus">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Removed" />
+      <xs:enumeration value="NotFriends" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="RemoveFriendStatus" nillable="true" type="tns:RemoveFriendStatus" />
+  <xs:simpleType name="DeclineFriendRequestStatus">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Declined" />
+      <xs:enumeration value="NoRequest" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="DeclineFriendRequestStatus" nillable="true" type="tns:DeclineFriendRequestStatus" />
 </xs:schema>

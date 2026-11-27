@@ -15,6 +15,9 @@ namespace SushiGo.Services.Contracts
         AccountDeactivated = 2,
 
         [EnumMember]
-        AccountNotVerified = 3
+        AccountNotVerified = 3,
+
+        [EnumMember]
+        TooManyAttempts = 4
     }
 }

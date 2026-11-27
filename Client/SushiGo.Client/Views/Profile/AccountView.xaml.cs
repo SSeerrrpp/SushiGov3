@@ -172,6 +172,8 @@ namespace SushiGo.Client.Views.Profile
             AccountCard.BorderBrush = CreateBrush(profile.FavoriteColor);
             AvatarImage.Source = AvatarResources.GetAvatar(profile.AvatarId);
             ShowStatistics(profile.Statistics);
+            FriendshipActions.Show(profile.Username, profile.FriendshipStatus);
+            FriendshipActions.Visibility = Visibility.Visible;
         }
 
         private static SolidColorBrush CreateBrush(string hexColorCode)

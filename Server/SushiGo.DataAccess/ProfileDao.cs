@@ -31,7 +31,9 @@ namespace SushiGo.DataAccess
             using (SushiGoContext context = new SushiGoContext())
             {
                 return context.Profiles
-                    .Where(profile => profile.Username == username && !profile.Account.IsDeactivated)
+                    .Where(profile => profile.Username == username
+                        && !profile.Account.IsDeactivated
+                        && profile.Account.IsVerified)
                     .Select(profile => new PlayerSummary
                     {
                         ProfileId = profile.ProfileId,

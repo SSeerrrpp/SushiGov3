@@ -101,10 +101,8 @@ namespace SushiGo.Client.Views.Authentication
 
             try
             {
-                bool isCodeSent = await client.ResendVerificationCodeAsync(identifier);
-                StatusMessage.Content = isCodeSent
-                    ? Strings.CodeResentMessage
-                    : Strings.VerificationEmailFailedMessage;
+                ResendVerificationCodeStatus status = await client.ResendVerificationCodeAsync(identifier);
+                StatusMessage.Content = GetResendMessage(status);
             }
             catch (FaultException<ServiceFault> fault)
             {
@@ -137,6 +135,19 @@ namespace SushiGo.Client.Views.Authentication
             else
             {
                 StatusMessage.Content = GetVerificationErrorMessage(status);
+            }
+        }
+
+        private static string GetResendMessage(ResendVerificationCodeStatus status)
+        {
+            switch (status)
+            {
+                case ResendVerificationCodeStatus.Sent:
+                    return Strings.CodeResentMessage;
+                case ResendVerificationCodeStatus.TooSoon:
+                    return Strings.ResendTooSoonMessage;
+                default:
+                    return Strings.VerificationEmailFailedMessage;
             }
         }
 

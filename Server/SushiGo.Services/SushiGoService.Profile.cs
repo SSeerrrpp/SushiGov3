@@ -140,11 +140,8 @@ namespace SushiGo.Services
 
         private PlayerProfile TryGetPlayerProfile(Guid sessionToken, string username)
         {
-            GetSessionPlayer(sessionToken);
-            string trimmedUsername = username?.Trim();
-            PlayerSummary summary = AccountValidator.IsValidUsername(trimmedUsername)
-                ? profileDao.FindPlayerProfile(trimmedUsername)
-                : null;
+            Player player = GetSessionPlayer(sessionToken);
+            PlayerSummary summary = FindPlayerSummary(username);
 
             if (summary == null)
             {
@@ -156,8 +153,18 @@ namespace SushiGo.Services
                 Username = summary.Username,
                 FavoriteColor = summary.FavoriteColor,
                 AvatarId = summary.AvatarId,
-                Statistics = FindStatistics(summary.ProfileId)
+                Statistics = FindStatistics(summary.ProfileId),
+                FriendshipStatus = FindFriendshipStatus(player.ProfileId, summary.ProfileId)
             };
+        }
+
+        private PlayerSummary FindPlayerSummary(string username)
+        {
+            string trimmedUsername = username?.Trim();
+
+            return AccountValidator.IsValidUsername(trimmedUsername)
+                ? profileDao.FindPlayerProfile(trimmedUsername)
+                : null;
         }
     }
 }

@@ -28,6 +28,6 @@ namespace SushiGo.Services.Contracts
 
         [OperationContract]
         [FaultContract(typeof(ServiceFault))]
-        bool ResendVerificationCode(string identifier);
+        ResendVerificationCodeStatus ResendVerificationCode(string identifier);
     }
 }

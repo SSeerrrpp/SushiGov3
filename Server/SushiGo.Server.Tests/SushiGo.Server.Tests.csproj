@@ -112,6 +112,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Logic\Accounts\AccountValidatorTests.cs" />
+    <Compile Include="Logic\Accounts\LogInAttemptRegistryTests.cs" />
     <Compile Include="Logic\Accounts\ProfileValidatorTests.cs" />
     <Compile Include="Logic\Accounts\SessionRegistryTests.cs" />
     <Compile Include="Logic\Accounts\VerificationCodeGeneratorTests.cs" />

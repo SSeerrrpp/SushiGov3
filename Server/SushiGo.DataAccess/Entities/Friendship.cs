@@ -25,7 +25,7 @@ namespace SushiGo.DataAccess.Entities
         [Column("requested_at")]
         public DateTime RequestedAt { get; set; }
 
-        [Column("received_at")]
-        public DateTime? ReceivedAt { get; set; }
+        [Column("responded_at")]
+        public DateTime? RespondedAt { get; set; }
     }
 }

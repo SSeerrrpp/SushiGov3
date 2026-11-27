@@ -16,5 +16,8 @@ namespace SushiGo.Services.Contracts
 
         [DataMember]
         public ProfileStats Statistics { get; set; }
+
+        [DataMember]
+        public PlayerFriendshipStatus FriendshipStatus { get; set; }
     }
 }

@@ -1,44 +1,95 @@
 ﻿using System;
-using System.Net.Mail;
+using System.Data.Entity.Core;
+using System.ServiceModel;
+using System.ServiceModel.Channels;
 using SushiGo.DataAccess;
-using SushiGo.DataAccess.Entities;
 using SushiGo.DataAccess.Models;
 using SushiGo.Logic.Accounts;
+using SushiGo.Services.Accounts;
 using SushiGo.Services.Contracts;
-using SushiGo.Services.Notifications;
 
 namespace SushiGo.Services
 {
     public partial class SushiGoService : IAccountService
     {
+        private const string UnknownIpAddress = "unknown";
+
         private readonly AccountDao accountDao = new AccountDao();
-        private readonly VerificationCodeDao verificationCodeDao = new VerificationCodeDao();
-        private readonly IEmailSender emailSender = new SmtpEmailSender();
+        private readonly AccountVerifier accountVerifier = new AccountVerifier();
 
         public LogInResult LogIn(string identifier, string password)
         {
-            if (string.IsNullOrWhiteSpace(identifier) || string.IsNullOrEmpty(password))
+            try
             {
-                return new LogInResult { Status = LogInStatus.InvalidCredentials };
+                return TryLogIn(identifier, password);
+            }
+            catch (FaultException<ServiceFault>)
+            {
+                throw;
+            }
+            catch (EntityException ex)
+            {
+                logger.Error("Database unavailable while logging in", ex);
+                throw FaultFactory.Create(ServiceErrorCode.DatabaseUnavailable);
+            }
+            catch (Exception ex)
+            {
+                logger.Error("Unexpected error while logging in", ex);
+                throw FaultFactory.Create(ServiceErrorCode.Unexpected);
+            }
+        }
+
+        private LogInResult TryLogIn(string identifier, string password)
+        {
+            AccountCredentials credentials = FindAccountCredentials(identifier);
+            LogInStatus status = CheckLogIn(credentials, password);
+
+            return status == LogInStatus.Success
+                ? StartSession(credentials)
+                : new LogInResult { Status = status };
+        }
+
+        private static LogInStatus CheckLogIn(AccountCredentials credentials, string password)
+        {
+            if (credentials == null || string.IsNullOrEmpty(password))
+            {
+                return LogInStatus.InvalidCredentials;
             }
 
-            AccountCredentials credentials = accountDao.FindCredentials(identifier.Trim());
+            string ipAddress = GetCallerIpAddress();
 
-            if (credentials == null || !PasswordHasher.IsPasswordMatch(password, credentials.PasswordHash))
+            if (LogInAttemptRegistry.IsLocked(credentials.AccountId, ipAddress, DateTime.UtcNow))
             {
-                return new LogInResult { Status = LogInStatus.InvalidCredentials };
+                return LogInStatus.TooManyAttempts;
             }
+
+            if (!PasswordHasher.IsPasswordMatch(password, credentials.PasswordHash))
+            {
+                LogInAttemptRegistry.RecordFailure(credentials.AccountId, ipAddress, DateTime.UtcNow);
+                return LogInStatus.InvalidCredentials;
+            }
+
+            LogInAttemptRegistry.RecordSuccess(credentials.AccountId, ipAddress);
 
             if (credentials.IsDeactivated)
             {
-                return new LogInResult { Status = LogInStatus.AccountDeactivated };
+                return LogInStatus.AccountDeactivated;
             }
 
-            if (!credentials.IsVerified)
-            {
-                return new LogInResult { Status = LogInStatus.AccountNotVerified };
-            }
+            return credentials.IsVerified ? LogInStatus.Success : LogInStatus.AccountNotVerified;
+        }
 
+        private static string GetCallerIpAddress()
+        {
+            MessageProperties properties = OperationContext.Current.IncomingMessageProperties;
+
+            return properties.TryGetValue(RemoteEndpointMessageProperty.Name, out object property)
+                ? ((RemoteEndpointMessageProperty)property).Address
+                : UnknownIpAddress;
+        }
+
+        private static LogInResult StartSession(AccountCredentials credentials)
+        {
             Player player = new Player(
                 credentials.ProfileId,
                 credentials.Username,
@@ -103,7 +154,7 @@ namespace SushiGo.Services
             };
 
             int accountId = accountDao.CreateAccount(newAccount);
-            bool isCodeSent = SendNewVerificationCode(accountId, email);
+            bool isCodeSent = accountVerifier.SendNewCode(accountId, email);
 
             return isCodeSent ? RegistrationStatus.Success : RegistrationStatus.VerificationEmailFailed;
         }
@@ -130,6 +181,28 @@ namespace SushiGo.Services
 
         public VerificationStatus VerifyAccount(string identifier, string code)
         {
+            try
+            {
+                return TryVerifyAccount(identifier, code);
+            }
+            catch (FaultException<ServiceFault>)
+            {
+                throw;
+            }
+            catch (EntityException ex)
+            {
+                logger.Error("Database unavailable while verifying an account", ex);
+                throw FaultFactory.Create(ServiceErrorCode.DatabaseUnavailable);
+            }
+            catch (Exception ex)
+            {
+                logger.Error("Unexpected error while verifying an account", ex);
+                throw FaultFactory.Create(ServiceErrorCode.Unexpected);
+            }
+        }
+
+        private VerificationStatus TryVerifyAccount(string identifier, string code)
+        {
             VerificationStatus status = VerificationStatus.InvalidCode;
             AccountCredentials credentials = FindAccountCredentials(identifier);
 
@@ -139,23 +212,41 @@ namespace SushiGo.Services
             }
             else if (credentials != null && code != null)
             {
-                status = CheckVerificationCode(credentials.AccountId, code.Trim());
+                status = accountVerifier.CheckCode(credentials.AccountId, code.Trim());
             }
 
             return status;
         }
 
-        public bool ResendVerificationCode(string identifier)
+        public ResendVerificationCodeStatus ResendVerificationCode(string identifier)
         {
-            bool isCodeSent = true;
+            try
+            {
+                return TryResendVerificationCode(identifier);
+            }
+            catch (FaultException<ServiceFault>)
+            {
+                throw;
+            }
+            catch (EntityException ex)
+            {
+                logger.Error("Database unavailable while resending a verification code", ex);
+                throw FaultFactory.Create(ServiceErrorCode.DatabaseUnavailable);
+            }
+            catch (Exception ex)
+            {
+                logger.Error("Unexpected error while resending a verification code", ex);
+                throw FaultFactory.Create(ServiceErrorCode.Unexpected);
+            }
+        }
+
+        private ResendVerificationCodeStatus TryResendVerificationCode(string identifier)
+        {
             AccountCredentials credentials = FindAccountCredentials(identifier);
 
-            if (credentials != null && !credentials.IsVerified)
-            {
-                isCodeSent = SendNewVerificationCode(credentials.AccountId, credentials.Email);
-            }
-
-            return isCodeSent;
+            return credentials == null || credentials.IsVerified
+                ? ResendVerificationCodeStatus.Sent
+                : accountVerifier.ResendCode(credentials.AccountId, credentials.Email);
         }
 
         private AccountCredentials FindAccountCredentials(string identifier)
@@ -168,66 +259,6 @@ namespace SushiGo.Services
             }
 
             return credentials;
-        }
-
-        private VerificationStatus CheckVerificationCode(int accountId, string code)
-        {
-            VerificationCode storedCode = verificationCodeDao.FindCode(accountId);
-            VerificationStatus status;
-
-            if (storedCode == null || storedCode.ExpiresAt < DateTime.UtcNow)
-            {
-                status = VerificationStatus.CodeExpired;
-            }
-            else if (storedCode.FailedAttempts >= VerificationRules.MaxFailedAttempts)
-            {
-                status = VerificationStatus.TooManyAttempts;
-            }
-            else if (storedCode.Code == code)
-            {
-                verificationCodeDao.MarkAccountAsVerified(accountId, storedCode.VerificationCodeId);
-                status = VerificationStatus.Success;
-            }
-            else
-            {
-                verificationCodeDao.AddFailedAttempt(storedCode.VerificationCodeId);
-                status = VerificationStatus.InvalidCode;
-            }
-
-            return status;
-        }
-
-        private bool SendNewVerificationCode(int accountId, string email)
-        {
-            bool isCodeSent = false;
-            VerificationCode newCode = new VerificationCode
-            {
-                AccountId = accountId,
-                Code = VerificationCodeGenerator.GenerateCode(),
-                ExpiresAt = DateTime.UtcNow.AddMinutes(VerificationRules.CodeLifetimeMinutes)
-            };
-
-            verificationCodeDao.SaveCode(newCode);
-
-            try
-            {
-                emailSender.SendVerificationCode(email, newCode.Code);
-                isCodeSent = true;
-            }
-            catch (SmtpException ex)
-            {
-                logger.Error($"Could not send a verification code to account {accountId}", ex);
-            }
-            catch (InvalidOperationException ex)
-            {
-                logger.Error("Email settings are incomplete", ex);
-            }
-            catch (FormatException ex)
-            {
-                logger.Error($"Account {accountId} has an invalid email address", ex);
-            }
-
-            return isCodeSent;
         }
     }
 }

@@ -4,6 +4,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:resources="clr-namespace:SushiGo.Client.Properties"
+             xmlns:profile="clr-namespace:SushiGo.Client.Views.Profile"
              xmlns:settings="clr-namespace:SushiGo.Client.Views.AccountSettings"
              mc:Ignorable="d"
              d:DesignHeight="720" d:DesignWidth="1280"
@@ -187,6 +188,10 @@
                     FontSize="32"
                     Content="{x:Static resources:Strings.LogOutButtonText}"
                     Click="LogOutButton_Click" />
+
+            <profile:FriendshipActionsView x:Name="FriendshipActions"
+                                         Canvas.Right="200" Canvas.Top="815"
+                                         Visibility="Collapsed" />
 
             <Grid x:Name="AccountSettingsOverlay"
                   Width="1920" Height="1080"

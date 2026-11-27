@@ -137,6 +137,9 @@ namespace SushiGo.Client.SushiGoServer {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         AccountNotVerified = 3,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        TooManyAttempts = 4,
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -441,6 +444,20 @@ namespace SushiGo.Client.SushiGoServer {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         TooManyAttempts = 3,
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="ResendVerificationCodeStatus", Namespace="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts")]
+    public enum ResendVerificationCodeStatus : int {
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Sent = 0,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        TooSoon = 1,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        EmailFailed = 2,
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -966,7 +983,7 @@ namespace SushiGo.Client.SushiGoServer {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string CardRootField;
+        private string CardKeyField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string UsernameField;
@@ -982,14 +999,14 @@ namespace SushiGo.Client.SushiGoServer {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public string CardRoot {
+        public string CardKey {
             get {
-                return this.CardRootField;
+                return this.CardKeyField;
             }
             set {
-                if ((object.ReferenceEquals(this.CardRootField, value) != true)) {
-                    this.CardRootField = value;
-                    this.RaisePropertyChanged("CardRoot");
+                if ((object.ReferenceEquals(this.CardKeyField, value) != true)) {
+                    this.CardKeyField = value;
+                    this.RaisePropertyChanged("CardKey");
                 }
             }
         }
@@ -1395,6 +1412,9 @@ namespace SushiGo.Client.SushiGoServer {
         private string FavoriteColorField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private SushiGo.Client.SushiGoServer.PlayerFriendshipStatus FriendshipStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private SushiGo.Client.SushiGoServer.ProfileStats StatisticsField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -1437,6 +1457,19 @@ namespace SushiGo.Client.SushiGoServer {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public SushiGo.Client.SushiGoServer.PlayerFriendshipStatus FriendshipStatus {
+            get {
+                return this.FriendshipStatusField;
+            }
+            set {
+                if ((this.FriendshipStatusField.Equals(value) != true)) {
+                    this.FriendshipStatusField = value;
+                    this.RaisePropertyChanged("FriendshipStatus");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public SushiGo.Client.SushiGoServer.ProfileStats Statistics {
             get {
                 return this.StatisticsField;
@@ -1470,6 +1503,23 @@ namespace SushiGo.Client.SushiGoServer {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
             }
         }
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PlayerFriendshipStatus", Namespace="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts")]
+    public enum PlayerFriendshipStatus : int {
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        None = 0,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        RequestSent = 1,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        RequestReceived = 2,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Friends = 3,
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -1549,6 +1599,48 @@ namespace SushiGo.Client.SushiGoServer {
         }
     }
     
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SendFriendRequestStatus", Namespace="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts")]
+    public enum SendFriendRequestStatus : int {
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Sent = 0,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Accepted = 1,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        AlreadySent = 2,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        AlreadyFriends = 3,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        PlayerNotFound = 4,
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="RemoveFriendStatus", Namespace="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts")]
+    public enum RemoveFriendStatus : int {
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Removed = 0,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        NotFriends = 1,
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="DeclineFriendRequestStatus", Namespace="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts")]
+    public enum DeclineFriendRequestStatus : int {
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Declined = 0,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        NoRequest = 1,
+    }
+    
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ServiceModel.ServiceContractAttribute(ConfigurationName="SushiGoServer.IAccountService")]
     public interface IAccountService {
@@ -1590,10 +1682,10 @@ namespace SushiGo.Client.SushiGoServer {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAccountService/ResendVerificationCode", ReplyAction="http://tempuri.org/IAccountService/ResendVerificationCodeResponse")]
         [System.ServiceModel.FaultContractAttribute(typeof(SushiGo.Client.SushiGoServer.ServiceFault), Action="http://tempuri.org/IAccountService/ResendVerificationCodeServiceFaultFault", Name="ServiceFault", Namespace="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts")]
-        bool ResendVerificationCode(string identifier);
+        SushiGo.Client.SushiGoServer.ResendVerificationCodeStatus ResendVerificationCode(string identifier);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAccountService/ResendVerificationCode", ReplyAction="http://tempuri.org/IAccountService/ResendVerificationCodeResponse")]
-        System.Threading.Tasks.Task<bool> ResendVerificationCodeAsync(string identifier);
+        System.Threading.Tasks.Task<SushiGo.Client.SushiGoServer.ResendVerificationCodeStatus> ResendVerificationCodeAsync(string identifier);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -1663,11 +1755,11 @@ namespace SushiGo.Client.SushiGoServer {
             return base.Channel.VerifyAccountAsync(identifier, code);
         }
         
-        public bool ResendVerificationCode(string identifier) {
+        public SushiGo.Client.SushiGoServer.ResendVerificationCodeStatus ResendVerificationCode(string identifier) {
             return base.Channel.ResendVerificationCode(identifier);
         }
         
-        public System.Threading.Tasks.Task<bool> ResendVerificationCodeAsync(string identifier) {
+        public System.Threading.Tasks.Task<SushiGo.Client.SushiGoServer.ResendVerificationCodeStatus> ResendVerificationCodeAsync(string identifier) {
             return base.Channel.ResendVerificationCodeAsync(identifier);
         }
     }
@@ -1710,10 +1802,10 @@ namespace SushiGo.Client.SushiGoServer {
         System.Threading.Tasks.Task ReportMatchScreenReadyAsync();
         
         [System.ServiceModel.OperationContractAttribute(IsOneWay=true, IsInitiating=false, Action="http://tempuri.org/IRoomService/SelectCard")]
-        void SelectCard(string cardRoot);
+        void SelectCard(string cardKey);
         
         [System.ServiceModel.OperationContractAttribute(IsOneWay=true, IsInitiating=false, Action="http://tempuri.org/IRoomService/SelectCard")]
-        System.Threading.Tasks.Task SelectCardAsync(string cardRoot);
+        System.Threading.Tasks.Task SelectCardAsync(string cardKey);
         
         [System.ServiceModel.OperationContractAttribute(IsOneWay=true, IsInitiating=false, Action="http://tempuri.org/IRoomService/ClearSelection")]
         void ClearSelection();
@@ -1827,12 +1919,12 @@ namespace SushiGo.Client.SushiGoServer {
             return base.Channel.ReportMatchScreenReadyAsync();
         }
         
-        public void SelectCard(string cardRoot) {
-            base.Channel.SelectCard(cardRoot);
+        public void SelectCard(string cardKey) {
+            base.Channel.SelectCard(cardKey);
         }
         
-        public System.Threading.Tasks.Task SelectCardAsync(string cardRoot) {
-            return base.Channel.SelectCardAsync(cardRoot);
+        public System.Threading.Tasks.Task SelectCardAsync(string cardKey) {
+            return base.Channel.SelectCardAsync(cardKey);
         }
         
         public void ClearSelection() {
@@ -1961,6 +2053,27 @@ namespace SushiGo.Client.SushiGoServer {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IFriendshipService/SearchPlayers", ReplyAction="http://tempuri.org/IFriendshipService/SearchPlayersResponse")]
         System.Threading.Tasks.Task<SushiGo.Client.SushiGoServer.ListedPlayer[]> SearchPlayersAsync(System.Guid sessionToken, string username);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IFriendshipService/SendFriendRequest", ReplyAction="http://tempuri.org/IFriendshipService/SendFriendRequestResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(SushiGo.Client.SushiGoServer.ServiceFault), Action="http://tempuri.org/IFriendshipService/SendFriendRequestServiceFaultFault", Name="ServiceFault", Namespace="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts")]
+        SushiGo.Client.SushiGoServer.SendFriendRequestStatus SendFriendRequest(System.Guid sessionToken, string username);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IFriendshipService/SendFriendRequest", ReplyAction="http://tempuri.org/IFriendshipService/SendFriendRequestResponse")]
+        System.Threading.Tasks.Task<SushiGo.Client.SushiGoServer.SendFriendRequestStatus> SendFriendRequestAsync(System.Guid sessionToken, string username);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IFriendshipService/RemoveFriend", ReplyAction="http://tempuri.org/IFriendshipService/RemoveFriendResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(SushiGo.Client.SushiGoServer.ServiceFault), Action="http://tempuri.org/IFriendshipService/RemoveFriendServiceFaultFault", Name="ServiceFault", Namespace="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts")]
+        SushiGo.Client.SushiGoServer.RemoveFriendStatus RemoveFriend(System.Guid sessionToken, string username);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IFriendshipService/RemoveFriend", ReplyAction="http://tempuri.org/IFriendshipService/RemoveFriendResponse")]
+        System.Threading.Tasks.Task<SushiGo.Client.SushiGoServer.RemoveFriendStatus> RemoveFriendAsync(System.Guid sessionToken, string username);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IFriendshipService/DeclineFriendRequest", ReplyAction="http://tempuri.org/IFriendshipService/DeclineFriendRequestResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(SushiGo.Client.SushiGoServer.ServiceFault), Action="http://tempuri.org/IFriendshipService/DeclineFriendRequestServiceFaultFault", Name="ServiceFault", Namespace="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts")]
+        SushiGo.Client.SushiGoServer.DeclineFriendRequestStatus DeclineFriendRequest(System.Guid sessionToken, string username);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IFriendshipService/DeclineFriendRequest", ReplyAction="http://tempuri.org/IFriendshipService/DeclineFriendRequestResponse")]
+        System.Threading.Tasks.Task<SushiGo.Client.SushiGoServer.DeclineFriendRequestStatus> DeclineFriendRequestAsync(System.Guid sessionToken, string username);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -2012,6 +2125,30 @@ namespace SushiGo.Client.SushiGoServer {
         
         public System.Threading.Tasks.Task<SushiGo.Client.SushiGoServer.ListedPlayer[]> SearchPlayersAsync(System.Guid sessionToken, string username) {
             return base.Channel.SearchPlayersAsync(sessionToken, username);
+        }
+        
+        public SushiGo.Client.SushiGoServer.SendFriendRequestStatus SendFriendRequest(System.Guid sessionToken, string username) {
+            return base.Channel.SendFriendRequest(sessionToken, username);
+        }
+        
+        public System.Threading.Tasks.Task<SushiGo.Client.SushiGoServer.SendFriendRequestStatus> SendFriendRequestAsync(System.Guid sessionToken, string username) {
+            return base.Channel.SendFriendRequestAsync(sessionToken, username);
+        }
+        
+        public SushiGo.Client.SushiGoServer.RemoveFriendStatus RemoveFriend(System.Guid sessionToken, string username) {
+            return base.Channel.RemoveFriend(sessionToken, username);
+        }
+        
+        public System.Threading.Tasks.Task<SushiGo.Client.SushiGoServer.RemoveFriendStatus> RemoveFriendAsync(System.Guid sessionToken, string username) {
+            return base.Channel.RemoveFriendAsync(sessionToken, username);
+        }
+        
+        public SushiGo.Client.SushiGoServer.DeclineFriendRequestStatus DeclineFriendRequest(System.Guid sessionToken, string username) {
+            return base.Channel.DeclineFriendRequest(sessionToken, username);
+        }
+        
+        public System.Threading.Tasks.Task<SushiGo.Client.SushiGoServer.DeclineFriendRequestStatus> DeclineFriendRequestAsync(System.Guid sessionToken, string username) {
+            return base.Channel.DeclineFriendRequestAsync(sessionToken, username);
         }
     }
 }

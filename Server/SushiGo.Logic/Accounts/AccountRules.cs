@@ -14,5 +14,9 @@
         public const int MinPasswordLength = 8;
         public const int MaxPasswordLength = 64;
         public const string PasswordPattern = @"^(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).+$";
+
+        public const int MaxFailedLogInAttempts = 5;
+        public const int FailedLogInWindowMinutes = 15;
+        public const int LogInLockMinutes = 15;
     }
 }

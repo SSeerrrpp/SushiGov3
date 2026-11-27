@@ -5,6 +5,10 @@ namespace SushiGo.DataAccess
 {
     public class VerificationCodeDao
     {
+        private const string AddAttemptCommand =
+            "UPDATE VerificationCode SET failed_attempts = failed_attempts + 1 "
+            + "WHERE id = @p0 AND failed_attempts < @p1";
+
         public VerificationCode FindCode(int accountId)
         {
             using (SushiGoContext context = new SushiGoContext())
@@ -34,14 +38,13 @@ namespace SushiGo.DataAccess
             }
         }
 
-        public void AddFailedAttempt(int verificationCodeId)
+        public bool TryAddAttempt(int verificationCodeId, int maxAttempts)
         {
             using (SushiGoContext context = new SushiGoContext())
             {
-                VerificationCode storedCode = context.VerificationCodes.Find(verificationCodeId);
-                storedCode.FailedAttempts++;
-                context.SaveChanges();
+                int updatedRows = context.Database.ExecuteSqlCommand(AddAttemptCommand, verificationCodeId, maxAttempts);
 
+                return updatedRows == 1;
             }
         }
 
