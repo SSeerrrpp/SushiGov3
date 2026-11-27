@@ -4,6 +4,8 @@
     {
         public const int RoomCodeLength = 6;
 
+        public const int RoomInvitationLifetimeSeconds = 60;
+
         public const int MinPlayersPerRoom = 2;
 
         public const int MaxPlayersPerRoom = 4;

@@ -8,7 +8,8 @@ namespace SushiGo.Client.Views.Shared
     {
         private const string NameKeySuffix = "CardName";
         private const string DescriptionKeySuffix = "CardDescription";
-        private const string ArtworkFolderUri = "pack://application:,,,/Resources/Images/CardArtwork/";
+        private const string ArtworkFolderUri =
+            "pack://application:,,,/SushiGo.Client;component/Resources/Images/CardArtwork/";
         private const string ArtworkExtension = ".jpeg";
         private const int ArtworkDecodeWidth = 400;
 

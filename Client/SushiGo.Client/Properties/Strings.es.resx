@@ -592,4 +592,22 @@
   <data name="InviteToGameButtonText" xml:space="preserve">
     <value>Invitar a la partida</value>
   </data>
+  <data name="RoomInvitesTabText" xml:space="preserve">
+    <value>Invitaciones</value>
+  </data>
+  <data name="NoRoomInvitesMessage" xml:space="preserve">
+    <value>No tienes invitaciones a salas</value>
+  </data>
+  <data name="InvitedButtonText" xml:space="preserve">
+    <value>Invitado</value>
+  </data>
+  <data name="InviteNotFriendsMessage" xml:space="preserve">
+    <value>Solo puedes invitar a tus amigos</value>
+  </data>
+  <data name="InviteAlreadyInRoomMessage" xml:space="preserve">
+    <value>{0} ya está en la sala</value>
+  </data>
+  <data name="InviteRoomUnavailableMessage" xml:space="preserve">
+    <value>La sala está llena o la partida ya empezó</value>
+  </data>
 </root>

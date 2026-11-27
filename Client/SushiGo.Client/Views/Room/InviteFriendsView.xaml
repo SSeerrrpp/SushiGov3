@@ -37,7 +37,9 @@
                                 Background="{StaticResource PrimaryButtonBrush}"
                                 HorizontalContentAlignment="Center"
                                 FontSize="22"
-                                Content="{x:Static resources:Strings.InviteToGameButtonText}" />
+                                Tag="{Binding Username}"
+                                Content="{x:Static resources:Strings.InviteToGameButtonText}"
+                                Click="InviteButton_Click" />
                     </Grid>
                 </Border>
             </DataTemplate>
@@ -70,7 +72,9 @@
                            FontSize="26" />
             </Grid>
 
-            <StackPanel Margin="0,32,0,0" Orientation="Horizontal" HorizontalAlignment="Right">
+            <TextBlock x:Name="InviteMessage" Style="{StaticResource SettingsMessageStyle}" />
+
+            <StackPanel Margin="0,16,0,0" Orientation="Horizontal" HorizontalAlignment="Right">
                 <Button x:Name="CloseButton"
                         Style="{StaticResource OverlayButtonStyle}"
                         Background="{StaticResource BrandRedBrush}"

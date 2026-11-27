@@ -64,6 +64,8 @@
     <Compile Include="Lobbies\JoinLobbyStatus.cs" />
     <Compile Include="Lobbies\Lobby.cs" />
     <Compile Include="Lobbies\LobbyRegistry.cs" />
+    <Compile Include="Lobbies\PendingRoomInvitation.cs" />
+    <Compile Include="Lobbies\RoomInvitationRegistry.cs" />
     <Compile Include="Accounts\LogInAttemptRegistry.cs" />
     <Compile Include="Accounts\Player.cs" />
     <Compile Include="Matches\Match.cs" />

@@ -3,6 +3,7 @@ using System.ServiceModel;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Media;
 using log4net;
 using SushiGo.Client.Properties;
 using SushiGo.Client.ServiceAccess;
@@ -13,6 +14,8 @@ namespace SushiGo.Client.Views.Room
 {
     public partial class InviteFriendsView : UserControl
     {
+        private const string InvitedButtonBrushKey = "InactiveButtonBrush";
+
         private static readonly ILog logger = LogManager.GetLogger(typeof(InviteFriendsView));
 
         public InviteFriendsView()
@@ -28,6 +31,7 @@ namespace SushiGo.Client.Views.Room
             CloseButton.Focus();
             FriendsItemsControl.ItemsSource = null;
             FriendsMessage.Text = string.Empty;
+            InviteMessage.Text = string.Empty;
             await LoadFriendsAsync();
         }
 
@@ -39,6 +43,71 @@ namespace SushiGo.Client.Views.Room
         private void CloseButton_Click(object sender, RoutedEventArgs e)
         {
             Closed?.Invoke(this, EventArgs.Empty);
+        }
+
+        private async void InviteButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (sender is Button inviteButton && inviteButton.Tag is string username)
+            {
+                inviteButton.IsEnabled = false;
+                await InviteAsync(inviteButton, username);
+            }
+        }
+
+        private async Task InviteAsync(Button inviteButton, string username)
+        {
+            RoomServiceClient client = RoomConnectionStore.Client;
+
+            try
+            {
+                InviteToRoomStatus status = client == null
+                    ? InviteToRoomStatus.NotInRoom
+                    : await client.InviteToRoomAsync(username);
+                ShowInviteResult(inviteButton, username, status);
+            }
+            catch (FaultException<ServiceFault> fault)
+            {
+                logger.Error("Could not invite a friend to the room", fault);
+                inviteButton.IsEnabled = true;
+                ServiceErrorReporter.Report(fault.Detail.ErrorCode);
+            }
+            catch (Exception ex) when (ex is CommunicationException || ex is TimeoutException)
+            {
+                logger.Error("Could not invite a friend to the room", ex);
+                inviteButton.IsEnabled = true;
+                InviteMessage.Text = Strings.ServerConnectionErrorMessage;
+            }
+        }
+
+        private void ShowInviteResult(Button inviteButton, string username, InviteToRoomStatus status)
+        {
+            if (status == InviteToRoomStatus.Sent || status == InviteToRoomStatus.AlreadyInvited)
+            {
+                inviteButton.Content = Strings.InvitedButtonText;
+                inviteButton.Background = (Brush)FindResource(InvitedButtonBrushKey);
+                InviteMessage.Text = string.Empty;
+                return;
+            }
+
+            inviteButton.IsEnabled = true;
+            InviteMessage.Text = GetInviteErrorMessage(status, username);
+        }
+
+        private static string GetInviteErrorMessage(InviteToRoomStatus status, string username)
+        {
+            switch (status)
+            {
+                case InviteToRoomStatus.NotFriends:
+                    return Strings.InviteNotFriendsMessage;
+                case InviteToRoomStatus.AlreadyInRoom:
+                    return string.Format(Strings.InviteAlreadyInRoomMessage, username);
+                case InviteToRoomStatus.RoomUnavailable:
+                    return Strings.InviteRoomUnavailableMessage;
+                case InviteToRoomStatus.PlayerNotFound:
+                    return Strings.PlayerNotFoundMessage;
+                default:
+                    return Strings.UnexpectedErrorMessage;
+            }
         }
 
         private async Task LoadFriendsAsync()

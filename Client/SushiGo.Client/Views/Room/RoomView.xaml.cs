@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Runtime.InteropServices;
 using System.ServiceModel;
 using System.Threading.Tasks;
 using System.Windows;
@@ -68,14 +67,9 @@ namespace SushiGo.Client.Views.Room
 
         private void CopyRoomCodeButton_Click(object sender, RoutedEventArgs e)
         {
-            try
+            if (ClipboardCopier.TryCopy(roomCode))
             {
-                Clipboard.SetText(roomCode);
                 copiedPopup.Show();
-            }
-            catch (COMException ex)
-            {
-                logger.Warn($"Could not copy room code {roomCode} to the clipboard", ex);
             }
         }
 

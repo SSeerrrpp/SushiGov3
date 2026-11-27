@@ -154,3 +154,20 @@ Invite friends screen in the room (no invitations sent yet)
 Empty player slot fixed
 
 * The empty slot button in PlayerSlotView now sets Width and Height to 210. Without them it took the 100 x 25 size of the default Button style in App.xaml, so it was drawn as a small oval instead of the full circle with a + in the middle
+
+Avatars and card artwork load in the designer
+
+* AvatarResources and CardResources use pack URIs that name the assembly (pack://application:,,,/SushiGo.Client;component/...). The short form only works when SushiGo.Client is the running application, so the Visual Studio designer threw "Cannot locate resource" for the avatars in ProfileSidePanelView. The running game loads the same files as before
+
+Room invitations and notification indicators
+
+* Invite to game now sends an invitation. New InviteToRoom(username) in IRoomService with InviteToRoomStatus (Sent, NotInRoom, PlayerNotFound, NotFriends, AlreadyInvited, AlreadyInRoom, RoomUnavailable) and the usual fault boundary. Only accepted friends can be invited, while the room is not full and its match has not started. After it works the button turns gray and reads Invited
+* New RoomInvitationRegistry and PendingRoomInvitation in SushiGo.Logic\Lobbies keep invitations in memory for 60 seconds (GameRules.RoomInvitationLifetimeSeconds), with RoomInvitationRegistryTests. LobbyRegistry has FindLobbyCode and IsJoinable, with new tests
+* New RoomInviter in SushiGo.Services\Rooms holds the invitation checks. RoomCallbackRegistry.NotifyDeparture replaces NotifyRoomOfDeparture in SushiGoService.Room.cs, which also lost an unused using and the wrong "Serilog" in its TODOs
+* New GetNotifications in IProfileService returns the friend requests and the room invitations (RoomInvitation: username, color, avatar, room code, seconds left) in one call. GetFriendRequests was removed because GetNotifications replaces it
+* ProfileSidePanelView has a third tab, Room Invites. Each invitation shows the player who sent it, the room code and a Copy button. The rows disappear when their minute is over
+* Red indicators: RequestIndicator and RoomInviteIndicator on the tabs, and a bigger NotificationIndicator on the avatar square when either is on
+* New NotificationWatcher asks the server every 15 seconds while the side panel is shown, and when Requests or Room Invites is clicked
+* New ClipboardCopier in Views\Shared, used by RoomView and the invitation rows
+* New strings in English and Spanish: RoomInvitesTabText, NoRoomInvitesMessage, InvitedButtonText, InviteNotFriendsMessage, InviteAlreadyInRoomMessage, InviteRoomUnavailableMessage
+* The client needs Update Service Reference (and the usual identity cleanup in its App.config). No database change

@@ -21,5 +21,9 @@ namespace SushiGo.Services.Contracts
         [OperationContract]
         [FaultContract(typeof(ServiceFault))]
         PlayerProfile GetPlayerProfile(Guid sessionToken, string username);
+
+        [OperationContract]
+        [FaultContract(typeof(ServiceFault))]
+        PlayerNotifications GetNotifications(Guid sessionToken);
     }
 }

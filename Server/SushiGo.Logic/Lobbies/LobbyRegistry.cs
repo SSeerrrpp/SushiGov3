@@ -128,6 +128,22 @@ namespace SushiGo.Logic.Lobbies
             }
         }
 
+        public static string FindLobbyCode(int profileId)
+        {
+            lock (lobbiesLock)
+            {
+                return FindLobbyOf(profileId)?.Code;
+            }
+        }
+
+        public static bool IsJoinable(string code)
+        {
+            lock (lobbiesLock)
+            {
+                return lobbies.TryGetValue(code, out Lobby lobby) && !lobby.IsMatchStarted && !lobby.IsFull;
+            }
+        }
+
         private static JoinLobbyStatus CheckJoin(Player player, Lobby lobby)
         {
             if (FindLobbyOf(player.ProfileId) != null)

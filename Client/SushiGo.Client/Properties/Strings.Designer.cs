@@ -728,6 +728,60 @@ namespace SushiGo.Client.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Room Invites.
+        /// </summary>
+        public static string RoomInvitesTabText {
+            get {
+                return ResourceManager.GetString("RoomInvitesTabText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to You don't have room invites.
+        /// </summary>
+        public static string NoRoomInvitesMessage {
+            get {
+                return ResourceManager.GetString("NoRoomInvitesMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Invited.
+        /// </summary>
+        public static string InvitedButtonText {
+            get {
+                return ResourceManager.GetString("InvitedButtonText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to You can only invite your friends.
+        /// </summary>
+        public static string InviteNotFriendsMessage {
+            get {
+                return ResourceManager.GetString("InviteNotFriendsMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} is already in the room.
+        /// </summary>
+        public static string InviteAlreadyInRoomMessage {
+            get {
+                return ResourceManager.GetString("InviteAlreadyInRoomMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The room is full or the match already started.
+        /// </summary>
+        public static string InviteRoomUnavailableMessage {
+            get {
+                return ResourceManager.GetString("InviteRoomUnavailableMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Log out.
         /// </summary>
         public static string LogOutButtonText {

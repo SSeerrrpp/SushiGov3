@@ -6,6 +6,7 @@ using SushiGo.DataAccess;
 using SushiGo.DataAccess.Models;
 using SushiGo.Logic.Accounts;
 using SushiGo.Services.Contracts;
+using SushiGo.Services.Rooms;
 
 namespace SushiGo.Services
 {
@@ -86,6 +87,39 @@ namespace SushiGo.Services
                 logger.Error("Unexpected error while loading a player profile", ex);
                 throw FaultFactory.Create(ServiceErrorCode.Unexpected);
             }
+        }
+
+        public PlayerNotifications GetNotifications(Guid sessionToken)
+        {
+            try
+            {
+                return TryGetNotifications(sessionToken);
+            }
+            catch (FaultException<ServiceFault>)
+            {
+                throw;
+            }
+            catch (EntityException ex)
+            {
+                logger.Error("Database unavailable while loading notifications", ex);
+                throw FaultFactory.Create(ServiceErrorCode.DatabaseUnavailable);
+            }
+            catch (Exception ex)
+            {
+                logger.Error("Unexpected error while loading notifications", ex);
+                throw FaultFactory.Create(ServiceErrorCode.Unexpected);
+            }
+        }
+
+        private PlayerNotifications TryGetNotifications(Guid sessionToken)
+        {
+            Player player = GetSessionPlayer(sessionToken);
+
+            return new PlayerNotifications
+            {
+                FriendRequests = ToListedPlayers(friendshipDao.FindFriendRequests(player.ProfileId)),
+                RoomInvitations = RoomInviter.FindInvitations(player.ProfileId, DateTime.UtcNow)
+            };
         }
 
         private ProfileStats FindStatistics(int profileId)

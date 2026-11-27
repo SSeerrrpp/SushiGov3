@@ -21,6 +21,10 @@ namespace SushiGo.Services.Contracts
         [FaultContract(typeof(ServiceFault))]
         StartMatchStatus StartMatch(MatchSettings settings);
 
+        [OperationContract(IsInitiating = false)]
+        [FaultContract(typeof(ServiceFault))]
+        InviteToRoomStatus InviteToRoom(string username);
+
         [OperationContract(IsOneWay = true, IsInitiating = false)]
         void ReportMatchScreenReady();
 

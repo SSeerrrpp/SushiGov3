@@ -10,7 +10,8 @@ namespace SushiGo.Client.Views.Shared
 
         private const byte AvatarCount = 25;
 
-        private const string AvatarFolderUri = "pack://application:,,,/Resources/Images/Avatars/";
+        private const string AvatarFolderUri =
+            "pack://application:,,,/SushiGo.Client;component/Resources/Images/Avatars/";
 
         private const string AvatarFilePrefix = "Avatar";
 

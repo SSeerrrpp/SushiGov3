@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data.Entity.Core;
 using System.Linq;
-using System.Security.Cryptography;
 using System.ServiceModel;
 using System.Threading;
 using SushiGo.Logic;
@@ -16,9 +16,11 @@ namespace SushiGo.Services
 {
     public partial class SushiGoService : IRoomService
     {
+        private readonly RoomInviter roomInviter = new RoomInviter();
+
         private Player roomPlayer;
 
-        // TODO: Add the try/catch fault boundary and TryCreateRoom with Serilog logging (standard 15.5).
+        // TODO: Add the try/catch fault boundary and TryCreateRoom (standard 15.5).
         public CreateRoomResult CreateRoom(Guid sessionToken)
         {
             Player player = GetSessionPlayer(sessionToken);
@@ -46,7 +48,7 @@ namespace SushiGo.Services
             };
         }
 
-        // TODO: Add the try/catch fault boundary and TryJoinRoom with Serilog logging (standard 15.5).
+        // TODO: Add the try/catch fault boundary and TryJoinRoom (standard 15.5).
         public JoinRoomResult JoinRoom(Guid sessionToken, string roomCode)
         {
             Player player = GetSessionPlayer(sessionToken);
@@ -111,6 +113,28 @@ namespace SushiGo.Services
             catch (Exception ex)
             {
                 logger.Error("Unexpected error while starting a match", ex);
+                throw FaultFactory.Create(ServiceErrorCode.Unexpected);
+            }
+        }
+
+        public InviteToRoomStatus InviteToRoom(string username)
+        {
+            try
+            {
+                return TryInviteToRoom(username);
+            }
+            catch (FaultException<ServiceFault>)
+            {
+                throw;
+            }
+            catch (EntityException ex)
+            {
+                logger.Error("Database unavailable while inviting a friend to a room", ex);
+                throw FaultFactory.Create(ServiceErrorCode.DatabaseUnavailable);
+            }
+            catch (Exception ex)
+            {
+                logger.Error("Unexpected error while inviting a friend to a room", ex);
                 throw FaultFactory.Create(ServiceErrorCode.Unexpected);
             }
         }
@@ -184,6 +208,13 @@ namespace SushiGo.Services
             return RoomContractMapper.ToStartMatchStatus(startStatus);
         }
 
+        private InviteToRoomStatus TryInviteToRoom(string username)
+        {
+            Player player = roomPlayer;
+
+            return player == null ? InviteToRoomStatus.NotInRoom : roomInviter.Invite(player, username);
+        }
+
         private void TryRunOnCurrentMatch(Action<MatchFlow, int> action)
         {
             Player player = roomPlayer;
@@ -225,24 +256,9 @@ namespace SushiGo.Services
                 flow.MarkAway(leavingPlayer.ProfileId);
             }
 
-            NotifyRoomOfDeparture(remainingPlayers, leavingPlayer.Username, isLobbyClosed);
+            RoomCallbackRegistry.NotifyDeparture(remainingPlayers, leavingPlayer.Username, isLobbyClosed);
 
             logger.Info($"Profile {leavingPlayer.ProfileId} left their room");
-        }
-
-        private static void NotifyRoomOfDeparture(
-            List<Player> remainingPlayers,
-            string leavingUsername,
-            bool isLobbyClosed)
-        {
-            if (isLobbyClosed)
-            {
-                RoomCallbackRegistry.Notify(remainingPlayers, callback => callback.NotifyRoomClosed());
-            }
-            else
-            {
-                RoomCallbackRegistry.Notify(remainingPlayers, callback => callback.NotifyPlayerLeft(leavingUsername));
-            }
         }
 
         private static Player GetSessionPlayer(Guid sessionToken)

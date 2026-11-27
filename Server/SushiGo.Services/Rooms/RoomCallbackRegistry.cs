@@ -22,6 +22,21 @@ namespace SushiGo.Services.Rooms
             callbacks.TryRemove(profileId, out IRoomServiceCallback removedCallback);
         }
 
+        public static void NotifyDeparture(
+            IEnumerable<Player> remainingPlayers,
+            string leavingUsername,
+            bool isLobbyClosed)
+        {
+            if (isLobbyClosed)
+            {
+                Notify(remainingPlayers, callback => callback.NotifyRoomClosed());
+            }
+            else
+            {
+                Notify(remainingPlayers, callback => callback.NotifyPlayerLeft(leavingUsername));
+            }
+        }
+
         public static void Notify(IEnumerable<Player> players, Action<IRoomServiceCallback> notification)
         {
             foreach (Player player in players)

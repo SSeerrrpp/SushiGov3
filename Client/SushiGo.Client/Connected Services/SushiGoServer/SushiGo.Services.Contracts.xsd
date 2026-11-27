@@ -148,6 +148,18 @@
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="StartMatchStatus" nillable="true" type="tns:StartMatchStatus" />
+  <xs:simpleType name="InviteToRoomStatus">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Sent" />
+      <xs:enumeration value="NotInRoom" />
+      <xs:enumeration value="PlayerNotFound" />
+      <xs:enumeration value="NotFriends" />
+      <xs:enumeration value="AlreadyInvited" />
+      <xs:enumeration value="AlreadyInRoom" />
+      <xs:enumeration value="RoomUnavailable" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="InviteToRoomStatus" nillable="true" type="tns:InviteToRoomStatus" />
   <xs:complexType name="MatchSetup">
     <xs:sequence>
       <xs:element minOccurs="0" name="Players" nillable="true" type="tns:ArrayOfRoomPlayer" />
@@ -258,6 +270,13 @@
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="PlayerFriendshipStatus" nillable="true" type="tns:PlayerFriendshipStatus" />
+  <xs:complexType name="PlayerNotifications">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="FriendRequests" nillable="true" type="tns:ArrayOfListedPlayer" />
+      <xs:element minOccurs="0" name="RoomInvitations" nillable="true" type="tns:ArrayOfRoomInvitation" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PlayerNotifications" nillable="true" type="tns:PlayerNotifications" />
   <xs:complexType name="ArrayOfListedPlayer">
     <xs:sequence>
       <xs:element minOccurs="0" maxOccurs="unbounded" name="ListedPlayer" nillable="true" type="tns:ListedPlayer" />
@@ -272,6 +291,22 @@
     </xs:sequence>
   </xs:complexType>
   <xs:element name="ListedPlayer" nillable="true" type="tns:ListedPlayer" />
+  <xs:complexType name="ArrayOfRoomInvitation">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="RoomInvitation" nillable="true" type="tns:RoomInvitation" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfRoomInvitation" nillable="true" type="tns:ArrayOfRoomInvitation" />
+  <xs:complexType name="RoomInvitation">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AvatarId" type="xs:unsignedByte" />
+      <xs:element minOccurs="0" name="FavoriteColor" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="RoomCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="SecondsLeft" type="xs:int" />
+      <xs:element minOccurs="0" name="Username" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="RoomInvitation" nillable="true" type="tns:RoomInvitation" />
   <xs:simpleType name="SendFriendRequestStatus">
     <xs:restriction base="xs:string">
       <xs:enumeration value="Sent" />

@@ -89,6 +89,9 @@
     <Compile Include="Contracts\UpdateFavoriteColorStatus.cs" />
     <Compile Include="Contracts\UpdateAvatarStatus.cs" />
     <Compile Include="Contracts\PlayerProfile.cs" />
+    <Compile Include="Contracts\RoomInvitation.cs" />
+    <Compile Include="Contracts\PlayerNotifications.cs" />
+    <Compile Include="Contracts\InviteToRoomStatus.cs" />
     <Compile Include="Contracts\PlayerFriendshipStatus.cs" />
     <Compile Include="Contracts\SendFriendRequestStatus.cs" />
     <Compile Include="Contracts\RemoveFriendStatus.cs" />
@@ -101,6 +104,7 @@
     <Compile Include="Matches\MatchPhase.cs" />
     <Compile Include="Rooms\RoomCallbackRegistry.cs" />
     <Compile Include="Rooms\RoomContractMapper.cs" />
+    <Compile Include="Rooms\RoomInviter.cs" />
     <Compile Include="Contracts\ServiceFault.cs" />
     <Compile Include="Settings\EmailSettings.cs" />
     <Compile Include="SushiGoService.Account.cs" />

@@ -118,6 +118,7 @@
     <Compile Include="Logic\Accounts\SessionRegistryTests.cs" />
     <Compile Include="Logic\Accounts\VerificationCodeGeneratorTests.cs" />
     <Compile Include="Logic\Lobbies\LobbyRegistryTests.cs" />
+    <Compile Include="Logic\Lobbies\RoomInvitationRegistryTests.cs" />
     <Compile Include="Logic\Matches\MatchOptionsTests.cs" />
     <Compile Include="Logic\Matches\MatchRegistryTests.cs" />
     <Compile Include="Logic\Matches\MatchScoringTests.cs" />

@@ -94,6 +94,7 @@
     <Compile Include="Views\Profile\AccountView.xaml.cs">
       <DependentUpon>AccountView.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Views\Profile\NotificationWatcher.cs" />
     <Compile Include="Views\Profile\FriendshipActionsView.xaml.cs">
       <DependentUpon>FriendshipActionsView.xaml</DependentUpon>
     </Compile>
@@ -127,6 +128,7 @@
     <Compile Include="Views\Shared\AvatarIdToImageConverter.cs" />
     <Compile Include="Views\Shared\AvatarResources.cs" />
     <Compile Include="Views\Shared\CardResources.cs" />
+    <Compile Include="Views\Shared\ClipboardCopier.cs" />
     <Compile Include="Views\Shared\ListedPlayerView.xaml.cs">
       <DependentUpon>ListedPlayerView.xaml</DependentUpon>
     </Compile>

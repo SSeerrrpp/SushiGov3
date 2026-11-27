@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections;
 using System.ComponentModel;
 using System.ServiceModel;
 using System.Text.RegularExpressions;
@@ -25,6 +26,8 @@ namespace SushiGo.Client.Views.Profile
 
         private static readonly ILog logger = LogManager.GetLogger(typeof(ProfileSidePanelView));
 
+        private readonly NotificationWatcher notificationWatcher = new NotificationWatcher();
+
         public ProfileSidePanelView()
         {
             InitializeComponent();
@@ -34,6 +37,7 @@ namespace SushiGo.Client.Views.Profile
                 UsernameText.Text = SessionStore.Username;
                 AvatarImage.Source = AvatarResources.GetAvatar(SessionStore.AvatarId);
                 ShowFavoriteColor();
+                notificationWatcher.NotificationsChanged += OnNotificationsChanged;
             }
         }
 
@@ -45,6 +49,13 @@ namespace SushiGo.Client.Views.Profile
             }
 
             await LoadFriendsAsync();
+            notificationWatcher.Start();
+            await notificationWatcher.RefreshAsync();
+        }
+
+        private void ProfileSidePanelView_Unloaded(object sender, RoutedEventArgs e)
+        {
+            notificationWatcher.Stop();
         }
 
         private void StatisticsButton_Click(object sender, RoutedEventArgs e)
@@ -57,18 +68,19 @@ namespace SushiGo.Client.Views.Profile
             ViewNavigator.Show(new AccountView());
         }
 
-        private async void FriendsTabButton_Click(object sender, RoutedEventArgs e)
+        private async void ListTabButton_Click(object sender, RoutedEventArgs e)
         {
             SearchInput.Clear();
             ShowSelectedTab();
-            await LoadFriendsAsync();
-        }
 
-        private async void RequestsTabButton_Click(object sender, RoutedEventArgs e)
-        {
-            SearchInput.Clear();
-            ShowSelectedTab();
-            await LoadFriendRequestsAsync();
+            if (FriendsTabButton.IsChecked == true)
+            {
+                await LoadFriendsAsync();
+            }
+            else
+            {
+                await notificationWatcher.RefreshAsync();
+            }
         }
 
         private async void SearchInput_KeyDown(object sender, KeyEventArgs e)
@@ -104,6 +116,38 @@ namespace SushiGo.Client.Views.Profile
             }
         }
 
+        private void CopyRoomCodeButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (sender is Button copyButton && copyButton.DataContext is RoomInvitation invitation
+                && ClipboardCopier.TryCopy(invitation.RoomCode))
+            {
+                copyButton.Content = Strings.CopiedToolTip;
+            }
+        }
+
+        private void OnNotificationsChanged(object sender, EventArgs e)
+        {
+            ShowPlayers(
+                RequestsItemsControl,
+                RequestsMessage,
+                notificationWatcher.FriendRequests,
+                Strings.NoFriendRequestsMessage);
+            ShowPlayers(
+                RoomInvitesItemsControl,
+                RoomInvitesMessage,
+                notificationWatcher.RoomInvitations,
+                Strings.NoRoomInvitesMessage);
+            RequestIndicator.Visibility = ToVisibility(notificationWatcher.HasFriendRequests);
+            RoomInviteIndicator.Visibility = ToVisibility(notificationWatcher.HasRoomInvitations);
+            NotificationIndicator.Visibility = ToVisibility(
+                notificationWatcher.HasFriendRequests || notificationWatcher.HasRoomInvitations);
+        }
+
+        private static Visibility ToVisibility(bool isVisible)
+        {
+            return isVisible ? Visibility.Visible : Visibility.Collapsed;
+        }
+
         private void ShowFavoriteColor()
         {
             if (SessionStore.FavoriteColor != null)
@@ -115,64 +159,33 @@ namespace SushiGo.Client.Views.Profile
 
         private async Task LoadFriendsAsync()
         {
-            ListedPlayer[] friends = await FetchPlayersAsync(
-                client => client.GetFriendsAsync(SessionStore.SessionToken),
-                FriendsMessage,
-                "Could not load the friends list");
-
-            if (friends != null)
-            {
-                ShowPlayers(FriendsItemsControl, FriendsMessage, friends, Strings.NoFriendsMessage);
-            }
-        }
-
-        private async Task LoadFriendRequestsAsync()
-        {
-            ListedPlayer[] requests = await FetchPlayersAsync(
-                client => client.GetFriendRequestsAsync(SessionStore.SessionToken),
-                RequestsMessage,
-                "Could not load the friend requests");
-
-            if (requests != null)
-            {
-                ShowPlayers(RequestsItemsControl, RequestsMessage, requests, Strings.NoFriendRequestsMessage);
-            }
-        }
-
-        private async Task<ListedPlayer[]> FetchPlayersAsync(
-            Func<FriendshipServiceClient, Task<ListedPlayer[]>> request,
-            TextBlock message,
-            string failureLogMessage)
-        {
             FriendshipServiceClient client = new FriendshipServiceClient();
-            ListedPlayer[] players = null;
 
             try
             {
-                players = await request(client);
+                ListedPlayer[] friends = await client.GetFriendsAsync(SessionStore.SessionToken);
+                ShowPlayers(FriendsItemsControl, FriendsMessage, friends, Strings.NoFriendsMessage);
             }
             catch (FaultException<ServiceFault> fault)
             {
-                logger.Error(failureLogMessage, fault);
+                logger.Error("Could not load the friends list", fault);
                 ServiceErrorReporter.Report(fault.Detail.ErrorCode);
             }
             catch (Exception ex) when (ex is CommunicationException || ex is TimeoutException)
             {
-                logger.Error(failureLogMessage, ex);
-                message.Text = Strings.ServerConnectionErrorMessage;
+                logger.Error("Could not load the friends list", ex);
+                FriendsMessage.Text = Strings.ServerConnectionErrorMessage;
             }
             finally
             {
                 ServiceClientCloser.Close(client);
             }
-
-            return players;
         }
 
-        private static void ShowPlayers(ItemsControl list, TextBlock message, ListedPlayer[] players, string emptyMessage)
+        private static void ShowPlayers(ItemsControl list, TextBlock message, ICollection items, string emptyMessage)
         {
-            list.ItemsSource = players;
-            message.Text = players.Length == 0 ? emptyMessage : string.Empty;
+            list.ItemsSource = items;
+            message.Text = items.Count == 0 ? emptyMessage : string.Empty;
         }
 
         private async Task SearchAsync(string username)
@@ -246,6 +259,10 @@ namespace SushiGo.Client.Views.Profile
             {
                 ShowOnly(RequestsItemsControl, RequestsMessage);
             }
+            else if (RoomInvitesTabButton.IsChecked == true)
+            {
+                ShowOnly(RoomInvitesItemsControl, RoomInvitesMessage);
+            }
             else
             {
                 ShowOnly(FriendsItemsControl, FriendsMessage);
@@ -260,6 +277,8 @@ namespace SushiGo.Client.Views.Profile
                 FriendsMessage,
                 RequestsItemsControl,
                 RequestsMessage,
+                RoomInvitesItemsControl,
+                RoomInvitesMessage,
                 SearchResultsItemsControl,
                 SearchMessage
             };

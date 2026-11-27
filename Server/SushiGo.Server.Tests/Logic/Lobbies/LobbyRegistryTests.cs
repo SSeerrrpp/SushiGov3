@@ -152,6 +152,37 @@ namespace SushiGo.Server.Tests.Logic.Lobbies
             Assert.AreEqual(JoinLobbyStatus.LobbyNotFound, status);
         }
 
+        [TestMethod]
+        public void IsJoinable_OpenLobby_ReturnsTrue()
+        {
+            CreateLobbyWithGuest();
+
+            bool isJoinable = LobbyRegistry.IsJoinable(roomCode);
+
+            Assert.IsTrue(isJoinable);
+        }
+
+        [TestMethod]
+        public void IsJoinable_MatchStarted_ReturnsFalse()
+        {
+            CreateLobbyWithGuest();
+            StartDefaultMatch(HostId, out Match _);
+
+            bool isJoinable = LobbyRegistry.IsJoinable(roomCode);
+
+            Assert.IsFalse(isJoinable);
+        }
+
+        [TestMethod]
+        public void FindLobbyCode_Guest_ReturnsRoomCode()
+        {
+            CreateLobbyWithGuest();
+
+            string foundCode = LobbyRegistry.FindLobbyCode(GuestId);
+
+            Assert.AreEqual(roomCode, foundCode);
+        }
+
         private static Player CreatePlayer(int profileId)
         {
             return new Player(profileId, $"player{profileId}", "#2A9D8F", 1);

@@ -13,10 +13,6 @@ namespace SushiGo.Services.Contracts
 
         [OperationContract]
         [FaultContract(typeof(ServiceFault))]
-        List<ListedPlayer> GetFriendRequests(Guid sessionToken);
-
-        [OperationContract]
-        [FaultContract(typeof(ServiceFault))]
         List<ListedPlayer> SearchPlayers(Guid sessionToken, string username);
 
         [OperationContract]
