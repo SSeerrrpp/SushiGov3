@@ -132,7 +132,7 @@
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
                         <Button Style="{StaticResource HandCardButtonStyle}"
-                                Tag="{Binding Root}"
+                                Tag="{Binding Key}"
                                 Click="HandCardButton_Click">
                             <StackPanel Width="150">
                                 <Border x:Name="CardFrame"

@@ -12,21 +12,21 @@ namespace SushiGo.Client.Views.Shared
         private const string ArtworkExtension = ".jpeg";
         private const int ArtworkDecodeWidth = 400;
 
-        public static string GetName(string root)
+        public static string GetName(string key)
         {
-            return Strings.ResourceManager.GetString(root + NameKeySuffix, Strings.Culture);
+            return Strings.ResourceManager.GetString(key + NameKeySuffix, Strings.Culture);
         }
 
-        public static string GetDescription(string root)
+        public static string GetDescription(string key)
         {
-            return Strings.ResourceManager.GetString(root + DescriptionKeySuffix, Strings.Culture);
+            return Strings.ResourceManager.GetString(key + DescriptionKeySuffix, Strings.Culture);
         }
 
-        public static BitmapImage GetArtwork(string root)
+        public static BitmapImage GetArtwork(string key)
         {
             BitmapImage artwork = new BitmapImage();
             artwork.BeginInit();
-            artwork.UriSource = new Uri(ArtworkFolderUri + root + ArtworkExtension);
+            artwork.UriSource = new Uri(ArtworkFolderUri + key + ArtworkExtension);
             artwork.DecodePixelWidth = ArtworkDecodeWidth;
             artwork.CacheOption = BitmapCacheOption.OnLoad;
             artwork.EndInit();

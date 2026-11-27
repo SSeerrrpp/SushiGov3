@@ -4,15 +4,15 @@ namespace SushiGo.Client.Views.Match
 {
     public class HandCard
     {
-        public HandCard(string root, string name, BitmapImage artwork, bool isSelected)
+        public HandCard(string key, string name, BitmapImage artwork, bool isSelected)
         {
-            Root = root;
+            Key = key;
             Name = name;
             Artwork = artwork;
             IsSelected = isSelected;
         }
 
-        public string Root { get; }
+        public string Key { get; }
 
         public string Name { get; }
 

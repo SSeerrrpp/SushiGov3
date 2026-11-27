@@ -77,23 +77,23 @@ namespace SushiGo.Logic.Matches
             }
         }
 
-        public List<CardDefinition> GetHand(int profileId)
+        public List<Card> GetHand(int profileId)
         {
             lock (matchLock)
             {
                 MatchPlayer player = FindPlayer(profileId);
 
-                return player == null ? new List<CardDefinition>() : new List<CardDefinition>(player.Hand);
+                return player == null ? new List<Card>() : new List<Card>(player.Hand);
             }
         }
 
-        public bool TrySelectCard(int profileId, string cardRoot)
+        public bool TrySelectCard(int profileId, string cardKey)
         {
             lock (matchLock)
             {
                 MatchPlayer player = FindPlayer(profileId);
 
-                return player != null && !player.IsAway && player.TrySelect(cardRoot);
+                return player != null && !player.IsAway && player.TrySelect(cardKey);
             }
         }
 
@@ -236,7 +236,7 @@ namespace SushiGo.Logic.Matches
 
         private void PassHands()
         {
-            List<List<CardDefinition>> passedHands = players.Select(player => player.TakeHand()).ToList();
+            List<List<Card>> passedHands = players.Select(player => player.TakeHand()).ToList();
 
             for (int index = 0; index < players.Count; index++)
             {

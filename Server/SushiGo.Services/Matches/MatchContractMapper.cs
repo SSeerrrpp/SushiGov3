@@ -24,7 +24,7 @@ namespace SushiGo.Services.Matches
             {
                 RoundNumber = match.RoundNumber,
                 TurnNumber = match.TurnNumber,
-                Hand = match.GetHand(profileId).Select(card => card.Root).ToList(),
+                Hand = match.GetHand(profileId).Select(card => card.Key).ToList(),
                 SecondsLeft = secondsLeft,
                 IsLastCard = match.IsLastCard
             };
@@ -33,7 +33,7 @@ namespace SushiGo.Services.Matches
         public static List<RevealedCard> ToRevealedCards(IEnumerable<PlayedCard> playedCards)
         {
             return playedCards
-                .Select(played => new RevealedCard { Username = played.Username, CardRoot = played.Card.Root })
+                .Select(played => new RevealedCard { Username = played.Username, CardKey = played.Card.Key })
                 .ToList();
         }
 

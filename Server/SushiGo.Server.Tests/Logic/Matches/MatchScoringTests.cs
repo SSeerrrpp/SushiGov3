@@ -21,9 +21,9 @@ namespace SushiGo.Server.Tests.Logic.Matches
         [DataRow("SalmonNigiri,Wasabi", 2)]
         [DataRow("Wasabi,Wasabi,EggNigiri,SquidNigiri", 12)]
         [DataRow("Wasabi", 0)]
-        public void ScoreNigiriAndWasabi_PlayedCards_ReturnsRulePoints(string cardRoots, int expectedPoints)
+        public void ScoreNigiriAndWasabi_PlayedCards_ReturnsRulePoints(string cardKeys, int expectedPoints)
         {
-            List<CardDefinition> playedCards = CreateCards(cardRoots);
+            List<Card> playedCards = CreateCards(cardKeys);
 
             int points = MatchScoring.ScoreNigiriAndWasabi(playedCards);
 
@@ -38,7 +38,7 @@ namespace SushiGo.Server.Tests.Logic.Matches
         [DataRow(4, 10)]
         public void ScoreTempura_TempuraCount_ReturnsFivePerPair(int tempuraCount, int expectedPoints)
         {
-            List<CardDefinition> playedCards = CreateCopies("Tempura", tempuraCount);
+            List<Card> playedCards = CreateCopies("Tempura", tempuraCount);
 
             int points = MatchScoring.ScoreTempura(playedCards);
 
@@ -52,7 +52,7 @@ namespace SushiGo.Server.Tests.Logic.Matches
         [DataRow(6, 20)]
         public void ScoreSashimi_SashimiCount_ReturnsTenPerSetOfThree(int sashimiCount, int expectedPoints)
         {
-            List<CardDefinition> playedCards = CreateCopies("Sashimi", sashimiCount);
+            List<Card> playedCards = CreateCopies("Sashimi", sashimiCount);
 
             int points = MatchScoring.ScoreSashimi(playedCards);
 
@@ -69,7 +69,7 @@ namespace SushiGo.Server.Tests.Logic.Matches
         [DataRow(7, 15)]
         public void ScoreDumplings_DumplingCount_ReturnsRulePoints(int dumplingCount, int expectedPoints)
         {
-            List<CardDefinition> playedCards = CreateCopies("Dumpling", dumplingCount);
+            List<Card> playedCards = CreateCopies("Dumpling", dumplingCount);
 
             int points = MatchScoring.ScoreDumplings(playedCards);
 
@@ -79,7 +79,7 @@ namespace SushiGo.Server.Tests.Logic.Matches
         [TestMethod]
         public void ScoreRoundCards_MixedCards_AddsEveryRoundRule()
         {
-            List<CardDefinition> playedCards = CreateCards(
+            List<Card> playedCards = CreateCards(
                 "Wasabi,SalmonNigiri,Tempura,Tempura,Sashimi,Dumpling,Dumpling,MakiRoll3,Pudding");
 
             int points = MatchScoring.ScoreRoundCards(playedCards);
@@ -90,7 +90,7 @@ namespace SushiGo.Server.Tests.Logic.Matches
         [TestMethod]
         public void CountMakiRolls_MakiCards_AddsTheirRolls()
         {
-            List<CardDefinition> playedCards = CreateCards("MakiRoll1,MakiRoll3,MakiRoll2,Tempura");
+            List<Card> playedCards = CreateCards("MakiRoll1,MakiRoll3,MakiRoll2,Tempura");
 
             int rolls = MatchScoring.CountMakiRolls(playedCards);
 
@@ -167,17 +167,17 @@ namespace SushiGo.Server.Tests.Logic.Matches
             CollectionAssert.AreEqual(ParseNumbers(expectedPlacements), placements);
         }
 
-        private static List<CardDefinition> CreateCards(string cardRoots)
+        private static List<Card> CreateCards(string cardKeys)
         {
-            return cardRoots
+            return cardKeys
                 .Split(ListSeparator)
-                .Select(CardCatalog.FindByRoot)
+                .Select(CardCatalog.FindByKey)
                 .ToList();
         }
 
-        private static List<CardDefinition> CreateCopies(string cardRoot, int copies)
+        private static List<Card> CreateCopies(string cardKey, int copies)
         {
-            return Enumerable.Repeat(CardCatalog.FindByRoot(cardRoot), copies).ToList();
+            return Enumerable.Repeat(CardCatalog.FindByKey(cardKey), copies).ToList();
         }
 
         private static List<int> ParseNumbers(string numbers)

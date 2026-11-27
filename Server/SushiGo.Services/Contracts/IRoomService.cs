@@ -25,7 +25,7 @@ namespace SushiGo.Services.Contracts
         void ReportMatchScreenReady();
 
         [OperationContract(IsOneWay = true, IsInitiating = false)]
-        void SelectCard(string cardRoot);
+        void SelectCard(string cardKey);
 
         [OperationContract(IsOneWay = true, IsInitiating = false)]
         void ClearSelection();

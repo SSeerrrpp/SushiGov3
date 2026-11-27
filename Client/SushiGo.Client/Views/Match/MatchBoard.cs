@@ -15,9 +15,9 @@ namespace SushiGo.Client.Views.Match
 
         private readonly List<string> hand = new List<string>();
 
-        private readonly Dictionary<string, BitmapImage> artworkByRoot = new Dictionary<string, BitmapImage>();
+        private readonly Dictionary<string, BitmapImage> artworkByKey = new Dictionary<string, BitmapImage>();
 
-        private string selectedRoot;
+        private string selectedKey;
 
         public MatchBoard(MatchSetup setup)
         {
@@ -61,7 +61,7 @@ namespace SushiGo.Client.Views.Match
             TurnNumber = turn.TurnNumber;
             hand.Clear();
             hand.AddRange(turn.Hand);
-            selectedRoot = null;
+            selectedKey = null;
 
             foreach (MatchSeat seat in seats)
             {
@@ -74,19 +74,19 @@ namespace SushiGo.Client.Views.Match
             }
         }
 
-        public bool IsSelected(string cardRoot)
+        public bool IsSelected(string cardKey)
         {
-            return cardRoot == selectedRoot;
+            return cardKey == selectedKey;
         }
 
-        public void Select(string cardRoot)
+        public void Select(string cardKey)
         {
-            selectedRoot = cardRoot;
+            selectedKey = cardKey;
         }
 
         public void ClearSelection()
         {
-            selectedRoot = null;
+            selectedKey = null;
         }
 
         public void SetReady(string username, bool isReady)
@@ -113,7 +113,7 @@ namespace SushiGo.Client.Views.Match
         {
             foreach (RevealedCard card in cards)
             {
-                FindSeat(card.Username)?.AddPlayedCard(GetArtwork(card.CardRoot));
+                FindSeat(card.Username)?.AddPlayedCard(GetArtwork(card.CardKey));
             }
         }
 
@@ -134,7 +134,7 @@ namespace SushiGo.Client.Views.Match
         public List<HandCard> CreateHandCards()
         {
             return hand
-                .Select(root => new HandCard(root, CardResources.GetName(root), GetArtwork(root), IsSelected(root)))
+                .Select(key => new HandCard(key, CardResources.GetName(key), GetArtwork(key), IsSelected(key)))
                 .ToList();
         }
 
@@ -167,12 +167,12 @@ namespace SushiGo.Client.Views.Match
             return seats.FirstOrDefault(seat => seat.Username == username);
         }
 
-        private BitmapImage GetArtwork(string cardRoot)
+        private BitmapImage GetArtwork(string cardKey)
         {
-            if (!artworkByRoot.TryGetValue(cardRoot, out BitmapImage artwork))
+            if (!artworkByKey.TryGetValue(cardKey, out BitmapImage artwork))
             {
-                artwork = CardResources.GetArtwork(cardRoot);
-                artworkByRoot.Add(cardRoot, artwork);
+                artwork = CardResources.GetArtwork(cardKey);
+                artworkByKey.Add(cardKey, artwork);
             }
 
             return artwork;

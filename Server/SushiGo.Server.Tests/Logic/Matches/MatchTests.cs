@@ -30,7 +30,7 @@ namespace SushiGo.Server.Tests.Logic.Matches
         {
             Match match = TestMatches.CreateStartedMatch(2);
 
-            List<CardDefinition> hand = match.GetHand(99);
+            List<Card> hand = match.GetHand(99);
 
             Assert.AreEqual(0, hand.Count);
         }
@@ -49,9 +49,9 @@ namespace SushiGo.Server.Tests.Logic.Matches
         public void TrySelectCard_CardInHand_ReturnsTrue()
         {
             Match match = TestMatches.CreateStartedMatch(2);
-            string cardRoot = match.GetHand(TestMatches.FirstSeatId)[0].Root;
+            string cardKey = match.GetHand(TestMatches.FirstSeatId)[0].Key;
 
-            bool isSelected = match.TrySelectCard(TestMatches.FirstSeatId, cardRoot);
+            bool isSelected = match.TrySelectCard(TestMatches.FirstSeatId, cardKey);
 
             Assert.IsTrue(isSelected);
         }
@@ -60,10 +60,10 @@ namespace SushiGo.Server.Tests.Logic.Matches
         public void TrySelectCard_AwayPlayer_ReturnsFalse()
         {
             Match match = TestMatches.CreateStartedMatch(2);
-            string cardRoot = match.GetHand(TestMatches.FirstSeatId)[0].Root;
+            string cardKey = match.GetHand(TestMatches.FirstSeatId)[0].Key;
             match.TryMarkAway(TestMatches.FirstSeatId);
 
-            bool isSelected = match.TrySelectCard(TestMatches.FirstSeatId, cardRoot);
+            bool isSelected = match.TrySelectCard(TestMatches.FirstSeatId, cardKey);
 
             Assert.IsFalse(isSelected);
         }
@@ -149,8 +149,8 @@ namespace SushiGo.Server.Tests.Logic.Matches
         public void TryResolveTurn_SelectedCard_PlaysThatCard()
         {
             Match match = TestMatches.CreateStartedMatch(2);
-            CardDefinition selectedCard = match.GetHand(TestMatches.FirstSeatId)[0];
-            match.TrySelectCard(TestMatches.FirstSeatId, selectedCard.Root);
+            Card selectedCard = match.GetHand(TestMatches.FirstSeatId)[0];
+            match.TrySelectCard(TestMatches.FirstSeatId, selectedCard.Key);
 
             match.TryResolveTurn(match.TurnNumber, out List<PlayedCard> playedCards);
 
@@ -161,7 +161,7 @@ namespace SushiGo.Server.Tests.Logic.Matches
         public void TryResolveTurn_NoSelection_PlaysACardFromTheHand()
         {
             Match match = TestMatches.CreateStartedMatch(2);
-            List<CardDefinition> handBefore = match.GetHand(TestMatches.SecondSeatId);
+            List<Card> handBefore = match.GetHand(TestMatches.SecondSeatId);
 
             match.TryResolveTurn(match.TurnNumber, out List<PlayedCard> playedCards);
 

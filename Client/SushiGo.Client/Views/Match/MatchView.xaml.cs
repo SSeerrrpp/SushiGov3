@@ -42,12 +42,12 @@ namespace SushiGo.Client.Views.Match
 
         private async void HandCardButton_Click(object sender, RoutedEventArgs e)
         {
-            if (!(sender is Button button) || !(button.Tag is string cardRoot))
+            if (!(sender is Button button) || !(button.Tag is string cardKey))
             {
                 return;
             }
 
-            if (board.IsSelected(cardRoot))
+            if (board.IsSelected(cardKey))
             {
                 board.ClearSelection();
                 ShowHand();
@@ -55,9 +55,9 @@ namespace SushiGo.Client.Views.Match
             }
             else
             {
-                board.Select(cardRoot);
+                board.Select(cardKey);
                 ShowHand();
-                await SendToMatchAsync(client => client.SelectCardAsync(cardRoot));
+                await SendToMatchAsync(client => client.SelectCardAsync(cardKey));
             }
         }
 

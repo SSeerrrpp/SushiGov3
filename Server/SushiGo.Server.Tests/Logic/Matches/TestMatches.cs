@@ -43,7 +43,7 @@ namespace SushiGo.Server.Tests.Logic.Matches
 
         public static bool SelectFirstCard(Match match, int profileId)
         {
-            return match.TrySelectCard(profileId, match.GetHand(profileId)[0].Root);
+            return match.TrySelectCard(profileId, match.GetHand(profileId)[0].Key);
         }
 
         public static List<PlayedCard> PlayTurns(Match match, int turns)
@@ -61,7 +61,7 @@ namespace SushiGo.Server.Tests.Logic.Matches
 
         public static List<string> ReadHand(Match match, int profileId)
         {
-            return match.GetHand(profileId).Select(card => card.Root).ToList();
+            return match.GetHand(profileId).Select(card => card.Key).ToList();
         }
     }
 }

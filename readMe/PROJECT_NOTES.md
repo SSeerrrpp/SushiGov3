@@ -229,9 +229,9 @@ The host can change these per room; the limits are constants in `SushiGo.Logic.G
 
 ### 7.2 Card catalog
 
-The game uses 11 cards: 9 card types, with Maki Roll in three versions, 104 cards in total. Each card has one root name that is its `text_key` and its `image_key`, and names its texts and its image on the client: `<Root>CardName` and `<Root>CardDescription` in `Strings.resx` and `Strings.es.resx`, and `Resources/Images/Artwork/<Root>.jpeg` (Build Action Resource). The copies per deck are in `CardCatalog` (SushiGo.Logic). The full player-facing descriptions are in the resource files; the table summarizes the rules.
+The game uses 11 cards: 9 card types, with Maki Roll in three versions, 104 cards in total. Each card has one key that is its `text_key` and its `image_key`, and names its texts and its image on the client: `<Key>CardName` and `<Key>CardDescription` in `Strings.resx` and `Strings.es.resx`, and `Resources/Images/Artwork/<Key>.jpeg` (Build Action Resource). The copies per deck are in `CardCatalog` (SushiGo.Logic). The full player-facing descriptions are in the resource files; the table summarizes the rules.
 
-| Root | Copies | English name | Spanish name | Scores | Rule |
+| Key | Copies | English name | Spanish name | Scores | Rule |
 |---|---|---|---|---|---|
 | `EggNigiri` | 5 | Egg Nigiri | Nigiri de huevo | End of round | 1 point |
 | `SalmonNigiri` | 10 | Salmon Nigiri | Nigiri de salmón | End of round | 2 points |
@@ -246,7 +246,7 @@ The game uses 11 cards: 9 card types, with Maki Roll in three versions, 104 card
 | `Wasabi` | 6 | Wasabi | Wasabi | End of round | The next Nigiri the same player plays in the same round scores triple; one Nigiri per Wasabi; 0 without a Nigiri |
 
 - Chopsticks, Temaki Roll and Good/Evil Dumpling are not programmed. `Chopsticks.jpeg` is in the artwork folder but unused.
-- The player-facing `<Root>CardDescription` texts in both resource files still describe the older rules ("immediately after playing", Dumpling and Maki "at the end of game", Wasabi "in the following round") and must be rewritten to match this table and section 7.3.
+- The player-facing `<Key>CardDescription` texts in both resource files still describe the older rules ("immediately after playing", Dumpling and Maki "at the end of game", Wasabi "in the following round") and must be rewritten to match this table and section 7.3.
 
 ### 7.3 Match rules
 
@@ -308,7 +308,7 @@ Each line is settled. Reopen one only by agreement of both team members.
 
 **Architecture and server**
 - The server has one project per layer plus SushiGo.Domain for shared enums, as the professor suggested (standard 4.1). The client is `SushiGo.Client` in `Client\` (renamed 20/11/2026).
-- `SushiGo.Domain` holds only enums used by two or more of Logic, DataAccess and Contracts: `RoomStatus`, `FriendshipStatus`, `CardType`. Classes such as `Deck`, `CardCatalog` and `CardDefinition` belong in SushiGo.Logic (moved 20/11/2026). The client never references Domain.
+- `SushiGo.Domain` holds only enums used by two or more of Logic, DataAccess and Contracts: `RoomStatus`, `FriendshipStatus`, `CardType`. Classes such as `Deck`, `CardCatalog` and `Card` belong in SushiGo.Logic (moved 20/11/2026). The client never references Domain.
 - The lobby before a match lives only in server memory (`LobbyRegistry` in SushiGo.Logic).
 - Room operations use a duplex contract (`IRoomService` with `IRoomServiceCallback`). The client keeps one `RoomServiceClient` open while it is in a room (`RoomConnectionStore`); the server notifies the other players when someone joins or leaves. `RoomPlayer` carries `Username`, `FavoriteColor` and `AvatarId`.
 - Every service operation has a try/catch boundary that rethrows `FaultException<ServiceFault>`, maps `EntityException` to `DatabaseUnavailable` and anything else to `Unexpected`; its work is in a private `Try<Operation>` method. One-way operations such as `LeaveRoom` catch and log everything (standard 15.5).
@@ -317,6 +317,7 @@ Each line is settled. Reopen one only by agreement of both team members.
 - A room holds at most 4 players.
 - The session (`Player` on the server, `SessionStore` on the client) keeps the favorite color and avatar from login; saving either updates both, so rooms show the new values without logging in again.
 - The server class for a connected player is `Player` (it was `LoggedInPlayer`): the session, the lobby and the match all use it, and `MatchPlayer`, `RoomPlayer` and `ListedPlayer` share its root name (6.3). Only `FavoriteColor` and `AvatarId` have setters
+- `CardDefinition` was renamed `Card` (cards are identical, so there is no separate card instance), `Root` became `Key` (it is the card's `text_key` and `image_key`) and `DefaultQuantity` became `Copies`. The contract members `SelectCard(cardKey)` and `RevealedCard.CardKey` changed with it, so the client needs Update Service Reference
 - Another player's profile comes from `GetPlayerProfile` (`IProfileService`), which never sends the email: the server decides what a visitor sees (standard 15.4).
 - Email settings (Gmail sender and app password) live in `SushiGo.Host\MailSettings.config`, which is git-ignored and shared privately.
 

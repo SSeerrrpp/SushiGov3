@@ -7,9 +7,9 @@ namespace SushiGo.Logic.Matches
 {
     internal class MatchPlayer
     {
-        private readonly List<CardDefinition> hand = new List<CardDefinition>();
+        private readonly List<Card> hand = new List<Card>();
 
-        private readonly List<CardDefinition> playedThisRound = new List<CardDefinition>();
+        private readonly List<Card> playedThisRound = new List<Card>();
 
         private readonly List<int> roundPoints = new List<int>();
 
@@ -23,13 +23,13 @@ namespace SushiGo.Logic.Matches
 
         public string Username { get; }
 
-        public IReadOnlyList<CardDefinition> Hand => hand;
+        public IReadOnlyList<Card> Hand => hand;
 
-        public IReadOnlyList<CardDefinition> PlayedThisRound => playedThisRound;
+        public IReadOnlyList<Card> PlayedThisRound => playedThisRound;
 
         public IReadOnlyList<int> RoundPoints => roundPoints;
 
-        public CardDefinition SelectedCard { get; private set; }
+        public Card SelectedCard { get; private set; }
 
         public int PuddingCount { get; private set; }
 
@@ -39,9 +39,9 @@ namespace SushiGo.Logic.Matches
 
         public int TotalRoundPoints => roundPoints.Sum();
 
-        public bool TrySelect(string cardRoot)
+        public bool TrySelect(string cardKey)
         {
-            CardDefinition card = hand.FirstOrDefault(handCard => handCard.Root == cardRoot);
+            Card card = hand.FirstOrDefault(handCard => handCard.Key == cardKey);
 
             if (card == null)
             {
@@ -62,22 +62,22 @@ namespace SushiGo.Logic.Matches
             IsAway = true;
         }
 
-        public void ReceiveHand(IEnumerable<CardDefinition> newHand)
+        public void ReceiveHand(IEnumerable<Card> newHand)
         {
             hand.Clear();
             hand.AddRange(newHand);
         }
 
-        public List<CardDefinition> TakeHand()
+        public List<Card> TakeHand()
         {
-            List<CardDefinition> takenHand = new List<CardDefinition>(hand);
+            List<Card> takenHand = new List<Card>(hand);
             hand.Clear();
             return takenHand;
         }
 
-        public CardDefinition PlaySelectedOrRandom(Random random)
+        public Card PlaySelectedOrRandom(Random random)
         {
-            CardDefinition playedCard = SelectedCard ?? hand[random.Next(hand.Count)];
+            Card playedCard = SelectedCard ?? hand[random.Next(hand.Count)];
             hand.Remove(playedCard);
             playedThisRound.Add(playedCard);
             SelectedCard = null;

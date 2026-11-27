@@ -127,15 +127,15 @@ namespace SushiGo.Services
             }
         }
 
-        public void SelectCard(string cardRoot)
+        public void SelectCard(string cardKey)
         {
             try
             {
-                TryRunOnCurrentMatch((flow, profileId) => flow.SelectCard(profileId, cardRoot));
+                TryRunOnCurrentMatch((flow, profileId) => flow.SelectCard(profileId, cardKey));
             }
             catch (Exception ex)
             {
-                logger.Error($"Could not select card {cardRoot}", ex);
+                logger.Error($"Could not select card {cardKey}", ex);
             }
         }
 

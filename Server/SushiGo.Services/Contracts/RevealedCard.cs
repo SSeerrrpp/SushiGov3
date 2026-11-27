@@ -9,6 +9,6 @@ namespace SushiGo.Services.Contracts
         public string Username { get; set; }
 
         [DataMember]
-        public string CardRoot { get; set; }
+        public string CardKey { get; set; }
     }
 }

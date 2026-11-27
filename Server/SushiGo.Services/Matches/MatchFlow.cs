@@ -68,11 +68,11 @@ namespace SushiGo.Services.Matches
             }
         }
 
-        public void SelectCard(int profileId, string cardRoot)
+        public void SelectCard(int profileId, string cardKey)
         {
             lock (flowLock)
             {
-                if (phase != MatchPhase.PlayingTurn || !match.TrySelectCard(profileId, cardRoot))
+                if (phase != MatchPhase.PlayingTurn || !match.TrySelectCard(profileId, cardKey))
                 {
                     return;
                 }

@@ -4,7 +4,7 @@ namespace SushiGo.Logic.Matches
 {
     public class PlayedCard
     {
-        public PlayedCard(string username, CardDefinition card)
+        public PlayedCard(string username, Card card)
         {
             Username = username;
             Card = card;
@@ -12,6 +12,6 @@ namespace SushiGo.Logic.Matches
 
         public string Username { get; }
 
-        public CardDefinition Card { get; }
+        public Card Card { get; }
     }
 }

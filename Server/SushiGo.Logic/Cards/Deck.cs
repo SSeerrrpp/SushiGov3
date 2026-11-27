@@ -5,16 +5,16 @@ namespace SushiGo.Logic.Cards
 {
     public sealed class Deck
     {
-        private readonly List<CardDefinition> cards = new List<CardDefinition>();
+        private readonly List<Card> cards = new List<Card>();
         private readonly Random random;
 
-        public Deck(IEnumerable<CardDefinition> catalog, Random random)
+        public Deck(IEnumerable<Card> catalog, Random random)
         {
             this.random = random;
 
-            foreach (CardDefinition card in catalog)
+            foreach (Card card in catalog)
             {
-                for (int copy = 0; copy < card.DefaultQuantity; copy++)
+                for (int copy = 0; copy < card.Copies; copy++)
                 {
                     cards.Add(card);
                 }
@@ -28,13 +28,13 @@ namespace SushiGo.Logic.Cards
             for (int index = cards.Count - 1; index > 0; index--)
             {
                 int swapIndex = random.Next(index + 1);
-                CardDefinition swappedCard = cards[index];
+                Card swappedCard = cards[index];
                 cards[index] = cards[swapIndex];
                 cards[swapIndex] = swappedCard;
             }
         }
 
-        public List<CardDefinition> Draw(int amount)
+        public List<Card> Draw(int amount)
         {
             if (amount < 0)
             {
@@ -42,12 +42,12 @@ namespace SushiGo.Logic.Cards
             }
 
             int drawnAmount = Math.Min(amount, cards.Count);
-            List<CardDefinition> drawnCards = cards.GetRange(0, drawnAmount);
+            List<Card> drawnCards = cards.GetRange(0, drawnAmount);
             cards.RemoveRange(0, drawnAmount);
             return drawnCards;
         }
 
-        public void Return(IEnumerable<CardDefinition> returnedCards)
+        public void Return(IEnumerable<Card> returnedCards)
         {
             cards.AddRange(returnedCards);
         }

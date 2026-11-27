@@ -8,7 +8,7 @@ namespace SushiGo.Logic.Matches
 {
     public static class MatchScoring
     {
-        public static int ScoreRoundCards(IReadOnlyList<CardDefinition> playedCards)
+        public static int ScoreRoundCards(IReadOnlyList<Card> playedCards)
         {
             return ScoreNigiriAndWasabi(playedCards)
                 + ScoreTempura(playedCards)
@@ -16,12 +16,12 @@ namespace SushiGo.Logic.Matches
                 + ScoreDumplings(playedCards);
         }
 
-        public static int ScoreNigiriAndWasabi(IReadOnlyList<CardDefinition> playedCards)
+        public static int ScoreNigiriAndWasabi(IReadOnlyList<Card> playedCards)
         {
             int points = 0;
             int unusedWasabi = 0;
 
-            foreach (CardDefinition card in playedCards)
+            foreach (Card card in playedCards)
             {
                 if (card.Type == CardType.Wasabi)
                 {
@@ -41,7 +41,7 @@ namespace SushiGo.Logic.Matches
             return points;
         }
 
-        public static int ScoreTempura(IReadOnlyList<CardDefinition> playedCards)
+        public static int ScoreTempura(IReadOnlyList<Card> playedCards)
         {
             return ScoreSets(
                 playedCards,
@@ -50,7 +50,7 @@ namespace SushiGo.Logic.Matches
                 ScoringRules.TempuraSetPoints);
         }
 
-        public static int ScoreSashimi(IReadOnlyList<CardDefinition> playedCards)
+        public static int ScoreSashimi(IReadOnlyList<Card> playedCards)
         {
             return ScoreSets(
                 playedCards,
@@ -59,7 +59,7 @@ namespace SushiGo.Logic.Matches
                 ScoringRules.SashimiSetPoints);
         }
 
-        public static int ScoreDumplings(IReadOnlyList<CardDefinition> playedCards)
+        public static int ScoreDumplings(IReadOnlyList<Card> playedCards)
         {
             int dumplings = CountCards(playedCards, CardType.Dumpling);
             int scoredDumplings = Math.Min(dumplings, ScoringRules.DumplingPointsByCount.Count - 1);
@@ -67,14 +67,14 @@ namespace SushiGo.Logic.Matches
             return ScoringRules.DumplingPointsByCount[scoredDumplings];
         }
 
-        public static int CountMakiRolls(IReadOnlyList<CardDefinition> playedCards)
+        public static int CountMakiRolls(IReadOnlyList<Card> playedCards)
         {
             return playedCards
                 .Where(card => card.Type == CardType.MakiRoll)
                 .Sum(card => card.Value);
         }
 
-        public static int CountPuddings(IReadOnlyList<CardDefinition> playedCards)
+        public static int CountPuddings(IReadOnlyList<Card> playedCards)
         {
             return CountCards(playedCards, CardType.Pudding);
         }
@@ -144,7 +144,7 @@ namespace SushiGo.Logic.Matches
         }
 
         private static int ScoreSets(
-            IReadOnlyList<CardDefinition> playedCards,
+            IReadOnlyList<Card> playedCards,
             CardType setType,
             int setSize,
             int setPoints)
@@ -163,7 +163,7 @@ namespace SushiGo.Logic.Matches
                         && puddingsPerPlayer[otherPlayer] > puddingsPerPlayer[player]));
         }
 
-        private static int CountCards(IReadOnlyList<CardDefinition> playedCards, CardType type)
+        private static int CountCards(IReadOnlyList<Card> playedCards, CardType type)
         {
             return playedCards.Count(card => card.Type == type);
         }

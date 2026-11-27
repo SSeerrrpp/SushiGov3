@@ -79,3 +79,10 @@ Accounts rules renamed, cleaned and tested
 * ProfileRules groups its constants like the other rule classes
 * New tests in SushiGo.Server.Tests\Logic\Accounts: AccountValidatorTests, ProfileValidatorTests, VerificationCodeGeneratorTests and SessionRegistryTests
 * Coding standard: examples use Player, AccountRules and AccountValidator, and section 12 names PasswordHasher.IsPasswordMatch like the code
+
+Card class renamed
+
+* CardDefinition renamed Card, Root renamed Key and DefaultQuantity renamed Copies. Cards are identical, so Card is the real name; Key is the same string as the text_key and image_key of the card
+* CardCatalog.FindByRoot renamed FindByKey. The tests, Deck, Match, MatchPlayer, MatchScoring and PlayedCard use the new names
+* Contract: SelectCard(cardRoot) is SelectCard(cardKey) and RevealedCard.CardRoot is RevealedCard.CardKey. The client needs Update Service Reference (and the usual identity cleanup in its App.config)
+* Client: HandCard.Key, MatchBoard, MatchView and CardResources use key instead of root
