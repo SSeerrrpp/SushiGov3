@@ -75,6 +75,7 @@
     <Compile Include="Accounts\PasswordHasher.cs" />
     <Compile Include="Matches\PlayedCard.cs" />
     <Compile Include="Accounts\ProfileRules.cs" />
+    <Compile Include="Accounts\RegistrationLimiter.cs" />
     <Compile Include="Accounts\ProfileValidator.cs" />
     <Compile Include="Accounts\AccountRules.cs" />
     <Compile Include="Accounts\AccountValidator.cs" />

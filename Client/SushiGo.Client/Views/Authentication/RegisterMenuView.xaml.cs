@@ -136,6 +136,9 @@ namespace SushiGo.Client.Views.Authentication
                 case RegistrationStatus.EmailTaken:
                     message = Strings.EmailTakenMessage;
                     break;
+                case RegistrationStatus.TooManyRegistrations:
+                    message = Strings.TooManyRegistrationsMessage;
+                    break;
                 default:
                     message = Strings.UnexpectedErrorMessage;
                     break;

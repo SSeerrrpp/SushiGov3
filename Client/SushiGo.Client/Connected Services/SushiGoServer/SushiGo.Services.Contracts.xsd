@@ -45,6 +45,7 @@
       <xs:enumeration value="UsernameTaken" />
       <xs:enumeration value="EmailTaken" />
       <xs:enumeration value="VerificationEmailFailed" />
+      <xs:enumeration value="TooManyRegistrations" />
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="RegistrationStatus" nillable="true" type="tns:RegistrationStatus" />

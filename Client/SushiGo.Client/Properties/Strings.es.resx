@@ -583,4 +583,7 @@
   <data name="ResendTooSoonMessage" xml:space="preserve">
     <value>Espera un momento antes de pedir un código nuevo.</value>
   </data>
+  <data name="TooManyRegistrationsMessage" xml:space="preserve">
+    <value>¡Estás registrando demasiadas cuentas! ¡Inténtalo más tarde!</value>
+  </data>
 </root>

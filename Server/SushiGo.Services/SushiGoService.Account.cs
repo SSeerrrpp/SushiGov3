@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Data.Entity.Core;
 using System.ServiceModel;
-using System.ServiceModel.Channels;
 using SushiGo.DataAccess;
 using SushiGo.DataAccess.Models;
 using SushiGo.Logic.Accounts;
@@ -12,7 +11,7 @@ namespace SushiGo.Services
 {
     public partial class SushiGoService : IAccountService
     {
-        private const string UnknownIpAddress = "unknown";
+        private static readonly RegistrationLimiter registrationLimiter = new RegistrationLimiter();
 
         private readonly AccountDao accountDao = new AccountDao();
         private readonly AccountVerifier accountVerifier = new AccountVerifier();
@@ -56,7 +55,7 @@ namespace SushiGo.Services
                 return LogInStatus.InvalidCredentials;
             }
 
-            string ipAddress = GetCallerIpAddress();
+            string ipAddress = CallerAddress.GetIpAddress();
 
             if (LogInAttemptRegistry.IsLocked(credentials.AccountId, ipAddress, DateTime.UtcNow))
             {
@@ -77,15 +76,6 @@ namespace SushiGo.Services
             }
 
             return credentials.IsVerified ? LogInStatus.Success : LogInStatus.AccountNotVerified;
-        }
-
-        private static string GetCallerIpAddress()
-        {
-            MessageProperties properties = OperationContext.Current.IncomingMessageProperties;
-
-            return properties.TryGetValue(RemoteEndpointMessageProperty.Name, out object property)
-                ? ((RemoteEndpointMessageProperty)property).Address
-                : UnknownIpAddress;
         }
 
         private static LogInResult StartSession(AccountCredentials credentials)
@@ -110,38 +100,73 @@ namespace SushiGo.Services
 
         public RegistrationStatus Register(string username, string email, string password)
         {
+            try
+            {
+                return TryRegister(username, email, password);
+            }
+            catch (FaultException<ServiceFault>)
+            {
+                throw;
+            }
+            catch (EntityException ex)
+            {
+                logger.Error("Database unavailable while registering an account", ex);
+                throw FaultFactory.Create(ServiceErrorCode.DatabaseUnavailable);
+            }
+            catch (Exception ex)
+            {
+                logger.Error("Unexpected error while registering an account", ex);
+                throw FaultFactory.Create(ServiceErrorCode.Unexpected);
+            }
+        }
+
+        private RegistrationStatus TryRegister(string username, string email, string password)
+        {
             string trimmedUsername = username?.Trim();
             string trimmedEmail = email?.Trim();
-            RegistrationStatus status;
 
             accountDao.DeleteExpiredUnverifiedAccounts(
                 DateTime.UtcNow.AddHours(-VerificationRules.UnverifiedAccountLifetimeHours));
+            RegistrationStatus status = CheckNewAccount(trimmedUsername, trimmedEmail, password);
 
-            if (!AccountValidator.IsValidUsername(trimmedUsername))
+            if (status != RegistrationStatus.Success)
             {
-                status = RegistrationStatus.InvalidUsername;
+                return status;
             }
-            else if (!AccountValidator.IsValidEmail(trimmedEmail))
+
+            if (!registrationLimiter.TryRecordRegistration(CallerAddress.GetIpAddress(), DateTime.UtcNow))
             {
-                status = RegistrationStatus.InvalidEmail;
+                return RegistrationStatus.TooManyRegistrations;
             }
-            else if (!AccountValidator.IsValidPassword(password))
+
+            return CreateUnverifiedAccount(trimmedUsername, trimmedEmail, password);
+        }
+
+        private RegistrationStatus CheckNewAccount(string username, string email, string password)
+        {
+            if (!AccountValidator.IsValidUsername(username))
             {
-                status = RegistrationStatus.InvalidPassword;
+                return RegistrationStatus.InvalidUsername;
             }
-            else if (accountDao.FindCredentials(trimmedUsername) != null)
+
+            if (!AccountValidator.IsValidEmail(email))
             {
-                status = RegistrationStatus.UsernameTaken;
+                return RegistrationStatus.InvalidEmail;
             }
-            else if (accountDao.FindCredentials(trimmedEmail) != null)
+
+            if (!AccountValidator.IsValidPassword(password))
             {
-                status = RegistrationStatus.EmailTaken;
+                return RegistrationStatus.InvalidPassword;
             }
-            else
+
+            if (accountDao.FindCredentials(username) != null)
             {
-                status = CreateUnverifiedAccount(trimmedUsername, trimmedEmail, password);
+                return RegistrationStatus.UsernameTaken;
             }
-            return status;
+
+            return accountDao.FindCredentials(email) != null
+                ? RegistrationStatus.EmailTaken
+                : RegistrationStatus.Success;
         }
 
         private RegistrationStatus CreateUnverifiedAccount(string username, string email, string password)

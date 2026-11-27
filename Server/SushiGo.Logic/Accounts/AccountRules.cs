@@ -18,5 +18,8 @@
         public const int MaxFailedLogInAttempts = 5;
         public const int FailedLogInWindowMinutes = 15;
         public const int LogInLockMinutes = 15;
+
+        public const int MaxRegistrationsPerIpAddress = 2;
+        public const int RegistrationWindowHours = 24;
     }
 }

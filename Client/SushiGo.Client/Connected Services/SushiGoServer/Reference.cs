@@ -225,6 +225,9 @@ namespace SushiGo.Client.SushiGoServer {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         VerificationEmailFailed = 6,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        TooManyRegistrations = 7,
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]

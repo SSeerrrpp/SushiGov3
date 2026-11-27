@@ -67,6 +67,7 @@
     <Compile Include="Contracts\PlayerAccount.cs" />
     <Compile Include="Contracts\VerificationStatus.cs" />
     <Compile Include="Contracts\ResendVerificationCodeStatus.cs" />
+    <Compile Include="CallerAddress.cs" />
     <Compile Include="FaultFactory.cs" />
     <Compile Include="Contracts\IProfileService.cs" />
     <Compile Include="Contracts\IRoomService.cs" />

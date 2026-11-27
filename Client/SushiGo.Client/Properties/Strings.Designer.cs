@@ -701,6 +701,15 @@ namespace SushiGo.Client.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to You're registering too many accounts! Try again later!
+        /// </summary>
+        public static string TooManyRegistrationsMessage {
+            get {
+                return ResourceManager.GetString("TooManyRegistrationsMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Log out.
         /// </summary>
         public static string LogOutButtonText {

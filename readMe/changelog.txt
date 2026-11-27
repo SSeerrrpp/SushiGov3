@@ -132,3 +132,12 @@ Verification code protection
 * VerifyAccount and ResendVerificationCode now have the standard fault boundary
 * VerifyAccountView shows the new ResendTooSoonMessage (English and Spanish)
 * The client needs Update Service Reference (and the usual identity cleanup in its App.config)
+
+Registration limit per IP address
+
+* One IP address can create at most 2 accounts every 24 hours (AccountRules.MaxRegistrationsPerIpAddress and RegistrationWindowHours). Only registrations that pass every check count
+* New RegistrationLimiter in SushiGo.Logic\Accounts, with RegistrationLimiterTests
+* Register returns the new RegistrationStatus.TooManyRegistrations, now has the standard fault boundary and is split into TryRegister and CheckNewAccount (each under 30 lines)
+* New CallerAddress class in SushiGo.Services reads the caller IP for the log-in lockout and the registration limit
+* RegisterMenuView shows TooManyRegistrationsMessage: "You're registering too many accounts! Try again later!" and its Spanish translation
+* The client needs Update Service Reference (and the usual identity cleanup in its App.config)
