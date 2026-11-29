@@ -58,9 +58,9 @@ namespace SushiGo.Client.Views.Profile
             notificationWatcher.Stop();
         }
 
-        private void StatisticsButton_Click(object sender, RoutedEventArgs e)
+        private void LeaderboardButton_Click(object sender, RoutedEventArgs e)
         {
-            ViewNavigator.Show(new StatisticsView());
+            ViewNavigator.Show(new LeaderboardView());
         }
 
         private void EditProfileButton_Click(object sender, RoutedEventArgs e)

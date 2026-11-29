@@ -89,6 +89,36 @@
                 </Setter>
             </Style>
 
+            <Style x:Key="ListTabStyle" TargetType="RadioButton">
+                <Setter Property="Cursor" Value="Hand" />
+                <Setter Property="FontFamily" Value="{StaticResource ProtestStrikeFontFamily}" />
+                <Setter Property="FontSize" Value="22" />
+                <Setter Property="Foreground" Value="{StaticResource DarkBrush}" />
+                <Setter Property="Background" Value="{StaticResource CardBrush}" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="RadioButton">
+                            <Border x:Name="TabBorder"
+                                Padding="0,10"
+                                CornerRadius="18"
+                                Background="Transparent">
+                                <ContentPresenter HorizontalAlignment="Center"
+                                      VerticalAlignment="Center" />
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="TabBorder" Property="Background" Value="{StaticResource CardHoverBrush}" />
+                                </Trigger>
+                                <Trigger Property="IsChecked" Value="True">
+                                    <Setter TargetName="TabBorder" Property="Background"
+                                            Value="{Binding Background, RelativeSource={RelativeSource TemplatedParent}}" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
         </ResourceDictionary>
     </Application.Resources>
 </Application>

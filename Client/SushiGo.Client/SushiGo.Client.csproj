@@ -77,6 +77,9 @@
     <Compile Include="ServiceAccess\RoomConnectionStore.cs" />
     <Compile Include="ServiceAccess\RoomServiceCallback.cs" />
     <Compile Include="ServiceAccess\ServiceClientCloser.cs" />
+    <Compile Include="Views\Profile\LeaderboardView.xaml.cs">
+      <DependentUpon>LeaderboardView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Views\Shared\ServiceErrorReporter.cs" />
     <Compile Include="ServiceAccess\SessionStore.cs" />
     <Compile Include="Views\AccountSettings\AccountSettingsMenuView.xaml.cs">
@@ -174,6 +177,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="Views\Profile\FriendshipActionsView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\Profile\LeaderboardView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -279,6 +286,9 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Connected Services\SushiGoServer\service3.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\SushiGoServer\SushiGo.Domain.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Connected Services\SushiGoServer\SushiGo.Services.Contracts.xsd">

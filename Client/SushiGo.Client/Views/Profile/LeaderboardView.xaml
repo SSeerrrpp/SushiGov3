@@ -1,0 +1,120 @@
+﻿<UserControl x:Class="SushiGo.Client.Views.Profile.LeaderboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:resources="clr-namespace:SushiGo.Client.Properties"
+             xmlns:server="clr-namespace:SushiGo.Client.SushiGoServer"
+             xmlns:shared="clr-namespace:SushiGo.Client.Views.Shared"
+             mc:Ignorable="d"
+             d:DesignHeight="720" d:DesignWidth="1280"
+             Background="{StaticResource PageBackgroundBrush}"
+             Loaded="LeaderboardView_Loaded">
+    <UserControl.Resources>
+        <shared:AvatarIdToImageConverter x:Key="AvatarIdToImageConverter" />
+
+        <Style x:Key="CategoryTabStyle" TargetType="RadioButton" BasedOn="{StaticResource ListTabStyle}">
+            <Setter Property="Margin" Value="6,0" />
+            <Setter Property="FontSize" Value="36" />
+            <Setter Property="GroupName" Value="LeaderboardTabs" />
+            <Style.Triggers>
+                <Trigger Property="IsChecked" Value="True">
+                    <Setter Property="Foreground" Value="{StaticResource LightTextBrush}" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <DataTemplate x:Key="LeaderboardEntryTemplate" DataType="server:LeaderboardEntry">
+            <Grid Height="56">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="120" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="200" />
+                </Grid.ColumnDefinitions>
+                <TextBlock VerticalAlignment="Center" Text="{Binding Position}" />
+                <Image Grid.Column="1" Width="48" Height="48"
+                       Source="{Binding AvatarId, Converter={StaticResource AvatarIdToImageConverter}}" />
+                <TextBlock Grid.Column="2" Margin="24,0,0,0" VerticalAlignment="Center"
+                           TextTrimming="CharacterEllipsis" Text="{Binding Username}" />
+                <TextBlock Grid.Column="3" HorizontalAlignment="Right" VerticalAlignment="Center"
+                           Text="{Binding Value}" />
+            </Grid>
+        </DataTemplate>
+    </UserControl.Resources>
+
+    <Grid>
+        <Viewbox Stretch="Uniform"
+                 HorizontalAlignment="Left"
+                 VerticalAlignment="Center">
+            <Canvas Width="1920" Height="1080"
+                    TextElement.FontFamily="{StaticResource ProtestStrikeFontFamily}">
+                <Button x:Name="BackButton"
+                        Canvas.Left="0" Canvas.Top="40"
+                        Width="260" Height="80"
+                        Style="{StaticResource SquareButtonStyle}"
+                        Cursor="Hand"
+                        Background="{StaticResource BrandRedBrush}"
+                        Foreground="White"
+                        FontSize="40"
+                        Content="{x:Static resources:Strings.ReturnButtonText}"
+                        IsCancel="True"
+                        Click="BackButton_Click" />
+            </Canvas>
+        </Viewbox>
+
+        <Viewbox Stretch="Uniform">
+            <Canvas Width="1920" Height="1080"
+                    TextElement.FontFamily="{StaticResource ProtestStrikeFontFamily}"
+                    TextElement.FontSize="40"
+                    TextElement.Foreground="{StaticResource DarkBrush}">
+
+                <TextBlock Canvas.Left="0" Canvas.Top="40" Width="1920"
+                           TextAlignment="Center" FontSize="96"
+                           IsHitTestVisible="False"
+                           Foreground="{StaticResource BrandRedBrush}"
+                           Text="{x:Static resources:Strings.LeaderboardTitleText}" />
+
+                <UniformGrid Canvas.Left="342" Canvas.Top="190" Width="1236" Rows="1">
+                    <RadioButton IsChecked="True"
+                                 Style="{StaticResource CategoryTabStyle}"
+                                 Background="{StaticResource BrandRedBrush}"
+                                 Tag="{x:Static server:LeaderboardCategory.GamesWon}"
+                                 Content="{x:Static resources:Strings.StatisticsWinsText}"
+                                 Click="CategoryTabButton_Click" />
+                    <RadioButton Style="{StaticResource CategoryTabStyle}"
+                                 Background="{StaticResource PrimaryButtonBrush}"
+                                 Tag="{x:Static server:LeaderboardCategory.HighestScore}"
+                                 Content="{x:Static resources:Strings.StatisticsHighScoreText}"
+                                 Click="CategoryTabButton_Click" />
+                    <RadioButton Style="{StaticResource CategoryTabStyle}"
+                                 Background="{StaticResource SecondaryButtonBrush}"
+                                 Tag="{x:Static server:LeaderboardCategory.TotalPoints}"
+                                 Content="{x:Static resources:Strings.StatisticsTotalScoreText}"
+                                 Click="CategoryTabButton_Click" />
+                    <RadioButton Style="{StaticResource CategoryTabStyle}"
+                                 Background="{StaticResource AccentGreenBrush}"
+                                 Tag="{x:Static server:LeaderboardCategory.GamesPlayed}"
+                                 Content="{x:Static resources:Strings.StatisticsGamesPlayedText}"
+                                 Click="CategoryTabButton_Click" />
+                </UniformGrid>
+
+                <ItemsControl x:Name="LeaderboardItemsControl"
+                              Canvas.Left="348" Canvas.Top="290" Width="1224"
+                              ItemTemplate="{StaticResource LeaderboardEntryTemplate}" />
+
+                <Rectangle Canvas.Left="348" Canvas.Top="870" Width="1224" Height="4"
+                           Fill="{StaticResource DividerBrush}" />
+
+                <TextBlock Canvas.Left="60" Canvas.Top="905" Width="270" FontSize="30"
+                           TextWrapping="Wrap"
+                           Text="{x:Static resources:Strings.LeaderboardYourPositionText}" />
+                <Border Canvas.Left="348" Canvas.Top="892" Width="1224" Padding="20,4"
+                        CornerRadius="18" Background="{StaticResource CardBrush}">
+                    <ContentControl x:Name="PlayerEntryControl"
+                                    ContentTemplate="{StaticResource LeaderboardEntryTemplate}" />
+                </Border>
+            </Canvas>
+        </Viewbox>
+    </Grid>
+</UserControl>

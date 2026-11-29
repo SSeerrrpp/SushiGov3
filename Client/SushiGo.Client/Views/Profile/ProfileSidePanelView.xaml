@@ -103,34 +103,6 @@
             </Setter>
         </Style>
 
-        <Style x:Key="ListTabStyle" TargetType="RadioButton">
-            <Setter Property="Cursor" Value="Hand" />
-            <Setter Property="FontFamily" Value="{StaticResource ProtestStrikeFontFamily}" />
-            <Setter Property="FontSize" Value="22" />
-            <Setter Property="Foreground" Value="{StaticResource DarkBrush}" />
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="RadioButton">
-                        <Border x:Name="TabBorder"
-                                Padding="0,10"
-                                CornerRadius="18"
-                                Background="Transparent">
-                            <ContentPresenter HorizontalAlignment="Center"
-                                              VerticalAlignment="Center" />
-                        </Border>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="TabBorder" Property="Background" Value="{StaticResource CardHoverBrush}" />
-                            </Trigger>
-                            <Trigger Property="IsChecked" Value="True">
-                                <Setter TargetName="TabBorder" Property="Background" Value="{StaticResource CardBrush}" />
-                            </Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-
         <Style x:Key="SearchPlaceholderStyle" TargetType="TextBlock">
             <Setter Property="Visibility" Value="Collapsed" />
             <Style.Triggers>
@@ -199,10 +171,10 @@
                             Source="{StaticResource PencilIcon}" Stretch="Uniform" />
                     </Button>
 
-                    <Button x:Name="StatisticsButton"
+                    <Button x:Name="LeaderboardButton"
                         Style="{StaticResource ProfileIconButtonStyle}"
-                        ToolTip="{x:Static resources:Strings.StatisticsToolTip}"
-                        Click="StatisticsButton_Click">
+                        ToolTip="{x:Static resources:Strings.LeaderboardToolTip}"
+                        Click="LeaderboardButton_Click">
                         <Image Width="52" Height="52"
                             Source="{StaticResource StatisticsIcon}" Stretch="Uniform" />
                     </Button>

@@ -12,5 +12,6 @@
     <SolidColorBrush x:Key="SidePanelBrush" Color="#E3DAC5" />
     <SolidColorBrush x:Key="CardBrush" Color="#F1EAD8" />
     <SolidColorBrush x:Key="CardHoverBrush" Color="#D8CEB5" />
+    <SolidColorBrush x:Key="AccentGreenBrush" Color="#6E9F5A" />
 
 </ResourceDictionary>

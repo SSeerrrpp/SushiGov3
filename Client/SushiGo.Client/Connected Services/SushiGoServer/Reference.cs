@@ -1799,6 +1799,116 @@ namespace SushiGo.Client.SushiGoServer {
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="LeaderboardCategory", Namespace="http://schemas.datacontract.org/2004/07/SushiGo.Domain")]
+    public enum LeaderboardCategory : int {
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        GamesWon = 0,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        HighestScore = 1,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        TotalPoints = 2,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        GamesPlayed = 3,
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="LeaderboardEntry", Namespace="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts")]
+    [System.SerializableAttribute()]
+    public partial class LeaderboardEntry : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private byte AvatarIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int PositionField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string UsernameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int ValueField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public byte AvatarId {
+            get {
+                return this.AvatarIdField;
+            }
+            set {
+                if ((this.AvatarIdField.Equals(value) != true)) {
+                    this.AvatarIdField = value;
+                    this.RaisePropertyChanged("AvatarId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int Position {
+            get {
+                return this.PositionField;
+            }
+            set {
+                if ((this.PositionField.Equals(value) != true)) {
+                    this.PositionField = value;
+                    this.RaisePropertyChanged("Position");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Username {
+            get {
+                return this.UsernameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.UsernameField, value) != true)) {
+                    this.UsernameField = value;
+                    this.RaisePropertyChanged("Username");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int Value {
+            get {
+                return this.ValueField;
+            }
+            set {
+                if ((this.ValueField.Equals(value) != true)) {
+                    this.ValueField = value;
+                    this.RaisePropertyChanged("Value");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="SendFriendRequestStatus", Namespace="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts")]
     public enum SendFriendRequestStatus : int {
         
@@ -2188,6 +2298,13 @@ namespace SushiGo.Client.SushiGoServer {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IProfileService/GetNotifications", ReplyAction="http://tempuri.org/IProfileService/GetNotificationsResponse")]
         System.Threading.Tasks.Task<SushiGo.Client.SushiGoServer.PlayerNotifications> GetNotificationsAsync(System.Guid sessionToken);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IProfileService/GetLeaderboard", ReplyAction="http://tempuri.org/IProfileService/GetLeaderboardResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(SushiGo.Client.SushiGoServer.ServiceFault), Action="http://tempuri.org/IProfileService/GetLeaderboardServiceFaultFault", Name="ServiceFault", Namespace="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts")]
+        SushiGo.Client.SushiGoServer.LeaderboardEntry[] GetLeaderboard(System.Guid sessionToken, SushiGo.Client.SushiGoServer.LeaderboardCategory category);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IProfileService/GetLeaderboard", ReplyAction="http://tempuri.org/IProfileService/GetLeaderboardResponse")]
+        System.Threading.Tasks.Task<SushiGo.Client.SushiGoServer.LeaderboardEntry[]> GetLeaderboardAsync(System.Guid sessionToken, SushiGo.Client.SushiGoServer.LeaderboardCategory category);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -2255,6 +2372,14 @@ namespace SushiGo.Client.SushiGoServer {
         
         public System.Threading.Tasks.Task<SushiGo.Client.SushiGoServer.PlayerNotifications> GetNotificationsAsync(System.Guid sessionToken) {
             return base.Channel.GetNotificationsAsync(sessionToken);
+        }
+        
+        public SushiGo.Client.SushiGoServer.LeaderboardEntry[] GetLeaderboard(System.Guid sessionToken, SushiGo.Client.SushiGoServer.LeaderboardCategory category) {
+            return base.Channel.GetLeaderboard(sessionToken, category);
+        }
+        
+        public System.Threading.Tasks.Task<SushiGo.Client.SushiGoServer.LeaderboardEntry[]> GetLeaderboardAsync(System.Guid sessionToken, SushiGo.Client.SushiGoServer.LeaderboardCategory category) {
+            return base.Channel.GetLeaderboardAsync(sessionToken, category);
         }
     }
     

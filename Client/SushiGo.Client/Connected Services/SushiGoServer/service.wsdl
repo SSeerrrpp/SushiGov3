@@ -52,6 +52,7 @@
       <xsd:import namespace="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" />
       <xsd:import namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
       <xsd:import namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+      <xsd:import namespace="http://schemas.datacontract.org/2004/07/SushiGo.Domain" />
     </xsd:schema>
   </wsdl:types>
   <wsdl:message name="IAccountService_LogIn_InputMessage">
@@ -234,6 +235,15 @@
   <wsdl:message name="IProfileService_GetNotifications_ServiceFaultFault_FaultMessage">
     <wsdl:part xmlns:q15="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q15:ServiceFault" />
   </wsdl:message>
+  <wsdl:message name="IProfileService_GetLeaderboard_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetLeaderboard" />
+  </wsdl:message>
+  <wsdl:message name="IProfileService_GetLeaderboard_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetLeaderboardResponse" />
+  </wsdl:message>
+  <wsdl:message name="IProfileService_GetLeaderboard_ServiceFaultFault_FaultMessage">
+    <wsdl:part xmlns:q16="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q16:ServiceFault" />
+  </wsdl:message>
   <wsdl:message name="IFriendshipService_GetFriends_InputMessage">
     <wsdl:part name="parameters" element="tns:GetFriends" />
   </wsdl:message>
@@ -241,7 +251,7 @@
     <wsdl:part name="parameters" element="tns:GetFriendsResponse" />
   </wsdl:message>
   <wsdl:message name="IFriendshipService_GetFriends_ServiceFaultFault_FaultMessage">
-    <wsdl:part xmlns:q16="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q16:ServiceFault" />
+    <wsdl:part xmlns:q17="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q17:ServiceFault" />
   </wsdl:message>
   <wsdl:message name="IFriendshipService_SearchPlayers_InputMessage">
     <wsdl:part name="parameters" element="tns:SearchPlayers" />
@@ -250,7 +260,7 @@
     <wsdl:part name="parameters" element="tns:SearchPlayersResponse" />
   </wsdl:message>
   <wsdl:message name="IFriendshipService_SearchPlayers_ServiceFaultFault_FaultMessage">
-    <wsdl:part xmlns:q17="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q17:ServiceFault" />
+    <wsdl:part xmlns:q18="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q18:ServiceFault" />
   </wsdl:message>
   <wsdl:message name="IFriendshipService_SendFriendRequest_InputMessage">
     <wsdl:part name="parameters" element="tns:SendFriendRequest" />
@@ -259,7 +269,7 @@
     <wsdl:part name="parameters" element="tns:SendFriendRequestResponse" />
   </wsdl:message>
   <wsdl:message name="IFriendshipService_SendFriendRequest_ServiceFaultFault_FaultMessage">
-    <wsdl:part xmlns:q18="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q18:ServiceFault" />
+    <wsdl:part xmlns:q19="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q19:ServiceFault" />
   </wsdl:message>
   <wsdl:message name="IFriendshipService_RemoveFriend_InputMessage">
     <wsdl:part name="parameters" element="tns:RemoveFriend" />
@@ -268,7 +278,7 @@
     <wsdl:part name="parameters" element="tns:RemoveFriendResponse" />
   </wsdl:message>
   <wsdl:message name="IFriendshipService_RemoveFriend_ServiceFaultFault_FaultMessage">
-    <wsdl:part xmlns:q19="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q19:ServiceFault" />
+    <wsdl:part xmlns:q20="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q20:ServiceFault" />
   </wsdl:message>
   <wsdl:message name="IFriendshipService_DeclineFriendRequest_InputMessage">
     <wsdl:part name="parameters" element="tns:DeclineFriendRequest" />
@@ -277,7 +287,7 @@
     <wsdl:part name="parameters" element="tns:DeclineFriendRequestResponse" />
   </wsdl:message>
   <wsdl:message name="IFriendshipService_DeclineFriendRequest_ServiceFaultFault_FaultMessage">
-    <wsdl:part xmlns:q20="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q20:ServiceFault" />
+    <wsdl:part xmlns:q21="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q21:ServiceFault" />
   </wsdl:message>
   <wsdl:portType name="IAccountService">
     <wsdl:operation name="LogIn">
@@ -403,6 +413,11 @@
       <wsdl:input wsaw:Action="http://tempuri.org/IProfileService/GetNotifications" message="tns:IProfileService_GetNotifications_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IProfileService/GetNotificationsResponse" message="tns:IProfileService_GetNotifications_OutputMessage" />
       <wsdl:fault wsaw:Action="http://tempuri.org/IProfileService/GetNotificationsServiceFaultFault" name="ServiceFaultFault" message="tns:IProfileService_GetNotifications_ServiceFaultFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetLeaderboard">
+      <wsdl:input wsaw:Action="http://tempuri.org/IProfileService/GetLeaderboard" message="tns:IProfileService_GetLeaderboard_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IProfileService/GetLeaderboardResponse" message="tns:IProfileService_GetLeaderboard_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IProfileService/GetLeaderboardServiceFaultFault" name="ServiceFaultFault" message="tns:IProfileService_GetLeaderboard_ServiceFaultFault_FaultMessage" />
     </wsdl:operation>
   </wsdl:portType>
   <wsdl:portType name="IFriendshipService">
@@ -706,6 +721,18 @@
     </wsdl:operation>
     <wsdl:operation name="GetNotifications">
       <soap12:operation soapAction="http://tempuri.org/IProfileService/GetNotifications" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ServiceFaultFault">
+        <soap12:fault use="literal" name="ServiceFaultFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetLeaderboard">
+      <soap12:operation soapAction="http://tempuri.org/IProfileService/GetLeaderboard" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>

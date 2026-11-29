@@ -610,4 +610,13 @@
   <data name="InviteRoomUnavailableMessage" xml:space="preserve">
     <value>The room is full or the match already started</value>
   </data>
+  <data name="LeaderboardTitleText" xml:space="preserve">
+    <value>Leaderboard</value>
+  </data>
+  <data name="LeaderboardToolTip" xml:space="preserve">
+    <value>Leaderboard</value>
+  </data>
+  <data name="LeaderboardYourPositionText" xml:space="preserve">
+    <value>Your position</value>
+  </data>
 </root>

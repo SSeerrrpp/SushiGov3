@@ -27,6 +27,7 @@
     <MetadataFile FileName="service1.xsd" MetadataType="Schema" ID="8fe72768-8ec9-4f2a-b1dc-a3dd5089a715" SourceId="1" SourceUrl="net.tcp://localhost:8090/SushiGoService/mex" />
     <MetadataFile FileName="SushiGo.Services.Contracts.xsd" MetadataType="Schema" ID="feaa50f5-4a79-4e11-8533-20d0d1ec6eb5" SourceId="1" SourceUrl="net.tcp://localhost:8090/SushiGoService/mex" />
     <MetadataFile FileName="Arrays.xsd" MetadataType="Schema" ID="b4bfc4fe-09ef-464e-9556-d7e147a81716" SourceId="1" SourceUrl="net.tcp://localhost:8090/SushiGoService/mex" />
+    <MetadataFile FileName="SushiGo.Domain.xsd" MetadataType="Schema" ID="242a90e3-5e48-4804-b247-0769fdc6c155" SourceId="1" SourceUrl="net.tcp://localhost:8090/SushiGoService/mex" />
   </Metadata>
   <Extensions>
     <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
