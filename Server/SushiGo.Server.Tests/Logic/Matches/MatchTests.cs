@@ -284,5 +284,19 @@ namespace SushiGo.Server.Tests.Logic.Matches
             Assert.AreEqual(1, standings[0].Placement);
             Assert.IsTrue(standings[0].IsWinner);
         }
+
+        [TestMethod]
+        public void FinishMatch_CompletedMatch_KeepsEachProfileId()
+        {
+            Match match = TestMatches.CreateStartedMatch(3);
+            TestMatches.PlayTurns(match, GameRules.ThreePlayerHandSize);
+            match.ScoreRound();
+
+            List<MatchStanding> standings = match.FinishMatch();
+
+            CollectionAssert.AreEquivalent(
+                new[] { TestMatches.FirstSeatId, TestMatches.SecondSeatId, TestMatches.ThirdSeatId },
+                standings.Select(standing => standing.ProfileId).ToArray());
+        }
     }
 }

@@ -182,6 +182,7 @@ namespace SushiGo.Logic.Matches
                 return Enumerable.Range(0, players.Count)
                     .Select(index => new MatchStanding
                     {
+                        ProfileId = players[index].ProfileId,
                         Username = players[index].Username,
                         RoundPoints = players[index].RoundPoints.ToList(),
                         PuddingCount = puddings[index],

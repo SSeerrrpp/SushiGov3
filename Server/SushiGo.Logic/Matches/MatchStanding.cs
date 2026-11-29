@@ -4,6 +4,8 @@ namespace SushiGo.Logic.Matches
 {
     public class MatchStanding
     {
+        public int ProfileId { get; internal set; }
+
         public string Username { get; internal set; }
 
         public IReadOnlyList<int> RoundPoints { get; internal set; }
