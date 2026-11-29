@@ -1,5 +1,5 @@
 ﻿using System;
-using System.Data.Entity.Core;
+using System.Data;
 using System.ServiceModel;
 using SushiGo.DataAccess;
 using SushiGo.DataAccess.Models;
@@ -26,7 +26,7 @@ namespace SushiGo.Services
             {
                 throw;
             }
-            catch (EntityException ex)
+            catch (DataException ex)
             {
                 logger.Error("Database unavailable while logging in", ex);
                 throw FaultFactory.Create(ServiceErrorCode.DatabaseUnavailable);
@@ -108,7 +108,7 @@ namespace SushiGo.Services
             {
                 throw;
             }
-            catch (EntityException ex)
+            catch (DataException ex)
             {
                 logger.Error("Database unavailable while registering an account", ex);
                 throw FaultFactory.Create(ServiceErrorCode.DatabaseUnavailable);
@@ -214,7 +214,7 @@ namespace SushiGo.Services
             {
                 throw;
             }
-            catch (EntityException ex)
+            catch (DataException ex)
             {
                 logger.Error("Database unavailable while verifying an account", ex);
                 throw FaultFactory.Create(ServiceErrorCode.DatabaseUnavailable);
@@ -253,7 +253,7 @@ namespace SushiGo.Services
             {
                 throw;
             }
-            catch (EntityException ex)
+            catch (DataException ex)
             {
                 logger.Error("Database unavailable while resending a verification code", ex);
                 throw FaultFactory.Create(ServiceErrorCode.DatabaseUnavailable);

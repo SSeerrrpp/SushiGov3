@@ -1,6 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Data.Entity.Core;
+using System.Data;
 using System.Linq;
 using System.ServiceModel;
 using System.Threading;
@@ -127,7 +127,7 @@ namespace SushiGo.Services
             {
                 throw;
             }
-            catch (EntityException ex)
+            catch (DataException ex)
             {
                 logger.Error("Database unavailable while inviting a friend to a room", ex);
                 throw FaultFactory.Create(ServiceErrorCode.DatabaseUnavailable);

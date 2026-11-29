@@ -1,5 +1,5 @@
 ﻿using System;
-using System.Data.Entity.Core;
+using System.Data;
 using System.ServiceModel;
 using log4net;
 using SushiGo.DataAccess;
@@ -33,7 +33,7 @@ namespace SushiGo.Services
             {
                 throw;
             }
-            catch (EntityException ex)
+            catch (DataException ex)
             {
                 logger.Error("Database unavailable while updating a favorite color", ex);
                 throw FaultFactory.Create(ServiceErrorCode.DatabaseUnavailable);
@@ -55,7 +55,7 @@ namespace SushiGo.Services
             {
                 throw;
             }
-            catch (EntityException ex)
+            catch (DataException ex)
             {
                 logger.Error($"Database unavailable while updating avatar {avatarId}", ex);
                 throw FaultFactory.Create(ServiceErrorCode.DatabaseUnavailable);
@@ -77,7 +77,7 @@ namespace SushiGo.Services
             {
                 throw;
             }
-            catch (EntityException ex)
+            catch (DataException ex)
             {
                 logger.Error("Database unavailable while loading a player profile", ex);
                 throw FaultFactory.Create(ServiceErrorCode.DatabaseUnavailable);
@@ -99,7 +99,7 @@ namespace SushiGo.Services
             {
                 throw;
             }
-            catch (EntityException ex)
+            catch (DataException ex)
             {
                 logger.Error("Database unavailable while loading notifications", ex);
                 throw FaultFactory.Create(ServiceErrorCode.DatabaseUnavailable);

@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Data.Entity.Core;
-using System.Data.Entity.Infrastructure;
+using System.Data;
 using System.Linq;
 using System.ServiceModel;
 using SushiGo.DataAccess;
@@ -35,7 +34,7 @@ namespace SushiGo.Services
             {
                 throw;
             }
-            catch (EntityException ex)
+            catch (DataException ex)
             {
                 logger.Error("Database unavailable while searching players", ex);
                 throw FaultFactory.Create(ServiceErrorCode.DatabaseUnavailable);
@@ -75,7 +74,7 @@ namespace SushiGo.Services
             {
                 throw;
             }
-            catch (EntityException ex)
+            catch (DataException ex)
             {
                 logger.Error("Database unavailable while sending a friend request", ex);
                 throw FaultFactory.Create(ServiceErrorCode.DatabaseUnavailable);
@@ -114,7 +113,7 @@ namespace SushiGo.Services
             {
                 throw;
             }
-            catch (EntityException ex)
+            catch (DataException ex)
             {
                 logger.Error("Database unavailable while removing a friend", ex);
                 throw FaultFactory.Create(ServiceErrorCode.DatabaseUnavailable);
@@ -150,7 +149,7 @@ namespace SushiGo.Services
             {
                 throw;
             }
-            catch (EntityException ex)
+            catch (DataException ex)
             {
                 logger.Error("Database unavailable while declining a friend request", ex);
                 throw FaultFactory.Create(ServiceErrorCode.DatabaseUnavailable);
@@ -185,7 +184,7 @@ namespace SushiGo.Services
                 friendshipDao.CreateRequest(requesterId, receiverId);
                 return SendFriendRequestStatus.Sent;
             }
-            catch (DbUpdateException)
+            catch (DataException)
             {
                 Friendship friendship = friendshipDao.FindFriendship(requesterId, receiverId);
 
