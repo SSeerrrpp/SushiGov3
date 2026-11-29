@@ -10,10 +10,6 @@ namespace SushiGo.Services.Contracts
     {
         [OperationContract]
         [FaultContract(typeof(ServiceFault))]
-        ProfileStats GetStatistics(Guid sessionToken);
-
-        [OperationContract]
-        [FaultContract(typeof(ServiceFault))]
         UpdateFavoriteColorStatus UpdateFavoriteColor(Guid sessionToken, string favoriteColor);
 
         [OperationContract]

@@ -2264,13 +2264,6 @@ namespace SushiGo.Client.SushiGoServer {
     [System.ServiceModel.ServiceContractAttribute(ConfigurationName="SushiGoServer.IProfileService")]
     public interface IProfileService {
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IProfileService/GetStatistics", ReplyAction="http://tempuri.org/IProfileService/GetStatisticsResponse")]
-        [System.ServiceModel.FaultContractAttribute(typeof(SushiGo.Client.SushiGoServer.ServiceFault), Action="http://tempuri.org/IProfileService/GetStatisticsServiceFaultFault", Name="ServiceFault", Namespace="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts")]
-        SushiGo.Client.SushiGoServer.ProfileStats GetStatistics(System.Guid sessionToken);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IProfileService/GetStatistics", ReplyAction="http://tempuri.org/IProfileService/GetStatisticsResponse")]
-        System.Threading.Tasks.Task<SushiGo.Client.SushiGoServer.ProfileStats> GetStatisticsAsync(System.Guid sessionToken);
-        
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IProfileService/UpdateFavoriteColor", ReplyAction="http://tempuri.org/IProfileService/UpdateFavoriteColorResponse")]
         [System.ServiceModel.FaultContractAttribute(typeof(SushiGo.Client.SushiGoServer.ServiceFault), Action="http://tempuri.org/IProfileService/UpdateFavoriteColorServiceFaultFault", Name="ServiceFault", Namespace="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts")]
         SushiGo.Client.SushiGoServer.UpdateFavoriteColorStatus UpdateFavoriteColor(System.Guid sessionToken, string favoriteColor);
@@ -2332,14 +2325,6 @@ namespace SushiGo.Client.SushiGoServer {
         
         public ProfileServiceClient(System.ServiceModel.Channels.Binding binding, System.ServiceModel.EndpointAddress remoteAddress) : 
                 base(binding, remoteAddress) {
-        }
-        
-        public SushiGo.Client.SushiGoServer.ProfileStats GetStatistics(System.Guid sessionToken) {
-            return base.Channel.GetStatistics(sessionToken);
-        }
-        
-        public System.Threading.Tasks.Task<SushiGo.Client.SushiGoServer.ProfileStats> GetStatisticsAsync(System.Guid sessionToken) {
-            return base.Channel.GetStatisticsAsync(sessionToken);
         }
         
         public SushiGo.Client.SushiGoServer.UpdateFavoriteColorStatus UpdateFavoriteColor(System.Guid sessionToken, string favoriteColor) {

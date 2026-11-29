@@ -1331,15 +1331,6 @@ namespace SushiGo.Client.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Statistics.
-        /// </summary>
-        public static string StatisticsToolTip {
-            get {
-                return ResourceManager.GetString("StatisticsToolTip", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Total score.
         /// </summary>
         public static string StatisticsTotalScoreText {

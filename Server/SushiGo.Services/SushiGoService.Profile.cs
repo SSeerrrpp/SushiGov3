@@ -20,13 +20,6 @@ namespace SushiGo.Services
         private readonly ProfileStatsDao profileStatsDao = new ProfileStatsDao();
         private readonly ProfileDao profileDao = new ProfileDao();
 
-        public ProfileStats GetStatistics(Guid sessionToken)
-        {
-            Player player = GetSessionPlayer(sessionToken);
-
-            return FindStatistics(player.ProfileId);
-        }
-
         public UpdateFavoriteColorStatus UpdateFavoriteColor(Guid sessionToken, string favoriteColor)
         {
             try

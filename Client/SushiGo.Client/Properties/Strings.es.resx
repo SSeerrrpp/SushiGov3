@@ -285,9 +285,6 @@
   <data name="EditProfileToolTip" xml:space="preserve">
     <value>Editar perfil</value>
   </data>
-  <data name="StatisticsToolTip" xml:space="preserve">
-    <value>Estadísticas</value>
-  </data>
   <data name="ServerErrorMessage" xml:space="preserve">
     <value>El servidor no pudo completar la solicitud.</value>
   </data>

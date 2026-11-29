@@ -125,9 +125,6 @@
     <Compile Include="Views\Room\RoomView.xaml.cs">
       <DependentUpon>RoomView.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Views\Profile\StatisticsView.xaml.cs">
-      <DependentUpon>StatisticsView.xaml</DependentUpon>
-    </Compile>
     <Compile Include="Views\Shared\AvatarIdToImageConverter.cs" />
     <Compile Include="Views\Shared\AvatarResources.cs" />
     <Compile Include="Views\Shared\CardResources.cs" />
@@ -240,10 +237,6 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="Views\Authentication\RegisterMenuView.xaml">
-      <SubType>Designer</SubType>
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-    <Page Include="Views\Profile\StatisticsView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
