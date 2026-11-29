@@ -35,5 +35,7 @@
         public const int MatchScreenWaitSeconds = 10;
 
         public const int ResultsScreenSeconds = 15;
+
+        public const int LeaderboardSize = 10;
     }
 }

@@ -61,6 +61,7 @@
     <Compile Include="Accounts\AccountVerifier.cs" />
     <Compile Include="Contracts\CreateRoomResult.cs" />
     <Compile Include="Contracts\CreateRoomStatus.cs" />
+    <Compile Include="Contracts\LeaderboardEntry.cs" />
     <Compile Include="Contracts\ListedPlayer.cs" />
     <Compile Include="Contracts\IFriendshipService.cs" />
     <Compile Include="Contracts\RoomPlayer.cs" />

@@ -1,9 +1,13 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Data;
+using System.Linq;
 using System.ServiceModel;
 using log4net;
 using SushiGo.DataAccess;
 using SushiGo.DataAccess.Models;
+using SushiGo.Domain;
+using SushiGo.Logic;
 using SushiGo.Logic.Accounts;
 using SushiGo.Services.Contracts;
 using SushiGo.Services.Rooms;
@@ -111,6 +115,29 @@ namespace SushiGo.Services
             }
         }
 
+        public List<LeaderboardEntry> GetLeaderboard(Guid sessionToken, LeaderboardCategory category)
+        {
+            Player player = GetSessionPlayer(sessionToken);
+
+            try
+            {
+                return profileStatsDao
+                    .FindLeaderboard(player.ProfileId, category, GameRules.LeaderboardSize)
+                    .Select(ToLeaderboardEntry)
+                    .ToList();
+            }
+            catch (DataException ex)
+            {
+                logger.Error($"Database unavailable while loading the {category} leadboard", ex);
+                throw FaultFactory.Create(ServiceErrorCode.DatabaseUnavailable);
+            }
+            catch (Exception ex)
+            {
+                logger.Error($"Unexpected error while loading the {category} leaderboard", ex);
+                throw FaultFactory.Create(ServiceErrorCode.Unexpected);
+            }
+        }
+
         private PlayerNotifications TryGetNotifications(Guid sessionToken)
         {
             Player player = GetSessionPlayer(sessionToken);
@@ -137,6 +164,17 @@ namespace SushiGo.Services
                 GamesWon = summary.GamesWon,
                 TotalPoints = summary.TotalPoints,
                 HighestScore = summary.HighestScore
+            };
+        }
+
+        private static LeaderboardEntry ToLeaderboardEntry(LeaderboardRow row)
+        {
+            return new LeaderboardEntry
+            {
+                Position = row.Position,
+                Username = row.Username,
+                AvatarId = row.AvatarId,
+                Value = row.Value
             };
         }
 

@@ -1,5 +1,7 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.ServiceModel;
+using SushiGo.Domain;
 
 namespace SushiGo.Services.Contracts
 {
@@ -25,5 +27,10 @@ namespace SushiGo.Services.Contracts
         [OperationContract]
         [FaultContract(typeof(ServiceFault))]
         PlayerNotifications GetNotifications(Guid sessionToken);
+
+
+        [OperationContract]
+        [FaultContract(typeof(ServiceFault))]
+        List<LeaderboardEntry> GetLeaderboard(Guid sessionToken, LeaderboardCategory category);
     }
 }
