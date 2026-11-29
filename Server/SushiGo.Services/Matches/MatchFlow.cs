@@ -1,4 +1,7 @@
 ﻿using System;
+using System.Data;
+using SushiGo.DataAccess;
+using SushiGo.DataAccess.Models;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
@@ -21,6 +24,8 @@ namespace SushiGo.Services.Matches
         private readonly object flowLock = new object();
 
         private readonly Match match;
+
+        private readonly ProfileStatsDao profileStatsDao = new ProfileStatsDao();
 
         private readonly HashSet<int> readyScreens = new HashSet<int>();
 
@@ -241,15 +246,38 @@ namespace SushiGo.Services.Matches
 
         private void EndMatch()
         {
-            MatchResult result = MatchContractMapper.ToMatchResult(match.FinishMatch());
+            List<MatchStanding> standings = match.FinishMatch();
+            MatchResult result = MatchContractMapper.ToMatchResult(standings);
             Notify(callback => callback.NotifyMatchEnded(result));
             Finish();
+            SaveStatistics(standings);
         }
 
         private void Cancel()
         {
             Notify(callback => callback.NotifyMatchCancelled());
             Finish();
+        }
+
+        private void SaveStatistics(List<MatchStanding> standings)
+        {
+            List<PlayerFinalScore> scores = standings
+                .Select(standing => new PlayerFinalScore
+                {
+                    ProfileId = standing.ProfileId,
+                    Points = standing.TotalPoints,
+                    IsWinner = standing.IsWinner
+                })
+                .ToList();
+
+            try
+            {
+                profileStatsDao.RecordMatchScores(scores);
+            }
+            catch (DataException ex)
+            {
+                logger.Error($"Could not save the statistics of room {RoomCode}", ex);
+            }
         }
 
         private void Finish()
