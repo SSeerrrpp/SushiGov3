@@ -57,6 +57,7 @@
     <Compile Include="Entities\Friendship.cs" />
     <Compile Include="Entities\VerificationCode.cs" />
     <Compile Include="FriendshipDao.cs" />
+    <Compile Include="Models\LeaderboardRow.cs" />
     <Compile Include="Models\PlayerFinalScore.cs" />
     <Compile Include="Models\PlayerSummary.cs" />
     <Compile Include="Entities\Account.cs" />
