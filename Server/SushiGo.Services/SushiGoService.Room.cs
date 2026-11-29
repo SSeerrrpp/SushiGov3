@@ -8,15 +8,18 @@ using SushiGo.Logic;
 using SushiGo.Logic.Accounts;
 using SushiGo.Logic.Lobbies;
 using SushiGo.Logic.Matches;
+using SushiGo.Logic.Chat;
 using SushiGo.Services.Contracts;
 using SushiGo.Services.Matches;
 using SushiGo.Services.Rooms;
+using System.Runtime.CompilerServices;
 
 namespace SushiGo.Services
 {
     public partial class SushiGoService : IRoomService
     {
         private readonly RoomInviter roomInviter = new RoomInviter();
+        private readonly ChatMessageLimiter chatMessageLimiter = new ChatMessageLimiter();
 
         private Player roomPlayer;
 
@@ -175,6 +178,18 @@ namespace SushiGo.Services
             }
         }
 
+        public void SendChatMessage(string message)
+        {
+            try
+            {
+                RelayChatMessage(message);
+            }
+            catch(Exception ex)
+            {
+                logger.Error("Could not relay a chat message", ex);
+            }
+        }
+
         private StartMatchStatus TryStartMatch(MatchSettings settings)
         {
             Player host = roomPlayer;
@@ -223,6 +238,33 @@ namespace SushiGo.Services
             {
                 action(flow, player.ProfileId);
             }
+        }
+
+        private void RelayChatMessage(string message)
+        {
+            Player sender = roomPlayer;
+            string trimmedmessage = message?.Trim();
+
+            if (sender != null && IsChatMessageAllowed(sender, trimmedmessage));
+            {
+                List<Player> roomPlayers = LobbyRegistry.FindLobbyPlayers(sender.ProfileId);
+                RoomCallbackRegistry.Notify(
+                    roomPlayers,
+                    callback => callback.NotifyChatMessage(sender.Username, trimmedmessage));
+            }
+        }
+
+        private bool IsChatMessageAllowed(Player sender, string message)
+        {
+            bool isAllowed = ChatValidator.IsValidMessage(message)
+                && chatMessageLimiter.AllowMessage(DateTime.UtcNow);
+
+            if(!isAllowed)
+            {
+                logger.Warn($"Rejected a chat message from profile{sender.ProfileId}");
+            }
+
+            return isAllowed;
         }
 
         private void WatchRoomConnection()

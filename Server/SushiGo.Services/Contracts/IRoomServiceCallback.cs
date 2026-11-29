@@ -37,5 +37,8 @@ namespace SushiGo.Services.Contracts
 
         [OperationContract(IsOneWay = true)]
         void NotifyMatchCancelled();
+
+        [OperationContract(IsOneWay = true)]
+        void NotifyChatMessage(string username, string message);
     }
 }

@@ -117,6 +117,8 @@
     <Compile Include="Logic\Accounts\RegistrationLimiterTests.cs" />
     <Compile Include="Logic\Accounts\SessionRegistryTests.cs" />
     <Compile Include="Logic\Accounts\VerificationCodeGeneratorTests.cs" />
+    <Compile Include="Logic\Chat\ChatMessageLimiterTest.cs" />
+    <Compile Include="Logic\Chat\ChatValidatorTests.cs" />
     <Compile Include="Logic\Lobbies\LobbyRegistryTests.cs" />
     <Compile Include="Logic\Lobbies\RoomInvitationRegistryTests.cs" />
     <Compile Include="Logic\Matches\MatchOptionsTests.cs" />

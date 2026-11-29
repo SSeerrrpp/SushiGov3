@@ -136,6 +136,22 @@ namespace SushiGo.Logic.Lobbies
             }
         }
 
+        public static List<Player> FindLobbyPlayers(int profileId)
+        {
+            lock(lobbiesLock)
+            {
+                List<Player> lobbyPlayers = new List<Player>();
+                Lobby lobby = FindLobbyOf(profileId);
+
+                if(lobby != null)
+                {
+                    lobbyPlayers.AddRange(lobby.Players);
+                }
+
+                return lobbyPlayers;
+            }
+        }
+
         public static bool IsJoinable(string code)
         {
             lock (lobbiesLock)

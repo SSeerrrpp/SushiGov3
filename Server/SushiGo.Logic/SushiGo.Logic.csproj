@@ -60,6 +60,9 @@
     <Compile Include="Cards\Card.cs" />
     <Compile Include="Cards\CardCatalog.cs" />
     <Compile Include="Cards\Deck.cs" />
+    <Compile Include="Chat\ChatMessageLimiter.cs" />
+    <Compile Include="Chat\ChatRules.cs" />
+    <Compile Include="Chat\ChatValidator.cs" />
     <Compile Include="GameRules.cs" />
     <Compile Include="Lobbies\JoinLobbyStatus.cs" />
     <Compile Include="Lobbies\Lobby.cs" />

@@ -33,5 +33,8 @@ namespace SushiGo.Services.Contracts
 
         [OperationContract(IsOneWay = true, IsInitiating = false)]
         void ClearSelection();
+
+        [OperationContract(IsOneWay = true, IsInitiating = false)]
+        void SendChatMessage(string message);
     }
 }
