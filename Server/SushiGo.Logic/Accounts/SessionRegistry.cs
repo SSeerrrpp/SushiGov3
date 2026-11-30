@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Concurrent;
+using System.Linq;
 
 namespace SushiGo.Logic.Accounts
 {
@@ -23,6 +24,11 @@ namespace SushiGo.Logic.Accounts
         public static void Remove(Guid sessionToken)
         {
             sessions.TryRemove(sessionToken, out _);
+        }
+
+        public static bool IsOnline(int profileId)
+        {
+            return sessions.Values.Any(player => player.ProfileId == profileId);
         }
     }
 }

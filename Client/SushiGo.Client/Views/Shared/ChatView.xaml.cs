@@ -73,7 +73,7 @@ namespace SushiGo.Client.Views.Shared
         {
             MessagesScrollViewer.ScrollToEnd();
 
-            if(ChatPanel.Visibility != Visibility.Visible)
+            if (ChatPanel.Visibility != Visibility.Visible)
             {
                 UnreadIndicator.Visibility = Visibility.Visible;
             }

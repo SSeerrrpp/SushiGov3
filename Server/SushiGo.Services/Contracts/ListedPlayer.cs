@@ -13,5 +13,8 @@ namespace SushiGo.Services.Contracts
 
         [DataMember]
         public byte AvatarId { get; set; }
+
+        [DataMember]
+        public bool IsOnline { get; set; }
     }
 }

@@ -19,9 +19,24 @@ namespace SushiGo.Services
         public List<ListedPlayer> GetFriends(Guid sessionToken)
         {
             Player player = GetSessionPlayer(sessionToken);
-            List<PlayerSummary> summaries = friendshipDao.FindFriends(player.ProfileId);
 
-            return ToListedPlayers(summaries);
+            try
+            {
+                return friendshipDao
+                    .FindFriends(player.ProfileId)
+                    .Select(ToListedFriend)
+                    .ToList();
+            } 
+            catch (DataException ex)
+            {
+                logger.Error("Database unavailable while loading the friends list", ex);
+                throw FaultFactory.Create(ServiceErrorCode.DatabaseUnavailable);
+            }
+            catch (Exception ex)
+            {
+                logger.Error("Unexpected error while loading the friends list", ex);
+                throw FaultFactory.Create(ServiceErrorCode.Unexpected);
+            }
         }
 
         public List<ListedPlayer> SearchPlayers(Guid sessionToken, string username)
@@ -250,14 +265,24 @@ namespace SushiGo.Services
 
         private static List<ListedPlayer> ToListedPlayers(List<PlayerSummary> summaries)
         {
-            return summaries
-                .Select(summary => new ListedPlayer
-                {
-                    Username = summary.Username,
-                    FavoriteColor = summary.FavoriteColor,
-                    AvatarId = summary.AvatarId
-                })
-                .ToList();
+            return summaries.Select(ToListedPlayer).ToList();
+        }
+
+        private static ListedPlayer ToListedFriend(PlayerSummary summary)
+        {
+            ListedPlayer friend = ToListedPlayer(summary);
+            friend.IsOnline = SessionRegistry.IsOnline(summary.ProfileId);
+            return friend;
+        }
+
+        private static ListedPlayer ToListedPlayer(PlayerSummary summary)
+        {
+            return new ListedPlayer
+            {
+                Username = summary.Username,
+                FavoriteColor = summary.FavoriteColor,
+                AvatarId = summary.AvatarId
+            };
         }
     }
 }

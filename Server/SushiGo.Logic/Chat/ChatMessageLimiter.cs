@@ -10,7 +10,7 @@ namespace SushiGo.Logic.Chat
         {
             bool isAllowed = (now - lastMessageSentAt).TotalMilliseconds >= ChatRules.MinMillisecondsBetweenMessages;
 
-            if(isAllowed)
+            if (isAllowed)
             {
                 lastMessageSentAt = now;
             }

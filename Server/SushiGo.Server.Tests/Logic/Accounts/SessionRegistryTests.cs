@@ -8,6 +8,7 @@ namespace SushiGo.Server.Tests.Logic.Accounts
     public class SessionRegistryTests
     {
         private const int ProfileId = 9101;
+        private const int OfflineProfileId = 9102;
 
         private Guid sessionToken;
 
@@ -46,6 +47,30 @@ namespace SushiGo.Server.Tests.Logic.Accounts
             SessionRegistry.Remove(sessionToken);
 
             Assert.IsFalse(SessionRegistry.TryGetPlayer(sessionToken, out Player _));
+        }
+
+        [TestMethod]
+        public void IsOnline_RegisteredPlayer_ReturnsTrue()
+        {
+            sessionToken = SessionRegistry.Register(CreatePlayer());
+
+            Assert.IsTrue(SessionRegistry.IsOnline(ProfileId));
+        }
+
+        [TestMethod]
+        public void IsOnline_PlayerWithoutSession_ReturnsFalse()
+        {
+            Assert.IsFalse(SessionRegistry.IsOnline(OfflineProfileId));
+        }
+
+        [TestMethod]
+        public void IsOnline_RemovedSession_ReturnsFalse()
+        {
+            sessionToken = SessionRegistry.Register(CreatePlayer());
+
+            SessionRegistry.Remove(sessionToken);
+
+            Assert.IsFalse(SessionRegistry.IsOnline(ProfileId));
         }
 
         private static Player CreatePlayer()
