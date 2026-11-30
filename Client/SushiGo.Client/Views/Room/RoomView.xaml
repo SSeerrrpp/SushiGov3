@@ -3,6 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:shared="clr-namespace:SushiGo.Client.Views.Shared"
              xmlns:resources="clr-namespace:SushiGo.Client.Properties"
              xmlns:room="clr-namespace:SushiGo.Client.Views.Room"
              mc:Ignorable="d"
@@ -141,6 +142,14 @@
                         FontSize="40"
                         Content="{x:Static resources:Strings.CancelButtonText}"
                         Click="CancelButton_Click" />
+            </Canvas>
+        </Viewbox>
+
+        <Viewbox Stretch="Uniform"
+                 HorizontalAlignment="Right"
+                 VerticalAlignment="Center">
+            <Canvas Width="1920" Height="1080">
+                <shared:ChatView Canvas.Right="40" Canvas.Bottom="40" />
             </Canvas>
         </Viewbox>
 

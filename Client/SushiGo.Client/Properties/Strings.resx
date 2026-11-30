@@ -616,4 +616,10 @@
   <data name="LeaderboardYourPositionText" xml:space="preserve">
     <value>Your position</value>
   </data>
+  <data name="ChatButtonText" xml:space="preserve">
+    <value>Chat</value>
+  </data>
+  <data name="ChatSendToolTip" xml:space="preserve">
+    <value>Send message</value>
+  </data>
 </root>

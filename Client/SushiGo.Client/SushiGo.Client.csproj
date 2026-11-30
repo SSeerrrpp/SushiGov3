@@ -74,11 +74,15 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>Strings.resx</DependentUpon>
     </Compile>
+    <Compile Include="ServiceAccess\ChatEntry.cs" />
     <Compile Include="ServiceAccess\RoomConnectionStore.cs" />
     <Compile Include="ServiceAccess\RoomServiceCallback.cs" />
     <Compile Include="ServiceAccess\ServiceClientCloser.cs" />
     <Compile Include="Views\Profile\LeaderboardView.xaml.cs">
       <DependentUpon>LeaderboardView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Shared\ChatView.xaml.cs">
+      <DependentUpon>ChatView.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\Shared\ServiceErrorReporter.cs" />
     <Compile Include="ServiceAccess\SessionStore.cs" />
@@ -182,6 +186,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="Views\Room\InviteFriendsView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\Shared\ChatView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -411,6 +419,9 @@
     <Resource Include="Resources\Images\Avatars\Avatar23.png" />
     <Resource Include="Resources\Images\Avatars\Avatar24.png" />
     <Resource Include="Resources\Images\Avatars\Avatar25.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Resources\Images\Icons\SendIcon.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

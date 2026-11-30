@@ -205,6 +205,24 @@ namespace SushiGo.Client.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Chat.
+        /// </summary>
+        public static string ChatButtonText {
+            get {
+                return ResourceManager.GetString("ChatButtonText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Send message.
+        /// </summary>
+        public static string ChatSendToolTip {
+            get {
+                return ResourceManager.GetString("ChatSendToolTip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Choose your avatar.
         /// </summary>
         public static string ChooseAvatarTitleText {

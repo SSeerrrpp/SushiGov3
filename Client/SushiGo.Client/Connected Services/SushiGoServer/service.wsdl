@@ -157,6 +157,9 @@
   <wsdl:message name="IRoomService_ClearSelection_InputMessage">
     <wsdl:part name="parameters" element="tns:ClearSelection" />
   </wsdl:message>
+  <wsdl:message name="IRoomService_SendChatMessage_InputMessage">
+    <wsdl:part name="parameters" element="tns:SendChatMessage" />
+  </wsdl:message>
   <wsdl:message name="IRoomService_NotifyPlayerJoined_OutputCallbackMessage">
     <wsdl:part name="parameters" element="tns:NotifyPlayerJoined" />
   </wsdl:message>
@@ -189,6 +192,9 @@
   </wsdl:message>
   <wsdl:message name="IRoomService_NotifyMatchCancelled_OutputCallbackMessage">
     <wsdl:part name="parameters" element="tns:NotifyMatchCancelled" />
+  </wsdl:message>
+  <wsdl:message name="IRoomService_NotifyChatMessage_OutputCallbackMessage">
+    <wsdl:part name="parameters" element="tns:NotifyChatMessage" />
   </wsdl:message>
   <wsdl:message name="IProfileService_UpdateFavoriteColor_InputMessage">
     <wsdl:part name="parameters" element="tns:UpdateFavoriteColor" />
@@ -345,6 +351,9 @@
     <wsdl:operation msc:isInitiating="false" msc:isTerminating="false" name="ClearSelection">
       <wsdl:input wsaw:Action="http://tempuri.org/IRoomService/ClearSelection" message="tns:IRoomService_ClearSelection_InputMessage" />
     </wsdl:operation>
+    <wsdl:operation msc:isInitiating="false" msc:isTerminating="false" name="SendChatMessage">
+      <wsdl:input wsaw:Action="http://tempuri.org/IRoomService/SendChatMessage" message="tns:IRoomService_SendChatMessage_InputMessage" />
+    </wsdl:operation>
     <wsdl:operation msc:isInitiating="true" msc:isTerminating="false" name="NotifyPlayerJoined">
       <wsdl:output wsaw:Action="http://tempuri.org/IRoomService/NotifyPlayerJoined" message="tns:IRoomService_NotifyPlayerJoined_OutputCallbackMessage" />
     </wsdl:operation>
@@ -377,6 +386,9 @@
     </wsdl:operation>
     <wsdl:operation msc:isInitiating="true" msc:isTerminating="false" name="NotifyMatchCancelled">
       <wsdl:output wsaw:Action="http://tempuri.org/IRoomService/NotifyMatchCancelled" message="tns:IRoomService_NotifyMatchCancelled_OutputCallbackMessage" />
+    </wsdl:operation>
+    <wsdl:operation msc:isInitiating="true" msc:isTerminating="false" name="NotifyChatMessage">
+      <wsdl:output wsaw:Action="http://tempuri.org/IRoomService/NotifyChatMessage" message="tns:IRoomService_NotifyChatMessage_OutputCallbackMessage" />
     </wsdl:operation>
   </wsdl:portType>
   <wsdl:portType name="IProfileService">
@@ -586,6 +598,12 @@
         <soap12:body use="literal" />
       </wsdl:input>
     </wsdl:operation>
+    <wsdl:operation name="SendChatMessage">
+      <soap12:operation soapAction="http://tempuri.org/IRoomService/SendChatMessage" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+    </wsdl:operation>
     <wsdl:operation name="NotifyPlayerJoined">
       <soap12:operation soapAction="http://tempuri.org/IRoomService/NotifyPlayerJoined" style="document" />
       <wsdl:output>
@@ -648,6 +666,12 @@
     </wsdl:operation>
     <wsdl:operation name="NotifyMatchCancelled">
       <soap12:operation soapAction="http://tempuri.org/IRoomService/NotifyMatchCancelled" style="document" />
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="NotifyChatMessage">
+      <soap12:operation soapAction="http://tempuri.org/IRoomService/NotifyChatMessage" style="document" />
       <wsdl:output>
         <soap12:body use="literal" />
       </wsdl:output>

@@ -184,7 +184,7 @@ namespace SushiGo.Services
             {
                 RelayChatMessage(message);
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 logger.Error("Could not relay a chat message", ex);
             }
@@ -243,14 +243,14 @@ namespace SushiGo.Services
         private void RelayChatMessage(string message)
         {
             Player sender = roomPlayer;
-            string trimmedmessage = message?.Trim();
+            string trimmedMessage = message?.Trim();
 
-            if (sender != null && IsChatMessageAllowed(sender, trimmedmessage));
+            if (sender != null && IsChatMessageAllowed(sender, trimmedMessage))
             {
                 List<Player> roomPlayers = LobbyRegistry.FindLobbyPlayers(sender.ProfileId);
                 RoomCallbackRegistry.Notify(
                     roomPlayers,
-                    callback => callback.NotifyChatMessage(sender.Username, trimmedmessage));
+                    callback => callback.NotifyChatMessage(sender.Username, trimmedMessage));
             }
         }
 
@@ -259,9 +259,9 @@ namespace SushiGo.Services
             bool isAllowed = ChatValidator.IsValidMessage(message)
                 && chatMessageLimiter.AllowMessage(DateTime.UtcNow);
 
-            if(!isAllowed)
+            if (!isAllowed)
             {
-                logger.Warn($"Rejected a chat message from profile{sender.ProfileId}");
+                logger.Warn($"Rejected a chat message from profile {sender.ProfileId}");
             }
 
             return isAllowed;

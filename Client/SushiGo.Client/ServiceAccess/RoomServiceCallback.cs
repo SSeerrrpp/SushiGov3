@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.ObjectModel;
 using SushiGo.Client.SushiGoServer;
 
 namespace SushiGo.Client.ServiceAccess
@@ -26,6 +27,8 @@ namespace SushiGo.Client.ServiceAccess
         public event Action<string> PlayerAway;
 
         public event Action MatchCancelled;
+
+        public ObservableCollection<ChatEntry> ChatEntries { get; } = new ObservableCollection<ChatEntry>();
 
         public void NotifyPlayerJoined(RoomPlayer player)
         {
@@ -80,6 +83,11 @@ namespace SushiGo.Client.ServiceAccess
         public void NotifyMatchCancelled()
         {
             MatchCancelled?.Invoke();
+        }
+
+        public void NotifyChatMessage(string username, string message)
+        {
+            ChatEntries.Add(new ChatEntry(username, message));
         }
     }
 }

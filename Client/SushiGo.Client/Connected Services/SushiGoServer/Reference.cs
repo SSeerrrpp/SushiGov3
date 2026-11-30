@@ -2128,6 +2128,12 @@ namespace SushiGo.Client.SushiGoServer {
         
         [System.ServiceModel.OperationContractAttribute(IsOneWay=true, IsInitiating=false, Action="http://tempuri.org/IRoomService/ClearSelection")]
         System.Threading.Tasks.Task ClearSelectionAsync();
+        
+        [System.ServiceModel.OperationContractAttribute(IsOneWay=true, IsInitiating=false, Action="http://tempuri.org/IRoomService/SendChatMessage")]
+        void SendChatMessage(string message);
+        
+        [System.ServiceModel.OperationContractAttribute(IsOneWay=true, IsInitiating=false, Action="http://tempuri.org/IRoomService/SendChatMessage")]
+        System.Threading.Tasks.Task SendChatMessageAsync(string message);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -2165,6 +2171,9 @@ namespace SushiGo.Client.SushiGoServer {
         
         [System.ServiceModel.OperationContractAttribute(IsOneWay=true, Action="http://tempuri.org/IRoomService/NotifyMatchCancelled")]
         void NotifyMatchCancelled();
+        
+        [System.ServiceModel.OperationContractAttribute(IsOneWay=true, Action="http://tempuri.org/IRoomService/NotifyChatMessage")]
+        void NotifyChatMessage(string username, string message);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -2257,6 +2266,14 @@ namespace SushiGo.Client.SushiGoServer {
         
         public System.Threading.Tasks.Task ClearSelectionAsync() {
             return base.Channel.ClearSelectionAsync();
+        }
+        
+        public void SendChatMessage(string message) {
+            base.Channel.SendChatMessage(message);
+        }
+        
+        public System.Threading.Tasks.Task SendChatMessageAsync(string message) {
+            return base.Channel.SendChatMessageAsync(message);
         }
     }
     
