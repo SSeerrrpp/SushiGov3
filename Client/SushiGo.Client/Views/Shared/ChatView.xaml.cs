@@ -47,6 +47,7 @@ namespace SushiGo.Client.Views.Shared
         {
             bool isOpening = ChatPanel.Visibility != Visibility.Visible;
             ChatPanel.Visibility = isOpening ? Visibility.Visible : Visibility.Collapsed;
+            UnreadIndicator.Visibility = Visibility.Collapsed;
 
             if (isOpening)
             {
@@ -71,6 +72,11 @@ namespace SushiGo.Client.Views.Shared
         private void ChatEntries_CollectionChanged(object sender, NotifyCollectionChangedEventArgs e)
         {
             MessagesScrollViewer.ScrollToEnd();
+
+            if(ChatPanel.Visibility != Visibility.Visible)
+            {
+                UnreadIndicator.Visibility = Visibility.Visible;
+            }
         }
 
         private void SendMessage()

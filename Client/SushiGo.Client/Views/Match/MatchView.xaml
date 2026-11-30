@@ -3,6 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:shared="clr-namespace:SushiGo.Client.Views.Shared"
              xmlns:resources="clr-namespace:SushiGo.Client.Properties"
              mc:Ignorable="d"
              d:DesignHeight="720" d:DesignWidth="1280"
@@ -38,151 +39,152 @@
 
     </UserControl.Resources>
 
-    <Viewbox Stretch="Uniform">
-        <Grid Width="1920" Height="1080" Background="{StaticResource PageBackgroundBrush}">
+    <Grid>
+        <Viewbox Stretch="Uniform">
+            <Grid Width="1920" Height="1080" Background="{StaticResource PageBackgroundBrush}">
 
-            <TextBlock x:Name="RoundText"
+                <TextBlock x:Name="RoundText"
                        HorizontalAlignment="Left" VerticalAlignment="Top"
                        Margin="60,40,0,0"
                        FontSize="48"
                        Style="{StaticResource MatchTextStyle}" />
 
-            <TextBlock x:Name="MatchNoticeMessage"
+                <TextBlock x:Name="MatchNoticeMessage"
                        HorizontalAlignment="Center" VerticalAlignment="Top"
                        Margin="0,50,0,0"
                        FontSize="40"
                        Foreground="{StaticResource BrandRedBrush}"
                        Style="{StaticResource MatchTextStyle}" />
 
-            <TextBlock x:Name="CountdownText"
+                <TextBlock x:Name="CountdownText"
                        HorizontalAlignment="Right" VerticalAlignment="Top"
                        Margin="0,20,60,0"
                        FontSize="96"
                        Foreground="{StaticResource BrandRedBrush}"
                        Style="{StaticResource MatchTextStyle}" />
 
-            <ItemsControl x:Name="SeatsItemsControl"
+                <ItemsControl x:Name="SeatsItemsControl"
                           HorizontalAlignment="Left" VerticalAlignment="Top"
                           Margin="60,140,0,0" Width="1080">
-                <ItemsControl.ItemTemplate>
-                    <DataTemplate>
-                        <Border Margin="0,0,0,12" Padding="16,8"
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Margin="0,0,0,12" Padding="16,8"
                                 CornerRadius="16"
                                 Background="{StaticResource CardBrush}">
-                            <StackPanel>
-                                <StackPanel Orientation="Horizontal">
-                                    <TextBlock FontSize="36"
+                                <StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock FontSize="36"
                                                Style="{StaticResource MatchTextStyle}"
                                                Text="{Binding Username}" />
-                                    <TextBlock Margin="24,0,0,0" FontSize="32"
+                                        <TextBlock Margin="24,0,0,0" FontSize="32"
                                                Foreground="{StaticResource PrimaryButtonBrush}"
                                                Style="{StaticResource MatchTextStyle}"
                                                Text="{Binding StatusText}" />
-                                    <TextBlock Margin="24,0,0,0" FontSize="28"
+                                        <TextBlock Margin="24,0,0,0" FontSize="28"
                                                VerticalAlignment="Center"
                                                Foreground="#8C8C8C"
                                                Style="{StaticResource MatchTextStyle}"
                                                Text="{Binding ScoreText}" />
-                                </StackPanel>
-                                <ItemsControl Height="80" Margin="0,6,0,0"
+                                    </StackPanel>
+                                    <ItemsControl Height="80" Margin="0,6,0,0"
                                               ItemsSource="{Binding PlayedArtwork}">
-                                    <ItemsControl.ItemsPanel>
-                                        <ItemsPanelTemplate>
-                                            <StackPanel Orientation="Horizontal" />
-                                        </ItemsPanelTemplate>
-                                    </ItemsControl.ItemsPanel>
-                                    <ItemsControl.ItemTemplate>
-                                        <DataTemplate>
-                                            <Image Width="56" Height="80" Margin="0,0,6,0"
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <StackPanel Orientation="Horizontal" />
+                                            </ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <Image Width="56" Height="80" Margin="0,0,6,0"
                                                    Stretch="UniformToFill"
                                                    Source="{Binding}" />
-                                        </DataTemplate>
-                                    </ItemsControl.ItemTemplate>
-                                </ItemsControl>
-                            </StackPanel>
-                        </Border>
-                    </DataTemplate>
-                </ItemsControl.ItemTemplate>
-            </ItemsControl>
-
-            <StackPanel HorizontalAlignment="Left" VerticalAlignment="Top"
-                        Margin="1220,140,0,0" Width="640">
-                <TextBlock FontSize="40"
-                           Style="{StaticResource MatchTextStyle}"
-                           Text="{x:Static resources:Strings.LastRoundTitleText}" />
-                <ItemsControl x:Name="RoundScoresItemsControl" Margin="0,12,0,0">
-                    <ItemsControl.ItemTemplate>
-                        <DataTemplate>
-                            <TextBlock Margin="0,4" FontSize="32"
-                                       Style="{StaticResource MatchTextStyle}"
-                                       Text="{Binding}" />
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </StackPanel>
+                            </Border>
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
-            </StackPanel>
 
-            <ItemsControl x:Name="HandItemsControl"
+                <StackPanel HorizontalAlignment="Left" VerticalAlignment="Top"
+                        Margin="1220,140,0,0" Width="640">
+                    <TextBlock FontSize="40"
+                           Style="{StaticResource MatchTextStyle}"
+                           Text="{x:Static resources:Strings.LastRoundTitleText}" />
+                    <ItemsControl x:Name="RoundScoresItemsControl" Margin="0,12,0,0">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Margin="0,4" FontSize="32"
+                                       Style="{StaticResource MatchTextStyle}"
+                                       Text="{Binding}" />
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+
+                <ItemsControl x:Name="HandItemsControl"
                           HorizontalAlignment="Center" VerticalAlignment="Bottom"
                           Margin="0,0,0,30">
-                <ItemsControl.ItemsPanel>
-                    <ItemsPanelTemplate>
-                        <StackPanel Orientation="Horizontal" />
-                    </ItemsPanelTemplate>
-                </ItemsControl.ItemsPanel>
-                <ItemsControl.ItemTemplate>
-                    <DataTemplate>
-                        <Button Style="{StaticResource HandCardButtonStyle}"
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="Horizontal" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Button Style="{StaticResource HandCardButtonStyle}"
                                 Tag="{Binding Key}"
                                 Click="HandCardButton_Click">
-                            <StackPanel Width="150">
-                                <Border x:Name="CardFrame"
+                                <StackPanel Width="150">
+                                    <Border x:Name="CardFrame"
                                         BorderThickness="6"
                                         BorderBrush="Transparent"
                                         CornerRadius="10">
-                                    <Image Height="200"
+                                        <Image Height="200"
                                            Stretch="UniformToFill"
                                            Source="{Binding Artwork}" />
-                                </Border>
-                                <TextBlock HorizontalAlignment="Center"
+                                    </Border>
+                                    <TextBlock HorizontalAlignment="Center"
                                            Margin="0,6,0,0" FontSize="22"
                                            TextTrimming="CharacterEllipsis"
                                            Style="{StaticResource MatchTextStyle}"
                                            Text="{Binding Name}" />
-                            </StackPanel>
-                        </Button>
-                        <DataTemplate.Triggers>
-                            <DataTrigger Binding="{Binding IsSelected}" Value="True">
-                                <Setter TargetName="CardFrame" Property="BorderBrush" Value="{StaticResource SecondaryButtonBrush}" />
-                            </DataTrigger>
-                        </DataTemplate.Triggers>
-                    </DataTemplate>
-                </ItemsControl.ItemTemplate>
-            </ItemsControl>
+                                </StackPanel>
+                            </Button>
+                            <DataTemplate.Triggers>
+                                <DataTrigger Binding="{Binding IsSelected}" Value="True">
+                                    <Setter TargetName="CardFrame" Property="BorderBrush" Value="{StaticResource SecondaryButtonBrush}" />
+                                </DataTrigger>
+                            </DataTemplate.Triggers>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
 
-            <Grid x:Name="ResultsOverlay"
+                <Grid x:Name="ResultsOverlay"
                   Visibility="Collapsed"
                   Background="#B3000000">
-                <Border HorizontalAlignment="Center" VerticalAlignment="Center"
+                    <Border HorizontalAlignment="Center" VerticalAlignment="Center"
                         Width="1200" Padding="48"
                         CornerRadius="24"
                         Background="{StaticResource PageBackgroundBrush}">
-                    <StackPanel>
-                        <TextBlock HorizontalAlignment="Center"
+                        <StackPanel>
+                            <TextBlock HorizontalAlignment="Center"
                                    FontSize="80"
                                    Foreground="{StaticResource BrandRedBrush}"
                                    Style="{StaticResource MatchTextStyle}"
                                    Text="{x:Static resources:Strings.ResultsTitleText}" />
-                        <ItemsControl x:Name="ResultsItemsControl" Margin="0,24,0,0">
-                            <ItemsControl.ItemTemplate>
-                                <DataTemplate>
-                                    <TextBlock Margin="0,6" FontSize="36"
+                            <ItemsControl x:Name="ResultsItemsControl" Margin="0,24,0,0">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Margin="0,6" FontSize="36"
                                                TextWrapping="Wrap"
                                                Style="{StaticResource MatchTextStyle}"
                                                Text="{Binding}" />
-                                </DataTemplate>
-                            </ItemsControl.ItemTemplate>
-                        </ItemsControl>
-                        <Button x:Name="BackToMenuButton"
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <Button x:Name="BackToMenuButton"
                                 HorizontalAlignment="Center"
                                 Margin="0,32,0,0" Width="420" Height="90"
                                 Background="{StaticResource PrimaryButtonBrush}"
@@ -191,10 +193,17 @@
                                 FontSize="44"
                                 Content="{x:Static resources:Strings.BackToMenuButtonText}"
                                 Click="BackToMenuButton_Click" />
-                    </StackPanel>
-                </Border>
+                        </StackPanel>
+                    </Border>
+                </Grid>
             </Grid>
-
-        </Grid>
-    </Viewbox>
+        </Viewbox>
+        <Viewbox Stretch="Uniform"
+                 HorizontalAlignment="Right"
+                 VerticalAlignment="Center">
+            <Canvas Width="1920" Height="1080">
+                <shared:ChatView Canvas.Right="40" Canvas.Bottom="290" />
+            </Canvas>
+        </Viewbox>
+    </Grid>
 </UserControl>

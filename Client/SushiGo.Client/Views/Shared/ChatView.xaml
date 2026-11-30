@@ -70,6 +70,14 @@
                     FontSize="34"
                     Content="{x:Static resources:Strings.ChatButtonText}"
                     Click="ChatToggleButton_Click" />
+            <Ellipse x:Name="UnreadIndicator"
+                     Width="24" Height="24"
+                     Margin="0,-8,-8,0"
+                     HorizontalAlignment="Right"
+                     VerticalAlignment="Top"
+                     Fill="{StaticResource BrandRedBrush}"
+                     IsHitTestVisible="False"
+                     Visibility="Collapsed" />
         </Grid>
     </StackPanel>
 </UserControl>
