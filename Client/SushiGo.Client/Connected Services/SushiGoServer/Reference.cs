@@ -1628,6 +1628,9 @@ namespace SushiGo.Client.SushiGoServer {
         private string FavoriteColorField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsOnlineField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string UsernameField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
@@ -1662,6 +1665,19 @@ namespace SushiGo.Client.SushiGoServer {
                 if ((object.ReferenceEquals(this.FavoriteColorField, value) != true)) {
                     this.FavoriteColorField = value;
                     this.RaisePropertyChanged("FavoriteColor");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsOnline {
+            get {
+                return this.IsOnlineField;
+            }
+            set {
+                if ((this.IsOnlineField.Equals(value) != true)) {
+                    this.IsOnlineField = value;
+                    this.RaisePropertyChanged("IsOnline");
                 }
             }
         }

@@ -31,6 +31,29 @@
             </Button>
         </DataTemplate>
 
+
+        <Style x:Key="OnlineIndicatorStyle" TargetType="Ellipse">
+            <Setter Property="Fill" Value="{StaticResource InactiveButtonBrush}" />
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsOnline}" Value="True">
+                    <Setter Property="Fill" Value="{StaticResource AccentGreenBrush}" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <DataTemplate x:Key="FriendTemplate" DataType="server:ListedPlayer">
+            <Grid>
+                <ContentPresenter Content="{Binding}"
+                                  ContentTemplate="{StaticResource ListedPlayerTemplate}" />
+                <Ellipse Width="18" Height="18"
+                         Margin="0,0,24,12"
+                         HorizontalAlignment="Right"
+                         VerticalAlignment="Center"
+                         IsHitTestVisible="False"
+                         Style="{StaticResource OnlineIndicatorStyle}" />
+            </Grid>
+        </DataTemplate>
+
         <DataTemplate x:Key="RoomInvitationTemplate" DataType="server:RoomInvitation">
             <Border Margin="0,0,0,12" Padding="12" CornerRadius="18"
                     Background="{StaticResource CardBrush}">
@@ -114,7 +137,8 @@
     </UserControl.Resources>
     
     <Grid x:Name="ProfilePanel" Canvas.Left="1331" Canvas.Top="0"
-      Width="590" Height="1080" Background="Transparent">
+      Width="590" Height="1080" Background="Transparent"
+      MouseEnter="ProfilePanel_MouseEnter">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
@@ -216,7 +240,7 @@
                     <ScrollViewer VerticalScrollBarVisibility="Auto">
                         <StackPanel>
                             <ItemsControl x:Name="FriendsItemsControl"
-                                          ItemTemplate="{StaticResource ListedPlayerTemplate}"
+                                          ItemTemplate="{StaticResource FriendTemplate}"
                                           d:ItemsSource="{StaticResource DesignPlayers}" />
 
                             <ItemsControl x:Name="RequestsItemsControl" Visibility="Collapsed"

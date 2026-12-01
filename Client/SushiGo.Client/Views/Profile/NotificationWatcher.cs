@@ -13,12 +13,10 @@ namespace SushiGo.Client.Views.Profile
 {
     public class NotificationWatcher
     {
-        private const int PollIntervalSeconds = 15;
         private const int ExpiryCheckIntervalSeconds = 1;
 
         private static readonly ILog logger = LogManager.GetLogger(typeof(NotificationWatcher));
 
-        private readonly DispatcherTimer pollTimer;
         private readonly DispatcherTimer expiryTimer;
         private readonly List<(RoomInvitation Invitation, DateTime ExpiresAt)> invitations =
             new List<(RoomInvitation Invitation, DateTime ExpiresAt)>();
@@ -27,8 +25,6 @@ namespace SushiGo.Client.Views.Profile
 
         public NotificationWatcher()
         {
-            pollTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(PollIntervalSeconds) };
-            pollTimer.Tick += OnPollTimerTick;
             expiryTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(ExpiryCheckIntervalSeconds) };
             expiryTimer.Tick += OnExpiryTimerTick;
         }
@@ -45,13 +41,11 @@ namespace SushiGo.Client.Views.Profile
 
         public void Start()
         {
-            pollTimer.Start();
             expiryTimer.Start();
         }
 
         public void Stop()
         {
-            pollTimer.Stop();
             expiryTimer.Stop();
         }
 
@@ -84,11 +78,6 @@ namespace SushiGo.Client.Views.Profile
                 ServiceClientCloser.Close(client);
                 isRefreshing = false;
             }
-        }
-
-        private async void OnPollTimerTick(object sender, EventArgs e)
-        {
-            await RefreshAsync();
         }
 
         private void OnExpiryTimerTick(object sender, EventArgs e)

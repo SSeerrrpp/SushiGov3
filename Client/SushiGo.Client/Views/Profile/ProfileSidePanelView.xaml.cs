@@ -58,6 +58,16 @@ namespace SushiGo.Client.Views.Profile
             notificationWatcher.Stop();
         }
 
+        private async void ProfilePanel_MouseEnter(object sender, MouseEventArgs e)
+        {
+            if (FriendsTabButton.IsChecked == true)
+            {
+                await LoadFriendsAsync();
+            }
+
+            await notificationWatcher.RefreshAsync();
+        }
+
         private void LeaderboardButton_Click(object sender, RoutedEventArgs e)
         {
             ViewNavigator.Show(new LeaderboardView());
