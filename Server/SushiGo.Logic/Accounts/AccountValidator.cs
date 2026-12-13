@@ -1,4 +1,5 @@
-﻿using System.Text.RegularExpressions;
+﻿using System;
+using System.Text.RegularExpressions;
 
 namespace SushiGo.Logic.Accounts
 {
@@ -20,6 +21,12 @@ namespace SushiGo.Logic.Accounts
         {
             return IsWithinLength(password, AccountRules.MinPasswordLength, AccountRules.MaxPasswordLength)
                 && Regex.IsMatch(password, AccountRules.PasswordPattern);
+        }
+
+        public static bool IsGuestUsername(string username)
+        {
+            return username != null
+                && username.StartsWith(AccountRules.GuestUsernamePrefix, StringComparison.OrdinalIgnoreCase);
         }
 
         private static bool IsWithinLength(string value, int minLength, int maxLength)

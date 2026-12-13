@@ -72,5 +72,17 @@ namespace SushiGo.Server.Tests.Logic.Accounts
 
             Assert.IsFalse(isValid);
         }
+
+        [TestMethod]
+        [DataRow("Guest1234", true)]
+        [DataRow("guestplayer", true)]
+        [DataRow("MyGuest", false)]
+        [DataRow(null, false)]
+        public void IsGuestUsername_GivenUsername_ReturnsRuleResult(string username, bool expectedResult)
+        {
+            bool isGuest = AccountValidator.IsGuestUsername(username);
+
+            Assert.AreEqual(expectedResult, isGuest);
+        }
     }
 }

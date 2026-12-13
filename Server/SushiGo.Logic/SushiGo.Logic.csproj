@@ -57,6 +57,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Accounts\GuestFactory.cs" />
     <Compile Include="Cards\Card.cs" />
     <Compile Include="Cards\CardCatalog.cs" />
     <Compile Include="Cards\Deck.cs" />

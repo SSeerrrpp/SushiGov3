@@ -110,7 +110,7 @@ namespace SushiGo.Services
 
         public List<LeaderboardEntry> GetLeaderboard(Guid sessionToken, LeaderboardCategory category)
         {
-            Player player = GetSessionPlayer(sessionToken);
+            Player player = GetRegisteredPlayer(sessionToken);
 
             try
             {
@@ -133,7 +133,7 @@ namespace SushiGo.Services
 
         private PlayerNotifications TryGetNotifications(Guid sessionToken)
         {
-            Player player = GetSessionPlayer(sessionToken);
+            Player player = GetRegisteredPlayer(sessionToken);
 
             return new PlayerNotifications
             {
@@ -173,7 +173,7 @@ namespace SushiGo.Services
 
         private UpdateFavoriteColorStatus TryUpdateFavoriteColor(Guid sessionToken, string favoriteColor)
         {
-            Player player = GetSessionPlayer(sessionToken);
+            Player player = GetRegisteredPlayer(sessionToken);
             string trimmedColor = favoriteColor?.Trim();
 
             if (!ProfileValidator.IsValidFavoriteColor(trimmedColor))
@@ -190,7 +190,7 @@ namespace SushiGo.Services
 
         private UpdateAvatarStatus TryUpdateAvatar(Guid sessionToken, byte avatarId)
         {
-            Player player = GetSessionPlayer(sessionToken);
+            Player player = GetRegisteredPlayer(sessionToken);
 
             if (!ProfileValidator.IsValidAvatarId(avatarId))
             {
@@ -205,7 +205,7 @@ namespace SushiGo.Services
 
         private PlayerProfile TryGetPlayerProfile(Guid sessionToken, string username)
         {
-            Player player = GetSessionPlayer(sessionToken);
+            Player player = GetRegisteredPlayer(sessionToken);
             PlayerSummary summary = FindPlayerSummary(username);
 
             if (summary == null)

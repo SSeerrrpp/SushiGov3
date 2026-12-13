@@ -29,5 +29,9 @@ namespace SushiGo.Services.Contracts
         [OperationContract]
         [FaultContract(typeof(ServiceFault))]
         ResendVerificationCodeStatus ResendVerificationCode(string identifier);
+
+        [OperationContract]
+        [FaultContract(typeof(ServiceFault))]
+        LogInResult LogInAsGuest();
     }
 }

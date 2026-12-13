@@ -12,10 +12,14 @@ namespace SushiGo.Server.Tests.Logic.Accounts
 
         private static readonly DateTime startTime = new DateTime(2026, 1, 1, 12, 0, 0, DateTimeKind.Utc);
 
+        private static readonly TimeSpan registrationWindow =
+            TimeSpan.FromHours(AccountRules.RegistrationWindowHours);
+
         [TestMethod]
         public void TryRecordRegistration_BelowLimit_ReturnsTrue()
         {
-            RegistrationLimiter limiter = CreateLimiterWithRegistrations(AccountRules.MaxRegistrationsPerIpAddress - 1);
+            RegistrationLimiter limiter =
+                CreateLimiterWithRegistrations(AccountRules.MaxRegistrationsPerIpAddress - 1);
 
             bool isRecorded = limiter.TryRecordRegistration(IpAddress, startTime);
 
@@ -53,16 +57,35 @@ namespace SushiGo.Server.Tests.Logic.Accounts
             Assert.IsTrue(isRecorded);
         }
 
+        [TestMethod]
+        public void TryRecordRegistration_GuestLimitReached_ReturnsFalse()
+        {
+            RegistrationLimiter limiter = new RegistrationLimiter(
+                AccountRules.MaxGuestLogInsPerIpAddress,
+                TimeSpan.FromMinutes(AccountRules.GuestLogInWindowMinutes));
+            RecordRegistrations(limiter, AccountRules.MaxGuestLogInsPerIpAddress);
+
+            bool isRecorded = limiter.TryRecordRegistration(IpAddress, startTime);
+
+            Assert.IsFalse(isRecorded);
+        }
+
         private static RegistrationLimiter CreateLimiterWithRegistrations(int count)
         {
-            RegistrationLimiter limiter = new RegistrationLimiter();
+            RegistrationLimiter limiter = new RegistrationLimiter(
+                AccountRules.MaxRegistrationsPerIpAddress,
+                registrationWindow);
+            RecordRegistrations(limiter, count);
 
+            return limiter;
+        }
+
+        private static void RecordRegistrations(RegistrationLimiter limiter, int count)
+        {
             for (int registration = 0; registration < count; registration++)
             {
                 limiter.TryRecordRegistration(IpAddress, startTime);
             }
-
-            return limiter;
         }
     }
 }

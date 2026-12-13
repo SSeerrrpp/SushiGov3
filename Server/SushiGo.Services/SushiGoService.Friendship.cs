@@ -18,7 +18,7 @@ namespace SushiGo.Services
 
         public List<ListedPlayer> GetFriends(Guid sessionToken)
         {
-            Player player = GetSessionPlayer(sessionToken);
+            Player player = GetRegisteredPlayer(sessionToken);
 
             try
             {
@@ -26,7 +26,7 @@ namespace SushiGo.Services
                     .FindFriends(player.ProfileId)
                     .Select(ToListedFriend)
                     .ToList();
-            } 
+            }
             catch (DataException ex)
             {
                 logger.Error("Database unavailable while loading the friends list", ex);
@@ -63,7 +63,7 @@ namespace SushiGo.Services
 
         private List<ListedPlayer> TrySearchPlayers(Guid sessionToken, string username)
         {
-            Player player = GetSessionPlayer(sessionToken);
+            Player player = GetRegisteredPlayer(sessionToken);
             string trimmedUsername = username?.Trim();
 
             if (!AccountValidator.IsValidUsername(trimmedUsername))
@@ -103,7 +103,7 @@ namespace SushiGo.Services
 
         private SendFriendRequestStatus TrySendFriendRequest(Guid sessionToken, string username)
         {
-            Player player = GetSessionPlayer(sessionToken);
+            Player player = GetRegisteredPlayer(sessionToken);
             PlayerSummary otherPlayer = FindOtherPlayer(player, username);
 
             if (otherPlayer == null)
@@ -142,7 +142,7 @@ namespace SushiGo.Services
 
         private RemoveFriendStatus TryRemoveFriend(Guid sessionToken, string username)
         {
-            Player player = GetSessionPlayer(sessionToken);
+            Player player = GetRegisteredPlayer(sessionToken);
             Friendship friendship = FindFriendshipWith(player, username);
 
             if (friendship == null || friendship.Status != FriendshipStatus.Accepted)
@@ -178,7 +178,7 @@ namespace SushiGo.Services
 
         private DeclineFriendRequestStatus TryDeclineFriendRequest(Guid sessionToken, string username)
         {
-            Player player = GetSessionPlayer(sessionToken);
+            Player player = GetRegisteredPlayer(sessionToken);
             Friendship friendship = FindFriendshipWith(player, username);
 
             if (friendship == null

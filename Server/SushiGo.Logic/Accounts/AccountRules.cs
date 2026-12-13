@@ -21,5 +21,15 @@
 
         public const int MaxRegistrationsPerIpAddress = 2;
         public const int RegistrationWindowHours = 24;
+
+
+        public const string GuestUsernamePrefix = "Guest";
+        public const int GuestNumberCount = 10000;
+        public const string GuestNumberFormat = "D4";
+        public const string GuestFavoriteColor = "#2A9D8F";
+        public const byte GuestAvatarId = 1;
+
+        public const int MaxGuestLogInsPerIpAddress = 10;
+        public const int GuestLogInWindowMinutes = 60;
     }
 }

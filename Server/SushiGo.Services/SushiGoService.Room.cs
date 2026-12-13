@@ -313,6 +313,18 @@ namespace SushiGo.Services
             return player;
         }
 
+        public static Player GetRegisteredPlayer(Guid sessionToken)
+        {
+            Player player = GetSessionPlayer(sessionToken);
+
+            if (player.IsGuest)
+            {
+                throw FaultFactory.Create(ServiceErrorCode.GuestNotAllowed);
+            }
+
+            return player;
+        }
+
         private static IRoomServiceCallback GetCallerCallback()
         {
             return OperationContext.Current.GetCallbackChannel<IRoomServiceCallback>();

@@ -11,7 +11,13 @@ namespace SushiGo.Services
 {
     public partial class SushiGoService : IAccountService
     {
-        private static readonly RegistrationLimiter registrationLimiter = new RegistrationLimiter();
+        private static readonly RegistrationLimiter registrationLimiter = new RegistrationLimiter(
+            AccountRules.MaxRegistrationsPerIpAddress,
+            TimeSpan.FromHours(AccountRules.RegistrationWindowHours));
+
+        private static readonly RegistrationLimiter guestLogInLimiter = new RegistrationLimiter(
+            AccountRules.MaxGuestLogInsPerIpAddress,
+            TimeSpan.FromMinutes(AccountRules.GuestLogInWindowMinutes));
 
         private readonly AccountDao accountDao = new AccountDao();
         private readonly AccountVerifier accountVerifier = new AccountVerifier();
@@ -86,15 +92,46 @@ namespace SushiGo.Services
                 credentials.FavoriteColor,
                 credentials.AvatarId);
 
-            logger.Info($"Profile {credentials.ProfileId} logged in");
+            return RegisterSession(player);
+        }
+
+        public LogInResult LogInAsGuest()
+        {
+            try
+            {
+                string ipAddress = CallerAddress.GetIpAddress();
+                LogInResult result;
+
+                if (guestLogInLimiter.TryRecordRegistration(ipAddress, DateTime.UtcNow))
+                {
+                    result = RegisterSession(GuestFactory.CreateGuest());
+                }
+                else
+                {
+                    logger.Warn($"Rejected a guest log in from {ipAddress}");
+                    result = new LogInResult { Status = LogInStatus.TooManyAttempts };
+                }
+
+                return result;
+            }
+            catch (Exception ex)
+            {
+                logger.Error("Unexpected error while logging in as guest", ex);
+                throw FaultFactory.Create(ServiceErrorCode.Unexpected);
+            }
+        }
+
+        private static LogInResult RegisterSession(Player player)
+        {
+            logger.Info($"Profile {player.ProfileId} logged in");
 
             return new LogInResult
             {
                 Status = LogInStatus.Success,
                 SessionToken = SessionRegistry.Register(player),
-                Username = credentials.Username,
-                FavoriteColor = credentials.FavoriteColor,
-                AvatarId = credentials.AvatarId
+                Username = player.Username,
+                FavoriteColor = player.FavoriteColor,
+                AvatarId = player.AvatarId
             };
         }
 
@@ -159,7 +196,8 @@ namespace SushiGo.Services
                 return RegistrationStatus.InvalidPassword;
             }
 
-            if (accountDao.FindCredentials(username) != null)
+            if (AccountValidator.IsGuestUsername(username) ||
+                accountDao.FindCredentials(username) != null)
             {
                 return RegistrationStatus.UsernameTaken;
             }
@@ -186,7 +224,7 @@ namespace SushiGo.Services
 
         public PlayerAccount GetAccount(Guid sessionToken)
         {
-            Player player = GetSessionPlayer(sessionToken);
+            Player player = GetRegisteredPlayer(sessionToken);
             AccountSummary summary = accountDao.FindAccountSummary(player.ProfileId);
 
             return new PlayerAccount

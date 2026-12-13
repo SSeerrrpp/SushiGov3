@@ -262,6 +262,7 @@ namespace SushiGo.Services.Matches
         private void SaveStatistics(List<MatchStanding> standings)
         {
             List<PlayerFinalScore> scores = standings
+                .Where(standing => !Player.IsGuestProfileId(standing.ProfileId))
                 .Select(standing => new PlayerFinalScore
                 {
                     ProfileId = standing.ProfileId,

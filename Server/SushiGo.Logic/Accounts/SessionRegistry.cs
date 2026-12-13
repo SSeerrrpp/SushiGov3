@@ -30,5 +30,10 @@ namespace SushiGo.Logic.Accounts
         {
             return sessions.Values.Any(player => player.ProfileId == profileId);
         }
+
+        public static bool IsUsernameInUse(string username)
+        {
+            return sessions.Values.Any(player => player.Username == username);
+        }
     }
 }

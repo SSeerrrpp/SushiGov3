@@ -12,6 +12,9 @@ namespace SushiGo.Services.Contracts
         SessionExpired = 1,
 
         [EnumMember]
-        Unexpected = 2
+        Unexpected = 2,
+
+        [EnumMember]
+        GuestNotAllowed = 3
     }
 }

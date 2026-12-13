@@ -5,8 +5,17 @@ namespace SushiGo.Logic.Accounts
 {
     public class RegistrationLimiter
     {
-        private readonly Dictionary<string, List<DateTime>> registrationTimes = new Dictionary<string, List<DateTime>>();
+        private readonly Dictionary<string, List<DateTime>> registrationTimes =
+            new Dictionary<string, List<DateTime>>();
         private readonly object registrationTimesLock = new object();
+        private readonly int maxRegistrations;
+        private readonly TimeSpan window;
+
+        public RegistrationLimiter(int maxRegistrations, TimeSpan window)
+        {
+            this.maxRegistrations = maxRegistrations;
+            this.window = window;
+        }
 
         public bool TryRecordRegistration(string ipAddress, DateTime now)
         {
@@ -18,10 +27,10 @@ namespace SushiGo.Logic.Accounts
                     registrationTimes[ipAddress] = times;
                 }
 
-                DateTime windowStart = now.AddHours(-AccountRules.RegistrationWindowHours);
+                DateTime windowStart = now - window;
                 times.RemoveAll(time => time <= windowStart);
 
-                if (times.Count >= AccountRules.MaxRegistrationsPerIpAddress)
+                if (times.Count >= maxRegistrations)
                 {
                     return false;
                 }
