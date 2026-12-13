@@ -622,4 +622,16 @@
   <data name="ChatSendToolTip" xml:space="preserve">
     <value>Enviar mensaje</value>
   </data>
+  <data name="PlayAsGuestButtonText" xml:space="preserve">
+    <value>Jugar como invitado</value>
+  </data>
+  <data name="TooManyGuestLogInsMessage" xml:space="preserve">
+    <value>Demasiadas sesiones de invitado desde esta computadora. Inténtalo más tarde.</value>
+  </data>
+  <data name="GuestNotAllowedMessage" xml:space="preserve">
+    <value>Los invitados no pueden usar esta opción. Regístrate para usarla.</value>
+  </data>
+  <data name="LanguageNameText" xml:space="preserve">
+    <value>Español</value>
+  </data>
 </root>

@@ -50,7 +50,6 @@ namespace SushiGo.Client.Views.MainMenu
 
         private void ExitButton_Click(object sender, RoutedEventArgs e)
         {
-            SessionStore.Clear();
             Application.Current.Shutdown();
         }
 

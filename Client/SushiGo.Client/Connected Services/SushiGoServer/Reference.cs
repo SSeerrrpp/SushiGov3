@@ -199,6 +199,9 @@ namespace SushiGo.Client.SushiGoServer {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         Unexpected = 2,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        GuestNotAllowed = 3,
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
@@ -2011,6 +2014,13 @@ namespace SushiGo.Client.SushiGoServer {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAccountService/ResendVerificationCode", ReplyAction="http://tempuri.org/IAccountService/ResendVerificationCodeResponse")]
         System.Threading.Tasks.Task<SushiGo.Client.SushiGoServer.ResendVerificationCodeStatus> ResendVerificationCodeAsync(string identifier);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAccountService/LogInAsGuest", ReplyAction="http://tempuri.org/IAccountService/LogInAsGuestResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(SushiGo.Client.SushiGoServer.ServiceFault), Action="http://tempuri.org/IAccountService/LogInAsGuestServiceFaultFault", Name="ServiceFault", Namespace="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts")]
+        SushiGo.Client.SushiGoServer.LogInResult LogInAsGuest();
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IAccountService/LogInAsGuest", ReplyAction="http://tempuri.org/IAccountService/LogInAsGuestResponse")]
+        System.Threading.Tasks.Task<SushiGo.Client.SushiGoServer.LogInResult> LogInAsGuestAsync();
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -2086,6 +2096,14 @@ namespace SushiGo.Client.SushiGoServer {
         
         public System.Threading.Tasks.Task<SushiGo.Client.SushiGoServer.ResendVerificationCodeStatus> ResendVerificationCodeAsync(string identifier) {
             return base.Channel.ResendVerificationCodeAsync(identifier);
+        }
+        
+        public SushiGo.Client.SushiGoServer.LogInResult LogInAsGuest() {
+            return base.Channel.LogInAsGuest();
+        }
+        
+        public System.Threading.Tasks.Task<SushiGo.Client.SushiGoServer.LogInResult> LogInAsGuestAsync() {
+            return base.Channel.LogInAsGuestAsync();
         }
     }
     

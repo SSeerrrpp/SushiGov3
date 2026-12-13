@@ -109,6 +109,15 @@
   <wsdl:message name="IAccountService_ResendVerificationCode_ServiceFaultFault_FaultMessage">
     <wsdl:part xmlns:q6="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q6:ServiceFault" />
   </wsdl:message>
+  <wsdl:message name="IAccountService_LogInAsGuest_InputMessage">
+    <wsdl:part name="parameters" element="tns:LogInAsGuest" />
+  </wsdl:message>
+  <wsdl:message name="IAccountService_LogInAsGuest_OutputMessage">
+    <wsdl:part name="parameters" element="tns:LogInAsGuestResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAccountService_LogInAsGuest_ServiceFaultFault_FaultMessage">
+    <wsdl:part xmlns:q7="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q7:ServiceFault" />
+  </wsdl:message>
   <wsdl:message name="IRoomService_CreateRoom_InputMessage">
     <wsdl:part name="parameters" element="tns:CreateRoom" />
   </wsdl:message>
@@ -116,7 +125,7 @@
     <wsdl:part name="parameters" element="tns:CreateRoomResponse" />
   </wsdl:message>
   <wsdl:message name="IRoomService_CreateRoom_ServiceFaultFault_FaultMessage">
-    <wsdl:part xmlns:q7="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q7:ServiceFault" />
+    <wsdl:part xmlns:q8="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q8:ServiceFault" />
   </wsdl:message>
   <wsdl:message name="IRoomService_JoinRoom_InputMessage">
     <wsdl:part name="parameters" element="tns:JoinRoom" />
@@ -125,7 +134,7 @@
     <wsdl:part name="parameters" element="tns:JoinRoomResponse" />
   </wsdl:message>
   <wsdl:message name="IRoomService_JoinRoom_ServiceFaultFault_FaultMessage">
-    <wsdl:part xmlns:q8="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q8:ServiceFault" />
+    <wsdl:part xmlns:q9="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q9:ServiceFault" />
   </wsdl:message>
   <wsdl:message name="IRoomService_LeaveRoom_InputMessage">
     <wsdl:part name="parameters" element="tns:LeaveRoom" />
@@ -137,7 +146,7 @@
     <wsdl:part name="parameters" element="tns:StartMatchResponse" />
   </wsdl:message>
   <wsdl:message name="IRoomService_StartMatch_ServiceFaultFault_FaultMessage">
-    <wsdl:part xmlns:q9="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q9:ServiceFault" />
+    <wsdl:part xmlns:q10="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q10:ServiceFault" />
   </wsdl:message>
   <wsdl:message name="IRoomService_InviteToRoom_InputMessage">
     <wsdl:part name="parameters" element="tns:InviteToRoom" />
@@ -146,7 +155,7 @@
     <wsdl:part name="parameters" element="tns:InviteToRoomResponse" />
   </wsdl:message>
   <wsdl:message name="IRoomService_InviteToRoom_ServiceFaultFault_FaultMessage">
-    <wsdl:part xmlns:q10="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q10:ServiceFault" />
+    <wsdl:part xmlns:q11="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q11:ServiceFault" />
   </wsdl:message>
   <wsdl:message name="IRoomService_ReportMatchScreenReady_InputMessage">
     <wsdl:part name="parameters" element="tns:ReportMatchScreenReady" />
@@ -203,7 +212,7 @@
     <wsdl:part name="parameters" element="tns:UpdateFavoriteColorResponse" />
   </wsdl:message>
   <wsdl:message name="IProfileService_UpdateFavoriteColor_ServiceFaultFault_FaultMessage">
-    <wsdl:part xmlns:q11="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q11:ServiceFault" />
+    <wsdl:part xmlns:q12="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q12:ServiceFault" />
   </wsdl:message>
   <wsdl:message name="IProfileService_UpdateAvatar_InputMessage">
     <wsdl:part name="parameters" element="tns:UpdateAvatar" />
@@ -212,7 +221,7 @@
     <wsdl:part name="parameters" element="tns:UpdateAvatarResponse" />
   </wsdl:message>
   <wsdl:message name="IProfileService_UpdateAvatar_ServiceFaultFault_FaultMessage">
-    <wsdl:part xmlns:q12="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q12:ServiceFault" />
+    <wsdl:part xmlns:q13="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q13:ServiceFault" />
   </wsdl:message>
   <wsdl:message name="IProfileService_GetPlayerProfile_InputMessage">
     <wsdl:part name="parameters" element="tns:GetPlayerProfile" />
@@ -221,7 +230,7 @@
     <wsdl:part name="parameters" element="tns:GetPlayerProfileResponse" />
   </wsdl:message>
   <wsdl:message name="IProfileService_GetPlayerProfile_ServiceFaultFault_FaultMessage">
-    <wsdl:part xmlns:q13="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q13:ServiceFault" />
+    <wsdl:part xmlns:q14="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q14:ServiceFault" />
   </wsdl:message>
   <wsdl:message name="IProfileService_GetNotifications_InputMessage">
     <wsdl:part name="parameters" element="tns:GetNotifications" />
@@ -230,7 +239,7 @@
     <wsdl:part name="parameters" element="tns:GetNotificationsResponse" />
   </wsdl:message>
   <wsdl:message name="IProfileService_GetNotifications_ServiceFaultFault_FaultMessage">
-    <wsdl:part xmlns:q14="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q14:ServiceFault" />
+    <wsdl:part xmlns:q15="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q15:ServiceFault" />
   </wsdl:message>
   <wsdl:message name="IProfileService_GetLeaderboard_InputMessage">
     <wsdl:part name="parameters" element="tns:GetLeaderboard" />
@@ -239,7 +248,7 @@
     <wsdl:part name="parameters" element="tns:GetLeaderboardResponse" />
   </wsdl:message>
   <wsdl:message name="IProfileService_GetLeaderboard_ServiceFaultFault_FaultMessage">
-    <wsdl:part xmlns:q15="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q15:ServiceFault" />
+    <wsdl:part xmlns:q16="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q16:ServiceFault" />
   </wsdl:message>
   <wsdl:message name="IFriendshipService_GetFriends_InputMessage">
     <wsdl:part name="parameters" element="tns:GetFriends" />
@@ -248,7 +257,7 @@
     <wsdl:part name="parameters" element="tns:GetFriendsResponse" />
   </wsdl:message>
   <wsdl:message name="IFriendshipService_GetFriends_ServiceFaultFault_FaultMessage">
-    <wsdl:part xmlns:q16="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q16:ServiceFault" />
+    <wsdl:part xmlns:q17="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q17:ServiceFault" />
   </wsdl:message>
   <wsdl:message name="IFriendshipService_SearchPlayers_InputMessage">
     <wsdl:part name="parameters" element="tns:SearchPlayers" />
@@ -257,7 +266,7 @@
     <wsdl:part name="parameters" element="tns:SearchPlayersResponse" />
   </wsdl:message>
   <wsdl:message name="IFriendshipService_SearchPlayers_ServiceFaultFault_FaultMessage">
-    <wsdl:part xmlns:q17="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q17:ServiceFault" />
+    <wsdl:part xmlns:q18="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q18:ServiceFault" />
   </wsdl:message>
   <wsdl:message name="IFriendshipService_SendFriendRequest_InputMessage">
     <wsdl:part name="parameters" element="tns:SendFriendRequest" />
@@ -266,7 +275,7 @@
     <wsdl:part name="parameters" element="tns:SendFriendRequestResponse" />
   </wsdl:message>
   <wsdl:message name="IFriendshipService_SendFriendRequest_ServiceFaultFault_FaultMessage">
-    <wsdl:part xmlns:q18="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q18:ServiceFault" />
+    <wsdl:part xmlns:q19="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q19:ServiceFault" />
   </wsdl:message>
   <wsdl:message name="IFriendshipService_RemoveFriend_InputMessage">
     <wsdl:part name="parameters" element="tns:RemoveFriend" />
@@ -275,7 +284,7 @@
     <wsdl:part name="parameters" element="tns:RemoveFriendResponse" />
   </wsdl:message>
   <wsdl:message name="IFriendshipService_RemoveFriend_ServiceFaultFault_FaultMessage">
-    <wsdl:part xmlns:q19="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q19:ServiceFault" />
+    <wsdl:part xmlns:q20="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q20:ServiceFault" />
   </wsdl:message>
   <wsdl:message name="IFriendshipService_DeclineFriendRequest_InputMessage">
     <wsdl:part name="parameters" element="tns:DeclineFriendRequest" />
@@ -284,7 +293,7 @@
     <wsdl:part name="parameters" element="tns:DeclineFriendRequestResponse" />
   </wsdl:message>
   <wsdl:message name="IFriendshipService_DeclineFriendRequest_ServiceFaultFault_FaultMessage">
-    <wsdl:part xmlns:q20="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q20:ServiceFault" />
+    <wsdl:part xmlns:q21="http://schemas.datacontract.org/2004/07/SushiGo.Services.Contracts" name="detail" element="q21:ServiceFault" />
   </wsdl:message>
   <wsdl:portType name="IAccountService">
     <wsdl:operation name="LogIn">
@@ -316,6 +325,11 @@
       <wsdl:input wsaw:Action="http://tempuri.org/IAccountService/ResendVerificationCode" message="tns:IAccountService_ResendVerificationCode_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IAccountService/ResendVerificationCodeResponse" message="tns:IAccountService_ResendVerificationCode_OutputMessage" />
       <wsdl:fault wsaw:Action="http://tempuri.org/IAccountService/ResendVerificationCodeServiceFaultFault" name="ServiceFaultFault" message="tns:IAccountService_ResendVerificationCode_ServiceFaultFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="LogInAsGuest">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAccountService/LogInAsGuest" message="tns:IAccountService_LogInAsGuest_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAccountService/LogInAsGuestResponse" message="tns:IAccountService_LogInAsGuest_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IAccountService/LogInAsGuestServiceFaultFault" name="ServiceFaultFault" message="tns:IAccountService_LogInAsGuest_ServiceFaultFault_FaultMessage" />
     </wsdl:operation>
   </wsdl:portType>
   <wsdl:portType msc:usingSession="true" name="IRoomService">
@@ -511,6 +525,18 @@
     </wsdl:operation>
     <wsdl:operation name="ResendVerificationCode">
       <soap12:operation soapAction="http://tempuri.org/IAccountService/ResendVerificationCode" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ServiceFaultFault">
+        <soap12:fault use="literal" name="ServiceFaultFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="LogInAsGuest">
+      <soap12:operation soapAction="http://tempuri.org/IAccountService/LogInAsGuest" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>

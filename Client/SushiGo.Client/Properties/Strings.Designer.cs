@@ -494,6 +494,15 @@ namespace SushiGo.Client.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Guests cannot use this option. Register to use it..
+        /// </summary>
+        public static string GuestNotAllowedMessage {
+            get {
+                return ResourceManager.GetString("GuestNotAllowedMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Highest Score.
         /// </summary>
         public static string HighestScoreTitleText {
@@ -679,6 +688,15 @@ namespace SushiGo.Client.Properties {
         public static string LanguageFlagImagePath {
             get {
                 return ResourceManager.GetString("LanguageFlagImagePath", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to English.
+        /// </summary>
+        public static string LanguageNameText {
+            get {
+                return ResourceManager.GetString("LanguageNameText", resourceCulture);
             }
         }
         
@@ -940,6 +958,15 @@ namespace SushiGo.Client.Properties {
         public static string PasswordsDoNotMatchMessage {
             get {
                 return ResourceManager.GetString("PasswordsDoNotMatchMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Play as guest.
+        /// </summary>
+        public static string PlayAsGuestButtonText {
+            get {
+                return ResourceManager.GetString("PlayAsGuestButtonText", resourceCulture);
             }
         }
         
@@ -1408,6 +1435,15 @@ namespace SushiGo.Client.Properties {
         public static string TooManyAttemptsMessage {
             get {
                 return ResourceManager.GetString("TooManyAttemptsMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Too many guest sessions from this computer. Try again later..
+        /// </summary>
+        public static string TooManyGuestLogInsMessage {
+            get {
+                return ResourceManager.GetString("TooManyGuestLogInsMessage", resourceCulture);
             }
         }
         

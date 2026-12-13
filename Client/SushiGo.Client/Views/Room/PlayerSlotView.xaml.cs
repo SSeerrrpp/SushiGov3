@@ -2,6 +2,7 @@
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
+using SushiGo.Client.ServiceAccess;
 using SushiGo.Client.SushiGoServer;
 using SushiGo.Client.Views.Shared;
 
@@ -30,7 +31,7 @@ namespace SushiGo.Client.Views.Room
         {
             UsernameText.Text = string.Empty;
             PlayerPanel.Visibility = Visibility.Collapsed;
-            InviteButton.Visibility = Visibility.Visible;
+            InviteButton.Visibility = SessionStore.IsGuest ? Visibility.Collapsed : Visibility.Visible;
         }
 
         private void InviteButton_Click(object sender, RoutedEventArgs e)

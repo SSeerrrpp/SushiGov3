@@ -106,6 +106,15 @@
                         Height="25"
                         Width="200"/>
 
+                    <Button x:Name="BackButton"
+                        Style="{StaticResource SquareButtonStyle}"
+                        Content="{x:Static resources:Strings.BackButtonText}"
+                        Background="{StaticResource BrandRedBrush}"
+                        Click="BackButton_Click"
+                        Height="25"
+                        Width="200"
+                        Margin="0,5,0,0"/>
+
                     <Label x:Name="StatusMessage"
                         Content=""
                         HorizontalAlignment="Center"

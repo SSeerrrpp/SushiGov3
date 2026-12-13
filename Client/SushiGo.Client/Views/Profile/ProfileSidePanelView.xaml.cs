@@ -37,13 +37,14 @@ namespace SushiGo.Client.Views.Profile
                 UsernameText.Text = SessionStore.Username;
                 AvatarImage.Source = AvatarResources.GetAvatar(SessionStore.AvatarId);
                 ShowFavoriteColor();
+                SocialPanel.Visibility = ToVisibility(!SessionStore.IsGuest);
                 notificationWatcher.NotificationsChanged += OnNotificationsChanged;
             }
         }
 
         private async void ProfileSidePanelView_Loaded(object sender, RoutedEventArgs e)
         {
-            if (DesignerProperties.GetIsInDesignMode(this))
+            if (DesignerProperties.GetIsInDesignMode(this) || SessionStore.IsGuest)
             {
                 return;
             }
@@ -60,12 +61,15 @@ namespace SushiGo.Client.Views.Profile
 
         private async void ProfilePanel_MouseEnter(object sender, MouseEventArgs e)
         {
-            if (FriendsTabButton.IsChecked == true)
+            if (!SessionStore.IsGuest)
             {
-                await LoadFriendsAsync();
-            }
+                if (FriendsTabButton.IsChecked == true)
+                {
+                    await LoadFriendsAsync();
+                }
 
-            await notificationWatcher.RefreshAsync();
+                await notificationWatcher.RefreshAsync();
+            }
         }
 
         private void LeaderboardButton_Click(object sender, RoutedEventArgs e)

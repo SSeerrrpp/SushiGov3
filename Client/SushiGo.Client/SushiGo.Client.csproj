@@ -78,6 +78,9 @@
     <Compile Include="ServiceAccess\RoomConnectionStore.cs" />
     <Compile Include="ServiceAccess\RoomServiceCallback.cs" />
     <Compile Include="ServiceAccess\ServiceClientCloser.cs" />
+    <Compile Include="Views\Authentication\StartMenuView.xaml.cs">
+      <DependentUpon>StartMenuView.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Views\Profile\LeaderboardView.xaml.cs">
       <DependentUpon>LeaderboardView.xaml</DependentUpon>
     </Compile>
@@ -170,6 +173,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="Views\AccountSettings\AccountSettingsView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\Authentication\StartMenuView.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

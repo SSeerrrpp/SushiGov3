@@ -31,7 +31,6 @@
             </Button>
         </DataTemplate>
 
-
         <Style x:Key="OnlineIndicatorStyle" TargetType="Ellipse">
             <Setter Property="Fill" Value="{StaticResource InactiveButtonBrush}" />
             <Style.Triggers>
@@ -173,7 +172,7 @@
             </Border>
         </StackPanel>
 
-        <Border Grid.Row="1" Padding="36,5,36,45"
+        <Border x:Name="SocialPanel" Grid.Row="1" Padding="36,5,36,45"
             Style="{StaticResource SidePanelStyle}"
             d:Visibility="Visible">
 

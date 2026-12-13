@@ -14,6 +14,10 @@ namespace SushiGo.Client.Views.Shared
                 MessageBox.Show(Strings.SessionExpiredMessage);
                 ViewNavigator.Show(new LogInMenuView());
             }
+            else if (errorCode == ServiceErrorCode.GuestNotAllowed)
+            {
+                MessageBox.Show(Strings.GuestNotAllowedMessage);
+            }
             else
             {
                 MessageBox.Show(Strings.UnexpectedErrorMessage);

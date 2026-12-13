@@ -313,7 +313,7 @@ namespace SushiGo.Services
             return player;
         }
 
-        public static Player GetRegisteredPlayer(Guid sessionToken)
+        private static Player GetRegisteredPlayer(Guid sessionToken)
         {
             Player player = GetSessionPlayer(sessionToken);
 

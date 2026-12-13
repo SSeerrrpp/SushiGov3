@@ -1,4 +1,5 @@
 ﻿using System;
+using SushiGo.Client.SushiGoServer;
 
 namespace SushiGo.Client.ServiceAccess
 {
@@ -12,12 +13,15 @@ namespace SushiGo.Client.ServiceAccess
 
         public static byte AvatarId { get; private set; }
 
-        public static void Start(Guid sessionToken, string username, string favoriteColor, byte avatarId)
+        public static bool IsGuest { get; private set; }
+
+        public static void Start(LogInResult result, bool isGuest)
         {
-            SessionToken = sessionToken;
-            Username = username;
-            FavoriteColor = favoriteColor;
-            AvatarId = avatarId;
+            SessionToken = result.SessionToken;
+            Username = result.Username;
+            FavoriteColor = result.FavoriteColor;
+            AvatarId = result.AvatarId;
+            IsGuest = isGuest;
         }
 
         public static void UpdateFavoriteColor(string favoriteColor)
@@ -36,6 +40,7 @@ namespace SushiGo.Client.ServiceAccess
             Username = null;
             FavoriteColor = null;
             AvatarId = 0;
+            IsGuest = false;
         }
     }
 }

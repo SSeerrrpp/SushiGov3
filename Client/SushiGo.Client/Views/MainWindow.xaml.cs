@@ -17,7 +17,7 @@ namespace SushiGo.Client.Views
         public MainWindow()
         {
             InitializeComponent();
-            ViewNavigator.Show(new LogInMenuView());
+            ViewNavigator.Show(new StartMenuView());
         }
 
         private void MainWindow_Closing(object sender, CancelEventArgs e)
@@ -38,7 +38,7 @@ namespace SushiGo.Client.Views
                 }
                 catch (Exception ex) when (ex is CommunicationException || ex is TimeoutException)
                 {
-                    logger.Error("Cold not log out while closing the window", ex);
+                    logger.Error("Could not log out while closing the window", ex);
                 }
                 finally
                 {

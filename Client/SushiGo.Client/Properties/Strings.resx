@@ -622,4 +622,16 @@
   <data name="ChatSendToolTip" xml:space="preserve">
     <value>Send message</value>
   </data>
+  <data name="PlayAsGuestButtonText" xml:space="preserve">
+    <value>Play as guest</value>
+  </data>
+  <data name="TooManyGuestLogInsMessage" xml:space="preserve">
+    <value>Too many guest sessions from this computer. Try again later.</value>
+  </data>
+  <data name="GuestNotAllowedMessage" xml:space="preserve">
+    <value>Guests cannot use this option. Register to use it.</value>
+  </data>
+  <data name="LanguageNameText" xml:space="preserve">
+    <value>English</value>
+  </data>
 </root>

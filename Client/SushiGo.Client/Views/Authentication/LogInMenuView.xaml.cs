@@ -81,7 +81,7 @@ namespace SushiGo.Client.Views.Authentication
             switch (result.Status)
             {
                 case LogInStatus.Success:
-                    SessionStore.Start(result.SessionToken, result.Username, result.FavoriteColor, result.AvatarId);
+                    SessionStore.Start(result, isGuest: false);
                     ViewNavigator.Show(new MainMenuView());
                     break;
                 case LogInStatus.AccountDeactivated:
@@ -104,6 +104,12 @@ namespace SushiGo.Client.Views.Authentication
         {
             ViewNavigator.Show(new RegisterMenuView());
         }
+
+        private void BackButton_Click(object sender, RoutedEventArgs e)
+        {
+            ViewNavigator.Show(new StartMenuView());
+        }
+
         private void LogInMenuView_Loaded(object sender, RoutedEventArgs e)
         {
             IdentifierInput.Focus();
