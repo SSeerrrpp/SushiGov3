@@ -52,6 +52,10 @@ BEGIN TRY
         WHERE requester_id = @profile_id OR receiver_id = @profile_id;
         PRINT N'Friendship rows: ' + CAST(@@ROWCOUNT AS NVARCHAR(10));
 
+        DELETE FROM Report
+        WHERE reporter_id = @profile_id OR reported_id = @profile_id;
+        PRINT N'Report rows: ' + CAST(@@ROWCOUNT AS NVARCHAR(10));
+
         DELETE FROM ProfileStats
         WHERE profile_id = @profile_id;
         PRINT N'ProfileStats rows: ' + CAST(@@ROWCOUNT AS NVARCHAR(10));

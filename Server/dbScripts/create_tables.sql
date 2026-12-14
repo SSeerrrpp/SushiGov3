@@ -97,6 +97,25 @@ CREATE UNIQUE INDEX UX_Friendship_Pair ON Friendship (profile_low, profile_high)
 CREATE INDEX IX_Friendship_ProfileHigh ON Friendship (profile_high);
 GO
 
+CREATE TABLE Report
+(
+    id              INT IDENTITY(1,1)   NOT NULL,
+    reporter_id     INT                 NOT NULL,
+    reported_id     INT                 NOT NULL,
+    reason          TINYINT             NOT NULL,
+    reported_at     DATETIME2           NOT NULL CONSTRAINT DF_Report_ReportedAt DEFAULT SYSUTCDATETIME(),
+    CONSTRAINT PK_Report PRIMARY KEY (id),
+    CONSTRAINT UQ_Report_Pair UNIQUE (reporter_id, reported_id),
+    CONSTRAINT FK_Report_Reporter FOREIGN KEY (reporter_id) REFERENCES Profile (id),
+    CONSTRAINT FK_Report_Reported FOREIGN KEY (reported_id) REFERENCES Profile (id),
+    CONSTRAINT CK_Report_NotSelf CHECK (reporter_id <> reported_id),
+    CONSTRAINT CK_Report_Reason CHECK (reason BETWEEN 0 AND 3)
+);
+GO
+
+CREATE INDEX IX_Report_Reported ON Report (reported_id);
+GO
+
 CREATE TABLE Card
 (
     id                  INT IDENTITY(1,1)   NOT NULL,

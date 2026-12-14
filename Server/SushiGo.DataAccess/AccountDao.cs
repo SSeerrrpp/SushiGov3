@@ -103,5 +103,18 @@ namespace SushiGo.DataAccess
                 context.SaveChanges();
             }
         }
+
+        public void DeactivateAccount(int profileId)
+        {
+            using (SushiGoContext context = new SushiGoContext())
+            {
+                Account account = context.Profiles
+                    .Where(profile => profile.ProfileId == profileId)
+                    .Select(profile => profile.Account)
+                    .First();
+                account.IsDeactivated = true;
+                context.SaveChanges();
+            }
+        }
     }
 }

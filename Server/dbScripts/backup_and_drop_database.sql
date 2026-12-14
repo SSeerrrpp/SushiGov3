@@ -19,6 +19,7 @@ BEGIN TRY
     SELECT * INTO sushi_go_backup.dbo.Profile FROM sushi_go_db.dbo.Profile;
     SELECT * INTO sushi_go_backup.dbo.ProfileStats FROM sushi_go_db.dbo.ProfileStats;
     SELECT * INTO sushi_go_backup.dbo.Friendship FROM sushi_go_db.dbo.Friendship;
+    SELECT * INTO sushi_go_backup.dbo.Report FROM sushi_go_db.dbo.Report;
     SELECT * INTO sushi_go_backup.dbo.Card FROM sushi_go_db.dbo.Card;
     SELECT * INTO sushi_go_backup.dbo.Room FROM sushi_go_db.dbo.Room;
     SELECT * INTO sushi_go_backup.dbo.Player FROM sushi_go_db.dbo.Player;
@@ -35,6 +36,7 @@ SELECT N'Account' AS table_name, COUNT(*) AS saved_rows FROM sushi_go_backup.dbo
 UNION ALL SELECT N'Profile', COUNT(*) FROM sushi_go_backup.dbo.Profile
 UNION ALL SELECT N'ProfileStats', COUNT(*) FROM sushi_go_backup.dbo.ProfileStats
 UNION ALL SELECT N'Friendship', COUNT(*) FROM sushi_go_backup.dbo.Friendship
+UNION ALL SELECT N'Report', COUNT(*) FROM sushi_go_backup.dbo.Report
 UNION ALL SELECT N'Card', COUNT(*) FROM sushi_go_backup.dbo.Card
 UNION ALL SELECT N'Room', COUNT(*) FROM sushi_go_backup.dbo.Room
 UNION ALL SELECT N'Player', COUNT(*) FROM sushi_go_backup.dbo.Player;

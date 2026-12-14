@@ -68,6 +68,12 @@ BEGIN TRY
     FROM sushi_go_backup.dbo.Friendship;
     SET IDENTITY_INSERT Friendship OFF;
 
+    SET IDENTITY_INSERT Report ON;
+    INSERT INTO Report (id, reporter_id, reported_id, reason, reported_at)
+    SELECT id, reporter_id, reported_id, reason, reported_at
+    FROM sushi_go_backup.dbo.Report;
+    SET IDENTITY_INSERT Report OFF;
+
     SET IDENTITY_INSERT Card ON;
     INSERT INTO Card (id, text_key, [type], base_value, default_quantity, image_key)
     SELECT id, text_key, [type], base_value, default_quantity, image_key
@@ -97,6 +103,7 @@ IF (SELECT COUNT(*) FROM sushi_go_db.dbo.Account) <> (SELECT COUNT(*) FROM sushi
     OR (SELECT COUNT(*) FROM sushi_go_db.dbo.Profile) <> (SELECT COUNT(*) FROM sushi_go_backup.dbo.Profile)
     OR (SELECT COUNT(*) FROM sushi_go_db.dbo.ProfileStats) <> (SELECT COUNT(*) FROM sushi_go_backup.dbo.ProfileStats)
     OR (SELECT COUNT(*) FROM sushi_go_db.dbo.Friendship) <> (SELECT COUNT(*) FROM sushi_go_backup.dbo.Friendship)
+    OR (SELECT COUNT(*) FROM sushi_go_db.dbo.Report) <> (SELECT COUNT(*) FROM sushi_go_backup.dbo.Report)
     OR (SELECT COUNT(*) FROM sushi_go_db.dbo.Card) <> (SELECT COUNT(*) FROM sushi_go_backup.dbo.Card)
     OR (SELECT COUNT(*) FROM sushi_go_db.dbo.Room) <> (SELECT COUNT(*) FROM sushi_go_backup.dbo.Room)
     OR (SELECT COUNT(*) FROM sushi_go_db.dbo.Player) <> (SELECT COUNT(*) FROM sushi_go_backup.dbo.Player)
